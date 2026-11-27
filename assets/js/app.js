@@ -414,7 +414,7 @@
   function renderStats(animate) {
     const nf = new Intl.NumberFormat(lang === "tr" ? "tr-TR" : "en-GB");
     const els = $$("#stats b[data-count]");
-    if (!animate) { els.forEach((b) => { b.textContent = counted ? nf.format(+b.dataset.count) + (b.dataset.suffix || "") : "0"; }); return; }
+    if (!animate || mqMobile.matches) { els.forEach((b) => { b.textContent = (counted || mqMobile.matches) ? nf.format(+b.dataset.count) + (b.dataset.suffix || "") : "0"; }); return; }
     els.forEach((b) => { b.textContent = "0"; });
     els.forEach((b, k) => setTimeout(() => {
       const v = +b.dataset.count, suf = b.dataset.suffix || "", small = v <= 30, dur = small ? 700 : 950, t0 = performance.now();
@@ -539,11 +539,12 @@
     if (!m) { openDrawer("event", { id }); return; }
     if (mapState.popup) mapState.popup.remove();
     $("#events").classList.add("has-pop");
-    mapState.popup = new window.maplibregl.Popup({ closeButton: false, closeOnClick: false, anchor: "left", offset: 18, maxWidth: "460px", focusAfterOpen: false })
+    const mob = mqMobile.matches;                                              // phones: the card opens above the pin, screen-wide at most
+    mapState.popup = new window.maplibregl.Popup({ closeButton: false, closeOnClick: false, anchor: mob ? "bottom" : "left", offset: 18, maxWidth: mob ? Math.max(240, innerWidth - 36) + "px" : "460px", focusAfterOpen: false })
       .setLngLat(CITIES[e.city].ll).setHTML(popHTML(e)).addTo(m);
     mapState.popup.on("close", () => { if (mapState.sel === id) { mapState.sel = null; $("#events").classList.remove("has-pop"); renderEvList(); renderMarkers(); } });
-    const p = mapPadding(false), popW = mapState.popup.getElement().offsetWidth || 320;
-    m.easeTo({ center: CITIES[e.city].ll, padding: { ...p, right: p.right + popW + 30 }, duration: reduce ? 0 : 650 });
+    const p = mapPadding(false), pe = mapState.popup.getElement(), popW = pe.offsetWidth || 320, popH = pe.offsetHeight || 200;
+    m.easeTo({ center: CITIES[e.city].ll, padding: mob ? { ...p, top: p.top + popH + 24 } : { ...p, right: p.right + popW + 30 }, duration: reduce ? 0 : 650 });
   }
   function closePopup() { if (mapState.popup) { mapState.popup.remove(); mapState.popup = null; } mapState.sel = null; $("#events").classList.remove("has-pop"); renderEvList(); renderMarkers(); }
   function setMapFilter(f) {
@@ -660,7 +661,7 @@
     if (mqMobile.matches) {
       $$(".ci", track).forEach((el, i) => {
         const on = i === c; el.classList.toggle("is-c", on); el.classList.remove("off");
-        el.style.transform = el.style.opacity = el.style.zIndex = ""; el.style.removeProperty("--sh");
+        el.style.transform = el.style.opacity = el.style.zIndex = ""; el.style.removeProperty("--sh"); el.style.removeProperty("--hte-icon-scale");
         el.tabIndex = 0; el.setAttribute("aria-current", on ? "true" : "false");
       });
       const cur = $(".ci.is-c", track);
@@ -696,7 +697,9 @@
       const a = Math.abs(r), sg = Math.sign(r) || 1, vis = a <= R;
       const x = a === 0 ? 0 : sg * (vis ? xs[a] : xs[R] + step * 0.8);        // hidden cards wait just past the edge
       const s = a === 0 ? cs : vis ? sc(a) : sc(R) * 0.9;
-      el.style.transform = `translateX(${x.toFixed(1)}px) scale(${s.toFixed(3)})`;
+      const cardScale = s.toFixed(3);                                         // icons drawn at their final size (Codex · M7-c)
+      el.style.setProperty("--hte-icon-scale", cardScale);
+      el.style.transform = `translateX(${x.toFixed(1)}px) scale(${cardScale})`;
       el.style.opacity = vis ? 1 : 0;
       el.style.zIndex = String(20 - a);
       el.style.setProperty("--sh", a === 0 ? "0" : (0.06 + 0.4 * (Math.min(a, R) / R)).toFixed(3)); // darker with distance

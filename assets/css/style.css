@@ -1346,3 +1346,131 @@ p { margin: 0; }
   .hdr.is-scrolled ~ .wa-fab { bottom: calc(71px + env(safe-area-inset-bottom, 0px)); }
 }
 @media (max-width: 767px) { .hdr.is-scrolled .bar-row::before, .hdr.is-scrolled.over-light .bar-row::before { inset: 0 -6px; } }
+/* ===== M9 · phone header, as asked: the strip keeps its colours; after scrolling it simply becomes an oval, softly frosted island
+   that settles a little lower, framed by a thin flowing gradient line ===== */
+@media (max-width: 767px) {
+  /* top of the page: a slightly thicker strip */
+  .bar-row { height: 70px; }
+  #top .hero-inner { padding-top: calc(84px + env(safe-area-inset-top, 0px)); }
+  /* same logo and buttons in both states */
+  .hdr.is-scrolled .logo .logo-w { display: block; }
+  .hdr.is-scrolled .logo .logo-d { display: none; }
+  .hdr.is-scrolled .logo { padding: 8px 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+  .pills [data-overlay="menu"], .hdr.is-scrolled .pills [data-overlay="menu"] { background: rgba(255, 255, 255, .14); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; --ib-ink: #FFFFFF; color: #FFFFFF; }
+  /* bigger hamburger lines */
+  .pills [data-overlay="menu"] svg { width: 27px; height: 27px; transform: none; stroke-width: 2.3; }
+  /* after scrolling: the same navy, see-through and softly blurred, as an oval island a little lower */
+  .hdr.is-scrolled .hdr-bar { background: transparent; padding-top: calc(6px + env(safe-area-inset-top, 0px)); }
+  .hdr.is-scrolled .bar-row { height: 58px; padding: 0 6px 0 12px; }
+  .hdr.is-scrolled .bar-row::before, .hdr.is-scrolled.over-light .bar-row::before { opacity: 1 !important; display: block; inset: 0 -6px; border-radius: 999px; background: rgba(10, 22, 54, .8); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); border: 0; box-shadow: 0 14px 30px -18px rgba(5, 13, 36, .7); }
+  /* thin flowing gradient line around the island */
+  .bar-row::after { content: ""; position: absolute; inset: 0 -6px; z-index: -1; border-radius: 999px; padding: 1.5px; background: linear-gradient(90deg, #2F6BFF, #1FD1C6, #7FB2FF, #2F6BFF) 0 0 / 300% 100%; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+  .hdr.is-scrolled .bar-row::after { opacity: .9; animation: hdr-flow 6s linear infinite; }
+  .pills .btn.btn-cta, .hdr.is-scrolled .pills .btn.btn-cta { border-radius: 999px; }
+  .pills [data-overlay="menu"], .hdr.is-scrolled .pills [data-overlay="menu"] { border-radius: 50%; }
+}
+@keyframes hdr-flow { to { background-position: 300% 0; } }
+/* ===== M9b · phones: island inside the screen edges; sections truly centred (no extra room kept at the top for the island) ===== */
+@media (max-width: 767px) {
+  .hdr.is-scrolled .bar-row { margin: 0 10px; padding: 0 6px 0 14px; }
+  .hdr.is-scrolled .bar-row::before, .hdr.is-scrolled.over-light .bar-row::before, .bar-row::after { inset: 0 !important; }
+  /* content sits in the middle of the screen; when a section is tall the extra bottom room (up to 48px) gives way first,
+     so it still fits between the island and the screen bottom */
+  .sec.fit:not(.ev-full), #events.map-sec:not(.ev-full) { display: grid !important; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto minmax(0, 48px) minmax(0, 1fr) !important; padding-top: calc(72px + env(safe-area-inset-top, 0px)) !important; padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important; }
+  .sec.fit:not(.ev-full) > *, #events.map-sec:not(.ev-full) > * { grid-row: 2; grid-column: 1; min-width: 0; }
+}
+/* ===== M9c · phone footer: the closing block keeps its natural height (no empty band at the very bottom);
+   EN/TR on the left, the copyright on the right (only text may sit near the WhatsApp corner) ===== */
+@media (max-width: 767px) {
+  .closing { min-height: 0 !important; height: auto !important; }
+  .closing .ftr { min-height: 0 !important; }
+  #footer .ftr-bottom, .closing .ftr-bottom { flex-direction: row-reverse; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px !important; padding-right: 0 !important; padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+  #footer .ftr-bottom > span:first-child, .closing .ftr-bottom > span:first-child { flex: 1 1 auto; min-width: 0; text-align: right; }
+  #footer .ftr-bottom .lang, .closing .ftr-bottom .lang { flex: none; margin: 0; }
+}
+
+/* ===== M10 · fixes from the pre-push QA (Gemini M10-b, Claude's areas) ===== */
+/* P0-1 exhibitor card: the round WhatsApp icon keeps its full 22px drawing area */
+.exh-contact > .exh-c.wa .ico { padding: 0 !important; width: 22px; height: 22px; background: none; color: #FFFFFF; }
+/* P0-2 menu panel: readable contact links; on phones the panel scrolls and keeps every target 44px */
+.menu-contact a { color: #DCE6F7; text-decoration: none; }
+.menu-contact a:hover { color: #FFFFFF; text-decoration: underline; }
+@media (max-width: 767px) {
+  #menu { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  #menu .ov-top { height: 62px; }
+  #menu .ov-top .ibtn { width: 44px; height: 44px; }
+  #menu .menu-grid { align-content: start; gap: 12px; padding-top: 6px; padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+  #menu .menu-links button { min-height: 44px; display: flex; align-items: center; padding: 2px 0; font-size: clamp(21px, 5.8vw, 26px); }
+  #menu .menu-contact a { display: inline-flex; align-items: center; min-height: 44px; }
+  #menu .menu-side .lang button { min-width: 44px; height: 44px; font-size: 13px; }
+  /* P0-3 footer: the copyright keeps the page margin on the right */
+  #footer .ftr-bottom, .closing .ftr-bottom { padding-right: 16px !important; }
+  /* P0-4 ticket form: no iOS auto-zoom (16px fields), 44px close button */
+  .modal { padding: 12px; }
+  .m-card { max-height: calc(100svh - 24px); }
+  .m-head { padding: 16px 18px 14px; }
+  .m-head .ibtn { width: 44px; height: 44px; }
+  .m-body { padding: 16px 18px 20px; }
+  .field input, .field select, .field textarea, .choice input, .consent input { font-size: 16px; }
+  /* P1-2 care on phones: result cards grow to their content (no clipped tag row), PROFILE is a full tap target */
+  .care .hc { height: auto; min-height: var(--card-h); }
+  .care .hc .tags { flex-wrap: nowrap; overflow: hidden; }
+  .care-results .btn, .care-results button.btn-sec { --h: 44px; min-height: 44px; }
+  /* P2-1 the round menu button sits inside the island's curve */
+  .hdr.is-scrolled .bar-row { padding: 0 8px 0 16px; }
+  /* P2-3 reveal animations never leave content hidden on phones */
+  .rv { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+@media (max-width: 767px) and (max-height: 700px) {
+  .care-head { gap: 4px; }
+  .care .hc-media { height: 48px; }
+  .care { --card-h: calc(48px + 84px); }
+  .ci { width: 72px; height: 72px; }
+  .ci.h { width: 120px; height: 72px; }
+  .care-results .res-foot { padding-right: 68px; }
+}
+/* P1-1 desktop: the fixed WhatsApp button never covers the event list, the footer language switch or "Sources" */
+@media (min-width: 768px) {
+  .map-panel { bottom: calc(var(--isl-clear) + 28px); }
+  #footer .ftr-bottom { padding-right: 92px; }
+  #exhibit .trust-strip { padding-right: 72px; }
+}
+@media (min-width: 768px) and (max-height: 720px) { .map-panel { bottom: calc(var(--isl-clear) + 12px); } }
+@media (min-width: 768px) {
+  /* FAQ help box: the copy on top, the three buttons (email, call, WhatsApp) in one row below */
+  .faq-help { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 10px; }
+  .faq-help > div:first-child { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+  .faq-help-act { display: flex; flex-wrap: wrap; gap: 8px; }
+}
+@media (min-width: 768px) and (max-height: 680px) {
+  /* Turkish copy runs longer: B2B keeps one screen on the shortest desktops */
+  #b2b .steps { gap: 4px; }
+  #b2b .b2b-note { font-size: 12.5px; line-height: 1.35; margin-top: 2px; }
+}
+@media (min-width: 768px) and (max-height: 660px) {
+  /* shortest desktops (e.g. 1368×635): a touch less air in the FAQ so the Turkish copy keeps one screen */
+  .faq-col { gap: 10px; }
+  .acc-q { min-height: 38px; }
+  .acc-a p { padding-bottom: 8px; }
+  .faq-help { padding: 10px 14px; gap: 8px; }
+}
+@media (min-width: 768px) and (max-height: 660px) {
+  .acc-q { min-height: 36px; }
+  #faq.sec.fit { justify-content: flex-start; padding-top: 78px; }
+}
+@media (min-width: 768px) and (max-height: 660px) {
+  #faq.sec.fit { padding-top: 74px; }
+  .acc-q { padding-top: 5px; padding-bottom: 5px; }
+}
+@media (min-width: 768px) and (max-height: 900px) {
+  /* care: the results footer (count + PROFILE) also clears the compact island on 730-900px tall screens */
+  .care { --card-h: calc(clamp(64px, 9vh, 130px) + 96px); }
+  .care .hc-media { height: clamp(64px, 9vh, 130px); }
+  .care-wrap { gap: 6px; }
+  .car-caption { height: 42px; }
+}
+@media (max-width: 767px) {
+  /* phone map: the event card opens above the pin and never wider than the screen */
+  .map-sec.ev-full .maplibregl-popup { max-width: calc(100vw - 36px) !important; }
+  .map-sec.ev-full .maplibregl-popup-content, .map-sec.ev-full .maplibregl-popup-content > * { max-width: calc(100vw - 36px); width: auto; }
+}

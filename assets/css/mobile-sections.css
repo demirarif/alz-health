@@ -272,6 +272,48 @@
     }
   }
 
+  /* Ultra-short phones (360x640 with M9b 72+16px padding): guarantee strictly <= 640px */
+  @media (max-height: 655px) {
+    #tickets .tk-wrap {
+      gap: 5px;
+    }
+
+    #tickets h2 {
+      font-size: 19px;
+    }
+
+    #tickets .tickets {
+      gap: 5px;
+    }
+
+    #tickets .ticket {
+      padding: 7px 11px;
+      gap: 4px;
+    }
+
+    #tickets .t-top {
+      padding-bottom: 4px;
+    }
+
+    #tickets .t-list {
+      gap: 2px;
+    }
+
+    #tickets .t-list li {
+      font-size: 11.5px;
+      line-height: 1.2;
+    }
+
+    #tickets .v-body {
+      padding: 6px 68px 6px 11px;
+      gap: 2px;
+    }
+
+    #tickets .v-body .btn {
+      margin-top: 0;
+    }
+  }
+
   /* =====================================================================
      2. EXHIBIT (#exhibit) — Concise industry pitch, 3-col stats, direct CTA
      ===================================================================== */
@@ -410,6 +452,13 @@
     padding: 7px;
   }
 
+  /* Keep full 22px crisp WhatsApp glyph inside round mobile exhibitor button */
+  #exhibit .exh-contact > .exh-c.wa .ico {
+    width: 22px;
+    height: 22px;
+    padding: 0;
+  }
+
   #exhibit .exh-c small {
     font-size: 11px;
     line-height: 1.2;
@@ -466,6 +515,15 @@
     #exhibit .exh-card {
       padding: 9px 12px;
       gap: 4px;
+    }
+
+    /* Keep clickable email row strictly left of the lifted 57x57 scrolled WhatsApp FAB */
+    #exhibit .exh-contact {
+      grid-template-columns: minmax(0, 1fr) 58px;
+    }
+
+    #exhibit .exh-contact > .exh-c:nth-child(2) {
+      grid-column: 1;
     }
 
     #exhibit .exh-why li:nth-child(3) {
@@ -810,8 +868,25 @@
   }
 
   @media (max-height: 860px) {
+    #faq .faq-wrap {
+      gap: 6px;
+      margin-bottom: 28px;
+    }
+
+    #faq .acc-a p {
+      padding-bottom: 6px;
+    }
+
     #faq .faq-help > div:first-child span {
       display: none;
+    }
+
+    #faq .g-card {
+      min-height: 74px;
+    }
+
+    #faq .g-media {
+      height: 58px;
     }
   }
 
@@ -820,13 +895,29 @@
       padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
     }
 
+    #faq .faq-wrap {
+      margin-bottom: 0;
+    }
+
+    /* Keep all 3 help buttons strictly left of the lifted 57x57 scrolled WhatsApp FAB */
+    #faq .faq-help-act {
+      padding-right: 58px;
+      gap: 5px;
+    }
+
+    #faq .faq-help-act .btn {
+      font-size: 9.5px;
+      padding: 6px 2px;
+      letter-spacing: .01em;
+    }
+
     #faq .guides {
       display: none;
     }
   }
 
   /* =====================================================================
-     5. CLOSING (.closing = #newsletter + #footer) — Compact single screen
+     5. CLOSING (.closing = #newsletter + #footer) — Compact natural block
         Accordions via button.ftr-acc + .ftr-col.open; phone/email tappable
      ===================================================================== */
   .closing {
@@ -836,7 +927,7 @@
     flex-direction: column;
     justify-content: space-between;
     background: var(--night);
-    padding-top: calc(64px + env(safe-area-inset-top, 0px));
+    padding-top: 0;
     overflow-x: clip;
   }
 

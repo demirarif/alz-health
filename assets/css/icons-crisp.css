@@ -1,0 +1,36 @@
+/* Keep the existing 24-unit SVG paths and stroke styles. */
+svg:is(.gl, .ico)[viewBox="0 0 24 24"] {
+  shape-rendering: geometricPrecision;
+}
+
+/* Let the settled treatment cards paint without a persistent transform layer. */
+.car-track .ci:not(.h) {
+  will-change: auto;
+}
+
+.car-track .ci > svg.ico {
+  --hte-icon-size: 44%;
+  width: var(--hte-icon-size);
+  height: var(--hte-icon-size);
+  width: round(nearest, var(--hte-icon-size), 2px);
+  height: round(nearest, var(--hte-icon-size), 2px);
+}
+
+.tc .sq > svg.ico {
+  width: round(nearest, 54%, 2px);
+  height: round(nearest, 54%, 2px);
+}
+
+/* (mobile menu icon size is set in style.css: the user asked for larger hamburger lines) */
+
+
+@supports (scale: 1) {
+@media (min-width: 768px) {
+  .car-track .ci > svg.ico {
+    /* Report the card's target scale from layoutCarousel. Give the SVG its
+       visual size, then cancel that target scale on the glyph only. */
+    --hte-icon-size: calc(44% * var(--hte-icon-scale, 1));
+    scale: calc(1 / var(--hte-icon-scale, 1));
+  }
+}
+}
