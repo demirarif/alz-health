@@ -1330,3 +1330,19 @@ p { margin: 0; }
   #exhibit .trust-strip .btn-link { display: none; }
 }
 @media (max-width: 767px) { .bar-row, .hdr.is-scrolled .bar-row { height: 64px; } }
+/* ===== M8 · phone header: a full-width strip at the top that becomes ONE frosted island after scrolling (garagehairankara.com) ===== */
+@media (max-width: 767px) {
+  .hdr.is-scrolled .hdr-bar { background: transparent; padding-top: calc(6px + env(safe-area-inset-top, 0px)); }
+  .hdr.is-scrolled .bar-row { height: 56px; padding: 0 4px 0 6px; }
+  .hdr.is-scrolled .bar-row::before, .hdr.is-scrolled.over-light .bar-row::before { opacity: 1 !important; display: block; inset: 0 -8px; border-radius: 18px; background: rgba(255, 255, 255, .74); -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5); border: 1px solid rgba(255, 255, 255, .7); box-shadow: 0 12px 30px -16px rgba(5, 13, 36, .5); }
+  /* inside the island: navy logo, red FREE PASS, navy menu icon; no separate pills */
+  .hdr.is-scrolled .logo { padding: 8px 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+  .hdr.is-scrolled .pills [data-overlay="menu"] { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; --ib-ink: var(--navy); color: var(--navy); }
+  /* hamburger icon ~10% larger */
+  .pills [data-overlay="menu"] svg { transform: scale(1.1); }
+  /* WhatsApp ~10% larger and higher (clear of the thumb): its radius above the start position, its diameter after scrolling */
+  .wa-fab { width: 57px; height: 57px; bottom: calc(42px + env(safe-area-inset-bottom, 0px)); transition: bottom .35s var(--ease), transform .25s var(--ease), box-shadow .25s; }
+  .wa-fab svg, .wa-fab i { width: 28px; height: 28px; }
+  .hdr.is-scrolled ~ .wa-fab { bottom: calc(71px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 767px) { .hdr.is-scrolled .bar-row::before, .hdr.is-scrolled.over-light .bar-row::before { inset: 0 -6px; } }
