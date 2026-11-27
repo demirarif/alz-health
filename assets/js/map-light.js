@@ -1,4 +1,4 @@
-/* HTE events map · light OpenFreeMap style for the desktop layout. */
+/* HTE events map · light OpenFreeMap style and viewport presets. */
 (() => {
   "use strict";
 
@@ -46,6 +46,13 @@
       minZoom: 0.9,
       // Include the Atlantic and northern Europe in wide desktop fits.
       bounds: [[-23, 40], [78, 58]]
+    },
+    viewMobile: {
+      center: [15, 51],
+      zoom: 2.5,
+      minZoom: 0.9,
+      // Fit Europe in the clear area above the event list on phones.
+      bounds: [[-12, 39], [42, 60]]
     },
     pin: {
       up: "#D71942",

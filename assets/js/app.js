@@ -504,22 +504,29 @@
     const top = head ? head.getBoundingClientRect().bottom - sr.top + 40 : 140;
     const isl = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--isl-clear")) || 84;
     const bottom = withStats && stats && stats.offsetParent ? sr.bottom - stats.getBoundingClientRect().top + 36 : isl + 20;
-    if (mqMobile.matches) { const pb = panel && panel.offsetParent ? sr.bottom - panel.getBoundingClientRect().top + 24 : 120;
-      return { top: Math.max(60, top), bottom: Math.max(120, pb), left: 28, right: 28 }; }
+    if (mqMobile.matches) {                                                    // phone full-screen view: between the title/tabs and the list sheet
+      const panelTop = panel && panel.offsetParent ? panel.getBoundingClientRect().top : sr.bottom - 120;
+      const headBottom = head ? head.getBoundingClientRect().bottom : sr.top + 100;
+      return { top: Math.max(24, headBottom - sr.top + 16), bottom: Math.max(24, sr.bottom - panelTop + 16), left: 18, right: 18 };
+    }
     return { top: Math.max(60, top), bottom: Math.max(60, bottom), left: 150, right: Math.max(60, right) };
   }
   /* default view: every city of the current filter inside the free area (clear of the title, list, stats and controls) */
-  function fitAll(anim) {
+  function fitAll(anim, includeAllCities = false) {
     const m = mapState.map; if (!m) return;
     const keys = Object.keys(CITIES).filter((k) => EVENTS.some((e) => e.city === k && evMatch(e)));
+    if (!keys.length) return;
+    const mobile = mqMobile.matches, ML = window.HTEMapLight, view = ML && (mobile ? ML.viewMobile : ML.view);
+    const overview = view && mapState.filter === "all" && (!mobile || !includeAllCities);  // wide view: Europe and the northern hemisphere in the middle
     const b = new window.maplibregl.LngLatBounds();
-    keys.forEach((k) => b.extend(CITIES[k].ll));
-    const ML = !mqMobile.matches && window.HTEMapLight, overview = ML && mapState.filter === "all";
-    if (overview) ML.view.bounds.forEach((ll) => b.extend(ll));             // wide view: Europe and the northern hemisphere in the middle
+    if (!mobile || !overview) keys.forEach((k) => b.extend(CITIES[k].ll));
+    if (overview) view.bounds.forEach((ll) => b.extend(ll));
     showReset(false);
     const tag = { hteAuto: true }; // marks this camera move as ours, so it does not bring up "Show all cities"
-    if (keys.length === 1) m.easeTo({ center: CITIES[keys[0]].ll, zoom: 5, padding: mapPadding(), duration: anim ? 700 : 0 }, tag);
-    else m.fitBounds(b, { padding: mapPadding(), duration: anim ? 800 : 0, maxZoom: overview ? ML.view.zoom : 5.2 }, tag);
+    if (mobile && Object.values(m.getPadding()).some(Boolean)) m.setPadding({ top: 0, right: 0, bottom: 0, left: 0 }, tag);
+    const padding = mapPadding();
+    if (keys.length === 1) m.easeTo({ center: CITIES[keys[0]].ll, zoom: 5, padding, duration: anim ? 700 : 0 }, tag);
+    else m.fitBounds(b, { padding, duration: anim ? 800 : 0, maxZoom: overview ? view.zoom : 5.2 }, tag);
   }
   /* "Show all cities" appears only after the view has been moved away from the default */
   function showReset(on) { const r = $("#mapReset"); if (r) r.hidden = !on; }
@@ -545,7 +552,7 @@
     renderEvList(); renderMarkers(); fitAll(true);
   }
   function recolor(m) {
-    if (!mqMobile.matches && window.HTEMapLight) { window.HTEMapLight.recolor(m, lang); return; }
+    if (window.HTEMapLight) { window.HTEMapLight.recolor(m, lang); return; }
     (m.getStyle().layers || []).forEach((l) => {
       const id = l.id;
       try {
@@ -566,8 +573,8 @@
     if (!gl) { mapFail(); return; }
     $("#map").removeAttribute("aria-hidden");
     // cooperative gestures: a plain wheel/two-finger scroll keeps scrolling the page; a trackpad pinch or ctrl + wheel zooms the map (not the page)
-    const ML = !mqMobile.matches && window.HTEMapLight;                         // desktop: light on-brand map (Codex · M4-c)
-    const m = new gl.Map({ container: "map", style: ML ? ML.style : "https://tiles.openfreemap.org/styles/dark", center: ML ? ML.view.center : [24, 48], zoom: ML ? ML.view.zoom : 3, minZoom: ML ? ML.view.minZoom : 1.2, maxZoom: 9, attributionControl: false,
+    const ML = window.HTEMapLight, view = ML && (mqMobile.matches ? ML.viewMobile : ML.view);   // light on-brand map (Codex · M4-c / M5-c)
+    const m = new gl.Map({ container: "map", style: ML ? ML.style : "https://tiles.openfreemap.org/styles/dark", center: view ? view.center : [24, 48], zoom: view ? view.zoom : 3, minZoom: view ? view.minZoom : 1.2, maxZoom: 9, attributionControl: false,
       scrollZoom: true, cooperativeGestures: true, dragRotate: false, pitchWithRotate: false, renderWorldCopies: false, fadeDuration: 0 });
     m.touchZoomRotate.disableRotation();
     m.on("movestart", (e) => { if (!e.hteAuto) showReset(true); });
@@ -603,7 +610,7 @@
   }
   $("#zoomIn").addEventListener("click", () => mapState.map && mapState.map.zoomIn());
   $("#zoomOut").addEventListener("click", () => mapState.map && mapState.map.zoomOut());
-  $("#mapReset").addEventListener("click", () => { closePopup(); fitAll(true); });
+  $("#mapReset").addEventListener("click", () => { closePopup(); fitAll(true, true); });
   /* phones: the section lists the upcoming expos; all expos and the map open in their own full-screen view (back button closes it) */
   const evSec = $("#events");
   function evFull(on, fromPop) {

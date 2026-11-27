@@ -1160,8 +1160,6 @@ p { margin: 0; }
 @media (max-width: 767px) {
   /* until the mobile round: the floating WhatsApp button stays off phones (inline WhatsApp buttons remain in FAQ, menu and footer) */
   .wa-fab { display: none; }
-  /* phones show the audience badge alone (one line) */
-  .eyebrow.aud > span { display: none; }
   /* exhibitor card: WhatsApp as a round button next to the phone row, as on desktop */
   .exh-contact { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 8px; }
   .exh-contact > .exh-c:first-child { grid-column: 1; grid-row: 1; }
@@ -1170,3 +1168,76 @@ p { margin: 0; }
   .exh-contact > .exh-c.wa > span:not(.ico) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .exh-contact > .exh-c:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
 }
+
+/* ===== M5 · refinements ===== */
+/* audience label: no pill; the audience reads in bold ink, a short rule, then the section's own eyebrow in the accent colour */
+.eyebrow.aud { gap: 4px 12px; }
+.eyebrow.aud b, .eyebrow.aud.pub b, .eyebrow.aud.b2b b { height: auto; padding: 0; border-radius: 0; background: none; box-shadow: none; font-weight: 800; letter-spacing: .12em; }
+.eyebrow.aud.pub b { color: var(--navy); }
+.eyebrow.aud.b2b b { color: #FFFFFF; }
+.eyebrow.aud > span { position: relative; padding-left: 14px; }
+.eyebrow.aud > span::before { content: ""; position: absolute; left: 0; top: 50%; width: 2px; height: 12px; margin-top: -6px; border-radius: 2px; background: currentColor; opacity: .7; }
+.ibtn.wa-hdr { display: none; }
+
+@media (min-width: 768px) {
+  /* header buttons: plain filled ovals with a soft shadow like FREE PASS; no gradient rings */
+  .pills .btn.btn-sec::before, .pills .btn.btn-sec::after { display: none; }
+  .pills .btn.btn-sec { border: 0; box-shadow: 0 12px 26px -14px rgba(3, 10, 30, .75); }
+  .hdr.is-scrolled .pills .btn.btn-sec { box-shadow: 0 12px 24px -14px rgba(11, 42, 111, .7); }
+  /* after scrolling: a frosted white bar from edge to edge */
+  .hdr.is-scrolled .hdr-bar { background: rgba(255, 255, 255, .74); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); box-shadow: 0 1px 0 rgba(11, 42, 111, .08), 0 10px 28px -18px rgba(5, 13, 36, .4); }
+  /* the top line sits a little lower, clear of the screen edge */
+  .hdr-util { height: 48px; padding-top: 8px; }
+  .util-row { height: 40px; }
+  /* island: the two choices read as clearly selectable (white field, gradient outline, chevron) */
+  .isl .dd-btn, .island.is-compact .dd-btn { border: 1.5px solid transparent; background: linear-gradient(#FFFFFF, #FFFFFF) padding-box, linear-gradient(120deg, #0B2A6F, #2F6BFF 55%, #1FD1C6) border-box; color: var(--navy); font-weight: 700; box-shadow: 0 6px 14px -10px rgba(11, 42, 111, .55); transition: box-shadow .2s, transform .2s, height .45s var(--ease), font-size .45s var(--ease); }
+  .isl .dd-btn:hover, .isl .dd-btn[aria-expanded="true"] { background: linear-gradient(#F3F7FF, #F3F7FF) padding-box, linear-gradient(120deg, #0B2A6F, #2F6BFF 55%, #1FD1C6) border-box; box-shadow: 0 8px 18px -10px rgba(47, 107, 255, .6); }
+  .isl .dd-btn svg, .isl .dd-btn .ico { color: #2F6BFF; }
+}
+@media (min-width: 768px) and (max-height: 720px) {
+  .hdr-util { height: 40px; padding-top: 6px; }
+  .util-row { height: 34px; }
+}
+@media (max-width: 767px) {
+  /* phones: the full audience label wraps onto two short lines when needed */
+  .eyebrow.aud { gap: 2px 10px; line-height: 1.35; }
+  /* WhatsApp as a round island between the logo and FREE PASS */
+  .ibtn.wa-hdr { display: grid; width: 44px; height: 44px; border: 0; border-radius: 50%; background: linear-gradient(140deg, #2F6BFF, #0B2A6F 75%); color: #FFFFFF; box-shadow: 0 0 0 3px rgba(31, 209, 198, .18), 0 10px 24px -12px rgba(4, 12, 34, .6); }
+  .ibtn.wa-hdr svg { width: 22px; height: 22px; stroke-width: 2.1; }
+  .pills { gap: 6px; }
+}
+@media (max-width: 389px) {
+  .logo img, .hdr.is-scrolled .logo img { height: 28px; }
+  .hdr.is-scrolled .logo { padding: 6px 9px; }
+  .pills .btn.btn-cta, .hdr.is-scrolled .pills .btn.btn-cta { padding: 0 12px; font-size: 12px; }
+}
+/* the venue · free entry separator (desktop sizing lives in hero.css) */
+.hero-meta .sep { display: inline-block; width: 3px; height: .95em; margin: 0 .65em; border-radius: 2px; background: var(--turq); vertical-align: -.12em; }
+@media (max-width: 767px) {
+  /* phones: the public label reads alone (one line); B2B keeps its full "Hospitals, Clinics & Health Tourism Agencies" line */
+  .eyebrow.aud.pub > span { display: none; }
+}
+@media (max-width: 767px) {
+  .hdr .pills .ibtn.wa-hdr, .hdr.is-scrolled .pills .ibtn.wa-hdr { width: 44px; height: 44px; }
+}
+@media (max-width: 389px) {
+  .logo, .hdr.is-scrolled .logo { padding-top: 8px; padding-bottom: 8px; }
+}
+@media (max-width: 767px) and (max-height: 700px) {
+  .care { --card-h: calc(54px + 100px); }
+  .care .hc-media { height: 54px; }
+}
+@media (min-width: 768px) { .hdr.is-scrolled .hdr-util { padding-top: 0; } }
+@media (max-width: 767px) {
+  /* phones: logo pill, WhatsApp, FREE PASS and menu always keep a gap between them */
+  .logo img, .hdr.is-scrolled .logo img { height: 30px; }
+  .hdr.is-scrolled .logo { padding: 7px 10px; }
+  .pills .btn.btn-cta, .hdr.is-scrolled .pills .btn.btn-cta { padding: 0 14px; }
+}
+@media (max-width: 389px) {
+  .logo img, .hdr.is-scrolled .logo img { height: 28px; }
+  .hdr.is-scrolled .logo { padding: 8px 9px; }
+  .pills .btn.btn-cta, .hdr.is-scrolled .pills .btn.btn-cta { padding: 0 12px; }
+}
+@media (max-width: 767px) { .logo { padding-top: 7px; padding-bottom: 7px; } }
+@media (max-width: 389px) { .logo { padding-top: 8px; padding-bottom: 8px; } }
