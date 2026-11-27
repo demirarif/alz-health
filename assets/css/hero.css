@@ -23,7 +23,7 @@
         3.6vw keeps width <= 95% of inner wrap from 768px to 1376px; 48px cap = 1189px <= 1280px;
         5.4vh keeps vertical stack cleanly inside safe band on 635-880px heights. */
   .hero .eyebrow.on-dark {
-    font: 700 clamp(22px, min(3.6vw, 5.4vh), 48px)/1.12 var(--f);
+    font: 700 clamp(18px, min(2.95vw, 4.45vh), 39px)/1.12 var(--f);
     letter-spacing: .06em;
     color: #9AF5EE;
     white-space: nowrap;
@@ -47,7 +47,7 @@
   /* Pure transparent fill + crisp bold pure-white outline (2.1-2.6px).
      Uses filter: drop-shadow (not text-shadow, which fills hollow glyph interiors in Chromium). */
   .hero-title .date {
-    font: 700 clamp(30px, min(5.9vw, 9.2vh), 104px)/.98 var(--f);
+    font: 700 clamp(33px, min(6.5vw, 10.1vh), 114px)/.98 var(--f);
     letter-spacing: -.025em;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
@@ -142,7 +142,7 @@
     }
 
     .hero-title .date {
-      font-size: clamp(30px, 8.2vh, 54px);
+      font-size: clamp(33px, 9vh, 60px);
     }
 
     .countdown div {
@@ -173,7 +173,7 @@
 
   /* Large, balanced 2-line mobile eyebrow */
   .hero .eyebrow.on-dark {
-    font: 700 clamp(16.5px, min(4.8vw, 2.85svh), 23px)/1.18 var(--f);
+    font: 700 clamp(14px, min(3.95vw, 2.35svh), 19px)/1.18 var(--f);
     letter-spacing: .06em;
     color: #9AF5EE;
     max-width: 24ch;
@@ -197,7 +197,7 @@
 
   /* Pure white hollow-outline date on one clean line (no text-shadow fill artifact) */
   .hero-title .date {
-    font: 700 clamp(24px, min(7.4vw, 4.9svh), 36px)/1.02 var(--f);
+    font: 700 clamp(26px, min(8.1vw, 5.4svh), 40px)/1.02 var(--f);
     letter-spacing: -.022em;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
@@ -279,4 +279,14 @@
     padding: 0 14px;
     font-size: 12.5px;
   }
+}
+
+/* M6 (Claude): the days and month carry a stronger outline than the year; the difference stays moderate */
+@media (min-width: 768px) {
+  .hero-title .date .dm { -webkit-text-stroke: clamp(2.5px, .31vh, 3.1px) #FFFFFF; }
+  .hero-title .date .dy { -webkit-text-stroke: clamp(1.6px, .2vh, 2px) #FFFFFF; }
+}
+@media (max-width: 767px) {
+  .hero-title .date .dm { -webkit-text-stroke: clamp(1.7px, .26svh, 2.1px) #FFFFFF; }
+  .hero-title .date .dy { -webkit-text-stroke: clamp(1.1px, .17svh, 1.35px) #FFFFFF; }
 }
