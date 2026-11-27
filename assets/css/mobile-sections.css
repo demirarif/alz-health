@@ -453,7 +453,7 @@
   }
 
   /* Keep full 22px crisp WhatsApp glyph inside round mobile exhibitor button */
-  #exhibit .exh-contact > .exh-c.wa .ico {
+  #exhibit .exh-contact>.exh-c.wa .ico {
     width: 22px;
     height: 22px;
     padding: 0;
@@ -522,7 +522,7 @@
       grid-template-columns: minmax(0, 1fr) 58px;
     }
 
-    #exhibit .exh-contact > .exh-c:nth-child(2) {
+    #exhibit .exh-contact>.exh-c:nth-child(2) {
       grid-column: 1;
     }
 
@@ -877,7 +877,7 @@
       padding-bottom: 6px;
     }
 
-    #faq .faq-help > div:first-child span {
+    #faq .faq-help>div:first-child span {
       display: none;
     }
 

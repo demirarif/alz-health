@@ -652,6 +652,7 @@
       : `<button type="button" class="ci h" data-ci="${i}" aria-label="${esc(it.name)}"><img src="${it.img}" alt="" draggable="false"></button>`)).join("");
     $("#carousel").setAttribute("aria-label", t(care.mode === "treatment" ? "care.byT" : "care.byH"));
     $$("#careMode [data-caremode]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.caremode === care.mode)));
+    care.rowReady = false;
     layoutCarousel(); renderCaption(); renderResults();
   }
   /* Flat cards, depth from shading only: the centre card is large and lit, cards further out get smaller, darker and flatter
@@ -664,9 +665,15 @@
         el.style.transform = el.style.opacity = el.style.zIndex = ""; el.style.removeProperty("--sh"); el.style.removeProperty("--hte-icon-scale");
         el.tabIndex = 0; el.setAttribute("aria-current", on ? "true" : "false");
       });
-      const cur = $(".ci.is-c", track);
-      if (cur && (cur.offsetLeft < track.scrollLeft || cur.offsetLeft + cur.offsetWidth > track.scrollLeft + track.clientWidth))
-        track.scrollTo({ left: Math.max(0, cur.offsetLeft - 20), behavior: reduce ? "auto" : "smooth" });
+      // the selected card sits in the middle of the row; the row is padded so the first and last cards can reach the middle too
+      const cur = $$(".ci", track)[c];
+      if (cur) {
+        const edge = Math.max(16, Math.round((track.clientWidth - cur.offsetWidth) / 2)) + "px";
+        if (track.style.paddingLeft !== edge) { track.style.paddingLeft = edge; track.style.paddingRight = edge; }
+        const target = cur.offsetLeft - (track.clientWidth - cur.offsetWidth) / 2;
+        if (!care.rowScroll && Math.abs(track.scrollLeft - target) > 2) track.scrollTo({ left: target, behavior: care.rowReady && !reduce ? "smooth" : "auto" });
+        care.rowReady = true;
+      }
       return;
     }
     const W = track.clientWidth, H = track.clientHeight || 150, isH = care.mode === "hospital";
@@ -778,6 +785,24 @@
     const i = +b.dataset.ci;
     if (i !== care.idx[care.mode]) carGo(i, true); else if (!care.interacted) carGo(i, true);
   });
+  let rowSettle = 0, rowDirty = false;
+  track.addEventListener("scroll", () => {
+    if (!mqMobile.matches) return;
+    care.rowScroll = true;
+    const mid = track.scrollLeft + track.clientWidth / 2, cards = $$(".ci", track);
+    let best = care.idx[care.mode], bd = Infinity;
+    cards.forEach((el, i) => { const d = Math.abs(el.offsetLeft + el.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } });
+    if (best !== care.idx[care.mode]) {
+      care.idx[care.mode] = best; rowDirty = true;
+      cards.forEach((el, i) => { el.classList.toggle("is-c", i === best); el.setAttribute("aria-current", i === best ? "true" : "false"); });
+      renderCaption();
+    }
+    clearTimeout(rowSettle);
+    rowSettle = setTimeout(() => {
+      care.rowScroll = false;
+      if (rowDirty) { rowDirty = false; if (!care.interacted) { care.interacted = true; stopAuto(); } renderResults(); }
+    }, 140);
+  }, { passive: true });
   $("#carPrev").addEventListener("click", () => carMove(-1));
   $("#carNext").addEventListener("click", () => carMove(1));
   track.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") { e.preventDefault(); carMove(-1); } else if (e.key === "ArrowRight") { e.preventDefault(); carMove(1); } });

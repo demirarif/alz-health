@@ -1474,3 +1474,75 @@ p { margin: 0; }
   .map-sec.ev-full .maplibregl-popup { max-width: calc(100vw - 36px) !important; }
   .map-sec.ev-full .maplibregl-popup-content, .map-sec.ev-full .maplibregl-popup-content > * { max-width: calc(100vw - 36px); width: auto; }
 }
+
+/* M11 · phones: the care row snaps each card to the middle (the middle card is the selection) */
+@media (max-width: 767px) {
+  .car-track { scroll-snap-type: x mandatory; }
+  .ci { scroll-snap-align: center; scroll-margin-left: 0; }
+}
+
+/* ===== M11 · Codex: phone header island ===== */
+@media (max-width: 767px) {
+  .hdr-bar, .hdr.is-scrolled .hdr-bar {
+    --hdr-safe-top: env(safe-area-inset-top, 0px);
+    position: relative;
+    background: transparent;
+    padding-top: var(--hdr-safe-top);
+    display: flow-root;
+  }
+
+  /* Extend the strip through the status-bar inset. */
+  .hdr-bar::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--hdr-safe-top);
+    background: #0A1636;
+    transition: opacity .3s ease;
+  }
+
+  .hdr.is-scrolled .hdr-bar::before { opacity: 0; }
+
+  .bar-row, .hdr.is-scrolled .bar-row {
+    --hdr-gutter: 14px;
+    --hdr-morph: .38s cubic-bezier(.2, .7, .2, 1);
+    height: 66px;
+    margin-inline: auto;
+    border: 0;
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    backdrop-filter: blur(20px) saturate(1.4);
+    transition: width var(--hdr-morph), margin var(--hdr-morph), padding var(--hdr-morph),
+      border-radius var(--hdr-morph), background .3s ease, box-shadow .3s ease, color .3s ease;
+  }
+
+  .bar-row {
+    width: 100%;
+    margin-top: 0;
+    padding-inline: var(--gut);
+    border-radius: 0;
+    background: #0A1636;
+  }
+
+  .hdr.is-scrolled .bar-row {
+    width: calc(100% - 2 * var(--hdr-gutter));
+    margin-top: 4px;
+    padding-inline: 12px;
+    border-radius: 999px;
+    background: rgba(10, 22, 54, .8);
+    box-shadow: 0 14px 30px -18px rgba(5, 13, 36, .7);
+  }
+
+  .bar-row::before, .bar-row::after { content: none; }
+  .hdr.is-scrolled .bar-row::after { animation: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hdr-bar::before, .bar-row, .hdr.is-scrolled .bar-row { transition: none; }
+  }
+}
+/* M11 tweak (Claude): the corners round over the whole morph (half of the 66px height), and the morph also plays
+   with reduced motion on (a short size change, as on the reference) */
+@media (max-width: 767px) {
+  .hdr.is-scrolled .bar-row { border-radius: 33px; }
+  .bar-row, .hdr.is-scrolled .bar-row { transition: width .38s cubic-bezier(.2, .7, .2, 1), margin .38s cubic-bezier(.2, .7, .2, 1), padding .38s cubic-bezier(.2, .7, .2, 1), border-radius .38s cubic-bezier(.2, .7, .2, 1), background .3s ease, box-shadow .3s ease !important; }
+  .hdr-bar::before { transition: opacity .3s ease !important; }
+}
