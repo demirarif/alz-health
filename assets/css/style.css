@@ -888,7 +888,7 @@ p { margin: 0; }
 /* 1) newsletter: a compact band, content held in a narrower centred row */
 .closing { min-height: 0; }
 .closing .news { flex: none; display: block; padding: 40px 0; }
-.news-row { max-width: 1080px; margin: 0 auto; grid-template-columns: minmax(0, 1fr) minmax(0, 470px); gap: 40px; }
+@media (min-width: 768px) { .news-row { max-width: 1080px; margin: 0 auto; grid-template-columns: minmax(0, 1fr) minmax(0, 470px); gap: 40px; } }
 /* 2) desktop: the track is 1.25x the earlier track, so every card can be 1.25x larger; cards are centred on the
       track's middle line, the arrows sit on the same line */
 @media (min-width: 768px) {
@@ -919,4 +919,254 @@ p { margin: 0; }
   .exh-wrap { row-gap: 10px; }
   .exh-card { gap: 7px; padding-top: 14px; padding-bottom: 14px; }
   .exh-c { padding-top: 3px; padding-bottom: 3px; }
+}
+
+/* footer group headings are buttons (mobile accordion); on desktop they read as plain headings */
+.ftr-acc { all: unset; display: block; font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; }
+@media (min-width: 768px) { .ftr-acc { pointer-events: none; } }
+.ftr-c a { color: inherit; text-decoration: none; }
+.ftr-c a:hover { text-decoration: underline; }
+
+/* ===== M3 · mobile (Claude): one screen per section, islands header, phone hero, care row, events list + full map, voices ===== */
+.ev-open, .ev-close, .m-only { display: none; }
+@media (max-width: 767px) {
+  :root { --m-top: calc(64px + env(safe-area-inset-top, 0px)); }
+  /* every section fills one screen; its content sits between the top islands and the screen bottom */
+  .sec.fit { min-height: 100svh; height: auto; padding: calc(var(--m-top) + 8px) 0 16px; justify-content: center; }
+  .sec-rule { display: none !important; }
+  #main { display: flex; flex-direction: column; }
+  #top { order: 0; } #tickets { order: 1; } #events { order: 2; } #care { order: 3; } #exhibit { order: 4; } #b2b { order: 5; } #voices { order: 6; } #faq { order: 7; }
+  #island { display: none !important; }
+  .m-only { display: block; }
+
+  /* header: logo, red FREE PASS and menu in one 64px row; after scrolling the bar dissolves into three opaque islands */
+  .hdr-bar, .hdr.is-scrolled .hdr-bar { padding-top: env(safe-area-inset-top, 0px); }
+  .bar-row, .hdr.is-scrolled .bar-row { height: 64px; gap: 8px; }
+  .bar-row::before, .hdr.is-scrolled .bar-row::before, .hdr.over-light .bar-row::before { opacity: 0 !important; }
+  .logo img, .hdr.is-scrolled .logo img { height: 32px; }
+  .logo { padding: 6px 10px 6px 0; border-radius: 14px; transition: background-color .3s var(--ease), padding .3s var(--ease); }
+  .pills { gap: 8px; }
+  .pills .btn { display: none; }
+  .pills .btn.btn-cta, .hdr.is-scrolled .pills .btn.btn-cta { display: inline-flex; --h: 44px; padding: 0 16px; font-size: 13px; }
+  .pills [data-overlay="search"] { display: none; }
+  .pills [data-overlay="menu"], .hdr.is-scrolled .pills [data-overlay="menu"] { width: 44px; height: 44px; }
+  .hdr.is-scrolled .logo { padding: 6px 12px; background: rgba(11, 29, 75, .94); box-shadow: 0 10px 24px -12px rgba(4, 12, 34, .6); }
+  .hdr.is-scrolled .pills [data-overlay="menu"] { --ib-line: rgba(255, 255, 255, .2); --ib-ink: #FFFFFF; background: rgba(11, 29, 75, .94); color: #FFFFFF; box-shadow: 0 10px 24px -12px rgba(4, 12, 34, .6); }
+  .hdr.is-scrolled .pills .btn.btn-cta { box-shadow: 0 10px 24px -12px rgba(120, 8, 36, .7); }
+
+  /* hero: the dark shade keeps the copy readable over the film; the pause control is a full tap target */
+  .hero-inner { padding-top: calc(var(--m-top) + 24px); padding-bottom: 40px; }
+  .vid-toggle { width: 44px; height: 44px; bottom: 20px; right: 14px; }
+
+  /* care: a horizontal card row (the next card peeks in), the selected card's results right below */
+  .carousel { display: block; margin-top: 4px; }
+  .car-arrow { display: none; }
+  .car-track { height: auto; display: flex; gap: 10px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; padding: 4px var(--gut, 20px) 10px; margin: 0 calc(-1 * var(--gut, 20px)); clip-path: none; touch-action: pan-x pan-y; cursor: auto; scrollbar-width: none; }
+  .car-track::-webkit-scrollbar { display: none; }
+  .ci { position: relative; left: auto; top: auto; bottom: auto; margin: 0; flex: 0 0 auto; width: 88px; height: 88px; transform: none !important; opacity: 1 !important; scroll-snap-align: start; scroll-margin-left: var(--gut, 20px); }
+  .ci.h { width: 148px; height: 88px; }
+  .ci.is-c { border-color: var(--navy); box-shadow: 0 0 0 2px var(--navy), 0 12px 22px -16px rgba(11, 42, 111, .5); }
+
+  /* events: the upcoming expos as a list; "All expos & map" opens the full-screen view with the map */
+  .map-sec:not(.ev-full) .map, .map-sec:not(.ev-full) .map-ctrl, .map-sec:not(.ev-full) .legend, .map-sec:not(.ev-full) #mapFilter, .map-sec:not(.ev-full) .map-fallback { display: none !important; }
+  .map-sec:not(.ev-full) .map-ui { position: relative; inset: auto; height: auto; pointer-events: auto; }
+  .map-sec:not(.ev-full) .map-grid { display: flex; flex-direction: column; gap: 14px; height: auto; padding: 0 var(--gut, 20px); }
+  .map-sec:not(.ev-full) .map-head, .map-sec:not(.ev-full) .map-panel, .map-sec:not(.ev-full) .map-stats { position: static; inset: auto; width: auto; height: auto; max-height: none; transform: none; }
+  .map-sec:not(.ev-full) .map-panel { overflow: visible; }
+  .map-sec:not(.ev-full) .ev-list { max-height: none; overflow: visible; }
+  .map-sec:not(.ev-full) .ev-list .grp ~ .grp, .map-sec:not(.ev-full) .ev-list .grp ~ .grp ~ li { display: none; }
+  .map-sec:not(.ev-full) .map-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .map-sec:not(.ev-full) .ev-open { display: inline-flex; align-self: flex-start; --h: 48px; }
+  .map-sec.ev-full { position: fixed; inset: 0; z-index: 120; height: 100svh; min-height: 0; padding: 0; overflow: hidden; }
+  .map-sec.ev-full .ev-close { display: grid; position: absolute; top: calc(env(safe-area-inset-top, 0px) + 12px); right: 12px; z-index: 6; width: 44px; height: 44px; --ib-line: rgba(255, 255, 255, .25); --ib-ink: #FFFFFF; background: rgba(11, 29, 75, .92); }
+  .map-sec.ev-full .map-stats, .map-sec.ev-full .ev-open { display: none; }
+  html.ev-lock, html.ev-lock body { overflow: hidden; }
+
+  /* voices: the intro copy stays on desktop; the progress bars are a quiet indicator (swipe or tap the next card) */
+  .vo-intro p:not(.eyebrow) { display: none; }
+  .vo-dots { pointer-events: none; }
+}
+@media (max-width: 767px) {
+  /* care: the card row scrolls inside the column; it never widens the section */
+  .care-wrap { grid-template-columns: minmax(0, 1fr); }
+  .care-wrap > *, .carousel { min-width: 0; }
+  /* events list mode: normal flow inside the one-screen section, clear of the top islands */
+  #events.map-sec:not(.ev-full) { padding: calc(var(--m-top) + 8px) 0 16px !important; display: flex !important; flex-direction: column; justify-content: center; }
+  #events.map-sec:not(.ev-full) .map-grid { position: static; inset: auto; }
+  #events.map-sec:not(.ev-full) .ev-open { height: 48px; padding: 0 18px; font-size: 13px; gap: 10px; }
+}
+@media (max-width: 767px) {
+  /* care: full-size tap targets for the tabs and "View all" */
+  #careMode button, #careAll { height: 44px; min-height: 44px; }
+}
+@media (max-width: 767px) and (max-height: 700px) {
+  /* care on short phones: slightly smaller card row and result photos so the section stays one screen */
+  .care-wrap { gap: 6px; }
+  .care { --card-h: calc(60px + 100px); }
+  .care .hc-media { height: 60px; }
+  .ci { width: 78px; height: 78px; }
+  .ci.h { width: 132px; height: 78px; }
+}
+@media (max-width: 767px) and (max-height: 700px) {
+  .care { --card-h: calc(56px + 100px); }
+  .care .hc-media { height: 56px; }
+}
+@media (max-width: 767px) {
+  /* voices: the card is sized by the screen width, but never taller than the screen allows (landscape phones) */
+  .voices { --vq-w: min(calc(100vw - 2 * var(--gut, 20px) - 34px), calc((100svh - 190px) / 1.25)); }
+}
+
+/* ===== M4 · desktop: ISE-style header + bottom island, audience labels, WhatsApp ===== */
+/* audience label: a badge says who the section is for (public / B2B), the rest of the eyebrow follows */
+.eyebrow.aud { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
+.eyebrow.aud b { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px; font-weight: 700; letter-spacing: .08em; }
+.eyebrow.aud.pub b { background: rgba(8, 122, 114, .1); color: #087A72; box-shadow: inset 0 0 0 1px rgba(8, 122, 114, .35); }
+.eyebrow.aud.b2b b { background: rgba(31, 209, 198, .12); color: #7FF0E8; box-shadow: inset 0 0 0 1px rgba(31, 209, 198, .45); }
+/* WhatsApp: brand navy with a white glyph; the floating button gives a short wiggle every few seconds */
+.wa-fab { position: fixed; right: 24px; bottom: calc(44px + env(safe-area-inset-bottom, 0px)); z-index: 46; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(140deg, #2F6BFF 0%, #0B2A6F 70%); color: #FFFFFF; box-shadow: 0 0 0 4px rgba(31, 209, 198, .18), 0 16px 34px -12px rgba(5, 13, 36, .6); text-decoration: none; animation: wa-wiggle 7s ease-in-out 3s infinite; transition: transform .25s var(--ease), box-shadow .25s; }
+.wa-fab svg, .wa-fab i { width: 28px; height: 28px; stroke-width: 2.1; }
+.wa-fab::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; box-shadow: 0 0 0 2px rgba(31, 209, 198, .55); opacity: 0; animation: wa-ring 7s ease-out 3s infinite; pointer-events: none; }
+.wa-fab:hover { transform: scale(1.06); animation-play-state: paused; }
+.wa-tip { position: absolute; right: calc(100% + 12px); top: 50%; transform: translateY(-50%) translateX(6px); padding: 9px 14px; border-radius: 999px; background: #FFFFFF; color: var(--navy); font: 600 13.5px/1 var(--f); white-space: nowrap; box-shadow: 0 12px 28px -12px rgba(5, 13, 36, .45); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+.wa-fab:hover .wa-tip, .wa-fab:focus-visible .wa-tip { opacity: 1; transform: translateY(-50%); }
+@keyframes wa-wiggle { 0%, 88%, 100% { transform: rotate(0); } 90% { transform: rotate(-14deg); } 92% { transform: rotate(12deg); } 94% { transform: rotate(-9deg); } 96% { transform: rotate(6deg); } 98% { transform: rotate(-2deg); } }
+@keyframes wa-ring { 0%, 86% { opacity: 0; transform: scale(1); } 90% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.45); } }
+.exh-c.wa { text-decoration: none; }
+.exh-c.wa .ico, .btn.wa .ico, .ftr-c .ico[data-i="whatsapp"] { color: inherit; }
+.btn.wa { text-decoration: none; }
+@media (max-width: 767px) { .wa-fab { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); width: 52px; height: 52px; } .wa-tip { display: none; } }
+
+@media (min-width: 768px) {
+  /* ---- header at the top (ISE): no band, readable top links, large logo, 53px oval buttons, 50px round icon buttons ---- */
+  .hdr-util { height: 40px; border-bottom: 0; }
+  .util-row { height: 40px; }
+  .util-event { color: rgba(255, 255, 255, .82); font: 500 13px/1 var(--f); }
+  .util-nav > button { height: 34px; padding: 0 12px; color: #FFFFFF; font: 600 14px/1 var(--f); letter-spacing: .01em; }
+  .util-nav > button:hover { background: rgba(255, 255, 255, .12); }
+  .bar-row { height: 96px; gap: 24px; }
+  .bar-row::before, .hdr.is-scrolled .bar-row::before, .hdr.over-light .bar-row::before { display: none; }
+  .logo { position: relative; }
+  .logo img { height: 62px; }
+  .logo .logo-d { position: absolute; left: 0; top: 50%; transform: translateY(-50%); opacity: 0; transition: opacity .3s ease, height .3s ease; }
+  .logo .logo-w { transition: opacity .3s ease, height .3s ease; }
+  .pills { gap: 12px; }
+  .pills .btn, .hdr.is-scrolled .pills .btn { --h: 53px; min-width: 150px; padding: 0 26px; border-radius: 999px; font: 600 15px/1 var(--f); letter-spacing: .05em; justify-content: center; transition: background-color .3s ease, color .3s ease, border-color .3s ease; }
+  .pills .btn.btn-sec { background: #FFFFFF; border-color: #FFFFFF; color: var(--navy); }
+  .pills .btn.btn-sec:hover { background: #E8EEF8; border-color: #E8EEF8; }
+  .pills .ibtn, .hdr.is-scrolled .pills .ibtn { width: 50px; height: 50px; border-radius: 50%; border-width: 1.5px; --ib-line: rgba(255, 255, 255, .85); --ib-ink: #FFFFFF; }
+  .pills .ibtn:hover { background: rgba(255, 255, 255, .12); }
+  /* ---- after scrolling: a solid white bar with a soft shadow; the top links fold away; navy logo and buttons ---- */
+  .hdr-bar { transition: background-color .3s ease, box-shadow .3s ease, padding .3s ease; }
+  .hdr.is-scrolled .hdr-bar { padding-top: 0; background: #FFFFFF; box-shadow: 0 4px 14px rgba(5, 13, 36, .14); pointer-events: auto; }
+  .hdr.is-scrolled .bar-row { height: 80px; }
+  .hdr.is-scrolled .logo img { height: 44px; }
+  .hdr.is-scrolled .logo .logo-w { opacity: 0; }
+  .hdr.is-scrolled .logo .logo-d { opacity: 1; }
+  .hdr.is-scrolled .pills .btn.btn-sec { background: var(--navy); border-color: var(--navy); color: #FFFFFF; }
+  .hdr.is-scrolled .pills .btn.btn-sec:hover { background: #12388F; border-color: #12388F; }
+  .hdr.is-scrolled .pills .ibtn { --ib-line: var(--navy); --ib-ink: var(--navy); }
+  .hdr.is-scrolled .pills .ibtn:hover { background: #EEF2F8; }
+
+  /* ---- bottom island (ISE): a large white oval with a soft brand glow, higher up at the start; it docks and shrinks on scroll ---- */
+  .island { bottom: calc(44px + env(safe-area-inset-bottom, 0px)); transition: transform .7s var(--ease-out), opacity .5s var(--ease), bottom .5s var(--ease); }
+  .island.is-compact { bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
+  .isl, .island.over-light .isl { padding: 12px 12px 12px 30px; gap: 12px; border-radius: 999px; background: rgba(255, 255, 255, .97); -webkit-backdrop-filter: none; backdrop-filter: none; border: 1px solid #FFFFFF; color: var(--navy); font: 600 16px/1 var(--f);
+    box-shadow: 0 0 0 1px rgba(47, 107, 255, .14), 0 0 14px 2px rgba(47, 107, 255, .32), 0 0 30px 6px rgba(31, 209, 198, .2), 0 24px 50px -22px rgba(5, 13, 36, .5); }
+  .isl .dd-btn { height: 48px; padding: 0 16px 0 20px; border-radius: 999px; background: #EEF2F8; color: var(--navy); font-size: 15.5px; }
+  .isl .dd-btn:hover { background: #E2E9F5; }
+  .isl .isl-go { --h: 48px; border-radius: 999px; padding: 0 26px; font-size: 14px; }
+  .island.is-compact .isl { padding: 7px 7px 7px 22px; gap: 10px; font-size: 14px; }
+  .island.is-compact .dd-btn { height: 42px; font-size: 14px; }
+  .island.is-compact .isl-go { --h: 42px; padding: 0 20px; font-size: 12.5px; }
+}
+@media (min-width: 768px) and (max-height: 720px) {
+  /* short screens keep the same look a little tighter */
+  .hdr-util, .util-row { height: 34px; }
+  .bar-row { height: 80px; }
+  .logo img { height: 52px; }
+  .pills .btn, .hdr.is-scrolled .pills .btn { --h: 48px; min-width: 136px; padding: 0 22px; font-size: 14px; }
+  .pills .ibtn, .hdr.is-scrolled .pills .ibtn { width: 46px; height: 46px; }
+  .hdr.is-scrolled .bar-row { height: 72px; }
+  .hdr.is-scrolled .logo img { height: 40px; }
+  .island { bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
+  .isl { padding: 10px 10px 10px 26px; }
+  .isl .dd-btn { height: 44px; }
+  .isl .isl-go { --h: 44px; }
+  .island.is-compact .dd-btn { height: 38px; }
+  .island.is-compact .isl-go { --h: 38px; }
+  .island.is-compact .isl { padding: 6px 6px 6px 20px; }
+  .wa-fab { bottom: calc(28px + env(safe-area-inset-bottom, 0px)); width: 54px; height: 54px; }
+}
+@media (min-width: 768px) and (max-width: 1240px) {
+  .pills .btn, .hdr.is-scrolled .pills .btn { min-width: 0; padding: 0 18px; }
+}
+@media (min-width: 768px) {
+  .isl-lbl { color: #5A6B8C; }
+  :root { --bar-clear: 100px; }   /* the scrolled white header is 80px tall */
+}
+@media (min-width: 768px) and (max-height: 720px) { :root { --bar-clear: 88px; } }
+@media (min-width: 768px) {
+  /* exhibitor card: WhatsApp sits as a round button next to the phone row (no extra row, the section keeps its fit) */
+  .exh-contact { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 8px; }
+  .exh-contact > .exh-c:first-child { grid-column: 1; grid-row: 1; }
+  .exh-contact > .exh-c.wa { grid-column: 2; grid-row: 1; width: 46px; height: 46px; padding: 0; border-radius: 50%; display: grid; place-items: center; grid-template-columns: none; background: linear-gradient(140deg, #2F6BFF, #0B2A6F 75%); color: #FFFFFF; border: 0; box-shadow: 0 0 0 3px rgba(31, 209, 198, .18); }
+  .exh-contact > .exh-c.wa .ico { width: 22px; height: 22px; background: none; color: #FFFFFF; }
+  .exh-contact > .exh-c.wa > span:not(.ico) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .exh-contact > .exh-c:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* ===== M4 · events map in light mode (desktop): on-brand light map, navy text, white panels ===== */
+@media (min-width: 768px) {
+  .map-sec { background: #D9EDF5; color: var(--navy); --b-ink: var(--navy); --ib-line: rgba(11, 42, 111, .3); --ib-ink: var(--navy); --focus: #2F6BFF; }
+  .map-sec .map { background: #D9EDF5; }
+  .map-head .eyebrow.on-dark { color: #087A72; }
+  .map-head h2 { color: var(--navy); text-shadow: none; }
+  .map-sec .sec-rule { color: #3B4660; }
+  .map-sec .sec-rule i { background: rgba(11, 42, 111, .18); }
+  .legend { color: #3B4660; }
+  .legend .lg.past, .evi .dot, .pin .dot { background: #2F6BFF; }
+  .seg.dark { background: #EEF2F6; border-color: #D7E2F0; }
+  .seg.dark button { color: var(--navy); }
+  .seg.dark button em { color: #5B6577; }
+  .seg.dark button[aria-selected="true"] { background: #FFFFFF; color: var(--navy); box-shadow: 0 2px 8px -4px rgba(11, 42, 111, .35); }
+  .map-panel { background: rgba(255, 255, 255, .96); border-color: #D7E2F0; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 24px 50px -30px rgba(11, 42, 111, .45); }
+  .ev-list .grp { color: #5B6577; }
+  .evi { color: var(--navy); }
+  .evi:hover { background: #F0F5FF; }
+  .evi.is-sel { background: #E8F0FF; border-color: #2F6BFF; }
+  .evi small { color: #5B6577; }
+  .evi .date { color: #5B6577; }
+  .evi.up .date { color: var(--navy); }
+  .map-stats div { background: rgba(255, 255, 255, .94); border-color: #D7E2F0; -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--navy); box-shadow: 0 16px 34px -26px rgba(11, 42, 111, .5); }
+  .map-stats div span { color: #5B6577; }
+  .map-zoom .ibtn, .map-reset { background: #FFFFFF; color: var(--navy); border-color: #D7E2F0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .pin .dot { border-color: #FFFFFF; }
+  .pin .lbl { background: #FFFFFF; border-color: #D7E2F0; color: var(--navy); box-shadow: 0 6px 14px -8px rgba(11, 42, 111, .45); }
+  .pin .lbl em { color: #5B6577; }
+  .pin.is-sel .lbl { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+  .pin.is-sel .lbl em { color: #C3D0E8; }
+}
+@media (min-width: 768px) { :root { --bar-clear: 92px; --isl-clear: 88px; } }
+@media (min-width: 768px) and (max-height: 900px) {
+  /* exhibit: a little less air so the taller header, audience badge and larger compact island still leave it one screen */
+  .exh-wrap { row-gap: 14px; }
+  .exh-main { gap: 16px; }
+  .exh-card { gap: 8px; }
+}
+@media (min-width: 768px) and (max-height: 900px) {
+  /* care: start right below the white header instead of centring (its content is nearly a full screen here) */
+  #care.sec.fit { justify-content: flex-start; padding-top: calc(var(--bar-clear) + 2px); }
+}
+@media (max-width: 767px) {
+  /* until the mobile round: the floating WhatsApp button stays off phones (inline WhatsApp buttons remain in FAQ, menu and footer) */
+  .wa-fab { display: none; }
+  /* phones show the audience badge alone (one line) */
+  .eyebrow.aud > span { display: none; }
+  /* exhibitor card: WhatsApp as a round button next to the phone row, as on desktop */
+  .exh-contact { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 8px; }
+  .exh-contact > .exh-c:first-child { grid-column: 1; grid-row: 1; }
+  .exh-contact > .exh-c.wa { grid-column: 2; grid-row: 1; width: 46px; height: 46px; min-height: 46px; padding: 0; border-radius: 50%; display: grid; place-items: center; grid-template-columns: none; background: linear-gradient(140deg, #2F6BFF, #0B2A6F 75%); color: #FFFFFF; border: 0; }
+  .exh-contact > .exh-c.wa .ico { width: 22px; height: 22px; background: none; color: #FFFFFF; }
+  .exh-contact > .exh-c.wa > span:not(.ico) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .exh-contact > .exh-c:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
 }

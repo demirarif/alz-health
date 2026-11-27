@@ -15,18 +15,18 @@
   const DICT = {
     en: {
       "doc.title": "ALZ Health Tourism Expos · London 2027", skip: "Skip to content",
-      "util.event": "ALZ International · 16 expos · 8 cities · Licensed by the Ministry of Trade", "rule.ctx": "London · Feb 2027", "trust.line": "Licensed by the Republic of Türkiye Ministry of Trade to organise fairs abroad · Strategic alliance with GHA · Supported by TOBB, DEİK, TÜRSAB and HİB", "trust.src": "Sources", "tk.meta": "QR pass by email", "care.fillB2B": "Find B2B matches", "care.fillB2Bs": "Meet {x} specialists on the B2B day", "care.fillAll": "All hospitals", "care.fillAlls": "Browse every exhibitor", "g.topic": "Guide",
+      "util.event": "ALZ International · 19 expos · 9 cities · Licensed by the Ministry of Trade", "rule.ctx": "London · Feb 2027", "trust.line": "Licensed by the Republic of Türkiye Ministry of Trade to organise fairs abroad · Strategic alliance with GHA · Supported by TOBB, DEİK, TÜRSAB and HİB", "trust.src": "Sources", "tk.meta": "QR pass by email", "care.fillB2B": "Find B2B matches", "care.fillB2Bs": "Meet {x} specialists on the B2B day", "care.fillAll": "All hospitals", "care.fillAlls": "Browse every exhibitor", "g.topic": "Guide",
       "nav.visitors": "Visitors", "nav.exhibitors": "Exhibitors", "nav.programme": "Programme", "nav.contact": "Contact",
       "nav.hospitals": "Hospitals", "nav.events": "Events", "nav.exhibit": "Exhibit", "nav.freepass": "Free pass",
       "aria.search": "Search", "aria.menu": "Menu", "aria.pause": "Pause background video", "aria.play": "Play background video", "aria.close": "Close",
       "aria.island": "Quick actions", "aria.clear": "Clear search", "aria.zin": "Zoom in", "aria.zout": "Zoom out", "aria.zfit": "Show all cities", "aria.prev": "Previous", "aria.next": "Next",
-      "hero.eyebrow": "4th International Health Tourism Expo", "hero.city": "London", "hero.meta": "5–6 February 2027 · QEII Centre, Westminster · Free entry",
+      "hero.eyebrow": "4th International Health Tourism Expo", "hero.city": "London", "hero.meta": "5–6 February 2027 · QEII Centre, Westminster · Free entry", "hero.date": "5–6 February 2027", "hero.venue": "QEII Centre, Westminster", "hero.free": "Free entry", "aud.pub": "General Visitors / Potential Patients", "aud.b2b": "B2B / Professionals", "aud.b2bSub": "Hospitals, Clinics & Health Tourism Agencies", "wa.tip": "Write on WhatsApp", "wa.aria": "Write to us on WhatsApp", "wa.ex": "Write on WhatsApp", "wa.now": "Chat with the exhibitor team", "wa.msg": "Hello! I have a question about Health Tourism Expo London 2027.", "f.phoneReq": "Mobile phone (with country code)",
       "cd.d": "Days", "cd.h": "Hours", "cd.m": "Min", "cd.s": "Sec", "hero.programme": "View programme", "hero.all": "All 2027 events",
       "ev.eyebrow": "Events", "ev.title": "Meet us in your city", "ev.all": "All", "ev.up": "Upcoming", "ev.past": "Past", "ev.legendUp": "Upcoming", "ev.legendPast": "Past",
       "ev.details": "Details", "ev.pass": "Free pass", "ev.free": "Free entry", "ev.twoDays": "2 days", "ev.b2b": "B2B day", "ev.cal": "Add to calendar", "ev.programme": "Programme",
       "ev.passed": "This expo has taken place.", "ev.next": "Next: London 2027", "ev.mapFail": "The map could not load. The event list still works.",
       "pop.up": "UPCOMING", "pop.past": "PAST", "pop.also": "Also here:", "pop.photo": "Photo: {x}",
-      "st.s1": "expos since 2023", "st.s2": "cities · 5 countries", "st.s3": "visitors", "st.s4": "treatment agreements",
+      "st.s1": "expos since 2022", "st.s2": "cities · 6 countries", "st.s3": "visitors", "st.s4": "treatment agreements",
       "care.eyebrow": "Treatments & hospitals · London 2027", "care.title": "Find the right care", "care.byT": "By treatment", "care.byH": "By hospital", "care.all": "View all",
       "care.featured": "Featured hospitals · London 2027", "care.offer": "{n} hospitals offer {x}", "care.offer1": "1 hospital offers {x}", "care.treats": "{name} · {n} treatments",
       "care.nHosp": "{n} hospitals at London 2027", "care.nHosp1": "1 hospital at London 2027", "care.nTreat": "{city} · {n} treatments", "care.nTreat1": "{city} · 1 treatment", "care.treats1": "{name} · 1 treatment", "care.hint": "Select to see the hospitals",
@@ -37,13 +37,13 @@
       "b2b.s3": "Meet in London", "b2b.s3t": "Saturday 6 February, 10:15–19:00 · QEII Centre.", "b2b.apply": "Enquire about B2B", "b2b.exhibit": "Exhibit with us",
       "b2b.alt": "A B2B meeting at a past Health Tourism Expo", "b2b.capT": "Day 2 · 6 February", "b2b.capS": "10:15–19:00 · by appointment",
       "tk.eyebrow": "Free entry", "tk.title": "Get your free pass", "tk.lead": "Two free tickets for London 2027. Your QR pass arrives by email.",
-      "tk.v": "General Visitor", "tk.free": "Free", "tk.vFor": "For patients, families and the public.", "tk.v1": "Both expo days, 11:00–18:00", "tk.v2": "Talk to hospitals face to face",
-      "tk.v3": "Ask for written treatment plans", "tk.vBtn": "Get free pass", "tk.p": "General Professional", "tk.pFor": "For industry professionals.", "tk.p1": "Expo and conference areas",
+      "tk.v": "General Visitors / Potential Patients", "tk.free": "Free", "tk.vFor": "For patients, families and the public.", "tk.v1": "Both expo days, 11:00–18:00", "tk.v2": "Talk to hospitals face to face",
+      "tk.v3": "Ask for written treatment plans", "tk.vBtn": "Get free pass", "tk.p": "B2B / Professionals", "tk.pFor": "For industry professionals.", "tk.p1": "Expo and conference areas",
       "tk.p2": "Conference: Opportunities for Cooperation in Health Tourism", "tk.p3": "Apply for the B2B day separately", "tk.pBtn": "Get professional pass",
       "tk.vAlt": "HTE flags outside Westminster Abbey, next to the QEII Centre", "tk.venue": "Venue", "tk.hours": "5–6 Feb 2027 · 11:00–18:00", "tk.tube": "Nearest stations: Westminster and St James's Park.", "tk.cal": "Add to calendar",
       "nl.title": "News from the expos", "nl.lead": "New cities, exhibitor lists and programme updates. One email a month.", "nl.btn": "Subscribe",
       "nl.ok": "Thanks, you're subscribed. (Demo: nothing was sent.)", "nl.err": "Please enter a valid email address.", "f.email": "Email",
-      "ft.about": "International health tourism expos by ALZ International in London, Düsseldorf, Frankfurt, Berlin, Almaty, Baku and Amsterdam.", "ft.visitors": "Visitors", "ft.pass": "Free pass",
+      "ft.about": "International health tourism expos by ALZ International in London, Manchester, Düsseldorf, Frankfurt, Berlin, Amsterdam, Moscow, Almaty and Baku.", "ft.visitors": "Visitors", "ft.pass": "Free pass",
       "ft.treat": "Treatments", "ft.business": "Business", "ft.exhibit": "Exhibit with us", "ft.b2b": "B2B invitation", "ft.contact": "Contact",
       "ft.credits": "Hospital photos: Wikimedia Commons (CeeGee, CD kimyevi, Reise Reise, Grendelkhan, Philip Tellis · CC BY-SA). Expo photos: ALZ International. Map: OpenFreeMap © OpenMapTiles © OpenStreetMap contributors.",
       "isl.im": "I'm a", "isl.roleLabel": "Who are you?", "isl.lookingFor": "looking for", "isl.goingTo": "going to", "isl.for": "for", "isl.secLabelB2B": "Treatment", "isl.secLabelEv": "Event",
@@ -53,7 +53,7 @@
       "s.popular": "Popular", "s.none": "No results for “{q}”.",
       "m.ticket.eyebrow": "Free pass", "m.ticket.title": "Get your free pass", "m.b2b.eyebrow": "B2B business meetings", "m.b2b.title": "Reserve your B2B meeting spot",
       "m.ex.eyebrow": "Exhibitors", "m.ex.title": "Exhibit at Health Tourism Expos",
-      "f.type": "Ticket type", "f.visitor": "General Visitor", "f.visitorS": "Patients, families, public", "f.pro": "General Professional", "f.proS": "Industry professionals",
+      "f.type": "Ticket type", "f.visitor": "General Visitors / Potential Patients", "f.visitorS": "Patients, families, public", "f.pro": "B2B / Professionals", "f.proS": "Industry professionals",
       "f.event": "Event", "f.first": "First name", "f.last": "Last name", "f.country": "Country", "f.chooseCountry": "Select a country", "f.company": "Company", "f.job": "Job title",
       "f.role": "Your role", "f.name": "Full name", "f.workEmail": "Work email", "f.phone": "Phone (optional)", "f.org": "Hospital or clinic", "f.contact": "Contact person",
       "f.interest": "Treatments you refer patients for", "f.hospitals": "Hospitals you'd like to meet", "f.msg": "Message (optional)", "f.stand": "Stand interest",
@@ -72,7 +72,7 @@
       "toast.cal": "Calendar file downloaded", "toast.lang": "Language: English", "toast.copied": "Copied: {x}", "b2b.note": "Agency, insurer or doctor in the UK? Local participants join by invitation from ALZ.", "b2b.noteBtn": "Get in touch", "m.b2b.titleA": "Join the B2B meetings", "f.selected": "Exhibitors you selected: {x}",
       "pg.events": "Events", "pg.hospitals": "Hospitals", "pg.treat": "Treatments", "pg.b2b": "B2B meetings", "pg.pass": "Free pass", "pg.prog": "Programme",
       "pg.exhibit": "Exhibit at HTE", "pg.voices": "Exhibitor videos", "pg.faq": "FAQ", "pg.guides": "Guides",
-      "nav.faq": "FAQ", "nav.exhibitMenu": "Exhibit at HTE", "aria.zoom": "Map zoom", "ev.showAll": "Show all cities",
+      "nav.faq": "FAQ", "nav.exhibitMenu": "Exhibit at HTE", "aria.zoom": "Map zoom", "ev.showAll": "Show all cities", "ev.openAll": "All expos & map", "nav.search": "Search",
       "care.viewAllH": "View all {n} hospitals", "care.viewAllT": "View all {n} treatments",
       "ex.eyebrow": "For hospitals & clinics", "ex.title": "Put your hospital in front of 20,000+ visitors",
       "ex.lead": "Meet patients who are actively looking for treatment, face to face, and spend a full B2B day with facilitators and insurers.",
@@ -102,18 +102,18 @@
     },
     tr: {
       "doc.title": "ALZ Health Tourism Expos · Londra 2027", skip: "İçeriğe geç",
-      "util.event": "ALZ International · 16 fuar · 8 şehir · Ticaret Bakanlığı yetkili", "rule.ctx": "Londra · Şubat 2027", "trust.line": "T.C. Ticaret Bakanlığı'ndan yurt dışında fuar düzenleme yetkisi · GHA ile stratejik iş birliği · TOBB, DEİK, TÜRSAB ve HİB desteğiyle", "trust.src": "Kaynaklar", "tk.meta": "QR bilet e-postayla gelir", "care.fillB2B": "B2B eşleşmesi bul", "care.fillB2Bs": "B2B gününde {x} uzmanlarıyla görüşün", "care.fillAll": "Tüm hastaneler", "care.fillAlls": "Bütün katılımcılara göz atın", "g.topic": "Rehber",
+      "util.event": "ALZ International · 19 fuar · 9 şehir · Ticaret Bakanlığı yetkili", "rule.ctx": "Londra · Şubat 2027", "trust.line": "T.C. Ticaret Bakanlığı'ndan yurt dışında fuar düzenleme yetkisi · GHA ile stratejik iş birliği · TOBB, DEİK, TÜRSAB ve HİB desteğiyle", "trust.src": "Kaynaklar", "tk.meta": "QR bilet e-postayla gelir", "care.fillB2B": "B2B eşleşmesi bul", "care.fillB2Bs": "B2B gününde {x} uzmanlarıyla görüşün", "care.fillAll": "Tüm hastaneler", "care.fillAlls": "Bütün katılımcılara göz atın", "g.topic": "Rehber",
       "nav.visitors": "Ziyaretçiler", "nav.exhibitors": "Katılımcılar", "nav.programme": "Program", "nav.contact": "İletişim",
       "nav.hospitals": "Hastaneler", "nav.events": "Fuarlar", "nav.exhibit": "Katılımcı ol", "nav.freepass": "Ücretsiz bilet",
       "aria.search": "Ara", "aria.menu": "Menü", "aria.pause": "Arka plan videosunu durdur", "aria.play": "Arka plan videosunu oynat", "aria.close": "Kapat",
       "aria.island": "Hızlı işlemler", "aria.clear": "Aramayı temizle", "aria.zin": "Yakınlaştır", "aria.zout": "Uzaklaştır", "aria.zfit": "Tüm şehirleri göster", "aria.prev": "Önceki", "aria.next": "Sonraki",
-      "hero.eyebrow": "4. Uluslararası Sağlık Turizmi Fuarı", "hero.city": "Londra", "hero.meta": "5–6 Şubat 2027 · QEII Centre, Westminster · Giriş ücretsiz",
+      "hero.eyebrow": "4. Uluslararası Sağlık Turizmi Fuarı", "hero.city": "Londra", "hero.meta": "5–6 Şubat 2027 · QEII Centre, Westminster · Giriş ücretsiz", "hero.date": "5–6 Şubat 2027", "hero.venue": "QEII Centre, Westminster", "hero.free": "Giriş ücretsiz", "aud.pub": "Genel Ziyaretçiler / Potansiyel Hastalar", "aud.b2b": "B2B / Profesyoneller", "aud.b2bSub": "Hastaneler, Klinikler ve Sağlık Turizmi Acenteleri", "wa.tip": "WhatsApp'tan yazın", "wa.aria": "Bize WhatsApp'tan yazın", "wa.ex": "WhatsApp'tan yazın", "wa.now": "Katılımcı ekibiyle yazışın", "wa.msg": "Merhaba! Health Tourism Expo Londra 2027 hakkında bir sorum var.", "f.phoneReq": "Cep telefonu (ülke koduyla)",
       "cd.d": "Gün", "cd.h": "Saat", "cd.m": "Dk", "cd.s": "Sn", "hero.programme": "Programı gör", "hero.all": "Tüm 2027 fuarları",
       "ev.eyebrow": "Fuarlar", "ev.title": "Şehrinizde buluşalım", "ev.all": "Tümü", "ev.up": "Yaklaşan", "ev.past": "Geçmiş", "ev.legendUp": "Yaklaşan", "ev.legendPast": "Geçmiş",
       "ev.details": "Detaylar", "ev.pass": "Ücretsiz bilet", "ev.free": "Giriş ücretsiz", "ev.twoDays": "2 gün", "ev.b2b": "B2B günü", "ev.cal": "Takvime ekle", "ev.programme": "Program",
       "ev.passed": "Bu fuar tamamlandı.", "ev.next": "Sıradaki: Londra 2027", "ev.mapFail": "Harita yüklenemedi. Fuar listesi çalışmaya devam ediyor.",
       "pop.up": "YAKLAŞAN", "pop.past": "GEÇMİŞ", "pop.also": "Burada ayrıca:", "pop.photo": "Fotoğraf: {x}",
-      "st.s1": "fuar · 2023'ten beri", "st.s2": "şehir · 5 ülke", "st.s3": "ziyaretçi", "st.s4": "tedavi anlaşması",
+      "st.s1": "fuar · 2022'den beri", "st.s2": "şehir · 6 ülke", "st.s3": "ziyaretçi", "st.s4": "tedavi anlaşması",
       "care.eyebrow": "Tedaviler ve hastaneler · Londra 2027", "care.title": "Doğru tedaviyi bulun", "care.byT": "Tedaviye göre", "care.byH": "Hastaneye göre", "care.all": "Tümünü gör",
       "care.featured": "Öne çıkan hastaneler · Londra 2027", "care.offer": "{x} sunan {n} hastane", "care.offer1": "{x} sunan 1 hastane", "care.treats": "{name} · {n} tedavi",
       "care.nHosp": "Londra 2027'de {n} hastane", "care.nHosp1": "Londra 2027'de 1 hastane", "care.nTreat": "{city} · {n} tedavi", "care.nTreat1": "{city} · 1 tedavi", "care.treats1": "{name} · 1 tedavi", "care.hint": "Hastanelerini görmek için seçin",
@@ -124,13 +124,13 @@
       "b2b.s3": "Londra'da buluşun", "b2b.s3t": "6 Şubat Cumartesi, 10:15–19:00 · QEII Centre.", "b2b.apply": "B2B katılımı için bilgi al", "b2b.exhibit": "Katılımcı olun",
       "b2b.alt": "Geçmiş bir Health Tourism Expo'da B2B görüşmesi", "b2b.capT": "2. gün · 6 Şubat", "b2b.capS": "10:15–19:00 · randevulu",
       "tk.eyebrow": "Ücretsiz giriş", "tk.title": "Ücretsiz biletinizi alın", "tk.lead": "Londra 2027 için iki ücretsiz bilet. QR biletiniz e-postanıza gelir.",
-      "tk.v": "Genel Ziyaretçi", "tk.free": "Ücretsiz", "tk.vFor": "Hastalar, aileler ve herkes için.", "tk.v1": "İki fuar günü, 11:00–18:00", "tk.v2": "Hastanelerle yüz yüze görüşün",
-      "tk.v3": "Yazılı tedavi planı isteyin", "tk.vBtn": "Ücretsiz bilet al", "tk.p": "Genel Profesyonel", "tk.pFor": "Sektör profesyonelleri için.", "tk.p1": "Fuar ve konferans alanları",
+      "tk.v": "Genel Ziyaretçiler / Potansiyel Hastalar", "tk.free": "Ücretsiz", "tk.vFor": "Hastalar, aileler ve herkes için.", "tk.v1": "İki fuar günü, 11:00–18:00", "tk.v2": "Hastanelerle yüz yüze görüşün",
+      "tk.v3": "Yazılı tedavi planı isteyin", "tk.vBtn": "Ücretsiz bilet al", "tk.p": "B2B / Profesyoneller", "tk.pFor": "Sektör profesyonelleri için.", "tk.p1": "Fuar ve konferans alanları",
       "tk.p2": "Konferans: Sağlık Turizminde İş Birliği Fırsatları", "tk.p3": "B2B günü için ayrıca başvurun", "tk.pBtn": "Profesyonel bilet al",
       "tk.vAlt": "Westminster Abbey önünde HTE bayrakları, QEII Centre'ın yanında", "tk.venue": "Mekân", "tk.hours": "5–6 Şubat 2027 · 11:00–18:00", "tk.tube": "En yakın istasyonlar: Westminster ve St James's Park.", "tk.cal": "Takvime ekle",
       "nl.title": "Fuarlardan haberler", "nl.lead": "Yeni şehirler, katılımcı listeleri ve program güncellemeleri. Ayda bir e-posta.", "nl.btn": "Abone ol",
       "nl.ok": "Teşekkürler, abone oldunuz. (Demo: bir şey gönderilmedi.)", "nl.err": "Lütfen geçerli bir e-posta adresi girin.", "f.email": "E-posta",
-      "ft.about": "ALZ International'ın Londra, Düsseldorf, Frankfurt, Berlin, Almatı, Bakü ve Amsterdam'da düzenlediği uluslararası sağlık turizmi fuarları.", "ft.visitors": "Ziyaretçiler", "ft.pass": "Ücretsiz bilet",
+      "ft.about": "ALZ International'ın Londra, Manchester, Düsseldorf, Frankfurt, Berlin, Amsterdam, Moskova, Almatı ve Bakü'de düzenlediği uluslararası sağlık turizmi fuarları.", "ft.visitors": "Ziyaretçiler", "ft.pass": "Ücretsiz bilet",
       "ft.treat": "Tedaviler", "ft.business": "İş dünyası", "ft.exhibit": "Katılımcı olun", "ft.b2b": "B2B daveti", "ft.contact": "İletişim",
       "ft.credits": "Hastane fotoğrafları: Wikimedia Commons (CeeGee, CD kimyevi, Reise Reise, Grendelkhan, Philip Tellis · CC BY-SA). Fuar fotoğrafları: ALZ International. Harita: OpenFreeMap © OpenMapTiles © OpenStreetMap katkıcıları.",
       "isl.im": "Rolüm", "isl.roleLabel": "Rolünüz", "isl.lookingFor": "İlgi alanı", "isl.goingTo": "Fuar", "isl.for": "Fuar", "isl.secLabelB2B": "Tedavi", "isl.secLabelEv": "Fuar",
@@ -140,7 +140,7 @@
       "s.popular": "Popüler", "s.none": "“{q}” için sonuç yok.",
       "m.ticket.eyebrow": "Ücretsiz bilet", "m.ticket.title": "Ücretsiz biletinizi alın", "m.b2b.eyebrow": "B2B iş görüşmeleri", "m.b2b.title": "B2B görüşme yerinizi ayırtın",
       "m.ex.eyebrow": "Katılımcılar", "m.ex.title": "Health Tourism Expos'ta yer alın",
-      "f.type": "Bilet türü", "f.visitor": "Genel Ziyaretçi", "f.visitorS": "Hastalar, aileler, herkes", "f.pro": "Genel Profesyonel", "f.proS": "Sektör profesyonelleri",
+      "f.type": "Bilet türü", "f.visitor": "Genel Ziyaretçiler / Potansiyel Hastalar", "f.visitorS": "Hastalar, aileler, herkes", "f.pro": "B2B / Profesyoneller", "f.proS": "Sektör profesyonelleri",
       "f.event": "Fuar", "f.first": "Ad", "f.last": "Soyad", "f.country": "Ülke", "f.chooseCountry": "Ülke seçin", "f.company": "Şirket", "f.job": "Unvan",
       "f.role": "Rolünüz", "f.name": "Ad soyad", "f.workEmail": "İş e-postası", "f.phone": "Telefon (isteğe bağlı)", "f.org": "Hastane veya klinik", "f.contact": "İletişim kişisi",
       "f.interest": "Hasta yönlendirdiğiniz tedaviler", "f.hospitals": "Görüşmek istediğiniz hastaneler", "f.msg": "Mesaj (isteğe bağlı)", "f.stand": "Stand tercihi",
@@ -159,7 +159,7 @@
       "toast.cal": "Takvim dosyası indirildi", "toast.lang": "Dil: Türkçe", "toast.copied": "Kopyalandı: {x}", "b2b.note": "Birleşik Krallık'ta acente, sigorta şirketi ya da hekim misiniz? Yerel katılımcılar ALZ davetiyle katılır.", "b2b.noteBtn": "Bize ulaşın", "m.b2b.titleA": "B2B görüşmelerine katılın", "f.selected": "Seçtiğiniz katılımcılar: {x}",
       "pg.events": "Fuarlar", "pg.hospitals": "Hastaneler", "pg.treat": "Tedaviler", "pg.b2b": "B2B görüşmeleri", "pg.pass": "Ücretsiz bilet", "pg.prog": "Program",
       "pg.exhibit": "Katılımcı olun", "pg.voices": "Katılımcı videoları", "pg.faq": "SSS", "pg.guides": "Rehberler",
-      "nav.faq": "SSS", "nav.exhibitMenu": "Katılımcı olun", "aria.zoom": "Harita yakınlaştırma", "ev.showAll": "Tüm şehirleri göster",
+      "nav.faq": "SSS", "nav.exhibitMenu": "Katılımcı olun", "aria.zoom": "Harita yakınlaştırma", "ev.showAll": "Tüm şehirleri göster", "ev.openAll": "Tüm fuarlar ve harita", "nav.search": "Ara",
       "care.viewAllH": "{n} hastanenin tümünü gör", "care.viewAllT": "{n} tedavinin tümünü gör",
       "ex.eyebrow": "Hastaneler ve klinikler için", "ex.title": "Hastanenizi 20.000+ ziyaretçiyle buluşturun",
       "ex.lead": "Tedavi arayan hastalarla yüz yüze görüşün; aracı kurumlar ve sigorta şirketleriyle tam bir B2B günü geçirin.",
@@ -292,6 +292,7 @@
     fra: { name: { en: "Frankfurt", tr: "Frankfurt" }, ll: [8.6821, 50.1109], side: "r" },
     ber: { name: { en: "Berlin", tr: "Berlin" }, ll: [13.405, 52.52], side: "r" },
     baku: { name: { en: "Baku", tr: "Bakü" }, ll: [49.8671, 40.4093], side: "r" },
+    mos: { name: { en: "Moscow", tr: "Moskova" }, ll: [37.6173, 55.7558], side: "r" },
     almaty: { name: { en: "Almaty", tr: "Almatı" }, ll: [76.9286, 43.2389], side: "l" }
   };
   const QEII = { venue: "QEII Centre, Westminster", addr: "Broad Sanctuary, London SW1P 3EE" };
@@ -316,11 +317,14 @@
     ev("lon25", "london", "2025-02-14", 2025, "2nd London International Health Tourism Expo", "2. Londra Uluslararası Sağlık Turizmi Fuarı", "14–15 February 2025", "14–15 Şubat 2025", QEII,
       { img: "assets/media/expo/london-2025.jpg", alt: { en: "Visitors at the 2nd London expo", tr: "2. Londra fuarında ziyaretçiler" } }),
     ev("fra24", "fra", "2024-11-15", 2024, "2nd Frankfurt International Health Tourism Expo", "2. Frankfurt Uluslararası Sağlık Turizmi Fuarı", "15–16 November 2024", "15–16 Kasım 2024", MESSE),
+    ev("mos24", "mos", "2024-09-01", 2024, "Moscow Health Tourism Expo", "Moskova Sağlık Turizmi Fuarı", "2024", "2024", { venue: "Moscow", addr: "Moscow, Russia" }, { short: { en: "2024", tr: "2024" } }),
     ev("lon24", "london", "2024-06-28", 2024, "London International Health Tourism Expo", "Londra Uluslararası Sağlık Turizmi Fuarı", "28–29 June 2024", "28–29 Haziran 2024", QEII),
     ev("baku24", "baku", "2024-04-26", 2024, "Baku Azerbaijan International Health Tourism Expo", "Bakü Azerbaycan Uluslararası Sağlık Turizmi Fuarı", "26–27 April 2024", "26–27 Nisan 2024", { venue: "Hilton Hotel Baku", addr: "1B Azadlig Avenue, Baku" }),
     ev("ber24", "ber", "2024-02-02", 2024, "2nd Berlin Health Tourism Expo", "2. Berlin Sağlık Turizmi Fuarı", "2–3 February 2024", "2–3 Şubat 2024", MOA),
     ev("fra23", "fra", "2023-10-13", 2023, "1st Frankfurt Health Tourism Expo", "1. Frankfurt Sağlık Turizmi Fuarı", "13–14 October 2023", "13–14 Ekim 2023", MESSE),
-    ev("ams23", "ams", "2023-06-02", 2023, "1st Amsterdam Health Tourism Expo", "1. Amsterdam Sağlık Turizmi Fuarı", "2–3 June 2023", "2–3 Haziran 2023", { venue: "Postillion Hotel & Convention Centre", addr: "Paul van Vlissingenstraat 9-11, Amsterdam" }, { hours: "11:00–18:00" })
+    ev("ams23", "ams", "2023-06-02", 2023, "1st Amsterdam Health Tourism Expo", "1. Amsterdam Sağlık Turizmi Fuarı", "2–3 June 2023", "2–3 Haziran 2023", { venue: "Postillion Hotel & Convention Centre", addr: "Paul van Vlissingenstraat 9-11, Amsterdam" }, { hours: "11:00–18:00" }),
+    ev("ber23", "ber", "2023-03-01", 2023, "1st Berlin Health Tourism Expo", "1. Berlin Sağlık Turizmi Fuarı", "2023", "2023", MOA, { short: { en: "2023", tr: "2023" } }),
+    ev("ams22", "ams", "2022-06-01", 2022, "Amsterdam Health Tourism Expo", "Amsterdam Sağlık Turizmi Fuarı", "2022", "2022", { venue: "Amsterdam", addr: "Amsterdam, Netherlands" }, { short: { en: "2022", tr: "2022" } }),
   ];
   const EV = Object.fromEntries(EVENTS.map((e) => [e.id, e]));
   const UPCOMING = EVENTS.filter((e) => e.up).sort((a, b) => a.iso.localeCompare(b.iso));
@@ -379,7 +383,7 @@
   const hdr = $("#hdr"), hero = $("#top");
   const vid = $("#heroVideo"), vt = $("#vidToggle");
   function setVid(play) {
-    if (play) { const src = vid.querySelector("source[data-src]"); if (src && !src.getAttribute("src")) { src.src = src.dataset.src; vid.load(); }
+    if (play) { const src = vid.querySelector("source[data-src]"); if (src && !src.getAttribute("src")) { src.src = mqMobile.matches && src.dataset.srcM ? src.dataset.srcM : src.dataset.src; vid.load(); }
       const p = vid.play(); if (p && p.catch) p.catch(() => {}); } else vid.pause();
     vt.innerHTML = svg(play ? "pause" : "play");
     vt.setAttribute("aria-label", t(play ? "aria.pause" : "aria.play"));
@@ -510,10 +514,12 @@
     const keys = Object.keys(CITIES).filter((k) => EVENTS.some((e) => e.city === k && evMatch(e)));
     const b = new window.maplibregl.LngLatBounds();
     keys.forEach((k) => b.extend(CITIES[k].ll));
+    const ML = !mqMobile.matches && window.HTEMapLight, overview = ML && mapState.filter === "all";
+    if (overview) ML.view.bounds.forEach((ll) => b.extend(ll));             // wide view: Europe and the northern hemisphere in the middle
     showReset(false);
     const tag = { hteAuto: true }; // marks this camera move as ours, so it does not bring up "Show all cities"
     if (keys.length === 1) m.easeTo({ center: CITIES[keys[0]].ll, zoom: 5, padding: mapPadding(), duration: anim ? 700 : 0 }, tag);
-    else m.fitBounds(b, { padding: mapPadding(), duration: anim ? 800 : 0, maxZoom: 5.2 }, tag);
+    else m.fitBounds(b, { padding: mapPadding(), duration: anim ? 800 : 0, maxZoom: overview ? ML.view.zoom : 5.2 }, tag);
   }
   /* "Show all cities" appears only after the view has been moved away from the default */
   function showReset(on) { const r = $("#mapReset"); if (r) r.hidden = !on; }
@@ -539,6 +545,7 @@
     renderEvList(); renderMarkers(); fitAll(true);
   }
   function recolor(m) {
+    if (!mqMobile.matches && window.HTEMapLight) { window.HTEMapLight.recolor(m, lang); return; }
     (m.getStyle().layers || []).forEach((l) => {
       const id = l.id;
       try {
@@ -559,7 +566,8 @@
     if (!gl) { mapFail(); return; }
     $("#map").removeAttribute("aria-hidden");
     // cooperative gestures: a plain wheel/two-finger scroll keeps scrolling the page; a trackpad pinch or ctrl + wheel zooms the map (not the page)
-    const m = new gl.Map({ container: "map", style: "https://tiles.openfreemap.org/styles/dark", center: [24, 48], zoom: 3, minZoom: 1.2, maxZoom: 9, attributionControl: false,
+    const ML = !mqMobile.matches && window.HTEMapLight;                         // desktop: light on-brand map (Codex · M4-c)
+    const m = new gl.Map({ container: "map", style: ML ? ML.style : "https://tiles.openfreemap.org/styles/dark", center: ML ? ML.view.center : [24, 48], zoom: ML ? ML.view.zoom : 3, minZoom: ML ? ML.view.minZoom : 1.2, maxZoom: 9, attributionControl: false,
       scrollZoom: true, cooperativeGestures: true, dragRotate: false, pitchWithRotate: false, renderWorldCopies: false, fadeDuration: 0 });
     m.touchZoomRotate.disableRotation();
     m.on("movestart", (e) => { if (!e.hteAuto) showReset(true); });
@@ -596,6 +604,26 @@
   $("#zoomIn").addEventListener("click", () => mapState.map && mapState.map.zoomIn());
   $("#zoomOut").addEventListener("click", () => mapState.map && mapState.map.zoomOut());
   $("#mapReset").addEventListener("click", () => { closePopup(); fitAll(true); });
+  /* phones: the section lists the upcoming expos; all expos and the map open in their own full-screen view (back button closes it) */
+  const evSec = $("#events");
+  function evFull(on, fromPop) {
+    if (on === evSec.classList.contains("ev-full")) return;
+    evSec.classList.toggle("ev-full", on); document.documentElement.classList.toggle("ev-lock", on);
+    if (on) {
+      if (!fromPop) history.pushState({ evFull: 1 }, "", "#events-map");
+      loadMap();
+      requestAnimationFrame(() => { if (mapState.map) { mapState.map.resize(); fitAll(false); } });
+      $("#evClose").focus({ preventScroll: true });
+    } else {
+      if (mapState.map) closePopup();
+      if (!fromPop && history.state && history.state.evFull) history.back();
+      $("#evOpen").focus({ preventScroll: true });
+    }
+  }
+  $("#evOpen").addEventListener("click", () => evFull(true));
+  $("#evClose").addEventListener("click", () => evFull(false));
+  addEventListener("popstate", () => { if (evSec.classList.contains("ev-full")) evFull(false, true); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && evSec.classList.contains("ev-full")) evFull(false); });
   /* an open popup closes with a click anywhere outside it (a map drag does not count as a click) */
   let downAt = null;
   document.addEventListener("pointerdown", (e) => { downAt = [e.clientX, e.clientY]; }, true);
@@ -622,6 +650,17 @@
      shadows. Positions are spread evenly so the outermost visible cards reach the arrows. */
   function layoutCarousel() {
     const track = $("#carTrack"), list = careItems(), n = list.length, c = care.idx[care.mode];
+    if (mqMobile.matches) {
+      $$(".ci", track).forEach((el, i) => {
+        const on = i === c; el.classList.toggle("is-c", on); el.classList.remove("off");
+        el.style.transform = el.style.opacity = el.style.zIndex = ""; el.style.removeProperty("--sh");
+        el.tabIndex = 0; el.setAttribute("aria-current", on ? "true" : "false");
+      });
+      const cur = $(".ci.is-c", track);
+      if (cur && (cur.offsetLeft < track.scrollLeft || cur.offsetLeft + cur.offsetWidth > track.scrollLeft + track.clientWidth))
+        track.scrollTo({ left: Math.max(0, cur.offsetLeft - 20), behavior: reduce ? "auto" : "smooth" });
+      return;
+    }
     const W = track.clientWidth, H = track.clientHeight || 150, isH = care.mode === "hospital";
     // the earlier layout with every card 1.25x larger (linear); on desktop the track is 1.25x taller to hold them (see .car-track)
     const K = mqMobile.matches ? 1 : 1.25, H0 = K === 1 ? H : (H + 2) / K;    // H0 = the earlier track height
@@ -719,7 +758,7 @@
     buildCarousel(); syncIsland();
   }
   function startAuto() {
-    stopAuto(); if (care.interacted) return;
+    stopAuto(); if (care.interacted || mqMobile.matches) return;
     care.timer = setInterval(() => { if (!care.hover && care.visible && !document.hidden && !stack.length) carMove(1, false); }, 4000);
   }
   function stopAuto() { if (care.timer) { clearInterval(care.timer); care.timer = null; } }
@@ -732,7 +771,7 @@
   $("#carPrev").addEventListener("click", () => carMove(-1));
   $("#carNext").addEventListener("click", () => carMove(1));
   track.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") { e.preventDefault(); carMove(-1); } else if (e.key === "ArrowRight") { e.preventDefault(); carMove(1); } });
-  track.addEventListener("pointerdown", (e) => { care.drag = { x: e.clientX, moved: false }; });
+  track.addEventListener("pointerdown", (e) => { if (mqMobile.matches) return; care.drag = { x: e.clientX, moved: false }; });
   addEventListener("pointermove", (e) => { if (!care.drag) return; if (Math.abs(e.clientX - care.drag.x) > 8) { care.drag.moved = true; track.classList.add("is-drag"); } });
   addEventListener("pointerup", (e) => {
     if (!care.drag) return;
@@ -954,6 +993,7 @@
         <label class="field"><span>${esc(t("f.event"))}</span><select name="event">${evOptions(evId)}</select></label>
         <div class="f-row">${field("first", t("f.first"), "text", { ac: "given-name" })}${field("last", t("f.last"), "text", { ac: "family-name" })}</div>
         <div class="f-row">${field("email", t("f.email"), "email", { ac: "email" })}${countryField()}</div>
+        ${field("phone", t("f.phoneReq"), "tel", { ac: "tel" })}
         <div class="f-row pro-only"${type === "pro" ? "" : " hidden"}>${field("company", t("f.company"), "text", { req: false, ac: "organization" })}${field("job", t("f.job"), "text", { req: false, ac: "organization-title" })}</div>
         <label class="consent"><input type="checkbox" name="consent" required><span>${esc(t("f.consent"))}</span></label>
         <div class="f-foot"><span class="demo-note">${esc(t("f.demo"))}</span><button class="btn btn-cta" type="submit"><span>${esc(t("f.submitT"))}</span>${ARROW()}</button></div>
@@ -1192,6 +1232,12 @@
   $(".vo-area").addEventListener("focusin", () => { vs.hover = true; voSchedule(); });
   $(".vo-area").addEventListener("focusout", () => { vs.hover = false; voSchedule(); });
   document.addEventListener("visibilitychange", voSchedule);
+  let voX = null;
+  $("#voStack").addEventListener("touchstart", (e) => { voX = e.touches[0].clientX; if (vs.auto) { vs.auto = false; voSchedule(); } }, { passive: true });
+  $("#voStack").addEventListener("touchend", (e) => {
+    if (voX == null) return; const dx = e.changedTouches[0].clientX - voX; voX = null;
+    if (Math.abs(dx) > 40) goVo(vs.i + (dx < 0 ? 1 : -1), true);
+  }, { passive: true });
 
   /* =============================== FAQ + guides =============================== */
   let faqOpen = 0;
@@ -1230,6 +1276,8 @@
     if (mapState.map && mapState.map.isStyleLoaded()) recolor(mapState.map);
     if (mapState.popup && mapState.sel) mapState.popup.setHTML(popHTML(EV[mapState.sel]));
   }
+  const WA_NUMBER = "903122190200"; // placeholder: replace with ALZ's WhatsApp line
+  function setWa() { $$("[data-wa]").forEach((a) => { a.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t("wa.msg"))}`; }); }
   function setLang(l) {
     lang = l === "tr" ? "tr" : "en";
     document.documentElement.lang = lang; document.title = t("doc.title");
@@ -1265,7 +1313,9 @@
   setLang(saved);
   tick(); setInterval(tick, 1000);
   const startVid = () => {
-    const src = vid.querySelector("source[data-src]");
+    // phones on a data saver or a slow connection keep the poster (the film's first frame) and never download the film
+    const cn = navigator.connection;
+    if (mqMobile.matches && cn && (cn.saveData || /(^|-)2g$|^3g$/.test(cn.effectiveType || ""))) return;
     setVid(true);
   };
   // the hero film always plays (muted, looping); it starts right after the first paint, the pause button stays available
@@ -1291,12 +1341,19 @@
     const rv = new IntersectionObserver((ens) => ens.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-in"); rv.unobserve(en.target); } }), { threshold: 0.12 });
     $$(".rv").forEach((el) => rv.observe(el));
     new IntersectionObserver(([en]) => { away.footer = en.isIntersecting; updIsland(); }, { threshold: 0.08 }).observe($("#footer"));
-    new IntersectionObserver(([en]) => { if (en.isIntersecting) loadMap(); }, { rootMargin: "100% 0px" }).observe($("#events"));
+    new IntersectionObserver(([en]) => { if (en.isIntersecting && !mqMobile.matches) loadMap(); }, { rootMargin: "100% 0px" }).observe($("#events"));
     const so = new IntersectionObserver(([en]) => { if (en.isIntersecting && !counted) { counted = true; renderStats(true); so.disconnect(); } }, { threshold: 0.35 });
     so.observe($("#events"));
     new IntersectionObserver(([en]) => { care.visible = en.isIntersecting; }, { threshold: 0.35 }).observe($("#care"));
     new IntersectionObserver(([en]) => { vs.visible = en.isIntersecting; voSchedule(); }, { threshold: 0.55 }).observe($("#voices"));
   } else { $$(".rv").forEach((el) => el.classList.add("is-in")); loadMap(); }
-  setTimeout(loadMap, 2500);
+  setTimeout(() => { if (!mqMobile.matches) loadMap(); }, 2500);
+  $$(".ftr-acc").forEach((b) => b.addEventListener("click", () => {
+    if (!mqMobile.matches) return;
+    const col = b.closest(".ftr-col"), on = !col.classList.contains("open");
+    $$(".ftr-col.open").forEach((x) => { x.classList.remove("open"); $(".ftr-acc", x).setAttribute("aria-expanded", "false"); });
+    if (on) { col.classList.add("open"); b.setAttribute("aria-expanded", "true"); }
+  }));
+  setWa(); new MutationObserver(setWa).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   startAuto();
 })();

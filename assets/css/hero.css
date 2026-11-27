@@ -1,0 +1,161 @@
+/* Hero typography (Gemini · M4-b): larger eyebrow, ~80% city, full date in year's slot,
+   bold coloured venue/free-entry separator, emphasised Days countdown.
+   Desktop only: every rule lives inside @media (min-width: 768px). Loaded after style.css. */
+
+@media (min-width: 768px) {
+  /* Safe band between ISE-scale transparent header (~115-150px) and elevated oval island (~96-124px) */
+  .hero-inner {
+    gap: clamp(7px, 1.5vh, 18px);
+    padding-top: clamp(120px, 17.5vh, 176px);
+    padding-bottom: clamp(104px, 16.5vh, 168px);
+  }
+
+  /* 1. Eyebrow: markedly larger, crisp, single-line over video */
+  .hero .eyebrow.on-dark {
+    font: 700 clamp(14.5px, min(1.5vw, 2.55vh), 24px)/1.2 var(--f);
+    letter-spacing: .11em;
+    color: #9AF5EE;
+    text-shadow: 0 2px 16px rgba(5, 13, 36, .68);
+  }
+
+  /* 2. Title stack: city (~80% of previous) + full date in former year's scale */
+  .hero-title {
+    gap: clamp(3px, .65vh, 10px);
+    margin: 0;
+  }
+
+  .hero-title .city {
+    font: 800 clamp(48px, min(9.2vw, 13.6vh), 152px)/.88 var(--f);
+    letter-spacing: -.04em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    text-shadow: 0 8px 34px rgba(5, 13, 36, .48);
+  }
+
+  /* Architectural frosted-stroke date: keeps the iconic outline character while staying legible across 17 chars over video */
+  .hero-title .date {
+    font: 700 clamp(30px, min(5.9vw, 9.4vh), 104px)/.98 var(--f);
+    letter-spacing: -.028em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: rgba(255, 255, 255, .18);
+    -webkit-text-stroke: clamp(1.25px, .15vh, 1.9px) rgba(255, 255, 255, .94);
+    paint-order: stroke fill;
+    text-shadow: 0 6px 26px rgba(5, 13, 36, .62);
+  }
+
+  /* 3. Venue + bold coloured separator + Free entry */
+  .hero-meta {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px 14px;
+    font: 600 clamp(14px, min(1.2vw, 2.1vh), 19px)/1.3 var(--f);
+    letter-spacing: .01em;
+    color: #EAF1FF;
+    text-shadow: 0 2px 14px rgba(5, 13, 36, .68);
+  }
+
+  .hero-meta .sep {
+    display: inline-block;
+    width: 3px;
+    height: 1.08em;
+    border-radius: 2px;
+    background: var(--turq);
+    box-shadow: 0 0 12px rgba(31, 209, 198, .6);
+    flex: none;
+  }
+
+  .hero-meta .free {
+    font-weight: 700;
+    color: #FFFFFF;
+    letter-spacing: .02em;
+  }
+
+  /* 4. Countdown: Days emphasised subtly as the primary anchor */
+  .countdown {
+    display: flex;
+    align-items: stretch;
+    gap: clamp(6px, .9vh, 10px);
+    margin-top: clamp(2px, .4vh, 6px);
+  }
+
+  .countdown div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: clamp(54px, 7.4vh, 74px);
+    padding: clamp(6px, 1.05vh, 12px) clamp(8px, .9vw, 12px);
+    border-radius: var(--r);
+    background: rgba(5, 13, 36, .34);
+    border: 1px solid rgba(255, 255, 255, .18);
+  }
+
+  .countdown b {
+    font: 700 clamp(17px, 2.4vh, 23px)/1 var(--f);
+    color: rgba(255, 255, 255, .9);
+  }
+
+  .countdown span {
+    margin-top: clamp(3px, .55vh, 6px);
+    font: 600 clamp(9.5px, 1.15vh, 11px)/1 var(--f);
+    letter-spacing: .14em;
+    color: #C3D0E8;
+  }
+
+  /* Emphasised Days tile */
+  .countdown div:first-child {
+    min-width: clamp(66px, 9.2vh, 92px);
+    background: linear-gradient(180deg, rgba(31, 209, 198, .24) 0%, rgba(11, 42, 111, .46) 100%);
+    border-color: rgba(31, 209, 198, .65);
+    box-shadow: 0 10px 26px -12px rgba(31, 209, 198, .55);
+  }
+
+  .countdown div:first-child b {
+    font-size: clamp(21px, 3.25vh, 32px);
+    color: #FFFFFF;
+  }
+
+  .countdown div:first-child span {
+    color: var(--mint);
+    font-weight: 700;
+  }
+
+  /* 5. Secondary hero actions: balanced height across short & tall viewports */
+  .hero-actions {
+    gap: 10px;
+    margin-top: clamp(2px, .4vh, 6px);
+  }
+
+  .hero-actions .btn {
+    --h: clamp(38px, 5.4vh, 46px);
+    padding: 0 clamp(14px, 1.5vw, 20px);
+    font-size: clamp(12px, 1.5vh, 13px);
+  }
+
+  /* Extra tightening for ultra-short desktop viewports (1368x635, 1280x650) */
+  @media (max-height: 680px) {
+    .hero-inner {
+      gap: 7px;
+      padding-top: 118px;
+      padding-bottom: 108px;
+    }
+
+    .hero-title .city {
+      font-size: clamp(46px, 12.6vh, 84px);
+    }
+
+    .hero-title .date {
+      font-size: clamp(30px, 8.6vh, 58px);
+    }
+
+    .countdown div {
+      padding: 6px 8px;
+    }
+
+    .hero-actions .btn {
+      --h: 38px;
+    }
+  }
+}

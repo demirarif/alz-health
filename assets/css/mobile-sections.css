@@ -1,0 +1,1069 @@
+/* Mobile section styles (Gemini · M3-b): tickets, exhibit + B2B, FAQ, newsletter + footer.
+   Every rule lives inside @media (max-width: 767px); loaded after style.css.
+   Safe band: top 64px + 8px (72px + safe-area-top), bottom 16px + safe-area-bottom. */
+
+@media (max-width: 767px) {
+  /* =====================================================================
+     SHARED MOBILE SECTION FRAME (strictly scoped to M3-b sections)
+     ===================================================================== */
+  #tickets,
+  #exhibit,
+  #b2b,
+  #faq {
+    min-height: 100svh;
+    height: auto;
+    padding-top: calc(72px + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow-x: clip;
+  }
+
+  #tickets .wrap,
+  #exhibit .wrap,
+  #b2b .wrap,
+  #faq .wrap,
+  .closing .wrap {
+    padding-inline: 16px;
+  }
+
+  /* Keep corner tick accents strictly inside card bounds on narrow screens */
+  #tickets .ticks::before,
+  #exhibit .ticks::before,
+  #b2b .ticks::before {
+    inset: -3px;
+  }
+
+  /* Disable heavy GPU blur in M3-b sections */
+  #b2b .glass-card {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(5, 13, 36, .9);
+  }
+
+  /* =====================================================================
+     1. TICKETS (#tickets) — Visitor Free Pass first, compact, single screen
+     ===================================================================== */
+  #tickets .tk-wrap {
+    display: grid;
+    gap: clamp(8px, 1.4svh, 14px);
+    width: 100%;
+  }
+
+  #tickets .sec-head {
+    display: grid;
+    gap: 3px;
+  }
+
+  #tickets .sec-rule {
+    display: none;
+  }
+
+  #tickets .eyebrow {
+    font-size: 11.5px;
+    color: #087A72;
+  }
+
+  #tickets h2 {
+    font-size: clamp(20px, 3.2svh, 28px);
+    line-height: 1.1;
+  }
+
+  #tickets .lead {
+    font-size: 13px;
+    line-height: 1.38;
+  }
+
+  #tickets .tickets {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(8px, 1.3svh, 12px);
+  }
+
+  #tickets .ticket {
+    padding: clamp(10px, 1.6svh, 16px) 14px;
+    gap: clamp(5px, 0.9svh, 10px);
+    box-shadow: 0 6px 20px -14px rgba(10, 20, 48, .22);
+  }
+
+  #tickets .t-top {
+    padding-bottom: clamp(5px, 0.9svh, 10px);
+    gap: 8px;
+  }
+
+  #tickets .t-kind {
+    font-size: clamp(15px, 2.3svh, 18px);
+  }
+
+  /* WCAG AA > 5:1 on white */
+  #tickets .ticket:not(.pro) .t-price {
+    color: #087A72;
+    font-size: 12px;
+  }
+
+  #tickets .t-for {
+    font-size: 12.5px;
+    line-height: 1.3;
+  }
+
+  #tickets .t-list {
+    gap: clamp(3px, 0.55svh, 6px);
+  }
+
+  #tickets .t-list li {
+    grid-template-columns: 16px minmax(0, 1fr);
+    gap: 8px;
+    font-size: 12.5px;
+    line-height: 1.28;
+  }
+
+  #tickets .t-list .gl {
+    width: 15px;
+    height: 15px;
+    margin-top: 1px;
+  }
+
+  #tickets .ticket .btn {
+    --h: 44px;
+    width: 100%;
+    align-self: stretch;
+    justify-content: space-between;
+    margin-top: 2px;
+    padding: 0 14px;
+    font-size: 12.5px;
+  }
+
+  #tickets .t-meta {
+    margin-top: 0;
+    font-size: 11.5px;
+  }
+
+  /* Compact horizontal venue card on ALL mobile screens so Tickets always fits 1 screen */
+  #tickets .venue {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr);
+    align-items: stretch;
+    box-shadow: 0 6px 20px -14px rgba(10, 20, 48, .18);
+  }
+
+  #tickets .v-media {
+    height: 100%;
+  }
+
+  #tickets .v-media img {
+    height: 100%;
+    min-height: 92px;
+    object-fit: cover;
+  }
+
+  #tickets .v-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    align-content: center;
+    gap: 2px 10px;
+    padding: 10px 12px;
+  }
+
+  #tickets .v-body .eyebrow,
+  #tickets .v-note,
+  #tickets .v-body > p:nth-of-type(2) {
+    display: none;
+  }
+
+  #tickets .v-body h3 {
+    grid-column: 1;
+    font-size: 15px;
+    line-height: 1.15;
+  }
+
+  #tickets .v-addr {
+    grid-column: 1;
+    grid-template-columns: 14px minmax(0, 1fr);
+    gap: 6px;
+    font-size: 12px;
+    line-height: 1.28;
+  }
+
+  #tickets .v-addr .ico {
+    width: 14px;
+    height: 14px;
+  }
+
+  #tickets .v-body .btn {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    --h: 44px;
+    width: auto;
+    margin-top: 0;
+    padding: 0 10px;
+    gap: 6px;
+    font-size: 11px;
+    letter-spacing: .04em;
+  }
+
+  #tickets .v-body .btn .ico {
+    width: 14px;
+    height: 14px;
+  }
+
+  @media (max-height: 880px) {
+    #tickets .t-meta {
+      display: none;
+    }
+
+    #tickets .ticket {
+      padding: 12px 14px;
+      gap: 7px;
+    }
+  }
+
+  /* Short phone budget (360x640, 375x667): tighten Tickets to <= 552px inner */
+  @media (max-height: 740px) {
+    #tickets .lead,
+    #tickets .t-for,
+    #tickets .v-media {
+      display: none;
+    }
+
+    #tickets .venue {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    #tickets .ticket {
+      padding: 10px 12px;
+      gap: 6px;
+    }
+
+    #tickets .t-list li {
+      font-size: 12px;
+      line-height: 1.24;
+    }
+
+    #tickets .v-body {
+      padding: 9px 12px;
+    }
+
+    #tickets .v-body h3 {
+      font-size: 14.5px;
+    }
+
+    #tickets .v-addr {
+      font-size: 11.5px;
+    }
+  }
+
+  /* =====================================================================
+     2. EXHIBIT (#exhibit) — Concise industry pitch, 3-col stats, direct CTA
+     ===================================================================== */
+  #exhibit .exh-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(8px, 1.4svh, 14px);
+    width: 100%;
+  }
+
+  #exhibit .exh-main {
+    display: grid;
+    gap: clamp(8px, 1.3svh, 14px);
+    min-width: 0;
+  }
+
+  #exhibit .sec-rule {
+    display: none;
+  }
+
+  #exhibit .exh-head {
+    gap: 4px;
+  }
+
+  #exhibit .exh-head h2 {
+    font-size: clamp(20px, 3.1svh, 28px);
+    line-height: 1.1;
+  }
+
+  #exhibit .exh-head .lead {
+    font-size: 13px;
+    line-height: 1.4;
+    margin-top: 2px;
+  }
+
+  /* Keep 3 stats side-by-side horizontally instead of tall vertical stack */
+  #exhibit .exh-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 0;
+  }
+
+  #exhibit .exh-stats div {
+    padding: clamp(8px, 1.2svh, 12px) 8px;
+    gap: 4px;
+  }
+
+  #exhibit .exh-stats div + div {
+    border-top: 0;
+    border-left: 1px solid var(--glass-line);
+  }
+
+  #exhibit .exh-stats b {
+    font-size: clamp(19px, 3svh, 26px);
+  }
+
+  #exhibit .exh-stats span {
+    font-size: 11px;
+    line-height: 1.25;
+  }
+
+  /* Voices section already showcases exhibitor quotes — hide duplicate long quotes on mobile */
+  #exhibit .exh-quotes {
+    display: none;
+  }
+
+  #exhibit .exh-card {
+    grid-column: 1;
+    grid-row: auto;
+    padding: clamp(12px, 1.8svh, 18px) 14px;
+    gap: clamp(6px, 1svh, 10px);
+    box-shadow: 0 20px 50px -24px rgba(0, 0, 0, .55);
+  }
+
+  #exhibit .exh-card .eyebrow {
+    font-size: 11px;
+    color: #087A72;
+  }
+
+  #exhibit .exh-card h3 {
+    font-size: clamp(17px, 2.4svh, 20px);
+    line-height: 1.15;
+  }
+
+  #exhibit .exh-venue {
+    font-size: 12.5px;
+    line-height: 1.3;
+    margin-top: -2px;
+  }
+
+  #exhibit .exh-why {
+    gap: 5px;
+    margin: 0;
+  }
+
+  #exhibit .exh-why li {
+    grid-template-columns: 16px minmax(0, 1fr);
+    gap: 8px;
+    font-size: 12.5px;
+    line-height: 1.3;
+  }
+
+  #exhibit .exh-why .gl {
+    width: 15px;
+    height: 15px;
+  }
+
+  #exhibit .exh-card .btn-cta {
+    --h: 44px;
+    width: 100%;
+    padding: 0 14px;
+    font-size: 12.5px;
+    margin-top: 2px;
+  }
+
+  #exhibit .exh-contact {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding-top: 8px;
+  }
+
+  #exhibit .exh-c {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 10px;
+    min-height: 44px;
+    padding: 4px 6px;
+  }
+
+  #exhibit .exh-c .ico {
+    width: 32px;
+    height: 32px;
+    padding: 7px;
+  }
+
+  #exhibit .exh-c small {
+    font-size: 11px;
+    line-height: 1.2;
+  }
+
+  #exhibit .exh-c b {
+    font-size: 13.5px;
+    line-height: 1.2;
+    word-break: break-word;
+  }
+
+  #exhibit .exh-past {
+    display: none;
+  }
+
+  #exhibit .trust-strip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 0;
+    padding-top: 8px;
+    font-size: 11.5px;
+    line-height: 1.32;
+  }
+
+  #exhibit .trust-strip .btn-link {
+    min-height: 44px;
+    height: 44px;
+    padding: 0 4px;
+    font-size: 12px;
+  }
+
+  @media (max-height: 740px) {
+    #exhibit .exh-head .lead {
+      display: none;
+    }
+
+    #exhibit .exh-why li:nth-child(3) {
+      display: none;
+    }
+
+    #exhibit .trust-strip {
+      display: none;
+    }
+  }
+
+  /* =====================================================================
+     3. B2B (#b2b) — Concise companion right after Exhibit, Enquire CTA
+     ===================================================================== */
+  #b2b .b2b-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(10px, 1.8svh, 18px);
+    width: 100%;
+  }
+
+  #b2b .sec-rule {
+    display: none;
+  }
+
+  #b2b .b2b-copy {
+    display: grid;
+    gap: clamp(8px, 1.3svh, 14px);
+    min-width: 0;
+  }
+
+  #b2b h2 {
+    font-size: clamp(20px, 3.1svh, 28px);
+    line-height: 1.1;
+  }
+
+  #b2b .b2b-copy .lead {
+    font-size: 13px;
+    line-height: 1.42;
+  }
+
+  #b2b .steps {
+    gap: clamp(8px, 1.3svh, 12px);
+  }
+
+  #b2b .steps::before {
+    left: 16px;
+    top: 24px;
+    bottom: 24px;
+  }
+
+  #b2b .steps li {
+    grid-template-columns: 32px minmax(0, 1fr);
+    column-gap: 11px;
+    row-gap: 1px;
+  }
+
+  #b2b .steps li::before {
+    width: 32px;
+    height: 32px;
+    font-size: 13.5px;
+  }
+
+  #b2b .steps b {
+    font-size: 14.5px;
+    line-height: 1.25;
+  }
+
+  #b2b .steps span {
+    font-size: 12.5px;
+    line-height: 1.35;
+  }
+
+  #b2b .actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  #b2b .actions .btn-cta {
+    --h: 46px;
+    width: 100%;
+    justify-content: space-between;
+    padding: 0 16px;
+    font-size: 13px;
+  }
+
+  /* Exhibit sits directly above B2B on mobile — keep B2B focused on single Enquire CTA */
+  #b2b .actions .btn-sec {
+    display: none;
+  }
+
+  #b2b .b2b-note {
+    padding-top: 8px;
+    gap: 2px 8px;
+    font-size: 12.5px;
+    line-height: 1.35;
+  }
+
+  #b2b .b2b-note .btn-link {
+    min-height: 44px;
+    height: 44px;
+    padding: 0 2px;
+    font-size: 12px;
+  }
+
+  #b2b .b2b-media img {
+    height: clamp(104px, 18svh, 180px);
+    outline: 0;
+  }
+
+  #b2b .glass-card {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    padding: 8px 12px;
+    gap: 2px;
+  }
+
+  #b2b .glass-card b {
+    font-size: 13.5px;
+  }
+
+  #b2b .glass-card span {
+    font-size: 12px;
+  }
+
+  @media (max-height: 740px) {
+    #b2b .b2b-copy .lead {
+      display: none;
+    }
+
+    #b2b .b2b-media img {
+      display: none;
+    }
+
+    #b2b .b2b-media.ticks::before {
+      display: none;
+    }
+
+    #b2b .glass-card {
+      position: static;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, .06);
+    }
+
+    #b2b .b2b-note {
+      display: none;
+    }
+  }
+
+  /* =====================================================================
+     4. FAQ (#faq) — Single-open accordion, 44px+ taps, zero 360px overflow
+     ===================================================================== */
+  #faq .faq-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(10px, 1.8svh, 18px);
+    width: 100%;
+    min-width: 0;
+  }
+
+  #faq .faq-col {
+    display: grid;
+    gap: clamp(8px, 1.2svh, 14px);
+    min-width: 0;
+  }
+
+  #faq .sec-rule {
+    display: none;
+  }
+
+  #faq .faq-head {
+    gap: 3px;
+    min-width: 0;
+  }
+
+  #faq .faq-head .eyebrow {
+    font-size: 11.5px;
+    color: #087A72;
+  }
+
+  #faq .faq-head h2 {
+    font-size: clamp(20px, 3svh, 26px);
+    line-height: 1.12;
+  }
+
+  #faq .acc {
+    min-width: 0;
+  }
+
+  #faq .acc-q {
+    min-height: 44px;
+    padding: 6px 0;
+    gap: 10px;
+    font-size: clamp(13.5px, 1.9svh, 15px);
+    line-height: 1.28;
+  }
+
+  #faq .acc-q .pm {
+    width: 28px;
+    height: 28px;
+  }
+
+  #faq .acc-a p {
+    padding: 0 4px 10px 0;
+    font-size: 13px;
+    line-height: 1.44;
+  }
+
+  /* Fix M2-b P0-1 overflow: stack help card vertically + 2 equal-width 44px buttons */
+  #faq .faq-help {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 10px 12px;
+    min-width: 0;
+  }
+
+  #faq .faq-help > div:first-child {
+    min-width: 0;
+  }
+
+  #faq .faq-help b {
+    font-size: 14px;
+    line-height: 1.25;
+  }
+
+  #faq .faq-help span {
+    font-size: 12.5px;
+    line-height: 1.35;
+  }
+
+  #faq .faq-help-act {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  #faq .faq-help-act .btn {
+    --h: 44px;
+    width: 100%;
+    min-width: 0;
+    padding: 0 8px;
+    gap: 6px;
+    font-size: 11.5px;
+    letter-spacing: .04em;
+    white-space: normal;
+    line-height: 1.15;
+    text-align: center;
+  }
+
+  #faq .faq-help-act .btn .ico {
+    width: 15px;
+    height: 15px;
+  }
+
+  /* Guides: horizontal scroll-snap row on tall phones; hidden on short 640px screens for single-screen FAQ fit */
+  #faq .guides {
+    gap: 8px;
+    min-width: 0;
+  }
+
+  #faq .g-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  #faq .g-head .eyebrow {
+    font-size: 11px;
+    color: #087A72;
+  }
+
+  #faq .g-head h3 {
+    font-size: 16px;
+  }
+
+  #faq .g-list {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+  }
+
+  #faq .g-card {
+    flex: 0 0 264px;
+    scroll-snap-align: start;
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 10px;
+    padding: 7px;
+    min-height: 76px;
+  }
+
+  #faq .g-media {
+    height: 62px;
+  }
+
+  #faq .g-meta {
+    font-size: 11px;
+    color: #087A72;
+  }
+
+  #faq .g-txt b {
+    font-size: 12.5px;
+    line-height: 1.28;
+    -webkit-line-clamp: 3;
+  }
+
+  @media (max-height: 780px) {
+    #faq .guides {
+      display: none;
+    }
+
+    #faq .faq-help > div:first-child span {
+      display: none;
+    }
+  }
+
+  /* =====================================================================
+     5. CLOSING (.closing = #newsletter + #footer) — Compact single screen
+        Accordions via button.ftr-acc + .ftr-col.open; phone/email tappable
+     ===================================================================== */
+  .closing {
+    min-height: 100svh;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: var(--night);
+    padding-top: calc(64px + env(safe-area-inset-top, 0px));
+    overflow-x: clip;
+  }
+
+  /* Override style.css:891 two-column newsletter rule cleanly */
+  .closing .news {
+    flex: none;
+    display: block;
+    padding: clamp(14px, 2.2svh, 24px) 0;
+  }
+
+  .closing .news-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    max-width: none;
+    margin: 0;
+  }
+
+  .closing .news h2 {
+    font-size: clamp(18px, 2.8svh, 22px);
+    line-height: 1.15;
+    margin-bottom: 3px;
+  }
+
+  .closing .news p {
+    font-size: 12.5px;
+    line-height: 1.38;
+  }
+
+  .closing .nl-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  /* >= 16px prevents iOS Safari auto-zoom on focus */
+  .closing .nl-form input {
+    height: 44px;
+    min-width: 0;
+    padding: 0 12px;
+    font-size: 16px;
+    line-height: 1.2;
+  }
+
+  .closing .nl-form .btn {
+    --h: 44px;
+    padding: 0 14px;
+    font-size: 12px;
+    letter-spacing: .05em;
+  }
+
+  .closing .nl-msg {
+    min-height: 0;
+    font-size: 12.5px;
+    line-height: 1.3;
+  }
+
+  .closing .nl-msg:empty {
+    display: none;
+  }
+
+  /* Footer core */
+  .closing .ftr {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(12px, 1.8svh, 20px) 0 calc(16px + env(safe-area-inset-bottom, 0px));
+    font-size: 12.5px;
+  }
+
+  .closing .ftr-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .closing .ftr-brand {
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, .1);
+    gap: 4px;
+  }
+
+  .closing .ftr-brand .logo {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .closing .ftr-brand .logo img {
+    height: 28px;
+  }
+
+  /* Hide redundant city list paragraph on mobile to preserve single-screen closing */
+  .closing .ftr-brand p {
+    display: none;
+  }
+
+  /* Accordion groups: Visitors, Business, Contact */
+  .closing .ftr-grid > .ftr-col {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: stretch;
+    justify-self: stretch;
+    gap: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, .1);
+  }
+
+  .closing .ftr-col > h3 {
+    margin: 0;
+    font-size: 12px;
+    letter-spacing: .12em;
+  }
+
+  .closing .ftr-acc {
+    width: 100%;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 2px;
+    cursor: pointer;
+    color: #FFFFFF;
+    font-weight: 700;
+  }
+
+  .closing .ftr-acc::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    margin-right: 4px;
+    border-right: 2px solid var(--mint);
+    border-bottom: 2px solid var(--mint);
+    transform: rotate(45deg);
+    transition: transform .22s var(--ease);
+    flex: none;
+  }
+
+  .closing .ftr-acc[aria-expanded="true"]::after,
+  .closing .ftr-col.open .ftr-acc::after {
+    transform: rotate(-135deg);
+  }
+
+  /* Collapse items when closed */
+  .closing .ftr-col:not(.open) > :not(h3) {
+    display: none;
+  }
+
+  /* Keep phone & email immediately visible and tappable even while Contact addresses are collapsed */
+  .closing .ftr-col.ftr-contact > .ftr-c:nth-of-type(1),
+  .closing .ftr-col.ftr-contact > .ftr-c:nth-of-type(2) {
+    display: flex;
+  }
+
+  .closing .ftr-col.open {
+    padding-bottom: 8px;
+  }
+
+  .closing .ftr-col > button {
+    width: 100%;
+    min-height: 44px;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0 4px;
+    font-size: 14px;
+    color: #DCE6F7;
+  }
+
+  .closing .ftr-c {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-size: 12.5px;
+    line-height: 1.35;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .closing .ftr-c span {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 6px;
+    min-width: 0;
+  }
+
+  .closing .ftr-c a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #E4ECFA;
+    font-weight: 500;
+  }
+
+  .closing .ftr-c .ico {
+    width: 15px;
+    height: 15px;
+  }
+
+  /* Licences: hide long 4-bullet text on mobile, keep clean white logo row */
+  .closing .ftr-cred {
+    display: block;
+    margin-top: clamp(8px, 1.4svh, 14px);
+    padding-top: clamp(10px, 1.6svh, 14px);
+  }
+
+  .closing .ftr-cred::before,
+  .closing .ftr-bottom::before {
+    left: 16px;
+    right: 16px;
+  }
+
+  .closing .cred-text {
+    display: none;
+  }
+
+  .closing .cred-logos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-items: center;
+    align-items: center;
+    gap: 10px 12px;
+  }
+
+  .closing .cred-logos img {
+    height: 22px;
+    max-width: 100%;
+    opacity: .8;
+  }
+
+  /* Bottom bar: copyright + 44px EN/TR switcher on one clean row */
+  .closing .ftr-bottom {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: clamp(8px, 1.4svh, 12px);
+    padding-top: 8px;
+    gap: 10px;
+    font-size: 11px;
+    line-height: 1.3;
+    color: #8FA0C2;
+  }
+
+  .closing .ftr-bottom > span:first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .closing .ftr-bottom .lang {
+    flex: none;
+    padding: 0;
+    gap: 2px;
+  }
+
+  .closing .ftr-bottom .lang button {
+    min-width: 44px;
+    height: 44px;
+    font-size: 12.5px;
+  }
+
+  @media (max-height: 700px) {
+    .closing .news {
+      padding: 10px 0;
+    }
+
+    .closing .news p {
+      display: none;
+    }
+
+    .closing .ftr {
+      padding-top: 8px;
+      padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .closing .ftr-brand {
+      display: none;
+    }
+
+    .closing .ftr-cred {
+      margin-top: 6px;
+      padding-top: 8px;
+    }
+
+    .closing .cred-logos {
+      gap: 8px 10px;
+    }
+
+    .closing .cred-logos img {
+      height: 20px;
+    }
+
+    .closing .ftr-bottom {
+      margin-top: 6px;
+      padding-top: 6px;
+    }
+  }
+}
