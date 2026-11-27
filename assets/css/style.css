@@ -1241,3 +1241,92 @@ p { margin: 0; }
 }
 @media (max-width: 767px) { .logo { padding-top: 7px; padding-bottom: 7px; } }
 @media (max-width: 389px) { .logo { padding-top: 8px; padding-bottom: 8px; } }
+
+/* ===== M7 · phone header like garagehairankara.com, WhatsApp corner, hidden video toggle, desktop chat bubble ===== */
+/* the background-video toggle stays out of sight; keyboard users still reach it */
+.vid-toggle { opacity: 0 !important; pointer-events: none !important; }
+.vid-toggle:focus-visible { opacity: 1 !important; pointer-events: auto !important; }
+
+@media (max-width: 767px) {
+  /* one logo only: white on the dark bar, navy inside the frosted pill after scrolling */
+  .logo { position: relative; }
+  .logo .logo-d { display: none; }
+  .hdr.is-scrolled .logo .logo-w { display: none; }
+  .hdr.is-scrolled .logo .logo-d { display: block; }
+  .ibtn.wa-hdr { display: none !important; }
+  /* at the top: a dark full-width bar with the logo, the red FREE PASS and a dark rounded menu button */
+  .hdr-bar { background: #0A1636; transition: background-color .3s ease; }
+  .bar-row, .hdr.is-scrolled .bar-row { height: 68px; }
+  .logo, .hdr.is-scrolled .logo { padding: 8px 0; border-radius: 16px; background: none; box-shadow: none; transition: background-color .3s ease, padding .3s ease, box-shadow .3s ease; }
+  .logo img, .hdr.is-scrolled .logo img { height: 32px; }
+  .pills { gap: 10px; }
+  .pills .btn.btn-cta, .hdr.is-scrolled .pills .btn.btn-cta { --h: 44px; padding: 0 18px; border-radius: 14px; font-size: 13px; letter-spacing: .04em; box-shadow: 0 10px 22px -12px rgba(215, 25, 66, .8); }
+  .pills [data-overlay="menu"], .hdr.is-scrolled .pills [data-overlay="menu"] { width: 44px; height: 44px; border-radius: 14px; border: 0; background: rgba(255, 255, 255, .14); --ib-ink: #FFFFFF; color: #FFFFFF; box-shadow: none; }
+  /* after scrolling: the bar dissolves; a frosted white logo pill, the red FREE PASS and a frosted menu square float */
+  .hdr.is-scrolled .hdr-bar { background: transparent; }
+  .hdr.is-scrolled .logo { padding: 8px 12px; background: rgba(255, 255, 255, .82); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 10px 26px -14px rgba(5, 13, 36, .5); }
+  .hdr.is-scrolled .pills [data-overlay="menu"] { background: rgba(255, 255, 255, .82); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); --ib-ink: var(--navy); color: var(--navy); box-shadow: 0 10px 26px -14px rgba(5, 13, 36, .5); }
+  /* WhatsApp: fixed at the bottom-right corner on every screen */
+  .wa-fab { display: grid !important; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); width: 52px; height: 52px; animation: wa-wiggle 7s ease-in-out 3s infinite; }
+  .wa-fab svg, .wa-fab i { width: 26px; height: 26px; }
+  .wa-bubble { display: none; }
+}
+@media (max-width: 389px) {
+  .logo img, .hdr.is-scrolled .logo img { height: 28px; }
+  .pills .btn.btn-cta, .hdr.is-scrolled .pills .btn.btn-cta { padding: 0 14px; font-size: 12px; }
+}
+
+@media (min-width: 768px) {
+  /* desktop WhatsApp: now and then a small chat bubble pops out, a visitor asking about the London expo */
+  .wa-fab .wa-tip { display: none; }
+  .wa-bubble { position: absolute; right: calc(100% + 14px); bottom: 6px; display: flex; align-items: flex-end; gap: 6px; max-width: 250px; padding: 10px 12px 9px 14px; border-radius: 16px 16px 4px 16px; background: #FFFFFF; color: var(--navy); font: 500 13px/1.35 var(--f); text-align: left; white-space: normal; box-shadow: 0 16px 34px -14px rgba(5, 13, 36, .55), 0 0 0 1px rgba(11, 42, 111, .08); transform-origin: 100% 100%; opacity: 0; transform: translateY(6px) scale(.86); pointer-events: none; animation: wa-bubble 26s ease 4s infinite; }
+  .wa-bubble::after { content: ""; position: absolute; right: -6px; bottom: 8px; width: 12px; height: 12px; background: #FFFFFF; transform: rotate(45deg); border-radius: 0 0 0 3px; box-shadow: 1px -1px 0 0 rgba(11, 42, 111, .04); }
+  .wa-msg { position: relative; z-index: 1; width: 196px; opacity: 0; animation: wa-msg 26s ease 4s infinite; }
+  .wa-ticks { position: relative; z-index: 1; flex: none; color: #1FA8F0; font-size: 11px; letter-spacing: -.12em; opacity: 0; animation: wa-msg 26s ease 4s infinite; }
+  .wa-typing { position: absolute; z-index: 1; left: 14px; bottom: 13px; display: flex; gap: 4px; opacity: 0; animation: wa-typing 26s ease 4s infinite; }
+  .wa-typing i { width: 6px; height: 6px; border-radius: 50%; background: #8FA0C2; animation: wa-dot 1s ease-in-out infinite; }
+  .wa-typing i:nth-child(2) { animation-delay: .15s; }
+  .wa-typing i:nth-child(3) { animation-delay: .3s; }
+  .wa-fab:hover .wa-bubble, .wa-fab:focus-visible .wa-bubble { animation: none; opacity: 1; transform: none; }
+  .wa-fab:hover .wa-msg, .wa-fab:hover .wa-ticks, .wa-fab:focus-visible .wa-msg, .wa-fab:focus-visible .wa-ticks { animation: none; opacity: 1; }
+  .wa-fab:hover .wa-typing, .wa-fab:focus-visible .wa-typing { animation: none; opacity: 0; }
+}
+/* 26 s cycle: the bubble pops in with typing dots (~1.3 s), shows the message (~6 s), then fades away */
+@keyframes wa-bubble { 0% { opacity: 0; transform: translateY(6px) scale(.86); } 3%, 31% { opacity: 1; transform: none; } 35%, 100% { opacity: 0; transform: translateY(6px) scale(.86); } }
+@keyframes wa-typing { 0%, 2% { opacity: 0; } 3%, 7% { opacity: 1; } 8%, 100% { opacity: 0; } }
+@keyframes wa-msg { 0%, 7.5% { opacity: 0; } 9%, 31% { opacity: 1; } 34%, 100% { opacity: 0; } }
+@keyframes wa-dot { 0%, 100% { transform: translateY(0); opacity: .55; } 50% { transform: translateY(-3px); opacity: 1; } }
+@media (min-width: 768px) {
+  /* the bubble rises above the button (never over the island's CTA) */
+  .wa-bubble { right: -2px; bottom: calc(100% + 14px); border-radius: 16px 16px 4px 16px; transform-origin: 90% 100%; }
+  .wa-bubble::after { right: 22px; bottom: -6px; border-radius: 0 0 3px 0; }
+}
+@media (max-width: 767px) {
+  /* care result cards on phones: name and city stay on one line each (no clipped second line) */
+  .care .hc-body { gap: 4px; }
+  .care .hc-body b, .care .hc-loc { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .care .hc-loc { display: flex; align-items: center; gap: 4px; }
+  .care .hc-loc .ico { flex: none; }
+}
+@media (max-width: 389px) {
+  .care .hc-body { padding: 10px 11px 12px; }
+  .care .hc-body b { font-size: 14px; }
+  .care .hc-loc { font-size: 12px; }
+}
+@media (max-width: 767px) {
+  /* keep the bottom-right corner clear for the fixed WhatsApp button */
+  #footer .ftr-bottom { flex-wrap: wrap; justify-content: flex-start; gap: 10px 14px; padding-right: 72px; }
+  #footer .ftr-bottom .lang { margin-left: 0; }
+  #exhibit .trust-strip { padding-right: 66px; }
+  #faq .faq-wrap, #faq .g-list, #faq #guideList { padding-right: 0; }
+  #faq #guideList { scroll-padding-right: 70px; }
+}
+@media (max-width: 767px) {
+  /* footer bottom row stays one row: the copyright wraps in its own column, the language switch sits left of the WhatsApp corner */
+  #footer .ftr-bottom { flex-wrap: nowrap; justify-content: space-between; align-items: center; gap: 12px; padding-right: 72px; }
+  #footer .ftr-bottom > span:first-child { flex: 1; min-width: 0; font-size: 10.5px; line-height: 1.3; }
+  /* exhibitor trust line: full width again; its "Sources" shortcut is a desktop extra */
+  #exhibit .trust-strip { padding-right: 0; }
+  #exhibit .trust-strip .btn-link { display: none; }
+}
+@media (max-width: 767px) { .bar-row, .hdr.is-scrolled .bar-row { height: 64px; } }

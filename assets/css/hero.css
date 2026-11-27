@@ -156,7 +156,7 @@
 }
 
 /* =====================================================================
-   MOBILE (<= 767px) — Safe band: 72px top .. vh-16px bottom, zero blur
+   MOBILE (<= 767px) — Safe band: 72px top .. vh-68px bottom (clears WA FAB), zero blur
    ===================================================================== */
 @media (max-width: 767px) {
   .hero {
@@ -165,15 +165,15 @@
   }
 
   .hero-inner {
-    gap: clamp(8px, 1.5svh, 15px);
+    gap: clamp(10px, 2svh, 20px);
     padding-top: calc(72px + env(safe-area-inset-top, 0px));
-    padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     padding-inline: 16px;
   }
 
-  /* Large, balanced 2-line mobile eyebrow */
+  /* Confident, balanced 2-line mobile eyebrow */
   .hero .eyebrow.on-dark {
-    font: 700 clamp(14px, min(3.95vw, 2.35svh), 19px)/1.18 var(--f);
+    font: 700 clamp(15px, min(4.3vw, 2.5svh), 21px)/1.18 var(--f);
     letter-spacing: .06em;
     color: #9AF5EE;
     max-width: 24ch;
@@ -182,13 +182,13 @@
   }
 
   .hero-title {
-    gap: clamp(4px, .75svh, 8px);
+    gap: clamp(5px, 1svh, 11px);
     margin: 0;
   }
 
-  /* Smaller LONDON (~80% proportion) */
+  /* Commanding LONDON display title */
   .hero-title .city {
-    font: 800 clamp(44px, min(14vw, 8.6svh), 64px)/.88 var(--f);
+    font: 800 clamp(48px, min(15.2vw, 9.2svh), 72px)/.88 var(--f);
     letter-spacing: -.04em;
     text-transform: uppercase;
     color: #FFFFFF;
@@ -197,12 +197,12 @@
 
   /* Pure white hollow-outline date on one clean line (no text-shadow fill artifact) */
   .hero-title .date {
-    font: 700 clamp(26px, min(8.1vw, 5.4svh), 40px)/1.02 var(--f);
+    font: 700 clamp(27px, min(8.2vw, 5.4svh), 42px)/1.02 var(--f);
     letter-spacing: -.022em;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
     color: transparent;
-    -webkit-text-stroke: clamp(1.35px, .22svh, 1.75px) #FFFFFF;
+    -webkit-text-stroke: clamp(1.35px, .22svh, 1.8px) #FFFFFF;
     text-shadow: none;
   }
 
@@ -213,7 +213,7 @@
     align-items: center;
     justify-content: center;
     gap: 4px 10px;
-    font: 600 clamp(13px, 3.6vw, 15.5px)/1.3 var(--f);
+    font: 600 clamp(13.5px, 3.8vw, 16.5px)/1.3 var(--f);
     color: #EAF1FF;
     text-shadow: 0 2px 12px rgba(5, 13, 36, .75);
   }
@@ -233,51 +233,89 @@
     color: #FFFFFF;
   }
 
-  /* All 4 countdown tiles equal, zero backdrop-filter blur on mobile */
+  /* All 4 countdown tiles strictly equal, zero backdrop-filter blur on mobile */
   .countdown {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 7px;
-    width: min(100%, 312px);
+    gap: 8px;
+    width: min(100%, 336px);
     margin-top: 2px;
   }
 
   .countdown div {
     min-width: 0;
-    padding: clamp(7px, 1.2svh, 10px) 4px;
+    padding: clamp(9px, 1.4svh, 13px) 4px;
     border-radius: var(--r);
-    background: rgba(5, 13, 36, .52);
-    border: 1px solid rgba(255, 255, 255, .22);
+    background: rgba(5, 13, 36, .54);
+    border: 1px solid rgba(255, 255, 255, .24);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
 
   .countdown b {
-    font: 700 clamp(18px, 3svh, 23px)/1 var(--f);
+    font: 700 clamp(20px, 3.2svh, 26px)/1 var(--f);
     color: #FFFFFF;
   }
 
   .countdown span {
-    margin-top: 4px;
-    font: 600 10px/1 var(--f);
+    margin-top: 5px;
+    font: 600 10.5px/1 var(--f);
     letter-spacing: .12em;
     color: #C3D0E8;
   }
 
-  /* Two stacked 44px+ buttons */
+  /* Two stacked 48px buttons for confident visual presence */
   .hero-actions {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    width: min(100%, 260px);
-    gap: 8px;
-    margin-top: 2px;
+    width: min(100%, 296px);
+    gap: 10px;
+    margin-top: 4px;
   }
 
   .hero-actions .btn {
-    --h: 44px;
+    --h: 48px;
     width: 100%;
-    padding: 0 14px;
-    font-size: 12.5px;
+    padding: 0 16px;
+    font-size: 13px;
+  }
+
+  /* Short phone safety budget (360x640, 375x667) */
+  @media (max-height: 700px) {
+    .hero-inner {
+      gap: 8px;
+      padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .hero .eyebrow.on-dark {
+      font-size: 14px;
+    }
+
+    .hero-title .city {
+      font-size: clamp(42px, 12.5vw, 54px);
+    }
+
+    .hero-title .date {
+      font-size: clamp(24px, 7.6vw, 34px);
+    }
+
+    .countdown div {
+      padding: 7px 4px;
+    }
+
+    .countdown b {
+      font-size: 18px;
+    }
+
+    .hero-actions {
+      width: min(100%, 260px);
+      gap: 8px;
+    }
+
+    .hero-actions .btn {
+      --h: 44px;
+      font-size: 12.5px;
+    }
   }
 }
 

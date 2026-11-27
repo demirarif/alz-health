@@ -3,6 +3,7 @@
    Safe band: top 64px + 8px (72px + safe-area-top), bottom 16px + safe-area-bottom. */
 
 @media (max-width: 767px) {
+
   /* =====================================================================
      SHARED MOBILE SECTION FRAME (strictly scoped to M3-b sections)
      ===================================================================== */
@@ -35,6 +36,14 @@
     inset: -3px;
   }
 
+  /* Prevent IntersectionObserver scroll-reveal (.rv) from ever hiding content on fast mobile scrolls */
+  #tickets .rv,
+  #b2b .rv {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
   /* Disable heavy GPU blur in M3-b sections */
   #b2b .glass-card {
     -webkit-backdrop-filter: none;
@@ -47,7 +56,7 @@
      ===================================================================== */
   #tickets .tk-wrap {
     display: grid;
-    gap: clamp(8px, 1.4svh, 14px);
+    gap: clamp(7px, 1.2svh, 13px);
     width: 100%;
   }
 
@@ -66,34 +75,34 @@
   }
 
   #tickets h2 {
-    font-size: clamp(20px, 3.2svh, 28px);
+    font-size: clamp(20px, 3svh, 28px);
     line-height: 1.1;
   }
 
   #tickets .lead {
     font-size: 13px;
-    line-height: 1.38;
+    line-height: 1.36;
   }
 
   #tickets .tickets {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: clamp(8px, 1.3svh, 12px);
+    gap: clamp(7px, 1.15svh, 12px);
   }
 
   #tickets .ticket {
-    padding: clamp(10px, 1.6svh, 16px) 14px;
-    gap: clamp(5px, 0.9svh, 10px);
+    padding: clamp(9px, 1.35svh, 15px) 14px;
+    gap: clamp(5px, 0.8svh, 9px);
     box-shadow: 0 6px 20px -14px rgba(10, 20, 48, .22);
   }
 
   #tickets .t-top {
-    padding-bottom: clamp(5px, 0.9svh, 10px);
+    padding-bottom: clamp(4px, 0.75svh, 9px);
     gap: 8px;
   }
 
   #tickets .t-kind {
-    font-size: clamp(15px, 2.3svh, 18px);
+    font-size: clamp(15px, 2.2svh, 18px);
   }
 
   /* WCAG AA > 5:1 on white */
@@ -104,18 +113,18 @@
 
   #tickets .t-for {
     font-size: 12.5px;
-    line-height: 1.3;
+    line-height: 1.28;
   }
 
   #tickets .t-list {
-    gap: clamp(3px, 0.55svh, 6px);
+    gap: clamp(3px, 0.5svh, 6px);
   }
 
   #tickets .t-list li {
     grid-template-columns: 16px minmax(0, 1fr);
     gap: 8px;
-    font-size: 12.5px;
-    line-height: 1.28;
+    font-size: 12px;
+    line-height: 1.26;
   }
 
   #tickets .t-list .gl {
@@ -139,10 +148,10 @@
     font-size: 11.5px;
   }
 
-  /* Compact horizontal venue card on ALL mobile screens so Tickets always fits 1 screen */
+  /* Compact venue card: stacked right column keeps text readable (1 line) and leaves bottom-right 64x64 clear for WhatsApp FAB */
   #tickets .venue {
     display: grid;
-    grid-template-columns: 84px minmax(0, 1fr);
+    grid-template-columns: 78px minmax(0, 1fr);
     align-items: stretch;
     box-shadow: 0 6px 20px -14px rgba(10, 20, 48, .18);
   }
@@ -153,22 +162,23 @@
 
   #tickets .v-media img {
     height: 100%;
-    min-height: 92px;
+    min-height: 98px;
     object-fit: cover;
   }
 
   #tickets .v-body {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
     align-items: center;
     align-content: center;
-    gap: 2px 10px;
-    padding: 10px 12px;
+    justify-items: start;
+    gap: 4px;
+    padding: 9px 12px;
   }
 
   #tickets .v-body .eyebrow,
   #tickets .v-note,
-  #tickets .v-body > p:nth-of-type(2) {
+  #tickets .v-body>p:nth-of-type(2) {
     display: none;
   }
 
@@ -183,7 +193,7 @@
     grid-template-columns: 14px minmax(0, 1fr);
     gap: 6px;
     font-size: 12px;
-    line-height: 1.28;
+    line-height: 1.25;
   }
 
   #tickets .v-addr .ico {
@@ -191,15 +201,18 @@
     height: 14px;
   }
 
+  /* Left-aligned button clears the bottom-right 52x52 WhatsApp FAB at right: 14px */
   #tickets .v-body .btn {
-    grid-column: 2;
-    grid-row: 1 / span 2;
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
     --h: 44px;
     width: auto;
-    margin-top: 0;
-    padding: 0 10px;
+    max-width: calc(100% - 56px);
+    margin-top: 2px;
+    padding: 0 12px;
     gap: 6px;
-    font-size: 11px;
+    font-size: 11.5px;
     letter-spacing: .04em;
   }
 
@@ -214,13 +227,14 @@
     }
 
     #tickets .ticket {
-      padding: 12px 14px;
-      gap: 7px;
+      padding: 10px 13px;
+      gap: 6px;
     }
   }
 
   /* Short phone budget (360x640, 375x667): tighten Tickets to <= 552px inner */
   @media (max-height: 740px) {
+
     #tickets .lead,
     #tickets .t-for,
     #tickets .v-media {
@@ -232,17 +246,21 @@
     }
 
     #tickets .ticket {
-      padding: 10px 12px;
-      gap: 6px;
+      padding: 9px 12px;
+      gap: 5px;
     }
 
     #tickets .t-list li {
       font-size: 12px;
-      line-height: 1.24;
+      line-height: 1.22;
     }
 
     #tickets .v-body {
-      padding: 9px 12px;
+      padding: 8px 68px 8px 12px;
+    }
+
+    #tickets .v-body .btn {
+      max-width: 100%;
     }
 
     #tickets .v-body h3 {
@@ -260,13 +278,13 @@
   #exhibit .exh-wrap {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: clamp(8px, 1.4svh, 14px);
+    gap: clamp(6px, 1.15svh, 13px);
     width: 100%;
   }
 
   #exhibit .exh-main {
     display: grid;
-    gap: clamp(8px, 1.3svh, 14px);
+    gap: clamp(6px, 1.05svh, 12px);
     min-width: 0;
   }
 
@@ -275,17 +293,17 @@
   }
 
   #exhibit .exh-head {
-    gap: 4px;
+    gap: 3px;
   }
 
   #exhibit .exh-head h2 {
-    font-size: clamp(20px, 3.1svh, 28px);
-    line-height: 1.1;
+    font-size: clamp(20px, 3svh, 28px);
+    line-height: 1.08;
   }
 
   #exhibit .exh-head .lead {
     font-size: 13px;
-    line-height: 1.4;
+    line-height: 1.38;
     margin-top: 2px;
   }
 
@@ -297,22 +315,22 @@
   }
 
   #exhibit .exh-stats div {
-    padding: clamp(8px, 1.2svh, 12px) 8px;
-    gap: 4px;
+    padding: clamp(7px, 1.05svh, 12px) 8px;
+    gap: 3px;
   }
 
-  #exhibit .exh-stats div + div {
+  #exhibit .exh-stats div+div {
     border-top: 0;
     border-left: 1px solid var(--glass-line);
   }
 
   #exhibit .exh-stats b {
-    font-size: clamp(19px, 3svh, 26px);
+    font-size: clamp(19px, 2.8svh, 26px);
   }
 
   #exhibit .exh-stats span {
     font-size: 11px;
-    line-height: 1.25;
+    line-height: 1.24;
   }
 
   /* Voices section already showcases exhibitor quotes — hide duplicate long quotes on mobile */
@@ -323,8 +341,8 @@
   #exhibit .exh-card {
     grid-column: 1;
     grid-row: auto;
-    padding: clamp(12px, 1.8svh, 18px) 14px;
-    gap: clamp(6px, 1svh, 10px);
+    padding: clamp(10px, 1.5svh, 16px) 14px;
+    gap: clamp(5px, 0.85svh, 9px);
     box-shadow: 0 20px 50px -24px rgba(0, 0, 0, .55);
   }
 
@@ -334,26 +352,26 @@
   }
 
   #exhibit .exh-card h3 {
-    font-size: clamp(17px, 2.4svh, 20px);
+    font-size: clamp(16.5px, 2.3svh, 20px);
     line-height: 1.15;
   }
 
   #exhibit .exh-venue {
     font-size: 12.5px;
-    line-height: 1.3;
+    line-height: 1.28;
     margin-top: -2px;
   }
 
   #exhibit .exh-why {
-    gap: 5px;
+    gap: 4px;
     margin: 0;
   }
 
   #exhibit .exh-why li {
     grid-template-columns: 16px minmax(0, 1fr);
     gap: 8px;
-    font-size: 12.5px;
-    line-height: 1.3;
+    font-size: 12px;
+    line-height: 1.28;
   }
 
   #exhibit .exh-why .gl {
@@ -369,18 +387,21 @@
     margin-top: 2px;
   }
 
+  /* Keep phone + round WhatsApp button on row 1, email full-width on row 2 */
   #exhibit .exh-contact {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 4px;
-    padding-top: 8px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 8px;
+    row-gap: 2px;
+    padding-top: 6px;
   }
 
   #exhibit .exh-c {
     grid-template-columns: 32px minmax(0, 1fr);
     gap: 10px;
     min-height: 44px;
-    padding: 4px 6px;
+    padding: 3px 4px;
   }
 
   #exhibit .exh-c .ico {
@@ -404,26 +425,47 @@
     display: none;
   }
 
+  /* Reserve 68px right margin so trust-strip box stays strictly outside bottom-right WhatsApp FAB */
   #exhibit .trust-strip {
     display: flex;
     align-items: center;
     gap: 8px;
     margin-top: 0;
-    padding-top: 8px;
+    margin-right: 68px;
+    padding-top: 7px;
+    padding-right: 0;
     font-size: 11.5px;
-    line-height: 1.32;
+    line-height: 1.3;
   }
 
   #exhibit .trust-strip .btn-link {
-    min-height: 44px;
-    height: 44px;
-    padding: 0 4px;
-    font-size: 12px;
+    display: none;
+  }
+
+  /* Standard phones (360x800, 390x844): drop prose lead so Exhibit fits 100svh cleanly */
+  @media (max-height: 860px) {
+    #exhibit .exh-head .lead {
+      display: none;
+    }
   }
 
   @media (max-height: 740px) {
-    #exhibit .exh-head .lead {
-      display: none;
+    #exhibit {
+      padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+    }
+
+    #exhibit .exh-wrap,
+    #exhibit .exh-main {
+      gap: 5px;
+    }
+
+    #exhibit .exh-stats div {
+      padding: 6px 6px;
+    }
+
+    #exhibit .exh-card {
+      padding: 9px 12px;
+      gap: 4px;
     }
 
     #exhibit .exh-why li:nth-child(3) {
@@ -437,11 +479,16 @@
 
   /* =====================================================================
      3. B2B (#b2b) — Concise companion right after Exhibit, Enquire CTA
+        Bottom safe padding clears bottom-right 52x52 WhatsApp FAB cleanly
      ===================================================================== */
+  #b2b {
+    padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  }
+
   #b2b .b2b-wrap {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: clamp(10px, 1.8svh, 18px);
+    gap: clamp(8px, 1.5svh, 16px);
     width: 100%;
   }
 
@@ -451,22 +498,22 @@
 
   #b2b .b2b-copy {
     display: grid;
-    gap: clamp(8px, 1.3svh, 14px);
+    gap: clamp(7px, 1.2svh, 13px);
     min-width: 0;
   }
 
   #b2b h2 {
-    font-size: clamp(20px, 3.1svh, 28px);
+    font-size: clamp(20px, 3svh, 28px);
     line-height: 1.1;
   }
 
   #b2b .b2b-copy .lead {
     font-size: 13px;
-    line-height: 1.42;
+    line-height: 1.4;
   }
 
   #b2b .steps {
-    gap: clamp(8px, 1.3svh, 12px);
+    gap: clamp(7px, 1.15svh, 11px);
   }
 
   #b2b .steps::before {
@@ -488,13 +535,13 @@
   }
 
   #b2b .steps b {
-    font-size: 14.5px;
-    line-height: 1.25;
+    font-size: 14px;
+    line-height: 1.24;
   }
 
   #b2b .steps span {
     font-size: 12.5px;
-    line-height: 1.35;
+    line-height: 1.32;
   }
 
   #b2b .actions {
@@ -517,10 +564,10 @@
   }
 
   #b2b .b2b-note {
-    padding-top: 8px;
-    gap: 2px 8px;
-    font-size: 12.5px;
-    line-height: 1.35;
+    padding-top: 6px;
+    gap: 0 8px;
+    font-size: 12px;
+    line-height: 1.32;
   }
 
   #b2b .b2b-note .btn-link {
@@ -531,7 +578,7 @@
   }
 
   #b2b .b2b-media img {
-    height: clamp(104px, 18svh, 180px);
+    height: clamp(100px, 15svh, 160px);
     outline: 0;
   }
 
@@ -551,9 +598,20 @@
     font-size: 12px;
   }
 
-  @media (max-height: 740px) {
+  /* Standard phones (360x800, 390x844): hide 6-line lead so photo card stays cleanly above WhatsApp FAB */
+  @media (max-height: 860px) {
     #b2b .b2b-copy .lead {
       display: none;
+    }
+
+    #b2b .b2b-media img {
+      height: clamp(96px, 14svh, 136px);
+    }
+  }
+
+  @media (max-height: 740px) {
+    #b2b {
+      padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
     }
 
     #b2b .b2b-media img {
@@ -570,7 +628,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 10px 12px;
+      padding: 10px 68px 10px 12px;
       background: rgba(255, 255, 255, .06);
     }
 
@@ -580,19 +638,23 @@
   }
 
   /* =====================================================================
-     4. FAQ (#faq) — Single-open accordion, 44px+ taps, zero 360px overflow
+     4. FAQ (#faq) — Single-open accordion, 3-col action bar, zero WA clash
      ===================================================================== */
+  #faq {
+    padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  }
+
   #faq .faq-wrap {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: clamp(10px, 1.8svh, 18px);
+    gap: clamp(8px, 1.4svh, 16px);
     width: 100%;
     min-width: 0;
   }
 
   #faq .faq-col {
     display: grid;
-    gap: clamp(8px, 1.2svh, 14px);
+    gap: clamp(6px, 1svh, 12px);
     min-width: 0;
   }
 
@@ -601,7 +663,7 @@
   }
 
   #faq .faq-head {
-    gap: 3px;
+    gap: 2px;
     min-width: 0;
   }
 
@@ -611,7 +673,7 @@
   }
 
   #faq .faq-head h2 {
-    font-size: clamp(20px, 3svh, 26px);
+    font-size: clamp(20px, 2.9svh, 26px);
     line-height: 1.12;
   }
 
@@ -621,10 +683,10 @@
 
   #faq .acc-q {
     min-height: 44px;
-    padding: 6px 0;
+    padding: 4px 0;
     gap: 10px;
-    font-size: clamp(13.5px, 1.9svh, 15px);
-    line-height: 1.28;
+    font-size: clamp(13.5px, 1.85svh, 15px);
+    line-height: 1.25;
   }
 
   #faq .acc-q .pm {
@@ -633,63 +695,68 @@
   }
 
   #faq .acc-a p {
-    padding: 0 4px 10px 0;
-    font-size: 13px;
-    line-height: 1.44;
+    padding: 0 4px 8px 0;
+    font-size: 12.5px;
+    line-height: 1.4;
   }
 
-  /* Fix M2-b P0-1 overflow: stack help card vertically + 2 equal-width 44px buttons */
+  /* Compact help card with 3 equal single-row icon-over-label 48px actions (zero 2+1 orphan row) */
   #faq .faq-help {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
-    padding: 10px 12px;
+    gap: 6px;
+    padding: 9px 11px;
     min-width: 0;
   }
 
-  #faq .faq-help > div:first-child {
+  #faq .faq-help>div:first-child {
     min-width: 0;
   }
 
   #faq .faq-help b {
     font-size: 14px;
-    line-height: 1.25;
+    line-height: 1.22;
   }
 
   #faq .faq-help span {
-    font-size: 12.5px;
-    line-height: 1.35;
+    font-size: 12px;
+    line-height: 1.32;
   }
 
   #faq .faq-help-act {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
     width: 100%;
     min-width: 0;
   }
 
   #faq .faq-help-act .btn {
-    --h: 44px;
+    --h: auto;
+    min-height: 48px;
+    height: auto;
     width: 100%;
     min-width: 0;
-    padding: 0 8px;
-    gap: 6px;
-    font-size: 11.5px;
-    letter-spacing: .04em;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 7px 4px;
+    gap: 4px;
+    font-size: 10.5px;
+    letter-spacing: .02em;
     white-space: normal;
     line-height: 1.15;
     text-align: center;
   }
 
   #faq .faq-help-act .btn .ico {
-    width: 15px;
-    height: 15px;
+    width: 16px;
+    height: 16px;
   }
 
-  /* Guides: horizontal scroll-snap row on tall phones; hidden on short 640px screens for single-screen FAQ fit */
+  /* Guides: horizontal scroll-snap row sitting cleanly above the WhatsApp FAB band */
   #faq .guides {
-    gap: 8px;
+    gap: 6px;
     min-width: 0;
   }
 
@@ -706,7 +773,7 @@
   }
 
   #faq .g-head h3 {
-    font-size: 16px;
+    font-size: 15.5px;
   }
 
   #faq .g-list {
@@ -715,20 +782,20 @@
     overflow-x: auto;
     scroll-snap-type: x proximity;
     -webkit-overflow-scrolling: touch;
-    padding-bottom: 4px;
+    padding-bottom: 2px;
   }
 
   #faq .g-card {
-    flex: 0 0 264px;
+    flex: 0 0 282px;
     scroll-snap-align: start;
-    grid-template-columns: 76px minmax(0, 1fr);
+    grid-template-columns: 74px minmax(0, 1fr);
     gap: 10px;
-    padding: 7px;
-    min-height: 76px;
+    padding: 7px 9px;
+    min-height: 82px;
   }
 
   #faq .g-media {
-    height: 62px;
+    height: 66px;
   }
 
   #faq .g-meta {
@@ -737,17 +804,23 @@
   }
 
   #faq .g-txt b {
-    font-size: 12.5px;
-    line-height: 1.28;
+    font-size: 12px;
+    line-height: 1.26;
     -webkit-line-clamp: 3;
   }
 
-  @media (max-height: 780px) {
-    #faq .guides {
+  @media (max-height: 860px) {
+    #faq .faq-help > div:first-child span {
       display: none;
     }
+  }
 
-    #faq .faq-help > div:first-child span {
+  @media (max-height: 760px) {
+    #faq {
+      padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    }
+
+    #faq .guides {
       display: none;
     }
   }
@@ -826,12 +899,13 @@
     display: none;
   }
 
-  /* Footer core */
+  /* Footer core — cohesive top-aligned groups, bottom bar permanently anchored & clear of WhatsApp FAB */
   .closing .ftr {
     flex: 1;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
+    gap: clamp(10px, 2svh, 22px);
     padding: clamp(12px, 1.8svh, 20px) 0 calc(16px + env(safe-area-inset-bottom, 0px));
     font-size: 12.5px;
   }
@@ -843,6 +917,7 @@
   }
 
   .closing .ftr-brand {
+    max-width: none;
     padding-bottom: 8px;
     border-bottom: 1px solid rgba(255, 255, 255, .1);
     gap: 4px;
@@ -864,7 +939,7 @@
   }
 
   /* Accordion groups: Visitors, Business, Contact */
-  .closing .ftr-grid > .ftr-col {
+  .closing .ftr-grid>.ftr-col {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     justify-items: stretch;
@@ -873,7 +948,7 @@
     border-bottom: 1px solid rgba(255, 255, 255, .1);
   }
 
-  .closing .ftr-col > h3 {
+  .closing .ftr-col>h3 {
     margin: 0;
     font-size: 12px;
     letter-spacing: .12em;
@@ -910,13 +985,13 @@
   }
 
   /* Collapse items when closed */
-  .closing .ftr-col:not(.open) > :not(h3) {
+  .closing .ftr-col:not(.open)> :not(h3) {
     display: none;
   }
 
   /* Keep phone & email immediately visible and tappable even while Contact addresses are collapsed */
-  .closing .ftr-col.ftr-contact > .ftr-c:nth-of-type(1),
-  .closing .ftr-col.ftr-contact > .ftr-c:nth-of-type(2) {
+  .closing .ftr-col.ftr-contact>.ftr-c:nth-of-type(1),
+  .closing .ftr-col.ftr-contact>.ftr-c:nth-of-type(2) {
     display: flex;
   }
 
@@ -924,7 +999,7 @@
     padding-bottom: 8px;
   }
 
-  .closing .ftr-col > button {
+  .closing .ftr-col>button {
     width: 100%;
     min-height: 44px;
     height: auto;
@@ -971,8 +1046,8 @@
   /* Licences: hide long 4-bullet text on mobile, keep clean white logo row */
   .closing .ftr-cred {
     display: block;
-    margin-top: clamp(8px, 1.4svh, 14px);
-    padding-top: clamp(10px, 1.6svh, 14px);
+    margin-top: 0;
+    padding-top: clamp(10px, 1.6svh, 16px);
   }
 
   .closing .ftr-cred::before,
@@ -990,32 +1065,35 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     justify-items: center;
     align-items: center;
-    gap: 10px 12px;
+    gap: clamp(10px, 1.6svh, 16px) 12px;
   }
 
   .closing .cred-logos img {
-    height: 22px;
+    height: clamp(22px, 2.8svh, 28px);
     max-width: 100%;
-    opacity: .8;
+    opacity: .84;
   }
 
-  /* Bottom bar: copyright + 44px EN/TR switcher on one clean row */
+  /* Bottom bar: copyright + 44px EN/TR switcher on one clean row, permanently clear of bottom-right WhatsApp FAB */
   .closing .ftr-bottom {
     display: flex;
     flex-wrap: nowrap;
     align-items: center;
     justify-content: space-between;
-    margin-top: clamp(8px, 1.4svh, 12px);
-    padding-top: 8px;
+    margin-top: auto;
+    padding-top: 10px;
+    padding-right: 72px;
     gap: 10px;
-    font-size: 11px;
+    font-size: 11.5px;
     line-height: 1.3;
-    color: #8FA0C2;
+    color: #93A4C6;
   }
 
-  .closing .ftr-bottom > span:first-child {
+  .closing .ftr-bottom>span:first-child {
     flex: 1 1 auto;
     min-width: 0;
+    font-size: 11.5px;
+    line-height: 1.3;
   }
 
   .closing .ftr-bottom .lang {
