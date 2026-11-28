@@ -1286,7 +1286,7 @@
     requestAnimationFrame(() => requestAnimationFrame(() => { if (stack.includes(state)) el.classList.add("is-on"); }));
     sync();
     if (menu && el === menu) {
-      el.querySelector(".menu-grid").scrollTop = 0;
+      el.querySelector(menu.dataset.menuMode === "drawer" ? ".menu-links" : ".menu-grid").scrollTop = 0;
       el.querySelector("[data-close]").focus({ preventScroll: true });
     } else {
       setTimeout(() => {
@@ -1533,7 +1533,11 @@
   /* =============================== delegated actions =============================== */
   document.addEventListener("click", (e) => {
     const el = e.target.closest("[data-href],[data-go],[data-modal],[data-drawer],[data-overlay],[data-close],[data-lang],[data-ics],[data-mapfilter],[data-ev],[data-popclose],[data-careall],[data-copy]");
-    if (el && el.dataset.href) { location.href = el.dataset.href; return; }
+    if (el?.dataset.href) {
+      if (menu?.contains(el)) closeLayer(menu);
+      location.href = el.dataset.href;
+      return;
+    }
     if (!el) return;
     if (el.tagName === "A") e.preventDefault();
     if (el.hasAttribute("data-close")) { const layer = el.closest(".overlay, .modal, .drawer"); if (layer) closeLayer(layer); return; }
