@@ -140,7 +140,7 @@ body.inner { background: #FFFFFF; }
   body.inner:has(> .page):not(:has(.contact-page, .faq-page, .legal-layout)) {
     --page-wa-clear: 96px;
   }
-  body.inner:has(> .page):not(:has(.contact-page, .faq-page, .legal-layout)) :is(.page .wrap, .closing .wrap) {
+  body.inner:has(> .page):not(:has(.contact-page, .faq-page, .legal-layout)) .page .wrap {
     padding-inline-end: max(var(--gut), var(--page-wa-clear) - max(0px, (100% - var(--wrap) - 2 * var(--gut)) / 2));
   }
 }
@@ -164,9 +164,6 @@ body.inner { background: #FFFFFF; }
   }
   body.inner:has(> .page):not(:has(.contact-page, .faq-page, .legal-layout)) .wa-fab svg { width: 23px; height: 23px; }
   body.inner:has(> .page):not(:has(.contact-page, .faq-page, .legal-layout)) .wa-fab::after { animation: none; }
-  body.inner:has(> .page):not(:has(.contact-page, .faq-page, .legal-layout)) #footer .ftr-bottom {
-    padding-inline-end: var(--page-wa-clear) !important;
-  }
   body.inner:has(> .page):not(:has(.contact-page, .faq-page, .legal-layout)) .closing .ftr-acc::after {
     width: 16px;
     height: 16px;

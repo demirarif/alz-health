@@ -933,7 +933,7 @@
   .closing .news {
     flex: none;
     display: block;
-    padding: clamp(14px, 2.2svh, 24px) 0;
+    padding: clamp(18px, 3.5svh, 28px) 0;
   }
 
   .closing .news-row {
@@ -1197,13 +1197,6 @@
   }
 
   @media (max-height: 700px) {
-    .closing .news {
-      padding: 10px 0;
-    }
-
-    .closing .news p {
-      display: none;
-    }
 
     .closing .ftr {
       padding-top: 8px;
@@ -1240,10 +1233,14 @@
     grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr) !important;
   }
 
-  /* Keep the right edge of the homepage controls clear while the page scrolls. */
-  body:not(.inner) :is(#faq .faq-wrap, .closing .news-row, .closing #footer > .wrap) {
-    padding-inline-end: var(--wa-clear);
+  /* These sections follow their content. Anchor links still clear the floating masthead. */
+  body:not(.inner) :is(#care, #exhibit, #voices, #b2b, #faq).sec.fit:not(.ev-full) {
+    height: auto !important;
+    min-height: 0 !important;
+    grid-template-rows: auto !important;
+    padding-block: clamp(22px, 4svh, 36px) !important;
   }
+  body:not(.inner) :is(#care, #exhibit, #voices, #b2b, #faq, #newsletter) { scroll-margin-top: var(--mobile-content-top); }
   #care .care-title { grid-column: 1 / -1; gap: 4px; }
   #care .care-head { column-gap: 6px; row-gap: 4px; }
   #care .care-head .seg { grid-column: 1; justify-self: stretch; }
@@ -1277,39 +1274,36 @@
   #exhibit .exh-contact > .exh-c.wa > span:not(.ico) { display: none; }
 
   #voices {
-    --quote-track: calc(100vw - var(--gut) - var(--wa-clear));
+    --quote-track: min(calc(100vw - 2 * var(--gut)), 420px);
     --vq-w: calc(var(--quote-track) - 44px);
     --vq-h: min(calc(var(--vq-w) * 1.5), 54svh);
   }
-  #voices .vo-wrap { justify-items: start; gap: 14px; }
+  #voices .vo-wrap { justify-items: stretch; gap: 14px; }
   #voices .vo-intro { gap: 6px; }
   #voices .vo-intro::before { left: auto; right: 0; top: -14px; font-size: 52px; }
-  #voices .vo-area { gap: 6px; }
+  #voices .vo-area { justify-items: center; gap: 2px; }
   #voices .vo-stack { width: var(--quote-track) !important; }
   #voices .vq[data-pos="next"] { transform: translateX(calc(var(--quote-track) - var(--vq-w) * .86)) scale(.86); }
   #voices .vo-dots {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
-    width: min(308px, var(--quote-track));
+    grid-template-columns: repeat(11, minmax(0, 1fr));
+    gap: 1px;
+    width: var(--quote-track);
     padding-inline-start: 0;
   }
   #voices .vo-dots button { width: 100%; min-height: 44px; }
   #voices .vo-dots button::before, #voices .vo-dots button::after { top: calc(50% - 2px); }
 
   body:not(.inner) .closing {
-    min-height: 100svh !important;
-    padding-top: var(--mobile-content-top);
+    min-height: 0 !important;
+    padding-top: 0;
   }
   body:not(.inner) #footer > .ftr-bottom {
     margin-top: auto !important;
-    padding-inline-end: var(--wa-clear) !important;
   }
   body:not(.inner) #footer > .ftr-legal-col { margin-bottom: 8px; }
 }
 
-@media (max-width: 767px) and (orientation: portrait) {
-  #care.sec.fit { padding-bottom: calc(var(--wa-size) + 22px + env(safe-area-inset-bottom, 0px)) !important; }
-}
 
 @media (max-width: 767px) and (max-height: 740px) {
   #events.map-sec:not(.ev-full) .map-grid { gap: 8px; }
@@ -1342,7 +1336,7 @@
 }
 
 @media (min-width: 560px) and (max-width: 767px) and (max-height: 440px) and (orientation: landscape) {
-  #tickets .tk-wrap, #exhibit .exh-wrap, #voices .vo-wrap {
+  #tickets .tk-wrap, #exhibit .exh-wrap {
     padding-inline-end: var(--wa-clear);
   }
   #tickets .sec-head { margin-bottom: 4px; }
@@ -1388,7 +1382,6 @@
   #care :is(.care-head, .carousel, .car-caption) { grid-column: 1; }
   #care .care-head { grid-row: 1; }
   #care .carousel { grid-row: 2; }
-  #care .car-track { margin-inline: 0; }
   #care .car-caption { grid-row: 3; }
   #care .care-results { grid-column: 2; grid-row: 1 / span 3; }
 
@@ -1435,7 +1428,7 @@
     grid-template-rows: auto auto 1fr;
     column-gap: 16px;
     align-items: start;
-    padding-inline: 16px var(--wa-clear);
+    padding-inline: 16px;
   }
   body:not(.inner) .closing #footer > .wrap { padding-inline: 0; }
   body:not(.inner) .closing #footer > .ftr-grid {
