@@ -5,6 +5,7 @@
    ===================================================================== */
 
 :root {
+  color-scheme: only light;
   --navy: #0B2A6F; --night: #050D24; --night-2: #0A1636; --blue: #2F6BFF; --turq: #1FD1C6; --turq-d: #0A8A86;
   --white: #FFFFFF; --off: #F6F8FB; --mist: #EEF2F6; --line: #E3E8F0; --gray: #5B6577; --ink: #0A1430; --ink-2: #3B4660;
   --red: #D71942; --red-h: #BE1239; --red-a: #A50F31; --mint: #8FF2EA; --slate: #8C9BBA;
@@ -30,7 +31,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scrollbar-gutter: stable; }
+html { color-scheme: only light; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scrollbar-gutter: stable; }
 html.lock { overflow: hidden; }
 body { margin: 0; font: 400 15.5px/1.55 var(--f); color: var(--ink); background: var(--white); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 img, video, svg { display: block; max-width: 100%; }
@@ -64,12 +65,13 @@ p { margin: 0; }
 .dark .lead { color: #C3D0E8; }
 
 /* ---------- buttons ---------- */
-.btn { --h: 44px; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: var(--h); padding: 0 18px; border: 0; border-radius: var(--r); font: 600 13px/1 var(--f); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; cursor: pointer; text-decoration: none; transition: background-color .25s var(--ease), color .25s var(--ease), box-shadow .25s var(--ease); }
+.btn { --h: 44px; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: var(--h); padding: 0 18px; border: 0; border-radius: var(--r); -webkit-appearance: none; appearance: none; font: 600 13px/1 var(--f); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; cursor: pointer; text-decoration: none; transition: background-color .25s var(--ease), color .25s var(--ease), box-shadow .25s var(--ease); }
 .btn .gl { width: 17px; height: 17px; stroke-width: 2.75; }
 .btn .ico { width: 17px; height: 17px; stroke-width: 2; }
-.btn-cta { background: var(--red); color: #FFFFFF; box-shadow: 0 12px 26px -14px rgba(215, 25, 66, .8); }
-.btn-cta:hover { background: var(--red-h); }
-.btn-cta:active { background: var(--red-a); }
+.btn-cta, .btn-cta:visited { background: var(--red); background-color: #D71942; color: #FFFFFF; -webkit-text-fill-color: #FFFFFF; forced-color-adjust: none; color-scheme: only light; box-shadow: 0 12px 26px -14px rgba(215, 25, 66, .8); }
+.btn-cta > *, .btn-cta span, .btn-cta svg { color: #FFFFFF; -webkit-text-fill-color: #FFFFFF; }
+.btn-cta:hover { background: var(--red-h); background-color: #BE1239; color: #FFFFFF; -webkit-text-fill-color: #FFFFFF; }
+.btn-cta:active { background: var(--red-a); background-color: #A50F31; color: #FFFFFF; -webkit-text-fill-color: #FFFFFF; }
 .btn-sec { background: transparent; color: var(--b-ink); }
 .btn-sec::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; background: var(--ring); pointer-events: none;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
@@ -620,10 +622,19 @@ html:has(#menu[data-menu-mode="drawer"]:not([hidden])) { background: #0B1D4B; }
   #menu[data-menu-mode="drawer"] .menu-search { display: grid; }
   #menu[data-menu-mode="drawer"] .menu-search .gl { width: 19px; height: 19px; }
   :is(.hdr .pills, #menu .menu-side) .btn-cta { -webkit-tap-highlight-color: transparent; }
-  #menu[data-menu-mode="drawer"] .menu-side .btn-cta {
+  #menu .menu-side .btn-cta,
+  #menu[data-menu-mode="drawer"] .menu-side .btn-cta,
+  #menu[data-menu-mode="drawer"] .menu-side .btn-cta:is(:hover, :active, :focus, :visited) {
+    background: #D71942;
+    background-color: #D71942;
     color: #FFFFFF;
     -webkit-text-fill-color: #FFFFFF;
     forced-color-adjust: none;
+    color-scheme: only light;
+  }
+  #menu[data-menu-mode="drawer"] .menu-side .btn-cta > * {
+    color: #FFFFFF;
+    -webkit-text-fill-color: #FFFFFF;
   }
 }
 @media (max-width: 400px) {
@@ -1634,7 +1645,6 @@ html:has(#menu[data-menu-mode="drawer"]:not([hidden])) { background: #0B1D4B; }
   .care-head { gap: 4px; }
   .care .hc-media { height: 48px; }
   .care { --card-h: calc(48px + 84px); }
-  .care-results .res-foot { padding-right: 68px; }
 }
 /* P1-1 desktop: clear the fixed WhatsApp button near the event list and "Sources" */
 @media (min-width: 768px) {
@@ -1681,7 +1691,7 @@ html:has(#menu[data-menu-mode="drawer"]:not([hidden])) { background: #0B1D4B; }
   .map-sec.ev-full .maplibregl-popup-content, .map-sec.ev-full .maplibregl-popup-content > * { max-width: calc(100vw - 36px); width: auto; }
 }
 
-/* ===== M11 · Codex: phone header island ===== */
+/* ===== M11 · phone header island: exact same solid #0A1636 navy & brand red CTA in both strip and island states ===== */
 @media (max-width: 767px) {
   .hdr-bar, .hdr.is-scrolled .hdr-bar {
     --hdr-safe-top: env(safe-area-inset-top, 0px);
@@ -1703,16 +1713,19 @@ html:has(#menu[data-menu-mode="drawer"]:not([hidden])) { background: #0B1D4B; }
 
   .hdr.is-scrolled .hdr-bar::before { opacity: 0; }
 
-  .bar-row, .hdr.is-scrolled .bar-row {
+  .bar-row, .hdr.is-scrolled .bar-row, .hdr.over-light .bar-row, .hdr.is-scrolled.over-light .bar-row {
     --hdr-gutter: 14px;
     --hdr-morph: .38s cubic-bezier(.2, .7, .2, 1);
     height: 66px;
     margin-inline: auto;
     border: 0;
-    -webkit-backdrop-filter: blur(20px) saturate(1.4);
-    backdrop-filter: blur(20px) saturate(1.4);
-    transition: width var(--hdr-morph), margin var(--hdr-morph), padding var(--hdr-morph),
-      border-radius var(--hdr-morph), background .3s ease, box-shadow .3s ease, color .3s ease;
+    background: #0A1636;
+    background-color: #0A1636;
+    color: #FFFFFF;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    forced-color-adjust: none;
+    color-scheme: only light;
   }
 
   .bar-row {
@@ -1720,16 +1733,50 @@ html:has(#menu[data-menu-mode="drawer"]:not([hidden])) { background: #0B1D4B; }
     margin-top: 0;
     padding-inline: var(--gut);
     border-radius: 0;
-    background: #0A1636;
+    box-shadow: none;
   }
 
-  .hdr.is-scrolled .bar-row {
+  .hdr.is-scrolled .bar-row,
+  .hdr.is-scrolled.over-light .bar-row {
     width: calc(100% - 2 * var(--hdr-gutter));
-    margin-top: 4px;
-    padding-inline: 12px;
-    border-radius: 999px;
-    background: rgba(10, 22, 54, .8);
-    box-shadow: 0 14px 30px -18px rgba(5, 13, 36, .7);
+    margin-top: 6px;
+    padding-inline: 14px 10px;
+    border-radius: 33px;
+    background: #0A1636;
+    background-color: #0A1636;
+    box-shadow: 0 0 0 1px rgba(143, 242, 234, .18), 0 14px 30px -14px rgba(5, 13, 36, .62);
+  }
+
+  /* Lock brand red CTA (#D71942) and pure white label (#FFFFFF) across strip and floating island */
+  .hdr .pills .btn.btn-cta,
+  .hdr.is-scrolled .pills .btn.btn-cta,
+  .hdr.over-light .pills .btn.btn-cta,
+  .hdr.is-scrolled.over-light .pills .btn.btn-cta,
+  .hdr .pills .btn.btn-cta:is(:hover, :active, :focus, :visited) {
+    background: #D71942;
+    background-color: #D71942;
+    color: #FFFFFF;
+    -webkit-text-fill-color: #FFFFFF;
+    border: 0;
+    box-shadow: 0 12px 26px -14px rgba(215, 25, 66, .8);
+    forced-color-adjust: none;
+    color-scheme: only light;
+  }
+
+  .hdr .pills .btn.btn-cta > *,
+  .hdr.is-scrolled .pills .btn.btn-cta > * {
+    color: #FFFFFF;
+    -webkit-text-fill-color: #FFFFFF;
+  }
+
+  .hdr .pills [data-overlay="menu"],
+  .hdr.is-scrolled .pills [data-overlay="menu"],
+  .hdr.is-scrolled.over-light .pills [data-overlay="menu"] {
+    background: rgba(255, 255, 255, .14);
+    --ib-ink: #FFFFFF;
+    color: #FFFFFF;
+    -webkit-text-fill-color: #FFFFFF;
+    forced-color-adjust: none;
   }
 
   .bar-row::before, .bar-row::after { content: none; }
@@ -1739,11 +1786,10 @@ html:has(#menu[data-menu-mode="drawer"]:not([hidden])) { background: #0B1D4B; }
     .hdr-bar::before, .bar-row, .hdr.is-scrolled .bar-row { transition: none; }
   }
 }
-/* M11 tweak (Claude): the corners round over the whole morph (half of the 66px height), and the morph also plays
-   with reduced motion on (a short size change, as on the reference) */
+/* M11 tweak: morph geometry only (width/margin/padding/radius/shadow) — never flash background or text colour */
 @media (max-width: 767px) {
   .hdr.is-scrolled .bar-row { border-radius: 33px; }
-  .bar-row, .hdr.is-scrolled .bar-row { transition: width .38s cubic-bezier(.2, .7, .2, 1), margin .38s cubic-bezier(.2, .7, .2, 1), padding .38s cubic-bezier(.2, .7, .2, 1), border-radius .38s cubic-bezier(.2, .7, .2, 1), background .3s ease, box-shadow .3s ease !important; }
+  .bar-row, .hdr.is-scrolled .bar-row { transition: width .38s cubic-bezier(.2, .7, .2, 1), margin .38s cubic-bezier(.2, .7, .2, 1), padding .38s cubic-bezier(.2, .7, .2, 1), border-radius .38s cubic-bezier(.2, .7, .2, 1), box-shadow .3s ease !important; }
   .hdr-bar::before { transition: opacity .3s ease !important; }
 }
 /* K5 · footer legal links row (every page) */

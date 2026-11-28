@@ -201,14 +201,14 @@
     height: 14px;
   }
 
-  /* The calendar button stays to the left of the floating shortcut. */
+  /* Full-width symmetric venue calendar button */
   #tickets .v-body .btn {
     grid-column: 1;
     grid-row: auto;
     justify-self: start;
     --h: 44px;
     width: auto;
-    max-width: calc(100% - 56px);
+    max-width: 100%;
     margin-top: 2px;
     padding: 0 12px;
     gap: 6px;
@@ -256,7 +256,7 @@
     }
 
     #tickets .v-body {
-      padding: 8px 68px 8px 12px;
+      padding: 8px 12px;
     }
 
     #tickets .v-body .btn {
@@ -305,7 +305,7 @@
     }
 
     #tickets .v-body {
-      padding: 6px 68px 6px 11px;
+      padding: 6px 11px;
       gap: 2px;
     }
 
@@ -474,13 +474,13 @@
     display: none;
   }
 
-  /* Reserve 68px right margin so trust-strip box stays strictly outside bottom-right WhatsApp FAB */
+  /* Symmetric full-width trust strip */
   #exhibit .trust-strip {
     display: flex;
     align-items: center;
     gap: 8px;
     margin-top: 0;
-    margin-right: 68px;
+    margin-right: 0;
     padding-top: 7px;
     padding-right: 0;
     font-size: 11.5px;
@@ -499,10 +499,6 @@
   }
 
   @media (max-height: 740px) {
-    #exhibit {
-      padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
-    }
-
     #exhibit .exh-wrap,
     #exhibit .exh-main {
       gap: 5px;
@@ -517,13 +513,12 @@
       gap: 4px;
     }
 
-    /* Align the email row with the phone row on short screens. */
     #exhibit .exh-contact {
-      grid-template-columns: minmax(0, 1fr) 58px;
+      grid-template-columns: minmax(0, 1fr) auto;
     }
 
     #exhibit .exh-contact>.exh-c:nth-child(2) {
-      grid-column: 1;
+      grid-column: 1 / -1;
     }
 
     #exhibit .exh-why li:nth-child(3) {
@@ -536,17 +531,12 @@
   }
 
   /* =====================================================================
-     3. B2B (#b2b) — Concise companion right after Exhibit, Enquire CTA
-        Bottom safe padding clears bottom-right 52x52 WhatsApp FAB cleanly
+     3. B2B (#b2b) — Concise companion right after Exhibit, full-screen 100svh
      ===================================================================== */
-  #b2b {
-    padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
-  }
-
   #b2b .b2b-wrap {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: clamp(8px, 1.5svh, 16px);
+    gap: clamp(10px, 1.8svh, 18px);
     width: 100%;
   }
 
@@ -636,7 +626,7 @@
   }
 
   #b2b .b2b-media img {
-    height: clamp(100px, 15svh, 160px);
+    height: clamp(134px, 20.5svh, 188px);
     outline: 0;
   }
 
@@ -656,22 +646,18 @@
     font-size: 12px;
   }
 
-  /* Standard phones (360x800, 390x844): hide 6-line lead so photo card stays cleanly above WhatsApp FAB */
+  /* Standard phones (360x800, 390x844): hide long lead so B2B stays crisp and fills 100svh cleanly */
   @media (max-height: 860px) {
     #b2b .b2b-copy .lead {
       display: none;
     }
 
     #b2b .b2b-media img {
-      height: clamp(96px, 14svh, 136px);
+      height: clamp(130px, 19.5svh, 174px);
     }
   }
 
   @media (max-height: 740px) {
-    #b2b {
-      padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
-    }
-
     #b2b .b2b-media img {
       display: none;
     }
@@ -686,7 +672,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 10px 68px 10px 12px;
+      padding: 10px 12px;
       background: rgba(255, 255, 255, .06);
     }
 
@@ -696,16 +682,12 @@
   }
 
   /* =====================================================================
-     4. FAQ (#faq) — Single-open accordion, 3-col action bar, zero WA clash
+     4. FAQ (#faq) — Single-open accordion, 3-col action bar, full symmetric width
      ===================================================================== */
-  #faq {
-    padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
-  }
-
   #faq .faq-wrap {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: clamp(8px, 1.4svh, 16px);
+    gap: clamp(10px, 1.6svh, 18px);
     width: 100%;
     min-width: 0;
   }
@@ -869,8 +851,8 @@
 
   @media (max-height: 860px) {
     #faq .faq-wrap {
-      gap: 6px;
-      margin-bottom: 28px;
+      gap: 10px;
+      margin-bottom: 0;
     }
 
     #faq .acc-a p {
@@ -891,10 +873,6 @@
   }
 
   @media (max-height: 760px) {
-    #faq {
-      padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
-    }
-
     #faq .faq-wrap {
       margin-bottom: 0;
     }
@@ -933,26 +911,26 @@
   .closing .news {
     flex: none;
     display: block;
-    padding: clamp(18px, 3.5svh, 28px) 0;
+    padding: clamp(24px, 3.8svh, 34px) 0;
   }
 
   .closing .news-row {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
+    gap: 12px;
     max-width: none;
     margin: 0;
   }
 
   .closing .news h2 {
-    font-size: clamp(18px, 2.8svh, 22px);
+    font-size: clamp(19px, 2.8svh, 23px);
     line-height: 1.15;
-    margin-bottom: 3px;
+    margin-bottom: 4px;
   }
 
   .closing .news p {
-    font-size: 12.5px;
-    line-height: 1.38;
+    font-size: 13px;
+    line-height: 1.42;
   }
 
   .closing .nl-form {
@@ -971,11 +949,19 @@
     line-height: 1.2;
   }
 
-  .closing .nl-form .btn {
+  .closing .nl-form .btn,
+  .closing .nl-form .btn.btn-cta,
+  .closing .nl-form .btn.btn-cta:is(:hover, :active, :focus) {
     --h: 44px;
-    padding: 0 14px;
+    padding: 0 16px;
     font-size: 12px;
     letter-spacing: .05em;
+    background: #D71942;
+    background-color: #D71942;
+    color: #FFFFFF;
+    -webkit-text-fill-color: #FFFFFF;
+    forced-color-adjust: none;
+    color-scheme: only light;
   }
 
   .closing .nl-msg {
@@ -1185,26 +1171,69 @@
   }
 
   .closing .ftr-bottom .lang {
+    display: inline-flex;
+    align-items: center;
     flex: none;
+    margin: 0;
     padding: 0;
-    gap: 2px;
+    gap: 0;
+    border: 1px solid rgba(255, 255, 255, .24);
+    border-radius: var(--r);
+    background: rgba(255, 255, 255, .07);
+    forced-color-adjust: none;
   }
 
   .closing .ftr-bottom .lang button {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
     min-width: 44px;
     height: 44px;
-    font-size: 12.5px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: #DCE6F7;
+    font: 700 12.5px/1 var(--f);
+    letter-spacing: .05em;
+    text-align: center;
+  }
+
+  .closing .ftr-bottom .lang button[aria-pressed="true"] {
+    background: none;
+    color: var(--navy);
+    -webkit-text-fill-color: var(--navy);
+  }
+
+  .closing .ftr-bottom .lang button[aria-pressed="true"]::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 5px;
+    border-radius: var(--r-sm);
+    background: #FFFFFF;
   }
 
   @media (max-height: 700px) {
 
     .closing .ftr {
-      padding-top: 8px;
+      padding-top: 10px;
       padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
     }
 
     .closing .ftr-brand {
-      display: none;
+      padding-bottom: 4px;
+    }
+
+    .closing .ftr-brand .logo {
+      min-height: 36px;
+    }
+
+    .closing .ftr-brand .logo img {
+      height: 24px;
     }
 
     .closing .ftr-cred {
@@ -1228,21 +1257,31 @@
 }
 
 @media (max-width: 767px) {
-  /* Let long content expand naturally without adding a spare grid row. */
-  body:not(.inner) .sec.fit:not(.ev-full) {
-    grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+  /* Full-screen mobile sections (100svh) cleanly centered below the floating island — zero shortened sections, zero WA left-shift. */
+  body:not(.inner) :is(#tickets, #care, #exhibit, #b2b, #voices, #faq).sec.fit:not(.ev-full),
+  body:not(.inner) #events.map-sec:not(.ev-full) {
+    min-height: 100svh !important;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    padding-top: calc(76px + env(safe-area-inset-top, 0px)) !important;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  body:not(.inner) :is(#care, #exhibit, #voices, #b2b, #faq, #newsletter) { scroll-margin-top: calc(74px + env(safe-area-inset-top, 0px)); }
+
+  /* Consistent symmetric 16px horizontal padding across every homepage mobile section */
+  #care .wrap,
+  #voices .wrap,
+  #events.map-sec:not(.ev-full) .map-grid {
+    padding-inline: 16px;
   }
 
-  /* These sections follow their content. Anchor links still clear the floating masthead. */
-  body:not(.inner) :is(#care, #exhibit, #voices, #b2b, #faq).sec.fit:not(.ev-full) {
-    height: auto !important;
-    min-height: 0 !important;
-    grid-template-rows: auto !important;
-    padding-block: clamp(22px, 4svh, 36px) !important;
-  }
-  body:not(.inner) :is(#care, #exhibit, #voices, #b2b, #faq, #newsletter) { scroll-margin-top: var(--mobile-content-top); }
+  #care .care-wrap { gap: clamp(10px, 1.8svh, 18px); }
+  #care .car-track { height: clamp(114px, 16svh, 144px); }
+  #care .hc-media { height: clamp(92px, 14svh, 130px); }
   #care .care-title { grid-column: 1 / -1; gap: 4px; }
-  #care .care-head { column-gap: 6px; row-gap: 4px; }
+  #care .care-head { column-gap: 6px; row-gap: 6px; }
   #care .care-head .seg { grid-column: 1; justify-self: stretch; }
   #careMode button {
     flex: 1 1 0;
@@ -1254,45 +1293,55 @@
   }
   #careAll { font-size: 11px; letter-spacing: .03em; white-space: normal; text-align: end; }
   #careAll .gl { flex: none; width: 14px; }
-  #care .res-foot { padding-inline-end: max(0px, calc(var(--wa-clear) - var(--gut))); flex-wrap: wrap; gap: 4px 8px; }
+  #care .res-foot { padding-inline-end: 0; flex-wrap: wrap; gap: 4px 8px; }
   #care .res-row { --result-gap: 8px; }
   #care .hc-body { padding-inline: 8px; }
   #care .tag { min-height: 18px; height: auto; padding: 3px 4px; }
 
-  #events.map-sec:not(.ev-full) :is(.map-panel, .map-stats, .ev-open) {
-    margin-inline-end: calc(var(--wa-clear) - var(--gut));
-  }
+  /* Full symmetric CTA buttons and section widths — never clip or shift left for WhatsApp */
   :is(#tickets .ticket .btn, #exhibit .exh-card .btn-cta, #b2b .actions .btn-cta) {
-    max-width: calc(100% - var(--wa-clear) + 16px);
+    max-width: 100%;
+    width: 100%;
     min-height: var(--h);
     height: auto;
     padding-block: 5px;
     white-space: normal;
     line-height: 1.2;
   }
-  #exhibit .exh-contact { margin-inline-end: calc(var(--wa-clear) - 28px); }
+  #exhibit .exh-contact { margin-inline-end: 0; }
   #exhibit .exh-contact > .exh-c.wa > span:not(.ico) { display: none; }
 
   #voices {
-    --quote-track: min(calc(100vw - 2 * var(--gut)), 420px);
-    --vq-w: calc(var(--quote-track) - 44px);
-    --vq-h: min(calc(var(--vq-w) * 1.5), 54svh);
+    --quote-track: min(calc(100vw - 32px), 420px);
+    --vq-w: calc(var(--quote-track) - 42px);
+    --vq-h: min(calc(var(--vq-w) * 1.48), 58svh);
   }
   #voices .vo-wrap { justify-items: stretch; gap: 14px; }
   #voices .vo-intro { gap: 6px; }
   #voices .vo-intro::before { left: auto; right: 0; top: -14px; font-size: 52px; }
-  #voices .vo-area { justify-items: center; gap: 2px; }
+  #voices .vo-area { justify-items: center; gap: 4px; }
   #voices .vo-stack { width: var(--quote-track) !important; }
   #voices .vq[data-pos="next"] { transform: translateX(calc(var(--quote-track) - var(--vq-w) * .86)) scale(.86); }
   #voices .vo-dots {
     display: grid;
     grid-template-columns: repeat(11, minmax(0, 1fr));
-    gap: 1px;
+    gap: 3px;
     width: var(--quote-track);
-    padding-inline-start: 0;
+    padding-inline: 0;
   }
-  #voices .vo-dots button { width: 100%; min-height: 44px; }
-  #voices .vo-dots button::before, #voices .vo-dots button::after { top: calc(50% - 2px); }
+  #voices .vo-dots button {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0;
+  }
+  #voices .vo-dots button::before,
+  #voices .vo-dots button::after {
+    left: 0;
+    right: 0;
+    height: 3px;
+    top: calc(50% - 1.5px);
+  }
 
   body:not(.inner) .closing {
     min-height: 0 !important;
@@ -1300,12 +1349,17 @@
   }
   body:not(.inner) #footer > .ftr-bottom {
     margin-top: auto !important;
+    padding-inline: 16px !important;
   }
   body:not(.inner) #footer > .ftr-legal-col { margin-bottom: 8px; }
 }
 
 
 @media (max-width: 767px) and (max-height: 740px) {
+  #care .care-wrap { gap: 6px; }
+  #care .car-track { height: 98px; }
+  #care .hc-media { height: 56px; }
+  #voices { --vq-h: min(calc(var(--vq-w) * 1.3), 50svh); }
   #events.map-sec:not(.ev-full) .map-grid { gap: 8px; }
   #events.map-sec:not(.ev-full) .ev-list { padding: 4px; }
   #events.map-sec:not(.ev-full) .evi.up:has(.ev-row-photo) {
