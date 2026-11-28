@@ -1,0 +1,46 @@
+.events-page .page-hero h1 { max-width: 24ch; }
+.events-listing .pg-head { margin-bottom: 20px; }
+.events-filters {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  justify-content: space-between;
+}
+.events-filters fieldset { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.events-filters legend, .events-year span { padding: 0; margin-bottom: 8px; color: #0B2A6F; font-weight: 700; }
+.events-segments { display: flex; flex-wrap: wrap; gap: 4px; width: max-content; max-width: 100%; }
+.events-segments button[aria-pressed="true"] { color: #fff; background: #0B2A6F; }
+.events-year { display: grid; min-width: 160px; }
+.events-year select {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 0 12px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+.events-count { margin: 22px 0 14px; color: var(--ink-2); }
+.events-card {
+  align-content: stretch;
+  grid-template-rows: auto auto 1fr auto;
+  border-top: 3px solid #B6C9E9;
+}
+.events-card.is-upcoming { border-top-color: #1FD1C6; }
+.events-card-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.events-card h3 { font-size: 24px; font-weight: 800; }
+.events-card .events-edition { min-height: 2.8em; }
+.events-badge { padding: 4px 9px; border-radius: 100px; background: #EDF3FC; color: #0B2A6F; font-size: 13px; font-weight: 700; }
+.is-upcoming .events-badge { color: #087A72; background: #E0F8F6; }
+.events-meta { display: grid; align-content: start; gap: 8px; margin: 7px 0 5px; padding: 0; list-style: none; }
+.events-meta li { display: flex; align-items: flex-start; gap: 9px; color: var(--ink-2); font-size: 15px; }
+.events-meta .ico { flex: 0 0 18px; width: 18px; height: 18px; color: #087A72; }
+.events-card a, .events-empty button { justify-self: start; }
+.events-empty { max-width: 42rem; }
+.events-empty[hidden] { display: none; }
+@media (max-width: 767px) {
+  .events-segments button { min-height: 44px; padding-inline: 14px; }
+  .events-year select { font-size: 16px; min-height: 44px; }
+  .events-listing { padding-bottom: 72px; }
+}

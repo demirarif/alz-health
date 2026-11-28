@@ -282,7 +282,8 @@ p { margin: 0; }
 .tc.more { grid-template-rows: auto auto; align-content: center; background: var(--navy); border-color: var(--navy); color: #FFFFFF; }
 .tc.more b { font-size: clamp(26px, 4vh, 34px); letter-spacing: -.02em; line-height: 1; }
 .tc.more span { font-size: 13px; line-height: 1.3; color: #C3D0E8; }
-.res-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-content: start; }
+.res-row { --result-gap: 14px; display: flex; justify-content: center; align-items: flex-start; gap: var(--result-gap); }
+.res-row > * { flex: 0 0 calc((100% - 3 * var(--result-gap)) / 4); min-width: 0; }
 .res-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 36px; }
 .res-foot h4 { font: 600 12px/1.2 var(--f); letter-spacing: .1em; text-transform: uppercase; color: var(--gray); }
 .res-foot .h-actions { margin-left: auto; }
@@ -490,7 +491,7 @@ p { margin: 0; }
 .ftr-bottom .lang { margin-left: 0; padding: 2px; }
 .ftr-bottom .lang button { height: 20px; min-width: 28px; font-size: 10.5px; }
 /* licences and supporting institutions: short text block left, one row of white logos right */
-.ftr-cred { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 40px; align-items: center; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .08); }
+.ftr-cred { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 40px; align-items: center; margin-top: 16px; padding-top: 14px; padding-bottom: clamp(10px, 1.65vh, 16px); border-top: 1px solid rgba(255, 255, 255, .08); }
 .cred-text h3 { margin-bottom: 5px; }
 .cred-text ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
 .cred-text li { position: relative; padding-left: 12px; font-size: 10.5px; line-height: 1.5; color: #8494B3; }
@@ -677,7 +678,8 @@ p { margin: 0; }
 @media (max-width: 900px) {
   .care-head { grid-template-columns: minmax(0, 1fr) auto; }
   .care-head .seg { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
-  .res-row, .tt-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tt-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .res-row > * { flex-basis: calc((100% - var(--result-gap)) / 2); }
   .res-row > :nth-child(n+3) { display: none; }
   .care-results { height: auto; }
   .b2b-wrap, .news-row, .exh-wrap, .faq-wrap, .exh-quotes, .ftr-cred { grid-template-columns: minmax(0, 1fr); }
@@ -1024,6 +1026,7 @@ p { margin: 0; }
 .eyebrow.aud.b2b b { background: rgba(31, 209, 198, .12); color: #7FF0E8; box-shadow: inset 0 0 0 1px rgba(31, 209, 198, .45); }
 /* WhatsApp: brand navy with a white glyph; the floating button gives a short wiggle every few seconds */
 .wa-fab { position: fixed; right: 24px; bottom: calc(44px + env(safe-area-inset-bottom, 0px)); z-index: 46; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(140deg, #2F6BFF 0%, #0B2A6F 70%); color: #FFFFFF; box-shadow: 0 0 0 4px rgba(31, 209, 198, .18), 0 16px 34px -12px rgba(5, 13, 36, .6); text-decoration: none; animation: wa-wiggle 7s ease-in-out 3s infinite; transition: transform .25s var(--ease), box-shadow .25s; }
+.wa-fab[hidden] { display: none !important; }
 .wa-fab svg, .wa-fab i { width: 28px; height: 28px; stroke-width: 2.1; }
 .wa-fab::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; box-shadow: 0 0 0 2px rgba(31, 209, 198, .55); opacity: 0; animation: wa-ring 7s ease-out 3s infinite; pointer-events: none; }
 .wa-fab:hover { transform: scale(1.06); animation-play-state: paused; }
@@ -1314,16 +1317,13 @@ p { margin: 0; }
   .care .hc-loc { font-size: 12px; }
 }
 @media (max-width: 767px) {
-  /* keep the bottom-right corner clear for the fixed WhatsApp button */
-  #footer .ftr-bottom { flex-wrap: wrap; justify-content: flex-start; gap: 10px 14px; padding-right: 72px; }
-  #footer .ftr-bottom .lang { margin-left: 0; }
   #exhibit .trust-strip { padding-right: 66px; }
   #faq .faq-wrap, #faq .g-list, #faq #guideList { padding-right: 0; }
   #faq #guideList { scroll-padding-right: 70px; }
 }
 @media (max-width: 767px) {
-  /* footer bottom row stays one row: the copyright wraps in its own column, the language switch sits left of the WhatsApp corner */
-  #footer .ftr-bottom { flex-wrap: nowrap; justify-content: space-between; align-items: center; gap: 12px; padding-right: 72px; }
+  /* footer bottom row stays together while the copyright wraps in its own column */
+  #footer .ftr-bottom { flex-wrap: nowrap; justify-content: space-between; align-items: center; gap: 12px; }
   #footer .ftr-bottom > span:first-child { flex: 1; min-width: 0; font-size: 10.5px; line-height: 1.3; }
   /* exhibitor trust line: full width again; its "Sources" shortcut is a desktop extra */
   #exhibit .trust-strip { padding-right: 0; }
@@ -1429,10 +1429,9 @@ p { margin: 0; }
   .ci.h { width: 120px; height: 72px; }
   .care-results .res-foot { padding-right: 68px; }
 }
-/* P1-1 desktop: the fixed WhatsApp button never covers the event list, the footer language switch or "Sources" */
+/* P1-1 desktop: clear the fixed WhatsApp button near the event list and "Sources" */
 @media (min-width: 768px) {
   .map-panel { bottom: calc(var(--isl-clear) + 28px); }
-  #footer .ftr-bottom { padding-right: 92px; }
   #exhibit .trust-strip { padding-right: 72px; }
 }
 @media (min-width: 768px) and (max-height: 720px) { .map-panel { bottom: calc(var(--isl-clear) + 12px); } }
@@ -1545,4 +1544,33 @@ p { margin: 0; }
   .hdr.is-scrolled .bar-row { border-radius: 33px; }
   .bar-row, .hdr.is-scrolled .bar-row { transition: width .38s cubic-bezier(.2, .7, .2, 1), margin .38s cubic-bezier(.2, .7, .2, 1), padding .38s cubic-bezier(.2, .7, .2, 1), border-radius .38s cubic-bezier(.2, .7, .2, 1), background .3s ease, box-shadow .3s ease !important; }
   .hdr-bar::before { transition: opacity .3s ease !important; }
+}
+/* K5 · footer legal links row (every page) */
+.ftr-legal { display: flex; flex-wrap: wrap; gap: 6px 18px; padding-top: 14px; padding-bottom: 4px; border-top: 1px solid rgba(255, 255, 255, .08); }
+.ftr-legal a { color: #93A4C6; font: 500 12.5px/1.6 var(--f); text-decoration: none; }
+.ftr-legal a:hover { color: #FFFFFF; text-decoration: underline; }
+@media (max-width: 767px) { .ftr-legal { gap: 4px 14px; padding-top: 10px; } .ftr-legal a { min-height: 32px; display: inline-flex; align-items: center; } }
+
+/* the "Legal" footer group: plain row on desktop, collapsed accordion on phones */
+.ftr-legal-col > h3 { display: none; }
+.ftr-legal-col .ftr-legal { padding-inline: 0; }
+@media (max-width: 767px) {
+  .ftr-legal-col > h3 { display: block; margin: 0; }
+  .ftr-legal-col > h3 .ftr-acc { display: flex; align-items: center; justify-content: space-between; min-height: 44px; font: 700 12px/1 var(--f); letter-spacing: .14em; text-transform: uppercase; color: #FFFFFF; border-top: 1px solid rgba(255, 255, 255, .08); }
+  .ftr-legal-col > h3 .ftr-acc::after { content: ""; width: 8px; height: 8px; margin-right: 6px; border-right: 2px solid #9AF5EE; border-bottom: 2px solid #9AF5EE; transform: rotate(45deg) translateY(-2px); transition: transform .25s; }
+  .ftr-legal-col.open > h3 .ftr-acc::after { transform: rotate(-135deg) translateY(-2px); }
+  .ftr-legal-col:not(.open) .ftr-legal { display: none; }
+  .ftr-legal-col .ftr-legal { border-top: 0; padding-top: 0; }
+  .ftr-legal-col .ftr-legal a { min-height: 44px; }
+}
+
+/* M16: on phones the WhatsApp button must not sit over a tappable quote dot or the footer "Legal" row */
+@media (max-width: 400px) { .vo-dots { max-width: calc(100% - 66px) !important; } }
+@media (max-width: 767px) { .ftr-legal-col { margin-bottom: 22px; } }
+/* short phones: win that space back inside the closing block so it still fits one screen */
+@media (max-width: 767px) and (max-height: 700px) {
+  .closing .news { padding-top: 5px !important; padding-bottom: 5px !important; }
+  .closing .ftr { padding-top: 4px !important; }
+  html body #footer.ftr { row-gap: 6px !important; }
+  html body .ftr-legal-col { margin-bottom: 29px; }
 }

@@ -21,16 +21,29 @@ svg:is(.gl, .ico)[viewBox="0 0 24 24"] {
   height: round(nearest, 54%, 2px);
 }
 
-/* (mobile menu icon size is set in style.css: the user asked for larger hamburger lines) */
-
-
-@supports (scale: 1) {
-@media (min-width: 768px) {
-  .car-track .ci > svg.ico {
-    /* Report the card's target scale from layoutCarousel. Give the SVG its
-       visual size, then cancel that target scale on the glyph only. */
-    --hte-icon-size: calc(44% * var(--hte-icon-scale, 1));
-    scale: calc(1 / var(--hte-icon-scale, 1));
+/* Avoid faint hairlines in the smallest detail glyphs on low-density screens.
+   The values are in the existing 24-unit viewBox. Keep the SVG boxes intact. */
+@media (resolution < 1.5dppx) {
+  .care-results .hc-loc > svg.ico,
+  .exh-contact > .exh-c:not(.wa) > svg.ico,
+  #footer .ftr-c > svg.ico {
+    stroke-width: 2;
   }
 }
+
+/* Optional pixel phase from app.js, in SVG user units. Shift the drawing
+   within its canvas so the icon box and its control keep their geometry. */
+svg.gl[data-icon-snap][viewBox="0 0 24 24"] > path {
+  transform: translate(var(--hte-icon-snap-x, 0px), var(--hte-icon-snap-y, 0px));
+}
+
+@supports (scale: 1) {
+  @media (min-width: 768px) {
+    .car-track .ci > svg.ico {
+      /* Use the card's target scale from layoutCarousel to size the SVG
+         canvas, then cancel that target scale on the glyph only. */
+      --hte-icon-size: calc(44% * var(--hte-icon-scale, 1));
+      scale: calc(1 / var(--hte-icon-scale, 1));
+    }
+  }
 }

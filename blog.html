@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%224%22 fill=%22%230B1D4B%22/%3E%3Cpath d=%22M9 23l5.6-14h2.8L23 23h-3l-1.1-3h-5.8L12 23zm5-5.4h3.9L16 12.3z%22 fill=%22%23fff%22/%3E%3C/svg%3E">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guides · ALZ Health Tourism Expos</title>
+<meta name="description" content="4th London International Health Tourism Expo · 5–6 February 2027 · QEII Centre, Westminster · Free entry. Meet leading hospitals and join ALZ-coordinated B2B meetings.">
+<meta name="theme-color" content="#050D24">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/mobile-sections.css">
+<link rel="stylesheet" href="assets/css/hero.css">
+<link rel="stylesheet" href="assets/css/map-mobile.css" media="(max-width: 767px)">
+<link rel="stylesheet" href="assets/css/icons-crisp.css">
+<link rel="stylesheet" href="assets/css/pages/_page.css">
+<link rel="stylesheet" href="assets/css/pages/blog.css">
+<link rel="stylesheet" href="assets/css/cookie-prefs.css">
+</head>
+<body class="inner" data-title="blog.docTitle">
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<!-- ================= HEADER: utility row + action bar (floating glass bar after scroll) ================= -->
+<header class="hdr" id="hdr">
+  <div class="hdr-util">
+    <div class="wrap util-row">
+      <p class="util-event"><span data-i18n="util.event">4th London International Health Tourism Expo · 5–6 Feb 2027 · QEII Centre, Westminster</span></p>
+      <nav class="util-nav" aria-label="Secondary">
+        <button type="button" data-href="visitors.html" data-i18n="nav.visitors">Visitors</button>
+        <button type="button" data-href="exhibit.html" data-i18n="nav.exhibitors">Exhibitors</button>
+        <button type="button" data-href="b2b.html">B2B</button>
+        <button type="button" data-drawer="programme" data-i18n="nav.programme">Programme</button>
+        <button type="button" data-href="faq.html" data-i18n="nav.faq">FAQ</button>
+        <button type="button" data-href="contact.html" data-i18n="nav.contact">Contact</button>
+        <span class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="tr" aria-pressed="false">TR</button></span>
+      </nav>
+    </div>
+  </div>
+  <div class="hdr-bar">
+    <div class="wrap bar-row">
+      <a class="logo" href="#top" data-go="#top"><img class="logo-w" src="assets/media/brand/alz-hte-logo-white.png" alt="ALZ Health Tourism Expos" width="173" height="46"><img class="logo-d" src="assets/media/brand/alz-hte-logo-navy.png" alt="" aria-hidden="true" width="173" height="46"></a>
+      <nav class="pills" aria-label="Primary">
+        <button class="btn btn-sec pill-opt" type="button" data-href="exhibitors.html"><span data-i18n="nav.hospitals">Hospitals</span></button>
+        <button class="btn btn-sec pill-opt" type="button" data-href="events.html"><span data-i18n="nav.events">Events</span></button>
+        <button class="btn btn-sec" type="button" data-href="exhibit.html"><span data-i18n="nav.exhibit">Exhibit</span></button>
+        <a class="ibtn wa-hdr" data-wa href="https://wa.me/" target="_blank" rel="noopener" aria-label="Write to us on WhatsApp" data-i18n-aria="wa.aria"><i data-i="whatsapp"></i></a>
+        <button class="btn btn-cta" type="button" data-href="free-pass.html"><span data-i18n="nav.freepass">Free pass</span></button>
+        <button class="ibtn" type="button" data-overlay="search" aria-label="Search" data-i18n-aria="aria.search"><i data-i="search"></i></button>
+        <button class="ibtn" type="button" data-overlay="menu" aria-label="Menu" data-i18n-aria="aria.menu"><i data-i="menu"></i></button>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <section class="page-hero" aria-labelledby="pgTitle">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html" data-i18n="pg.home">Home</a><span aria-hidden="true">/</span><span aria-current="page" data-i18n="blog.crumb">Guides</span></nav>
+      <p class="eyebrow on-dark" data-i18n="g.eyebrow">Guides</p>
+      <h1 id="pgTitle" data-i18n="g.title">From the HTE blog</h1>
+      <p class="lead" data-i18n="blog.lead">Practical guides for patients who are planning treatment abroad, written by the Health Tourism Expos team.</p>
+    </div>
+  </section>
+  <section class="pg-sec" aria-label="Guides">
+    <div class="wrap"><div class="pg-grid c3" id="blogList"></div></div>
+  </section>
+</main>
+<!-- ================= NEWSLETTER + FOOTER: one closing screen ================= -->
+<div class="closing">
+<section class="news" id="newsletter" aria-labelledby="nlTitle">
+  <div class="wrap news-row">
+    <div>
+      <h2 id="nlTitle" data-i18n="nl.title">News from the expos</h2>
+      <p data-i18n="nl.lead">New cities, exhibitor lists and programme updates. One email a month.</p>
+    </div>
+    <form class="nl-form" id="nlForm" novalidate>
+      <label class="sr" for="nlEmail" data-i18n="f.email">Email</label>
+      <input id="nlEmail" type="email" required placeholder="you@company.com" autocomplete="email">
+      <button class="btn btn-cta" type="submit"><span data-i18n="nl.btn">Subscribe</span></button>
+      <p class="nl-msg" id="nlMsg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="ftr" id="footer">
+  <div class="wrap ftr-grid">
+    <div class="ftr-brand">
+      <a class="logo" href="#top" data-go="#top"><img src="assets/media/brand/alz-hte-logo-white.png" alt="ALZ Health Tourism Expos" width="173" height="46" loading="lazy"></a>
+      <p data-i18n="ft.about">International health tourism expos by ALZ International in London, Düsseldorf, Frankfurt, Berlin, Almaty, Baku and Amsterdam.</p>
+    </div>
+    <div class="ftr-col">
+      <h3><button type="button" class="ftr-acc" aria-expanded="false" data-i18n="ft.visitors">Visitors</button></h3>
+      <button type="button" data-href="free-pass.html" data-i18n="ft.pass">Free pass</button>
+      <button type="button" data-drawer="programme" data-i18n="nav.programme">Programme</button>
+      <button type="button" data-href="treatments.html" data-i18n="ft.treat">Treatments</button>
+      <button type="button" data-href="events.html" data-i18n="nav.events">Events</button>
+    </div>
+    <div class="ftr-col">
+      <h3><button type="button" class="ftr-acc" aria-expanded="false" data-i18n="ft.business">Business</button></h3>
+      <button type="button" data-href="exhibit.html" data-i18n="ft.exhibit">Exhibit with us</button>
+      <button type="button" data-href="b2b.html" data-i18n="ft.b2b">B2B invitation</button>
+      <button type="button" data-href="exhibitors.html" data-i18n="nav.hospitals">Hospitals</button>
+      <button type="button" data-href="faq.html" data-i18n="nav.faq">FAQ</button>
+    </div>
+    <div class="ftr-col ftr-contact">
+      <h3><button type="button" class="ftr-acc" aria-expanded="false" data-i18n="ft.contact">Contact</button></h3>
+      <p class="ftr-c"><i data-i="phone" data-c="ico"></i><span><a href="tel:+903122190200">+90 312 219 02 00</a> · <a href="tel:+902164706142">+90 216 470 61 42</a></span></p>
+      <p class="ftr-c"><i data-i="mail" data-c="ico"></i><span><a href="mailto:info@alzgrup.com.tr">info@alzgrup.com.tr</a></span></p>
+      <p class="ftr-c"><i data-i="whatsapp" data-c="ico"></i><span><a data-wa href="https://wa.me/" target="_blank" rel="noopener" data-i18n="wa.tip">Write on WhatsApp</a></span></p>
+      <p class="ftr-c"><i data-i="building" data-c="ico"></i><span><b data-i18n="ft.ank">Ankara</b> Dumlupınar Blv. No:6, Armada İş Merkezi K:6, Söğütözü</span></p>
+      <p class="ftr-c"><i data-i="building" data-c="ico"></i><span><b data-i18n="ft.ist">İstanbul</b> Örnek Mah. Dumankaya İkon A3/136, Ataşehir</span></p>
+    </div>
+  </div>
+  <div class="wrap ftr-cred">
+    <div class="cred-text">
+      <h3 data-i18n="ft.credT">Licences and partners</h3>
+      <ul>
+        <li data-i18n="ft.cred1">First private-sector fair company licensed by the Ministry of Trade of Türkiye to organise fairs abroad</li>
+        <li data-i18n="ft.cred2">Ministry of Trade licence for national participation in fairs abroad (2024)</li>
+        <li data-i18n="ft.cred3">Strategic alliance with Global Healthcare Accreditation (GHA)</li>
+        <li data-i18n="ft.cred4">Supported by the Ministry of Trade of Türkiye, TOBB, DEİK, TÜRSAB and HİB</li>
+      </ul>
+    </div>
+    <div class="cred-logos" role="list" aria-label="Supporting institutions" data-i18n-aria="ft.logos">
+      <img role="listitem" src="assets/media/logos/ticaret.png" alt="T.C. Ticaret Bakanlığı" width="278" height="82" loading="lazy">
+      <img role="listitem" src="assets/media/logos/tobb.png" alt="TOBB" width="476" height="86" loading="lazy">
+      <img role="listitem" src="assets/media/logos/deik.png" alt="DEİK" width="182" height="67" loading="lazy">
+      <img role="listitem" src="assets/media/logos/tursab.png" alt="TÜRSAB" width="141" height="55" loading="lazy">
+      <img role="listitem" src="assets/media/logos/hib.png" alt="HİB" width="330" height="186" loading="lazy">
+      <img role="listitem" src="assets/media/logos/gha-only.svg" alt="Global Healthcare Accreditation" width="300" height="148" loading="lazy">
+    </div>
+  </div>
+  <nav class="wrap ftr-legal" aria-label="Legal" data-i18n-aria="lg.group">
+    <a href="about.html" data-i18n="nav.about">About ALZ</a>
+    <a href="contact.html" data-i18n="nav.contact">Contact</a>
+    <a href="terms.html" data-i18n="lg.terms">Terms and Conditions</a>
+    <a href="privacy.html" data-i18n="lg.privacy">Privacy Statement</a>
+    <a href="cookies.html" data-i18n="lg.cookies">Cookie Policy</a>
+    <a href="imprint.html" data-i18n="lg.imprint">Imprint</a>
+    <a href="disclaimer.html" data-i18n="lg.disclaimer">Disclaimer</a>
+    <a href="delivery-returns.html" data-i18n="lg.delivery">Terms of Delivery and Returns</a>
+    <a href="distance-sales.html" data-i18n="lg.distance">Distance Sales Conditions</a>
+    <button class="cookie-prefs-trigger" type="button" aria-haspopup="dialog" aria-controls="cookie-prefs" data-i18n="cookiePrefs.title">Cookie settings</button>
+  </nav>
+  <div class="wrap ftr-bottom">
+    <span>© 2026 ALZ International · Health Tourism Expos</span>
+    <span class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="tr" aria-pressed="false">TR</button></span>
+  </div>
+</footer>
+</div>
+
+<!-- ================= ISLAND (floating glass bar · full on the hero, compact after) ================= -->
+<a class="wa-fab" data-wa href="https://wa.me/" target="_blank" rel="noopener" aria-label="Write to us on WhatsApp" data-i18n-aria="wa.aria"><i data-i="whatsapp"></i><span class="wa-tip" data-i18n="wa.tip">Write on WhatsApp</span><span class="wa-bubble" aria-hidden="true"><span class="wa-typing"><i></i><i></i><i></i></span><span class="wa-msg" data-i18n="wa.bubble">Hi! Can I get information about the London expo?</span><span class="wa-ticks">✓✓</span></span></a>
+
+
+<!-- ================= OVERLAYS ================= -->
+<div class="scrim" id="scrim" hidden></div>
+
+<div class="overlay" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="ov-top wrap">
+    <a class="logo" href="#top" data-go="#top"><img src="assets/media/brand/alz-hte-logo-white.png" alt="ALZ Health Tourism Expos" width="173" height="46"></a>
+    <button class="ibtn" type="button" data-close aria-label="Close" data-i18n-aria="aria.close"><i data-i="x"></i></button>
+  </div>
+  <div class="wrap menu-grid">
+    <nav class="menu-links" aria-label="Menu">
+      <button type="button" class="m-only" data-overlay="search" data-i18n="nav.search">Search</button>
+      <button type="button" data-href="events.html" data-i18n="nav.events">Events</button>
+      <button type="button" data-href="exhibitors.html" data-i18n="nav.hospitals">Hospitals</button>
+      <button type="button" data-href="treatments.html" data-i18n="ft.treat">Treatments</button>
+      <button type="button" data-href="visitors.html" data-i18n="nav.visitors">Visitors</button>
+      <button type="button" data-href="exhibit.html" data-i18n="nav.exhibitMenu">Exhibit at HTE</button>
+      <button type="button" data-href="b2b.html">B2B</button>
+      <button type="button" data-href="about.html" data-i18n="nav.about">About ALZ</button>
+      <button type="button" data-href="blog.html" data-i18n="nav.guides">Guides</button>
+      <button type="button" data-href="faq.html" data-i18n="nav.faq">FAQ</button>
+      <button type="button" data-href="contact.html" data-i18n="nav.contact">Contact</button>
+      <button type="button" data-drawer="programme" data-i18n="nav.programme">Programme</button>
+    </nav>
+    <div class="menu-side">
+      <button class="btn btn-cta" type="button" data-href="free-pass.html"><span data-i18n="nav.freepass">Free pass</span><i data-i="arrow"></i></button>
+      <button class="btn btn-sec" type="button" data-modal="b2b"><span data-i18n="b2b.apply">Enquire about B2B</span></button>
+      <button class="btn btn-sec" type="button" data-href="exhibit.html"><span data-i18n="b2b.exhibit">Exhibit with us</span></button>
+      <a class="btn btn-sec wa" data-wa href="https://wa.me/" target="_blank" rel="noopener"><i data-i="whatsapp"></i><span data-i18n="wa.tip">Write on WhatsApp</span></a>
+      <div class="menu-contact">
+        <p><i data-i="phone" data-c="ico"></i><a href="tel:+903122190200">+90 312 219 02 00</a></p>
+        <p><i data-i="mail" data-c="ico"></i><a href="mailto:info@alzgrup.com.tr">info@alzgrup.com.tr</a></p>
+      </div>
+      <span class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="tr" aria-pressed="false">TR</button></span>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="search" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="ov-top wrap">
+    <span></span>
+    <button class="ibtn" type="button" data-close aria-label="Close" data-i18n-aria="aria.close"><i data-i="x"></i></button>
+  </div>
+  <div class="wrap search-box">
+    <label class="sr" for="q" data-i18n="s.label">Search treatments, hospitals and events</label>
+    <div class="s-field"><i data-i="search"></i><input id="q" data-autofocus type="search" placeholder="Search treatments, hospitals, events" data-i18n-ph="s.ph" autocomplete="off"><button class="s-clear" type="button" id="sClear" aria-label="Clear search" data-i18n-aria="aria.clear" hidden><i data-i="x"></i></button></div>
+    <div class="s-results" id="sResults" role="listbox" aria-label="Results"></div>
+  </div>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+  <div class="m-card">
+    <div class="m-head">
+      <div><p class="eyebrow" id="mEyebrow"></p><h2 id="mTitle"></h2></div>
+      <button class="ibtn dark" type="button" data-close aria-label="Close" data-i18n-aria="aria.close"><i data-i="x"></i></button>
+    </div>
+    <div class="m-body thin" id="mBody"></div>
+  </div>
+</div>
+
+<aside class="drawer thin" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" hidden>
+  <button class="ibtn d-close" type="button" data-close aria-label="Close" data-i18n-aria="aria.close"><i data-i="x"></i></button>
+  <div class="d-body" id="dBody"></div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/map-light.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/legal-links.js"></script>
+<script src="assets/js/cookie-prefs.js"></script>
+<script src="assets/js/pages/blog.js"></script>
+</body>
+</html>

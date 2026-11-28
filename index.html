@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="assets/css/hero.css">
 <link rel="stylesheet" href="assets/css/map-mobile.css" media="(max-width: 767px)">
 <link rel="stylesheet" href="assets/css/icons-crisp.css">
+<link rel="stylesheet" href="assets/css/cookie-prefs.css">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -25,12 +26,12 @@
     <div class="wrap util-row">
       <p class="util-event"><span data-i18n="util.event">4th London International Health Tourism Expo · 5–6 Feb 2027 · QEII Centre, Westminster</span></p>
       <nav class="util-nav" aria-label="Secondary">
-        <button type="button" data-go="#tickets" data-i18n="nav.visitors">Visitors</button>
-        <button type="button" data-go="#exhibit" data-i18n="nav.exhibitors">Exhibitors</button>
-        <button type="button" data-go="#b2b">B2B</button>
+        <button type="button" data-href="visitors.html" data-i18n="nav.visitors">Visitors</button>
+        <button type="button" data-href="exhibit.html" data-i18n="nav.exhibitors">Exhibitors</button>
+        <button type="button" data-href="b2b.html">B2B</button>
         <button type="button" data-drawer="programme" data-i18n="nav.programme">Programme</button>
-        <button type="button" data-go="#faq" data-i18n="nav.faq">FAQ</button>
-        <button type="button" data-go="#footer" data-i18n="nav.contact">Contact</button>
+        <button type="button" data-href="faq.html" data-i18n="nav.faq">FAQ</button>
+        <button type="button" data-href="contact.html" data-i18n="nav.contact">Contact</button>
         <span class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="tr" aria-pressed="false">TR</button></span>
       </nav>
     </div>
@@ -39,11 +40,11 @@
     <div class="wrap bar-row">
       <a class="logo" href="#top" data-go="#top"><img class="logo-w" src="assets/media/brand/alz-hte-logo-white.png" alt="ALZ Health Tourism Expos" width="173" height="46"><img class="logo-d" src="assets/media/brand/alz-hte-logo-navy.png" alt="" aria-hidden="true" width="173" height="46"></a>
       <nav class="pills" aria-label="Primary">
-        <button class="btn btn-sec pill-opt" type="button" data-go="#care" data-mode="hospital"><span data-i18n="nav.hospitals">Hospitals</span></button>
-        <button class="btn btn-sec pill-opt" type="button" data-go="#events"><span data-i18n="nav.events">Events</span></button>
-        <button class="btn btn-sec" type="button" data-modal="exhibit"><span data-i18n="nav.exhibit">Exhibit</span></button>
+        <button class="btn btn-sec pill-opt" type="button" data-href="exhibitors.html"><span data-i18n="nav.hospitals">Hospitals</span></button>
+        <button class="btn btn-sec pill-opt" type="button" data-href="events.html"><span data-i18n="nav.events">Events</span></button>
+        <button class="btn btn-sec" type="button" data-href="exhibit.html"><span data-i18n="nav.exhibit">Exhibit</span></button>
         <a class="ibtn wa-hdr" data-wa href="https://wa.me/" target="_blank" rel="noopener" aria-label="Write to us on WhatsApp" data-i18n-aria="wa.aria"><i data-i="whatsapp"></i></a>
-        <button class="btn btn-cta" type="button" data-modal="ticket"><span data-i18n="nav.freepass">Free pass</span></button>
+        <button class="btn btn-cta" type="button" data-href="free-pass.html"><span data-i18n="nav.freepass">Free pass</span></button>
         <button class="ibtn" type="button" data-overlay="search" aria-label="Search" data-i18n-aria="aria.search"><i data-i="search"></i></button>
         <button class="ibtn" type="button" data-overlay="menu" aria-label="Menu" data-i18n-aria="aria.menu"><i data-i="menu"></i></button>
       </nav>
@@ -71,7 +72,7 @@
     </div>
     <div class="hero-actions">
       <button class="btn btn-sec" type="button" data-drawer="programme"><span data-i18n="hero.programme">View programme</span></button>
-      <button class="btn btn-sec" type="button" data-go="#events" data-mapfilter="up"><span data-i18n="hero.all">All 2027 events</span><i data-i="chev"></i></button>
+      <button class="btn btn-sec" type="button" data-href="events.html?year=2027"><span data-i18n="hero.all">All 2027 events</span><i data-i="chev"></i></button>
     </div>
   </div>
   <button class="ibtn vid-toggle" type="button" id="vidToggle" aria-label="Pause background video"><i data-i="pause"></i></button>
@@ -159,7 +160,7 @@
           <li><i data-i="check"></i><span data-i18n="tk.v2">Talk to hospitals face to face</span></li>
           <li><i data-i="check"></i><span data-i18n="tk.v3">Ask for written treatment plans</span></li>
         </ul>
-        <button class="btn btn-cta" type="button" data-modal="ticket" data-type="visitor"><span data-i18n="tk.vBtn">Get free pass</span><i data-i="arrow"></i></button>
+        <button class="btn btn-cta" type="button" data-href="free-pass.html"><span data-i18n="tk.vBtn">Get free pass</span><i data-i="arrow"></i></button>
         <p class="t-meta" data-i18n="tk.meta">QR pass by email</p>
       </article>
       <article class="ticket pro rv">
@@ -170,7 +171,7 @@
           <li><i data-i="check"></i><span data-i18n="tk.p2">Conference: Opportunities for Cooperation in Health Tourism</span></li>
           <li><i data-i="check"></i><span data-i18n="tk.p3">Apply for the B2B day separately</span></li>
         </ul>
-        <button class="btn btn-sec" type="button" data-modal="ticket" data-type="pro"><span data-i18n="tk.pBtn">Get professional pass</span><i data-i="arrow"></i></button>
+        <button class="btn btn-sec" type="button" data-href="free-pass.html"><span data-i18n="tk.pBtn">Get professional pass</span><i data-i="arrow"></i></button>
         <p class="t-meta" data-i18n="tk.meta">QR pass by email</p>
       </article>
       <article class="venue rv">
@@ -195,7 +196,7 @@
     <div class="exh-main">
       <div class="exh-head">
         <p class="sec-rule" aria-hidden="true"><b>05 / 08</b><i></i><span data-i18n="rule.ctx">London · Feb 2027</span></p>
-        <p class="eyebrow on-dark aud b2b"><b data-i18n="aud.b2b">B2B / Professionals</b><span data-i18n="aud.b2bSub">Hospitals, Clinics &amp; Health Tourism Agencies</span></p>
+        <p class="eyebrow on-dark aud b2b"><b data-i18n="aud.b2b">General Professional</b><span data-i18n="aud.b2bSub">Hospitals, Clinics &amp; Health Tourism Agencies</span></p>
         <h2 id="exTitle" data-i18n="ex.title">Put your hospital in front of 20,000+ visitors</h2>
         <p class="lead" data-i18n="ex.lead">Meet patients who are actively looking for treatment, face to face, and spend a full B2B day with facilitators and insurers.</p>
       </div>
@@ -229,7 +230,7 @@
       <p data-i18n="ex.past">Exhibitors include</p>
       <div class="marquee" id="exMarquee"><div class="mq-track" id="exList"></div></div>
     </div>
-    <p class="trust-strip"><i data-i="verified" data-c="ico"></i><span data-i18n="trust.line">Licensed by the Republic of Türkiye Ministry of Trade to organise fairs abroad · Strategic alliance with GHA · Supported by TOBB, DEİK, TÜRSAB and HİB</span><button class="btn-link" type="button" data-go="#footer"><span data-i18n="trust.src">Sources</span><i data-i="arrow"></i></button></p>
+    <p class="trust-strip"><i data-i="verified" data-c="ico"></i><span data-i18n="trust.line">Licensed by the Republic of Türkiye Ministry of Trade to organise fairs abroad · Strategic alliance with GHA · Supported by TOBB, DEİK, TÜRSAB and HİB</span><button class="btn-link" type="button" data-href="about.html#abLicTitle"><span data-i18n="trust.src">Sources</span><i data-i="arrow"></i></button></p>
   </div>
 </section>
 
@@ -256,7 +257,7 @@
   <div class="wrap b2b-wrap">
     <div class="b2b-copy rv">
       <p class="sec-rule" aria-hidden="true"><b>07 / 08</b><i></i><span data-i18n="rule.ctx">London · Feb 2027</span></p>
-      <p class="eyebrow on-dark aud b2b"><b data-i18n="aud.b2b">B2B / Professionals</b><span data-i18n="aud.b2bSub">Hospitals, Clinics &amp; Health Tourism Agencies</span></p>
+      <p class="eyebrow on-dark aud b2b"><b data-i18n="aud.b2b">General Professional</b><span data-i18n="aud.b2bSub">Hospitals, Clinics &amp; Health Tourism Agencies</span></p>
       <h2 id="b2bTitle" data-i18n="b2b.title">Meet local agencies, insurers and doctors by appointment</h2>
       <p class="lead" data-i18n="b2b.lead">Facilitators, agencies, insurers and employers meet exhibitors in the B2B area on Day 2. Participation is by invitation from ALZ International.</p>
       <ol class="steps">
@@ -266,7 +267,7 @@
       </ol>
       <div class="actions">
         <button class="btn btn-cta" type="button" data-modal="b2b"><span data-i18n="b2b.apply">Enquire about B2B</span><i data-i="arrow"></i></button>
-        <button class="btn btn-sec" type="button" data-go="#exhibit"><span data-i18n="b2b.exhibit">Exhibit with us</span></button>
+        <button class="btn btn-sec" type="button" data-href="exhibit.html"><span data-i18n="b2b.exhibit">Exhibit with us</span></button>
       </div>
       <p class="b2b-note"><span data-i18n="b2b.note">Agency, insurer or doctor in the UK? Local participants join by invitation from ALZ.</span> <button class="btn-link" type="button" data-modal="b2b" data-cat="catAgency"><span data-i18n="b2b.noteBtn">Get in touch</span><i data-i="arrow"></i></button></p>
     </div>
@@ -333,17 +334,17 @@
     </div>
     <div class="ftr-col">
       <h3><button type="button" class="ftr-acc" aria-expanded="false" data-i18n="ft.visitors">Visitors</button></h3>
-      <button type="button" data-modal="ticket" data-i18n="ft.pass">Free pass</button>
+      <button type="button" data-href="free-pass.html" data-i18n="ft.pass">Free pass</button>
       <button type="button" data-drawer="programme" data-i18n="nav.programme">Programme</button>
-      <button type="button" data-go="#care" data-mode="treatment" data-i18n="ft.treat">Treatments</button>
-      <button type="button" data-go="#events" data-i18n="nav.events">Events</button>
+      <button type="button" data-href="treatments.html" data-i18n="ft.treat">Treatments</button>
+      <button type="button" data-href="events.html" data-i18n="nav.events">Events</button>
     </div>
     <div class="ftr-col">
       <h3><button type="button" class="ftr-acc" aria-expanded="false" data-i18n="ft.business">Business</button></h3>
-      <button type="button" data-go="#exhibit" data-i18n="ft.exhibit">Exhibit with us</button>
-      <button type="button" data-modal="b2b" data-i18n="ft.b2b">B2B invitation</button>
-      <button type="button" data-go="#care" data-mode="hospital" data-i18n="nav.hospitals">Hospitals</button>
-      <button type="button" data-go="#faq" data-i18n="nav.faq">FAQ</button>
+      <button type="button" data-href="exhibit.html" data-i18n="ft.exhibit">Exhibit with us</button>
+      <button type="button" data-href="b2b.html" data-i18n="ft.b2b">B2B invitation</button>
+      <button type="button" data-href="exhibitors.html" data-i18n="nav.hospitals">Hospitals</button>
+      <button type="button" data-href="faq.html" data-i18n="nav.faq">FAQ</button>
     </div>
     <div class="ftr-col ftr-contact">
       <h3><button type="button" class="ftr-acc" aria-expanded="false" data-i18n="ft.contact">Contact</button></h3>
@@ -373,6 +374,18 @@
       <img role="listitem" src="assets/media/logos/gha-only.svg" alt="Global Healthcare Accreditation" width="300" height="148" loading="lazy">
     </div>
   </div>
+  <nav class="wrap ftr-legal" aria-label="Legal" data-i18n-aria="lg.group">
+    <a href="about.html" data-i18n="nav.about">About ALZ</a>
+    <a href="contact.html" data-i18n="nav.contact">Contact</a>
+    <a href="terms.html" data-i18n="lg.terms">Terms and Conditions</a>
+    <a href="privacy.html" data-i18n="lg.privacy">Privacy Statement</a>
+    <a href="cookies.html" data-i18n="lg.cookies">Cookie Policy</a>
+    <a href="imprint.html" data-i18n="lg.imprint">Imprint</a>
+    <a href="disclaimer.html" data-i18n="lg.disclaimer">Disclaimer</a>
+    <a href="delivery-returns.html" data-i18n="lg.delivery">Terms of Delivery and Returns</a>
+    <a href="distance-sales.html" data-i18n="lg.distance">Distance Sales Conditions</a>
+    <button class="cookie-prefs-trigger" type="button" aria-haspopup="dialog" aria-controls="cookie-prefs" data-i18n="cookiePrefs.title">Cookie settings</button>
+  </nav>
   <div class="wrap ftr-bottom">
     <span>© 2026 ALZ International · Health Tourism Expos</span>
     <span class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="tr" aria-pressed="false">TR</button></span>
@@ -404,19 +417,22 @@
   <div class="wrap menu-grid">
     <nav class="menu-links" aria-label="Menu">
       <button type="button" class="m-only" data-overlay="search" data-i18n="nav.search">Search</button>
-      <button type="button" data-go="#events" data-i18n="nav.events">Events</button>
-      <button type="button" data-go="#care" data-mode="hospital" data-i18n="nav.hospitals">Hospitals</button>
-      <button type="button" data-go="#care" data-mode="treatment" data-i18n="ft.treat">Treatments</button>
-      <button type="button" data-go="#exhibit" data-i18n="nav.exhibitMenu">Exhibit at HTE</button>
-      <button type="button" data-go="#b2b">B2B</button>
-      <button type="button" data-go="#tickets" data-i18n="nav.visitors">Visitors</button>
-      <button type="button" data-go="#faq" data-i18n="nav.faq">FAQ</button>
+      <button type="button" data-href="events.html" data-i18n="nav.events">Events</button>
+      <button type="button" data-href="exhibitors.html" data-i18n="nav.hospitals">Hospitals</button>
+      <button type="button" data-href="treatments.html" data-i18n="ft.treat">Treatments</button>
+      <button type="button" data-href="visitors.html" data-i18n="nav.visitors">Visitors</button>
+      <button type="button" data-href="exhibit.html" data-i18n="nav.exhibitMenu">Exhibit at HTE</button>
+      <button type="button" data-href="b2b.html">B2B</button>
+      <button type="button" data-href="about.html" data-i18n="nav.about">About ALZ</button>
+      <button type="button" data-href="blog.html" data-i18n="nav.guides">Guides</button>
+      <button type="button" data-href="faq.html" data-i18n="nav.faq">FAQ</button>
+      <button type="button" data-href="contact.html" data-i18n="nav.contact">Contact</button>
       <button type="button" data-drawer="programme" data-i18n="nav.programme">Programme</button>
     </nav>
     <div class="menu-side">
-      <button class="btn btn-cta" type="button" data-modal="ticket"><span data-i18n="nav.freepass">Free pass</span><i data-i="arrow"></i></button>
+      <button class="btn btn-cta" type="button" data-href="free-pass.html"><span data-i18n="nav.freepass">Free pass</span><i data-i="arrow"></i></button>
       <button class="btn btn-sec" type="button" data-modal="b2b"><span data-i18n="b2b.apply">Enquire about B2B</span></button>
-      <button class="btn btn-sec" type="button" data-modal="exhibit"><span data-i18n="b2b.exhibit">Exhibit with us</span></button>
+      <button class="btn btn-sec" type="button" data-href="exhibit.html"><span data-i18n="b2b.exhibit">Exhibit with us</span></button>
       <a class="btn btn-sec wa" data-wa href="https://wa.me/" target="_blank" rel="noopener"><i data-i="whatsapp"></i><span data-i18n="wa.tip">Write on WhatsApp</span></a>
       <div class="menu-contact">
         <p><i data-i="phone" data-c="ico"></i><a href="tel:+903122190200">+90 312 219 02 00</a></p>
@@ -459,5 +475,7 @@
 <script src="assets/js/icons.js"></script>
 <script src="assets/js/map-light.js"></script>
 <script src="assets/js/app.js"></script>
+<script src="assets/js/legal-links.js"></script>
+<script src="assets/js/cookie-prefs.js"></script>
 </body>
 </html>

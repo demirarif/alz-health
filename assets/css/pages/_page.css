@@ -1,0 +1,115 @@
+/* Inner pages: base layout (Claude). Every inner page links style.css, then this file, then its own
+   assets/css/pages/<slug>.css. Inner pages scroll naturally (no one-screen sections) but keep the homepage's
+   colours, type, buttons, cards and spacing rhythm. Desktop first; phone rules live under the 767px query below. */
+
+body.inner { background: #FFFFFF; }
+
+/* ---------- page hero: navy band under the transparent header ---------- */
+.page-hero { position: relative; overflow: hidden; color: #FFFFFF;
+  background: radial-gradient(120% 140% at 85% -10%, rgba(47, 107, 255, .35) 0%, rgba(47, 107, 255, 0) 55%),
+              radial-gradient(90% 120% at 0% 110%, rgba(31, 209, 198, .18) 0%, rgba(31, 209, 198, 0) 60%),
+              linear-gradient(180deg, #0A1636 0%, #0B1D4B 100%);
+  padding: calc(144px + clamp(28px, 5vh, 56px)) 0 clamp(44px, 7vh, 72px); }
+.page-hero .wrap { position: relative; z-index: 1; display: grid; gap: 12px; justify-items: start; }
+.page-hero h1 { margin: 0; font: 800 clamp(34px, 4.2vw, 58px)/1.04 var(--f); letter-spacing: -.025em; max-width: 18ch; }
+.page-hero .lead { margin: 4px 0 0; max-width: 62ch; font-size: clamp(15px, 1.25vw, 18px); line-height: 1.55; color: #C9D6EE; }
+.page-hero .eyebrow { margin: 6px 0 0; }
+.page-hero .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font: 500 13px/1.3 var(--f); color: #93A4C6; }
+.crumbs a { color: #C9D6EE; text-decoration: none; }
+.crumbs a:hover { color: #FFFFFF; text-decoration: underline; }
+.crumbs [aria-current="page"] { color: #FFFFFF; }
+
+/* ---------- content sections ---------- */
+.pg-sec { padding: clamp(56px, 8vh, 96px) 0; }
+.pg-sec.soft { background: var(--off, #F5F8FC); }
+.pg-sec.dark { background: linear-gradient(180deg, #0A1636, #0B1D4B); color: #FFFFFF; }
+.pg-sec + .pg-sec:not(.soft):not(.dark) { padding-top: 0; }
+.pg-head { display: grid; gap: 10px; max-width: 760px; margin-bottom: clamp(24px, 4vh, 40px); }
+.pg-head h2 { margin: 0; font: 800 clamp(26px, 2.6vw, 38px)/1.12 var(--f); letter-spacing: -.02em; }
+.pg-head p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--ink-2, #3B4660); }
+.pg-sec.dark .pg-head p { color: #C9D6EE; }
+
+/* grids and cards shared by inner pages */
+.pg-grid { display: grid; gap: clamp(14px, 1.6vw, 22px); }
+.pg-grid.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pg-grid.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pg-grid.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pg-card { display: grid; gap: 10px; align-content: start; padding: clamp(18px, 2vw, 26px); border: 1px solid var(--line, #E2E8F2); border-radius: var(--r, 4px); background: #FFFFFF; color: var(--ink, #0B1D4B); box-shadow: var(--shadow, 0 18px 40px -28px rgba(11, 42, 111, .45)); }
+.pg-card h3 { margin: 0; font: 700 18px/1.3 var(--f); }
+.pg-card p { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--ink-2, #3B4660); }
+.pg-sec.dark .pg-card { background: rgba(255, 255, 255, .04); border-color: rgba(255, 255, 255, .12); color: #FFFFFF; box-shadow: none; }
+.pg-sec.dark .pg-card p { color: #C9D6EE; }
+
+/* long text (legal pages, articles) */
+.pg-prose { max-width: 760px; font-size: 16px; line-height: 1.75; color: var(--ink-2, #3B4660); }
+.pg-prose h2 { margin: 1.8em 0 .5em; font: 800 24px/1.25 var(--f); color: var(--ink, #0B1D4B); }
+.pg-prose h3 { margin: 1.4em 0 .4em; font: 700 18px/1.3 var(--f); color: var(--ink, #0B1D4B); }
+.pg-prose p, .pg-prose ul, .pg-prose ol { margin: 0 0 1em; }
+.pg-prose a { color: #2F6BFF; }
+
+/* short desktop screens */
+@media (min-width: 768px) and (max-height: 720px) { .page-hero { padding-top: calc(120px + 28px); } }
+
+/* ---------- phones ---------- */
+@media (max-width: 767px) {
+  .page-hero { padding: calc(66px + env(safe-area-inset-top, 0px) + 28px) 0 40px; }
+  .page-hero h1 { font-size: clamp(30px, 8.6vw, 40px); max-width: none; }
+  .page-hero .lead { font-size: 15px; }
+  .pg-sec { padding: 48px 0; }
+  .pg-grid.c2, .pg-grid.c3, .pg-grid.c4 { grid-template-columns: minmax(0, 1fr); }
+  .pg-prose { font-size: 15.5px; }
+}
+
+/* ---------- shared inner-page components (Claude) ---------- */
+/* numbered steps */
+.steps3 { margin: 0; padding: 0; list-style: none; counter-reset: none; }
+.steps3 .n { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--navy, #0B2A6F); color: #FFFFFF; font: 700 15px/1 var(--f); }
+/* icon cards */
+.pg-card.who .ic { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: var(--r, 4px); background: var(--navy, #0B2A6F); color: #FFFFFF; }
+.pg-card.who .ic .ico { width: 26px; height: 26px; }
+.pg-sec.dark .pg-card.who .ic { background: rgba(31, 209, 198, .14); color: #7FF0E8; }
+/* chips (lists of exhibitor types etc.) */
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.chips li { padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .05); color: #E4ECFA; font: 600 13.5px/1.2 var(--f); }
+.chips.light li { border-color: var(--line, #E2E8F2); background: #FFFFFF; color: var(--navy, #0B2A6F); }
+/* big numbers */
+.nums .pg-card { gap: 4px; }
+.nums b { font: 800 clamp(30px, 3.2vw, 44px)/1 var(--f); letter-spacing: -.02em; color: var(--navy, #0B2A6F); }
+.pg-sec.dark .nums b { color: #FFFFFF; }
+/* call-to-action band */
+.cta-band .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; }
+.cta-band h2 { margin: 0 0 6px; font: 800 clamp(24px, 2.4vw, 34px)/1.15 var(--f); letter-spacing: -.02em; }
+.cta-band p { margin: 0; color: var(--ink-2, #3B4660); }
+.cta-band .actions, .page-hero .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.page-hero .btn.btn-sec { --b-ink: #FFFFFF; color: #FFFFFF; }
+/* event cards on inner pages */
+.pg-card.next .eyebrow { margin: 0; }
+.pg-card.next .btn-link { justify-self: start; margin-top: 4px; }
+/* quote cards */
+.pg-card.voice { grid-template-rows: auto 1fr auto; }
+.pg-card.voice img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--r, 4px); }
+.pg-card.voice blockquote { margin: 0; font-size: 15px; line-height: 1.55; color: var(--ink, #0B1D4B); }
+.pg-card.voice figcaption { font: 700 12.5px/1.3 var(--f); letter-spacing: .08em; text-transform: uppercase; color: #087A72; }
+/* guide cards */
+.pg-card.guide { text-decoration: none; color: inherit; transition: transform .25s var(--ease, ease), box-shadow .25s; }
+.pg-card.guide:hover { transform: translateY(-3px); }
+.pg-card.guide .g-img { display: block; overflow: hidden; border-radius: var(--r, 4px); aspect-ratio: 16 / 9; background: var(--mist, #EEF2F8); }
+.pg-card.guide .g-img img { width: 100%; height: 100%; object-fit: cover; }
+.pg-card.guide .g-meta { font: 700 12px/1.3 var(--f); letter-spacing: .1em; text-transform: uppercase; color: #087A72; }
+.pg-card.guide .btn-link { justify-self: start; }
+.pg-card.guide.row { grid-template-columns: 160px minmax(0, 1fr); align-items: center; }
+.pg-card.guide.row .g-img { aspect-ratio: 4 / 3; }
+@media (max-width: 767px) {
+  .cta-band .wrap { flex-direction: column; align-items: flex-start; }
+  .pg-card.guide.row { grid-template-columns: 110px minmax(0, 1fr); }
+}
+
+/* phones: breadcrumb links and card text links are full tap targets (all inner pages) */
+@media (max-width: 767px) {
+  .crumbs a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
+  .crumbs { row-gap: 0; }
+  .pg-card .btn-link, .pg-sec .btn-link { min-height: 44px; display: inline-flex; align-items: center; }
+}
+
+@media (max-width: 767px) { .crumbs a { min-width: 44px; justify-content: center; } }

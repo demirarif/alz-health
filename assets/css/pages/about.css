@@ -1,0 +1,223 @@
+/* about.html · ALZ International & Health Tourism Expos (Gemini · G6) */
+
+.ab-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+}
+
+.ab-figure {
+  position: relative;
+  margin: 0;
+  border-radius: var(--r, 4px);
+  overflow: hidden;
+  background: #0A1636;
+  box-shadow: 0 24px 50px -28px rgba(5, 13, 36, .55);
+}
+
+.ab-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.ab-figure figcaption {
+  display: grid;
+  gap: 4px;
+  padding: 18px 20px;
+  color: #FFFFFF;
+}
+
+.ab-figure strong {
+  font: 700 16px/1.3 var(--f);
+}
+
+.ab-figure span {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #C3D0E8;
+}
+
+/* Licences + logos panel */
+.ab-creds {
+  margin-bottom: 32px;
+}
+
+.ab-logos-panel {
+  display: grid;
+  gap: 16px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, .14);
+}
+
+.ab-logos {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ab-logo-tile {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 10px;
+  padding: 18px 12px;
+  border-radius: var(--r, 4px);
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .14);
+  text-align: center;
+}
+
+.ab-logo-tile img {
+  height: 36px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  opacity: .92;
+}
+
+.ab-logo-tile span {
+  font: 600 11.5px/1.25 var(--f);
+  color: #C3D0E8;
+}
+
+/* 19-expo timeline */
+.ab-time-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: clamp(22px, 3.5vh, 36px);
+}
+
+.ab-time-head .pg-head {
+  margin-bottom: 0;
+}
+
+.ab-years {
+  display: grid;
+  gap: 18px;
+}
+
+.ab-year-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  padding: 18px 20px;
+  border-radius: var(--r, 4px);
+  background: #FFFFFF;
+  border: 1px solid var(--line, #E2E8F2);
+}
+
+.ab-year-lbl {
+  font: 800 26px/1.1 var(--f);
+  color: var(--navy, #0B2A6F);
+  font-variant-numeric: tabular-nums;
+}
+
+.ab-year-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+}
+
+.ab-ev-pill {
+  display: grid;
+  gap: 3px;
+  padding: 11px 14px;
+  border-radius: var(--r, 4px);
+  border: 1px solid var(--line, #E2E8F2);
+  background: #F6F9FD;
+  text-decoration: none;
+  color: var(--ink, #0B1D4B);
+  transition: border-color .18s, background-color .18s;
+}
+
+.ab-ev-pill:hover {
+  border-color: var(--navy, #0B2A6F);
+  background: #EEF3FB;
+}
+
+.ab-ev-pill.is-up {
+  border-color: rgba(215, 25, 66, .35);
+  background: rgba(215, 25, 66, .04);
+}
+
+.ab-ev-pill b {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font: 700 14.5px/1.25 var(--f);
+}
+
+.ab-ev-pill em {
+  font-style: normal;
+  font: 700 10.5px/1 var(--f);
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: var(--red, #D71942);
+  color: #FFFFFF;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.ab-ev-pill span {
+  font-size: 12.5px;
+  color: var(--gray, #5B6577);
+}
+
+.ab-oline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.ab-oline .ico {
+  width: 16px;
+  height: 16px;
+  color: #087A72;
+}
+
+.ab-oline a {
+  color: var(--navy, #0B2A6F);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ab-oline a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 1080px) {
+  .ab-logos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 900px) {
+  .ab-split { grid-template-columns: minmax(0, 1fr); }
+  .ab-year-row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+}
+
+@media (max-width: 767px) {
+  .ab-logos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ab-oline {
+    min-height: 44px;
+  }
+  .ab-oline a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  main > .cta-band {
+    padding-bottom: 72px;
+  }
+}

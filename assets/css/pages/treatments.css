@@ -1,0 +1,243 @@
+/* treatments.html · Find Your Treatment (Gemini · G5) */
+
+.treat-page .page-hero .eyebrow.aud.pub b { color: #FFFFFF; }
+.treat-page .page-hero .eyebrow.aud.pub > span { color: #8FF2EA; }
+
+.treat-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: 24px;
+}
+
+.treat-bar .pg-head {
+  margin-bottom: 0;
+}
+
+.treat-search {
+  width: min(300px, 100%);
+}
+
+.treat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.treat-btn {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 14px 16px;
+  border-radius: var(--r, 4px);
+  border: 1px solid var(--line, #E2E8F2);
+  background: #FFFFFF;
+  color: var(--ink, #0B1D4B);
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--f);
+  transition: transform .18s var(--ease, ease), border-color .18s, background-color .18s, box-shadow .18s;
+}
+
+.treat-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--navy, #0B2A6F);
+}
+
+.treat-btn .ic {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r, 4px);
+  background: #EEF3FB;
+  color: var(--navy, #0B2A6F);
+}
+
+.treat-btn .ic .ico {
+  width: 24px;
+  height: 24px;
+}
+
+.treat-btn strong {
+  display: block;
+  font: 700 14.5px/1.25 var(--f);
+}
+
+.treat-btn small {
+  display: block;
+  margin-top: 2px;
+  font: 600 12px/1.2 var(--f);
+  color: #087A72;
+}
+
+.treat-btn[aria-selected="true"] {
+  background: var(--navy, #0B2A6F);
+  border-color: var(--navy, #0B2A6F);
+  color: #FFFFFF;
+  box-shadow: 0 16px 32px -20px rgba(11, 42, 111, .75);
+}
+
+.treat-btn[aria-selected="true"] .ic {
+  background: rgba(31, 209, 198, .18);
+  color: #7FF0E8;
+}
+
+.treat-btn[aria-selected="true"] small {
+  color: #8FF2EA;
+}
+
+/* Results header */
+.treat-res-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 28px;
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--line, #E2E8F2);
+}
+
+.treat-res-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.treat-res-ic {
+  display: inline-grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--r, 4px);
+  background: var(--navy, #0B2A6F);
+  color: #7FF0E8;
+  flex: none;
+}
+
+.treat-res-ic .ico {
+  width: 30px;
+  height: 30px;
+}
+
+.treat-res-head h2 {
+  margin: 0;
+  font: 800 clamp(24px, 2.5vw, 34px)/1.12 var(--f);
+  color: var(--ink, #0B1D4B);
+}
+
+.treat-res-head p {
+  margin: 4px 0 0;
+  max-width: 62ch;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-2, #3B4660);
+}
+
+/* Hospital cards */
+.th-card {
+  padding: 0;
+  overflow: hidden;
+  grid-template-rows: auto 1fr;
+}
+
+.th-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.th-body {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 8px;
+  padding: 18px 20px 20px;
+}
+
+.th-body h3 {
+  font-size: 19px;
+}
+
+.th-loc {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  color: var(--gray, #5B6577);
+}
+
+.th-loc .ico {
+  width: 15px;
+  height: 15px;
+  color: #087A72;
+}
+
+.th-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-content: start;
+}
+
+.th-tag {
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: #EEF3FB;
+  color: var(--navy, #0B2A6F);
+  font: 600 11.5px/1.1 var(--f);
+}
+
+.th-tag.is-hit {
+  background: #0B2A6F;
+  color: #FFFFFF;
+}
+
+.th-foot {
+  padding-top: 10px;
+  border-top: 1px solid var(--line, #E2E8F2);
+}
+
+.treat-ghead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 24px;
+  margin-bottom: clamp(20px, 3vh, 32px);
+}
+
+.treat-ghead .pg-head {
+  margin-bottom: 0;
+}
+
+@media (max-width: 1120px) {
+  .treat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767px) {
+  .treat-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .treat-search input {
+    font-size: 16px;
+    min-height: 44px;
+  }
+  .treat-res-title {
+    align-items: flex-start;
+  }
+  .th-foot .btn {
+    --h: 44px;
+    min-height: 44px;
+    width: 100%;
+  }
+  .treat-page .cta-band {
+    padding-bottom: 72px;
+  }
+}
