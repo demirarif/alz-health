@@ -1194,14 +1194,39 @@
   const menuTriggers = $$('[data-overlay="menu"]');
   if (menu) {
     const requested = new URLSearchParams(location.search).get("menu");
-    let mode = requested === "drawer" ? "drawer" : "full";
-    try {
-      if (requested === "drawer" || requested === "full") localStorage.setItem("hte-menu", requested);
-      else if (localStorage.getItem("hte-menu") === "drawer") mode = "drawer";
-    } catch (err) { /* The URL still works when storage is unavailable. */ }
+    const mode = requested === "full" ? "full" : "drawer";
     menu.dataset.menuMode = mode;
     const b2bLabel = menu.querySelector(".menu-side [data-modal='b2b'] span");
     const whatsappLabel = menu.querySelector(".menu-side [data-wa] span");
+    if (mode === "drawer") {
+      const close = menu.querySelector(".ov-top [data-close]");
+      const search = menu.querySelector(".menu-links [data-overlay='search']");
+      const language = menu.querySelector(".menu-side .lang");
+      if (search) {
+        search.className = "ibtn menu-search";
+        delete search.dataset.i18n;
+        search.dataset.i18nAria = "nav.search";
+        search.innerHTML = svg("search");
+        close.before(search);
+      }
+      if (language) close.before(language);
+      if (b2bLabel) {
+        b2bLabel.classList.add("sr");
+        b2bLabel.insertAdjacentHTML("beforebegin", svg("briefcase"));
+      }
+      whatsappLabel?.classList.add("sr");
+      // The exhibitor page already has a primary menu link.
+      menu.querySelector(".menu-side [data-href='exhibit.html']")?.remove();
+      for (const link of menu.querySelectorAll(".menu-contact a")) {
+        const icon = link.parentElement.querySelector("i[data-i]");
+        if (!icon) continue;
+        const name = document.createElement("span");
+        name.className = "sr";
+        name.textContent = link.textContent.trim();
+        link.title = name.textContent;
+        link.replaceChildren(icon, name);
+      }
+    }
     const layoutMenu = () => {
       const compact = mode === "drawer" || mqMobile.matches;
       menu.classList.toggle("menu-compact", compact);
