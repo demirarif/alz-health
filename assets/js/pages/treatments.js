@@ -128,7 +128,7 @@
 
     $("#treatHospGrid").innerHTML = matches.map((h) => `
       <article class="pg-card th-card">
-        <img src="${H.esc(h.img)}" alt="${H.esc(h.name)} — ${H.esc(H.L(h.city))}" width="800" height="500" loading="lazy">
+        <img src="${H.esc(h.img)}" alt="${H.esc(h.name)} — ${H.esc(H.L(h.city))}" width="800" height="500">
         <div class="th-body">
           <h3>${H.esc(h.name)}</h3>
           <p class="th-loc">${H.svg("pin", "ico")}<span>${H.esc(H.L(h.city))}</span></p>
@@ -154,7 +154,7 @@
     const guides = H.data.GUIDES || [];
     $("#treatGuidesGrid").innerHTML = guides.map((g) => `
       <a class="pg-card guide" href="article.html?id=${encodeURIComponent(g.id)}">
-        <span class="g-img"><img src="${H.esc(g.img)}" alt="${H.esc(H.L(g.t))}" width="640" height="360" loading="lazy"></span>
+        <span class="g-img"><img src="${H.esc(g.img)}" alt="${H.esc(H.L(g.t))}" width="640" height="360"></span>
         <span class="g-meta">${H.esc(H.t("treat.guideTag"))}</span>
         <h3>${H.esc(H.L(g.t))}</h3>
         <span class="btn-link"><span>${H.esc(H.t("treat.readGuide"))}</span>${H.svg("arrow", "gl")}</span>

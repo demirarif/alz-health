@@ -17,9 +17,11 @@
   const DICT = {
     en: {
       "doc.title": "ALZ Health Tourism Expos · London 2027", skip: "Skip to content",
+      "wa.exAria": "Chat with the exhibitor team on WhatsApp",
       "util.event": "ALZ International · 19 expos · 9 cities · Licensed by the Ministry of Trade", "rule.ctx": "London · Feb 2027", "trust.line": "Licensed by the Republic of Türkiye Ministry of Trade to organise fairs abroad · Strategic alliance with GHA · Supported by TOBB, DEİK, TÜRSAB and HİB", "trust.src": "Sources", "tk.meta": "QR pass by email", "care.fillB2B": "Find B2B matches", "care.fillB2Bs": "Meet {x} specialists on the B2B day", "care.fillAll": "All hospitals", "care.fillAlls": "Browse every exhibitor", "g.topic": "Guide",
       "nav.visitors": "Visitors", "nav.exhibitors": "Exhibitors", "nav.programme": "Programme", "nav.contact": "Contact",
       "nav.hospitals": "Hospitals", "nav.events": "Events", "nav.exhibit": "Exhibit", "nav.freepass": "Free pass",
+      "menu.b2b": "Enquire about B2B",
       "aria.search": "Search", "aria.menu": "Menu", "aria.pause": "Pause background video", "aria.play": "Play background video", "aria.close": "Close",
       "aria.island": "Quick actions", "aria.clear": "Clear search", "aria.zin": "Zoom in", "aria.zout": "Zoom out", "aria.zfit": "Show all cities", "aria.prev": "Previous", "aria.next": "Next",
       "hero.eyebrow": "4th International Health Tourism Expo", "hero.city": "London", "hero.meta": "5–6 February 2027 · QEII Centre, Westminster · Free entry", "hero.date": "5–6 February 2027", "hero.dateDM": "5–6 February", "hero.venue": "QEII Centre, Westminster", "hero.free": "Free entry", "pg.home": "Home", "nav.about": "About ALZ", "nav.guides": "Guides", "lg.terms": "Terms and Conditions", "lg.privacy": "Privacy Statement", "lg.cookies": "Cookie Policy", "lg.imprint": "Imprint", "lg.disclaimer": "Disclaimer", "lg.group": "Legal", "aud.pub": "General Visitors / Potential Patients", "aud.b2b": "General Professional", "aud.b2bSub": "Hospitals, Clinics & Health Tourism Agencies", "wa.tip": "Write on WhatsApp", "wa.bubble": "Hi! Can I get information about the London expo?", "wa.aria": "Write to us on WhatsApp", "wa.ex": "Write on WhatsApp", "wa.now": "Chat with the exhibitor team", "wa.msg": "Hello! I have a question about Health Tourism Expo London 2027.", "f.phoneReq": "Mobile phone (with country code)",
@@ -104,9 +106,11 @@
     },
     tr: {
       "doc.title": "ALZ Health Tourism Expos · Londra 2027", skip: "İçeriğe geç",
+      "wa.exAria": "WhatsApp'tan katılımcı ekibiyle yazışın",
       "util.event": "ALZ International · 19 fuar · 9 şehir · Ticaret Bakanlığı yetkili", "rule.ctx": "Londra · Şubat 2027", "trust.line": "T.C. Ticaret Bakanlığı'ndan yurt dışında fuar düzenleme yetkisi · GHA ile stratejik iş birliği · TOBB, DEİK, TÜRSAB ve HİB desteğiyle", "trust.src": "Kaynaklar", "tk.meta": "QR bilet e-postayla gelir", "care.fillB2B": "B2B eşleşmesi bul", "care.fillB2Bs": "B2B gününde {x} uzmanlarıyla görüşün", "care.fillAll": "Tüm hastaneler", "care.fillAlls": "Bütün katılımcılara göz atın", "g.topic": "Rehber",
       "nav.visitors": "Ziyaretçiler", "nav.exhibitors": "Katılımcılar", "nav.programme": "Program", "nav.contact": "İletişim",
       "nav.hospitals": "Hastaneler", "nav.events": "Fuarlar", "nav.exhibit": "Katılımcı ol", "nav.freepass": "Ücretsiz bilet",
+      "menu.b2b": "B2B bilgisi al",
       "aria.search": "Ara", "aria.menu": "Menü", "aria.pause": "Arka plan videosunu durdur", "aria.play": "Arka plan videosunu oynat", "aria.close": "Kapat",
       "aria.island": "Hızlı işlemler", "aria.clear": "Aramayı temizle", "aria.zin": "Yakınlaştır", "aria.zout": "Uzaklaştır", "aria.zfit": "Tüm şehirleri göster", "aria.prev": "Önceki", "aria.next": "Sonraki",
       "hero.eyebrow": "4. Uluslararası Sağlık Turizmi Fuarı", "hero.city": "Londra", "hero.meta": "5–6 Şubat 2027 · QEII Centre, Westminster · Giriş ücretsiz", "hero.date": "5–6 Şubat 2027", "hero.dateDM": "5–6 Şubat", "hero.venue": "QEII Centre, Westminster", "hero.free": "Giriş ücretsiz", "pg.home": "Anasayfa", "nav.about": "ALZ hakkında", "nav.guides": "Rehberler", "lg.terms": "Şartlar ve Koşullar", "lg.privacy": "Gizlilik Bildirimi", "lg.cookies": "Çerez Politikası", "lg.imprint": "Künye", "lg.disclaimer": "Sorumluluk Reddi", "lg.group": "Yasal", "aud.pub": "Genel Ziyaretçiler / Potansiyel Hastalar", "aud.b2b": "Genel Profesyonel", "aud.b2bSub": "Hastaneler, Klinikler ve Sağlık Turizmi Acenteleri", "wa.tip": "WhatsApp'tan yazın", "wa.bubble": "Merhaba! Londra fuarı hakkında bilgi alabilir miyim?", "wa.aria": "Bize WhatsApp'tan yazın", "wa.ex": "WhatsApp'tan yazın", "wa.now": "Katılımcı ekibiyle yazışın", "wa.msg": "Merhaba! Health Tourism Expo Londra 2027 hakkında bir sorum var.", "f.phoneReq": "Cep telefonu (ülke koduyla)",
@@ -440,9 +444,10 @@
     if (mapState.filter !== "up") groups.push([t("ev.past"), PAST]);
     $("#evList").innerHTML = groups.map(([title, list]) => `<li class="grp">${esc(title)} · ${list.length}</li>` + list.map((e) => `
       <li><button type="button" class="evi ${e.up ? "up" : "past"}${mapState.sel === e.id ? " is-sel" : ""}" data-ev="${e.id}">
+        ${e.up && e.img ? `<img class="ev-row-photo" src="${esc(e.img)}" alt="" width="50" height="46" loading="lazy">` : ""}
         <span class="dot" aria-hidden="true"></span>
         <span><b>${esc(cityName(e))} ${e.year}</b><small>${esc(L(e.edition))}</small></span>
-        <span class="date">${esc(e.short ? L(e.short) : monthYear(e.iso))}</span>
+        <span class="date">${e.up ? svg("calendar") : ""}${esc(e.short ? L(e.short) : monthYear(e.iso))}</span>
       </button></li>`).join("")).join("");
     $("#cntAll").textContent = EVENTS.length; $("#cntUp").textContent = UPCOMING.length; $("#cntPast").textContent = PAST.length;
     $$("#mapFilter [data-mapfilter]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.mapfilter === mapState.filter)));
@@ -922,27 +927,357 @@
   const updIsland = () => { const off = away.dialog || away.footer || away.scroll; island.classList.toggle("is-away", off); island.inert = off; };
   setTimeout(() => island.classList.add("is-in"), reduce ? 0 : 900);
 
+  /* =============================== form selects =============================== */
+  const formSelects = new WeakMap();
+  let openSelect;
+  let selectId = 0;
+
+  function enhanceSelect(select) {
+    if (formSelects.has(select) || select.multiple || select.size > 1) return;
+    const id = `form-select-${++selectId}`;
+    const host = document.createElement("span");
+    host.className = "form-select";
+    host.innerHTML = `<span class="form-select-trigger" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}" tabindex="0"><span class="form-select-value"></span>${svg("chev")}</span><span class="form-select-list thin" id="${id}" role="listbox" popover="manual" hidden></span>`;
+    select.before(host);
+    host.prepend(select);
+    select.classList.add("form-select-native");
+    select.tabIndex = -1;
+    select.setAttribute("aria-hidden", "true");
+
+    const trigger = host.querySelector(".form-select-trigger");
+    const value = host.querySelector(".form-select-value");
+    const list = host.querySelector(".form-select-list");
+    let items = [];
+    let active = -1;
+    let query = "";
+    let typedAt = 0;
+    const popup = { close, position, host, sync };
+    formSelects.set(select, popup);
+
+    function sync() {
+      const labels = Array.from(select.labels || []);
+      // An implicit label contains the combobox, so use its text node or caption.
+      const captions = labels.map((label) => {
+        if (!label.contains(host)) return label;
+        const caption = Array.from(label.children).find((child) => child !== host && child.tagName !== "SMALL");
+        if (caption) return caption;
+        const text = Array.from(label.childNodes).find((node) => node.nodeType === 3 && node.textContent.trim());
+        if (!text) return null;
+        const span = document.createElement("span");
+        text.replaceWith(span);
+        span.append(text);
+        return span;
+      }).filter(Boolean);
+      const labelledBy = select.getAttribute("aria-labelledby") || (!select.hasAttribute("aria-label") && captions.map((caption, i) => {
+        if (!caption.id) caption.id = `${id}-label-${i}`;
+        return caption.id;
+      }).join(" "));
+      const label = select.getAttribute("aria-label") || select.name || (lang === "tr" ? "Seçenek" : "Option");
+      value.textContent = select.selectedOptions[0]?.label || "";
+      trigger.setAttribute("aria-label", label);
+      list.setAttribute("aria-label", label);
+      [trigger, list].forEach((el) => {
+        if (labelledBy) el.setAttribute("aria-labelledby", labelledBy);
+        else el.removeAttribute("aria-labelledby");
+      });
+      for (const attr of ["aria-describedby", "aria-invalid", "aria-errormessage"]) {
+        if (select.hasAttribute(attr)) trigger.setAttribute(attr, select.getAttribute(attr));
+        else trigger.removeAttribute(attr);
+      }
+      trigger.setAttribute("aria-required", String(select.required));
+      const disabled = select.matches(":disabled");
+      host.hidden = select.hidden;
+      trigger.tabIndex = disabled ? -1 : 0;
+      trigger.setAttribute("aria-disabled", String(disabled));
+      if (openSelect === popup) {
+        if (disabled || select.hidden) close();
+        else { renderOptions(active); position(); }
+      }
+    }
+
+    function renderOptions(preferred) {
+      const selected = select.selectedIndex;
+      const fragment = document.createDocumentFragment();
+      items = Array.from(select.options, (option, i) => {
+        if (option.hidden || option.parentElement.hidden) return null;
+        const row = document.createElement("span");
+        const text = document.createElement("span");
+        row.id = `${id}-${i}`;
+        row.className = "form-select-option";
+        row.dataset.index = i;
+        row.setAttribute("role", "option");
+        row.setAttribute("aria-selected", String(i === selected));
+        if (option.matches(":disabled")) row.setAttribute("aria-disabled", "true");
+        text.textContent = option.label;
+        row.append(text);
+        if (i === selected) row.insertAdjacentHTML("beforeend", svg("check"));
+        return row;
+      });
+      for (const child of select.children) {
+        if (child.tagName === "OPTGROUP" && !child.hidden) {
+          const group = document.createElement("span");
+          const heading = document.createElement("span");
+          group.setAttribute("role", "group");
+          group.setAttribute("aria-label", child.label);
+          heading.className = "form-select-group";
+          heading.setAttribute("aria-hidden", "true");
+          heading.textContent = child.label;
+          group.append(heading);
+          for (const option of child.children) if (items[option.index]) group.append(items[option.index]);
+          fragment.append(group);
+        } else if (items[child.index]) fragment.append(items[child.index]);
+      }
+      list.replaceChildren(fragment);
+      activate(enabled(preferred) ? preferred : enabled(selected) ? selected : items.findIndex((_, i) => enabled(i)));
+    }
+
+    function enabled(i) {
+      return !!items[i] && items[i].getAttribute("aria-disabled") !== "true";
+    }
+    function activate(i) {
+      items[active]?.classList.remove("is-active");
+      active = i;
+      const row = items[i];
+      if (!row) { trigger.removeAttribute("aria-activedescendant"); return; }
+      row.classList.add("is-active");
+      trigger.setAttribute("aria-activedescendant", row.id);
+      const listRect = list.getBoundingClientRect();
+      const rowRect = row.getBoundingClientRect();
+      if (rowRect.top < listRect.top) list.scrollTop -= listRect.top - rowRect.top + 4;
+      if (rowRect.bottom > listRect.bottom) list.scrollTop += rowRect.bottom - listRect.bottom + 4;
+    }
+    function position() {
+      const rect = trigger.getBoundingClientRect();
+      const height = document.documentElement.clientHeight;
+      const width = document.documentElement.clientWidth;
+      if (!rect.width || rect.bottom < 0 || rect.top > height) { close(); return; }
+      if (list.showPopover) {
+        const below = height - rect.bottom - 12;
+        const above = rect.top - 12;
+        // Prefer the side that fits the list, or the one with more room.
+        const rise = below < Math.min(list.scrollHeight + 2, 288) && above > below;
+        list.style.left = `${rect.left}px`;
+        list.style.width = `${Math.min(rect.width, width - rect.left - 4)}px`;
+        list.style.maxHeight = `${Math.max(0, Math.min(288, rise ? above : below))}px`;
+        list.style.top = rise ? "auto" : `${rect.bottom + 6}px`;
+        list.style.bottom = rise ? `${height - rect.top + 6}px` : "auto";
+      }
+    }
+    function show() {
+      if (select.matches(":disabled")) return;
+      openSelect?.close();
+      sync();
+      openSelect = popup;
+      query = "";
+      list.hidden = false;
+      if (list.showPopover) list.showPopover();
+      trigger.setAttribute("aria-expanded", "true");
+      renderOptions(select.selectedIndex);
+      position();
+      if (openSelect === popup) activate(active);
+    }
+    function close() {
+      if (openSelect !== popup) return;
+      openSelect = null;
+      if (list.hidePopover) list.hidePopover();
+      list.hidden = true;
+      trigger.setAttribute("aria-expanded", "false");
+      trigger.removeAttribute("aria-activedescendant");
+    }
+    function choose(i) {
+      if (!enabled(i)) return;
+      const changed = select.selectedIndex !== i;
+      select.selectedIndex = i;
+      close();
+      sync();
+      if (changed) {
+        select.dispatchEvent(new Event("input", { bubbles: true }));
+        select.dispatchEvent(new Event("change", { bubbles: true }));
+        sync();
+      }
+    }
+    trigger.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (select.matches(":disabled")) return;
+      trigger.focus({ preventScroll: true });
+      if (openSelect === popup) close(); else show();
+    });
+    list.addEventListener("mousedown", (e) => e.preventDefault());
+    list.addEventListener("click", (e) => {
+      e.preventDefault();
+      const row = e.target.closest(".form-select-option");
+      if (row) choose(Number(row.dataset.index));
+    });
+    trigger.addEventListener("keydown", (e) => {
+      const opened = openSelect === popup;
+      if (e.key === "Tab") { close(); return; }
+      if (e.key === "Escape" && opened) { e.preventDefault(); e.stopPropagation(); close(); return; }
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        if (!opened) show();
+        else if (active >= 0) choose(active);
+        return;
+      }
+      const direction = e.key === "ArrowDown" || e.key === "Home" ? 1 : e.key === "ArrowUp" || e.key === "End" ? -1 : 0;
+      if (direction) {
+        e.preventDefault();
+        if (!opened) show();
+        if (!opened && e.key.startsWith("Arrow")) return;
+        const start = e.key === "Home" ? 0 : e.key === "End" ? items.length - 1 : active + direction;
+        for (let i = start; i >= 0 && i < items.length; i += direction) {
+          if (enabled(i)) { activate(i); break; }
+        }
+        return;
+      }
+      if (e.key.length === 1 && !e.altKey && !e.ctrlKey && !e.metaKey) {
+        e.preventDefault();
+        if (!opened) show();
+        const now = performance.now();
+        const letter = e.key.toLocaleLowerCase(lang);
+        query = now - typedAt > 650 || query === letter ? letter : query + letter;
+        typedAt = now;
+        const start = query.length === 1 ? active + 1 : active;
+        for (let offset = 0; offset < items.length; offset++) {
+          const i = (start + offset + items.length) % items.length;
+          if (enabled(i) && select.options[i].label.toLocaleLowerCase(lang).startsWith(query)) { activate(i); break; }
+        }
+      }
+    });
+    select.addEventListener("focus", () => { sync(); trigger.focus(); });
+    select.addEventListener("input", sync);
+    select.addEventListener("change", sync);
+    sync();
+  }
+
+  document.querySelectorAll("select").forEach(enhanceSelect);
+  new MutationObserver((records) => {
+    const changed = new Set();
+    for (const { target, addedNodes } of records) {
+      const el = target.nodeType === 1 ? target : target.parentElement;
+      const select = el?.closest("select");
+      if (select) changed.add(select);
+      if (el?.matches("label") && !select) el.querySelectorAll("select").forEach((field) => changed.add(field));
+      if (el?.matches("fieldset")) el.querySelectorAll("select").forEach((field) => changed.add(field));
+      for (const node of addedNodes) {
+        if (node.nodeType !== 1 || node.matches(".form-select")) continue;
+        if (node.matches("select")) changed.add(node);
+        else node.querySelectorAll("select").forEach((field) => changed.add(field));
+      }
+    }
+    if (openSelect && !openSelect.host.isConnected) openSelect.close();
+    for (const select of changed) {
+      if (!select.isConnected) continue;
+      const control = formSelects.get(select);
+      if (control) control.sync(); else enhanceSelect(select);
+    }
+  }).observe(document.body, {
+    childList: true, characterData: true, subtree: true, attributes: true,
+    attributeFilter: ["aria-label", "aria-labelledby", "aria-describedby", "aria-invalid", "aria-errormessage", "disabled", "hidden", "label", "required", "selected", "value"]
+  });
+  function dismissSelect(e) { if (openSelect && !openSelect.host.contains(e.target)) openSelect.close(); }
+  document.addEventListener("pointerdown", dismissSelect);
+  document.addEventListener("focusin", dismissSelect);
+  document.addEventListener("reset", (e) => requestAnimationFrame(() => {
+    for (const select of e.target.elements || []) formSelects.get(select)?.sync();
+  }));
+  addEventListener("resize", () => openSelect?.position());
+  addEventListener("scroll", (e) => {
+    if (openSelect && (!(e.target instanceof Node) || !openSelect.host.contains(e.target))) openSelect.position();
+  }, true);
+
   /* =============================== layers (overlay / modal / drawer) =============================== */
   const scrim = $("#scrim");
+  const menu = document.querySelector("#menu");
+  const menuTriggers = $$('[data-overlay="menu"]');
+  if (menu) {
+    const requested = new URLSearchParams(location.search).get("menu");
+    let mode = requested === "drawer" ? "drawer" : "full";
+    try {
+      if (requested === "drawer" || requested === "full") localStorage.setItem("hte-menu", requested);
+      else if (localStorage.getItem("hte-menu") === "drawer") mode = "drawer";
+    } catch (err) { /* The URL still works when storage is unavailable. */ }
+    menu.dataset.menuMode = mode;
+    const b2bLabel = menu.querySelector(".menu-side [data-modal='b2b'] span");
+    const whatsappLabel = menu.querySelector(".menu-side [data-wa] span");
+    const layoutMenu = () => {
+      const compact = mode === "drawer" || mqMobile.matches;
+      menu.classList.toggle("menu-compact", compact);
+      if (b2bLabel) {
+        const key = compact ? "menu.b2b" : "b2b.apply";
+        b2bLabel.dataset.i18n = key;
+        b2bLabel.textContent = t(key);
+      }
+      if (whatsappLabel) {
+        if (compact) delete whatsappLabel.dataset.i18n;
+        else whatsappLabel.dataset.i18n = "wa.tip";
+        whatsappLabel.textContent = compact ? "WhatsApp" : t("wa.tip");
+      }
+    };
+    layoutMenu();
+    mqMobile.addEventListener("change", layoutMenu);
+    menu.dataset.i18nAria = "aria.menu";
+    menu.querySelector(".menu-links").dataset.i18nAria = "aria.menu";
+    menuTriggers.forEach((el) => {
+      el.setAttribute("aria-controls", menu.id);
+      el.setAttribute("aria-haspopup", "dialog");
+      el.setAttribute("aria-expanded", "false");
+    });
+  }
+
   const stack = [];
-  const focusables = (el) => $$('a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])', el)
-    .filter((x) => x.offsetWidth || x.offsetHeight || x.getClientRects().length);
-  function sync() { document.documentElement.classList.toggle("lock", stack.length > 0); away.dialog = stack.length > 0; updIsland(); dds.forEach((d) => d.hide()); }
-  function openLayer(el, useScrim) {
+  const inertForMenu = new Set();
+  const focusables = (el) => $$('a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]', el)
+    .filter((x) => x.tabIndex >= 0 && !x.closest("[inert]") && x.getClientRects().length);
+  function sync() {
+    document.documentElement.classList.toggle("lock", stack.length > 0);
+    const menuOpen = !!menu && stack.some(({ el }) => el === menu);
+    menuTriggers.forEach((el) => el.setAttribute("aria-expanded", String(menuOpen)));
+    if (menuOpen && stack.at(-1)?.el === menu) {
+      for (const el of document.body.children) {
+        if (el !== menu && el !== scrim && !el.inert) { el.inert = true; inertForMenu.add(el); }
+      }
+    } else {
+      for (const el of inertForMenu) el.inert = false;
+      inertForMenu.clear();
+    }
+    away.dialog = stack.length > 0;
+    updIsland();
+    openSelect?.close();
+    dds.forEach((d) => d.hide());
+  }
+  function openLayer(el, useScrim, restore = document.activeElement) {
     if (stack.some((s) => s.el === el)) return;
-    const restore = document.activeElement;
+    const state = { el, restore, useScrim };
+    stack.push(state);
     el.hidden = false;
-    if (useScrim) { scrim.hidden = false; requestAnimationFrame(() => scrim.classList.add("is-on")); }
-    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("is-on")));
-    stack.push({ el, restore, useScrim }); sync();
-    setTimeout(() => { const f = el.querySelector("[data-autofocus]") || focusables(el)[0]; if (f) f.focus({ preventScroll: true }); }, 80);
+    el.inert = false;
+    if (useScrim) {
+      scrim.hidden = false;
+      requestAnimationFrame(() => { if (stack.some((layer) => layer.useScrim)) scrim.classList.add("is-on"); });
+    }
+    requestAnimationFrame(() => requestAnimationFrame(() => { if (stack.includes(state)) el.classList.add("is-on"); }));
+    sync();
+    if (menu && el === menu) {
+      el.querySelector(".menu-grid").scrollTop = 0;
+      el.querySelector("[data-close]").focus({ preventScroll: true });
+    } else {
+      setTimeout(() => {
+        if (stack.at(-1) !== state) return;
+        const f = el.querySelector("[data-autofocus]") || focusables(el)[0];
+        f?.focus({ preventScroll: true });
+      }, 80);
+    }
   }
   function closeLayer(el, keepFocus) {
     const i = stack.findIndex((s) => s.el === el); if (i < 0) return;
     const [s] = stack.splice(i, 1);
+    el.inert = true;
     el.classList.remove("is-on");
-    setTimeout(() => { if (!el.classList.contains("is-on")) { el.hidden = true; if (el.id === "modal") el.classList.remove("wide"); } }, 420);
-    if (s.useScrim && !stack.some((x) => x.useScrim)) { scrim.classList.remove("is-on"); setTimeout(() => { if (!scrim.classList.contains("is-on")) scrim.hidden = true; }, 380); }
+    setTimeout(() => { if (!stack.some((layer) => layer.el === el)) { el.hidden = true; if (el.id === "modal") el.classList.remove("wide"); } }, 420);
+    if (s.useScrim && !stack.some((x) => x.useScrim)) {
+      scrim.classList.remove("is-on");
+      setTimeout(() => { if (!stack.some((layer) => layer.useScrim)) scrim.hidden = true; }, 380);
+    }
     sync();
     if (!keepFocus && s.restore && s.restore.focus && document.contains(s.restore)) s.restore.focus({ preventScroll: true });
   }
@@ -953,7 +1288,8 @@
     if (e.key === "Tab") {
       const f = focusables(top.el); if (!f.length) return;
       const first = f[0], last = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      if (!top.el.contains(document.activeElement)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
+      else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
@@ -1179,7 +1515,12 @@
     if (el.dataset.lang) { setLang(el.dataset.lang); toast(t("toast.lang")); return; }
     if (el.dataset.ev) { selectEvent(el.dataset.ev, { scrollList: !el.closest(".ev-list") }); return; }
     if (el.dataset.mapfilter && !el.dataset.go) { setMapFilter(el.dataset.mapfilter); return; }
-    if (el.dataset.overlay) { const ov = $("#" + el.dataset.overlay); openLayer(ov, false); if (el.dataset.overlay === "search") { $("#q").value = ""; $("#sClear").hidden = true; renderSearch(""); } return; }
+    if (el.dataset.overlay) {
+      const ov = $("#" + el.dataset.overlay);
+      openLayer(ov, ov === menu && menu.dataset.menuMode === "drawer", el);
+      if (el.dataset.overlay === "search") { $("#q").value = ""; $("#sClear").hidden = true; renderSearch(""); }
+      return;
+    }
     const layer = el.closest(".overlay, .drawer");
     const run = () => {
       if (el.dataset.go) {
@@ -1195,7 +1536,7 @@
         openModal(el.dataset.modal, preset);
       }
     };
-    if (layer && !(el.dataset.drawer && layer.id === "drawer") && !el.dataset.ics) { closeLayer(layer, true); setTimeout(run, layer.classList.contains("overlay") ? 280 : 160); }
+    if (layer && !(el.dataset.drawer && layer.id === "drawer") && !el.dataset.ics) { closeLayer(layer, layer !== menu); setTimeout(run, layer.classList.contains("overlay") ? 280 : 160); }
     else run();
   });
   function setCareModeQuiet(mode, centerId) {
@@ -1365,12 +1706,10 @@
   if ("IntersectionObserver" in window) {
     const rv = new IntersectionObserver((ens) => ens.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-in"); rv.unobserve(en.target); } }), { threshold: 0.12 });
     $$(".rv").forEach((el) => rv.observe(el));
-    const floatingWhatsApp = document.querySelector(".wa-fab");
     new IntersectionObserver(([en]) => {
       away.footer = en.isIntersecting;
-      floatingWhatsApp?.toggleAttribute("hidden", en.isIntersecting);
       updIsland();
-    }, { threshold: 0.08 }).observe($("#footer"));
+    }, { threshold: 0 }).observe(document.querySelector(".closing") || $("#footer"));
     new IntersectionObserver(([en]) => { if (en.isIntersecting && !mqMobile.matches) loadMap(); }, { rootMargin: "100% 0px" }).observe($("#events"));
     const so = new IntersectionObserver(([en]) => { if (en.isIntersecting && !counted) { counted = true; renderStats(true); so.disconnect(); } }, { threshold: 0.35 });
     so.observe($("#events"));
@@ -1392,6 +1731,65 @@
     $$(".ftr-col.open").forEach((x) => { x.classList.remove("open"); $(".ftr-acc", x).setAttribute("aria-expanded", "false"); });
     if (on) { col.classList.add("open"); b.setAttribute("aria-expanded", "true"); }
   }));
+  const pageMain = document.querySelector("main.page");
+  const pageCardRails = [
+    "#eventsGrid.events-subgrid:not(.is-single)", "#eventsGrid .events-subgrid",
+    "#eventExhibitors", ".event-travel-grid", "#exNextList", "#exVoiceList",
+    "#exhsGrid", "#exhpOtherGrid", "#visProgGrid", "#visTransport",
+    "#treatHospGrid", "#treatGuidesGrid", "#blogList", "#artMoreList"
+  ].join(", ");
+  if (pageMain?.querySelector(`#eventsGrid, ${pageCardRails}`)) {
+    const rails = new WeakMap();
+    function prepareRail(track) {
+      const controls = document.createElement("div");
+      controls.className = "pg-rail-controls";
+      controls.innerHTML = `
+        <button type="button" data-i18n-aria="aria.prev" aria-label="${t("aria.prev")}">${ARROW()}</button>
+        <output aria-live="polite"></output>
+        <button type="button" data-i18n-aria="aria.next" aria-label="${t("aria.next")}">${ARROW()}</button>`;
+      const [prev, next] = controls.querySelectorAll("button");
+      const position = controls.querySelector("output");
+      const offset = (card) => card.getBoundingClientRect().left - track.firstElementChild.getBoundingClientRect().left;
+      const current = () => {
+        const second = track.children[1];
+        if (!second || !mqMobile.matches) return 0;
+        const index = Math.round(track.scrollLeft / Math.max(1, offset(second)));
+        return Math.min(track.children.length - 1, Math.max(0, index));
+      };
+      const syncRail = () => {
+        const count = track.children.length;
+        const enabled = count > 1 && track.matches(pageCardRails);
+        track.classList.toggle("pg-rail-track", enabled);
+        controls.hidden = !enabled;
+        if (!enabled) return;
+        const index = current();
+        const label = `${index + 1} / ${count}`;
+        if (position.value !== label) position.value = label;
+        prev.setAttribute("aria-disabled", String(index === 0));
+        next.setAttribute("aria-disabled", String(index === count - 1));
+      };
+      const step = (delta) => {
+        const card = track.children[current() + delta];
+        if (card) track.scrollTo({ left: offset(card), behavior: reduce ? "instant" : "smooth" });
+      };
+      prev.addEventListener("click", () => step(-1));
+      next.addEventListener("click", () => step(1));
+      track.addEventListener("scroll", syncRail, { passive: true });
+      track.after(controls);
+      rails.set(track, syncRail);
+      return syncRail;
+    }
+    const refreshRails = () => {
+      pageMain.querySelectorAll(pageCardRails).forEach((track) => (rails.get(track) || prepareRail(track))());
+      pageMain.querySelectorAll(".pg-rail-controls").forEach((controls) => {
+        const track = controls.previousElementSibling;
+        if (!track?.matches(pageCardRails)) rails.get(track)?.();
+      });
+    };
+    refreshRails();
+    new MutationObserver(refreshRails).observe(pageMain, { childList: true, subtree: true });
+    mqMobile.addEventListener("change", refreshRails);
+  }
   setWa(); new MutationObserver(setWa).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   window.HTE = {
     get lang() { return lang; }, t, L, esc, fill, svg, goTo, openModal, openDrawer,

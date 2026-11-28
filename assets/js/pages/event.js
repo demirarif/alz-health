@@ -3,22 +3,31 @@ import { events } from "./_event-data.js";
 (() => {
   "use strict";
 
-  const { addDict, data: { CITIES, HOSPITALS, SPECS, FAQ }, esc, onLang, svg, t } = window.HTE;
+  const { addDict, data: { CITIES, HOSPITALS, SPECS, SPEC, FAQ }, esc, onLang, svg, t } = window.HTE;
   const byId = (id) => document.getElementById(id);
   const params = new URLSearchParams(location.search);
   const event = events.find(({ id }) => id === (params.get("id") ?? "london"));
   const city = event && CITIES[event.city].name;
   const upcoming = Boolean(event?.up);
   const hasVenue = Boolean(event?.venue && event.venue !== city.en);
-  const photo = event?.img?.split("/").pop().replace(/\.jpg$/, ".webp");
   const travelByVenue = {
     "QEII Centre, Westminster": {
       url: "https://qeiicentre.london/about/location/",
-      text: ["The QEII Centre is a short walk from Westminster and St James’s Park Underground stations. Westminster offers step-free access.", "QEII Centre, Westminster ve St James’s Park metro istasyonlarına yürüme mesafesindedir. Westminster istasyonuna basamaksız erişim vardır."]
+      text: ["The QEII Centre is a short walk from Westminster and St James’s Park Underground stations. Westminster offers step-free access.", "QEII Centre, Westminster ve St James’s Park metro istasyonlarına yürüme mesafesindedir. Westminster istasyonuna basamaksız erişim vardır."],
+      cards: [
+        { i: "pin", t: ["Underground (Tube)", "Metro (Tube)"], d: ["Westminster (Jubilee, Circle & District — 4 min walk) and St James's Park (5 min walk).", "Westminster (4 dk yürüyüş) ve St James's Park (5 dk yürüyüş) istasyonları."] },
+        { i: "clock", t: ["National Rail", "Tren istasyonları"], d: ["London Victoria (12 min walk) and Waterloo across Westminster Bridge (15 min walk).", "London Victoria (12 dk yürüyüş) ve Waterloo (Westminster Köprüsü'nden 15 dk)."] },
+        { i: "globe", t: ["From London Airports", "Havalimanlarından"], d: ["Heathrow via Elizabeth Line (~40 min); Gatwick via Gatwick Express to Victoria (~35 min).", "Heathrow'dan Elizabeth Line (~40 dk); Gatwick'ten Victoria'ya ekspres (~35 dk)."] }
+      ]
     },
     "Rheinterrasse Düsseldorf": {
       url: "https://www.rheinterrasse.de/besucherinfos/anfahrt",
-      text: ["The D-Rheinterrasse bus stop is a short walk from the venue. The venue’s travel page lists nearby tram stops and parking.", "D-Rheinterrasse otobüs durağı mekâna kısa bir yürüyüş mesafesindedir. Yakındaki tramvay duraklarını ve otoparkı mekânın ulaşım sayfasında bulabilirsiniz."]
+      text: ["The D-Rheinterrasse bus stop is a short walk from the venue. The venue’s travel page lists nearby tram stops and parking.", "D-Rheinterrasse otobüs durağı mekâna kısa bir yürüyüş mesafesindedir. Yakındaki tramvay duraklarını ve otoparkı mekânın ulaşım sayfasında bulabilirsiniz."],
+      cards: [
+        { i: "pin", t: ["Local transit", "Şehir içi ulaşım"], d: ["D-Rheinterrasse bus stop and Tonhalle / Ehrenhof U-Bahn station are a short walk away.", "D-Rheinterrasse otobüs durağı ve Tonhalle / Ehrenhof metro durağı yürüme mesafesindedir."] },
+        { i: "clock", t: ["Düsseldorf Hauptbahnhof", "Merkez Tren Garı"], d: ["About 12 minutes by U-Bahn (U74, U75, U76, U77) or taxi along the Rhine.", "U-Bahn (U74–U77) veya taksiyle Ren kıyısından yaklaşık 12 dakika."] },
+        { i: "globe", t: ["Düsseldorf Airport (DUS)", "Düsseldorf Havalimanı (DUS)"], d: ["Approximately 15 minutes by taxi or direct S-Bahn & U-Bahn connection.", "Taksiyle yaklaşık 15 dakika veya aktarmalı S-Bahn ve U-Bahn bağlantısı."] }
+      ]
     }
   };
   const travel = travelByVenue[event?.venue];
@@ -27,6 +36,8 @@ import { events } from "./_event-data.js";
     home: ["Home", "Ana sayfa"],
     events: ["Events", "Etkinlikler"],
     eyebrow: ["Explore the Expo", "Fuarı keşfedin"],
+    tagUp: ["UPCOMING", "YAKLAŞAN"],
+    tagPast: ["PAST", "GEÇMİŞ"],
     pass: ["Get a free pass", "Ücretsiz bilet alın"],
     back: ["Browse all expos", "Tüm fuarları görün"],
     jump: ["On this page", "Bu sayfada"],
@@ -50,6 +61,7 @@ import { events } from "./_event-data.js";
     professional: ["Build professional connections", "Sektörden profesyonellerle tanışın"],
     professionalText: ["ALZ’s B2B programme brings together exhibitors and invited healthcare businesses.", "ALZ’nin B2B programı standlı katılımcıları ve davetli sağlık sektörü firmalarını bir araya getirir."],
     featured: ["Featured exhibitors", "Öne çıkan katılımcılar"],
+    featuredJump: ["Exhibitors", "Katılımcılar"],
     featuredLead: upcoming ? [
       "Explore example hospital profiles from our directory while the exhibitor list is being confirmed.",
       "Katılımcı listesi kesinleşirken rehberimizdeki örnek hastane profillerini inceleyin."
@@ -77,6 +89,7 @@ import { events } from "./_event-data.js";
     ]),
     travelSource: ["Venue travel information", "Mekânın ulaşım bilgileri"],
     questions: ["Frequently asked questions", "Sıkça sorulan sorular"],
+    questionsJump: ["FAQ", "SSS"],
     allFaq: ["Read all FAQs", "Tüm soruları görün"]
   };
 
@@ -88,8 +101,8 @@ import { events } from "./_event-data.js";
     copy.location = hasVenue ? [event.venue, event.venue] : ["Venue details unavailable", "Mekân bilgisi mevcut değil"];
     copy.address = hasVenue ? [event.addr, event.addr] : [city.en, city.tr];
     copy.lead = copy.date.map((date, index) => `${date} · ${hasVenue ? event.venue : copy.address[index]}`);
-    copy.photoAlt = [event.alt?.en ?? "", event.alt?.tr ?? ""];
-    copy.photoNote = event.note ? [event.note.en, event.note.tr] : copy.crumb;
+    copy.photoAlt = [event.mediaAlt?.en ?? "", event.mediaAlt?.tr ?? ""];
+    copy.photoNote = event.mediaNote ? [event.mediaNote.en, event.mediaNote.tr] : copy.crumb;
   } else {
     copy.title = ["Expo not found", "Fuar bulunamadı"];
     copy.docTitle = ["Expo not found · ALZ International", "Fuar bulunamadı · ALZ International"];
@@ -134,6 +147,12 @@ import { events } from "./_event-data.js";
   byId("eventBack").hidden = upcoming;
   if (!event) return;
 
+  /* Compact jump labels so all 8 anchors fit cleanly on 1 row at 1100px */
+  const jumpFeatured = document.querySelector('.event-jump a[href="#featured"]');
+  if (jumpFeatured) jumpFeatured.dataset.i18n = "event.featuredJump";
+  const jumpFaq = document.querySelector('.event-jump a[href="#questions"]');
+  if (jumpFaq) jumpFaq.dataset.i18n = "event.questionsJump";
+
   byId("eventContent").hidden = false;
   byId("eventPass").hidden = !upcoming;
   byId("eventJump").hidden = !upcoming;
@@ -142,11 +161,33 @@ import { events } from "./_event-data.js";
     original.href = event.source;
     original.hidden = false;
   }
-  if (photo) {
-    byId("eventPhotoImage").src = `assets/media/event/${photo}`;
-    byId("eventPhoto").hidden = false;
+
+  /* Hero photo for ALL 19 events (official ALZ or verified city photography) */
+  const photoFig = byId("eventPhoto");
+  const photoImg = byId("eventPhotoImage");
+  if (event.heroImg && photoFig && photoImg) {
+    photoImg.src = event.heroImg;
+    photoFig.hidden = false;
+    photoFig.classList.toggle("is-past", !upcoming);
     byId("eventHero").classList.add("has-photo");
+    if (!photoFig.querySelector(".event-hero-tag")) {
+      const tag = document.createElement("span");
+      tag.className = `event-hero-tag ${upcoming ? "up" : "past"}`;
+      tag.dataset.i18n = upcoming ? "event.tagUp" : "event.tagPast";
+      photoFig.prepend(tag);
+    }
   }
+
+  /* Enrich Venue card with venue/city photo */
+  const venueCard = document.querySelector(".event-venue-card");
+  if (venueCard && event.venueImg && !venueCard.querySelector(".event-venue-media")) {
+    venueCard.classList.add("has-media");
+    const media = document.createElement("div");
+    media.className = `event-venue-media${upcoming ? "" : " is-past"}`;
+    media.innerHTML = `<img src="${esc(event.venueImg)}" alt="${esc(t("event.photoAlt"))}" width="640" height="400">`;
+    venueCard.prepend(media);
+  }
+
   if (hasVenue) {
     const map = byId("eventMap");
     map.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${event.venue} ${event.addr}`)}`;
@@ -159,34 +200,82 @@ import { events } from "./_event-data.js";
   }
 
   function render() {
-    byId("eventExhibitors").innerHTML = hospitals.map(({ id }) => (
-      `<article class="pg-card event-exhibitor">
-        <h3>${label(`hospital.${id}.name`)}</h3>
-        <p>${label(`hospital.${id}.city`)}</p>
-        <a class="btn btn-link" href="exhibitor.html?id=${encodeURIComponent(id)}" data-i18n-aria="event.hospital.${id}.profile" aria-label="${esc(t(`event.hospital.${id}.profile`))}">
-          ${label("profile")}${svg("arrow", "ico")}
-        </a>
-      </article>`
-    )).join("");
+    const langIdx = window.HTE.lang === "tr" ? 1 : 0;
+
+    /* Rich hospital cards with real photography, city icon and specialty tags */
+    const exhEl = byId("eventExhibitors");
+    if (hospitals.length) {
+      exhEl.innerHTML = hospitals.map((h) => {
+        const topSpecs = (h.specs || []).slice(0, 3);
+        const extra = (h.specs || []).length - topSpecs.length;
+        return `<article class="pg-card event-exhibitor">
+          <a class="ev-exh-media" href="exhibitor.html?id=${encodeURIComponent(h.id)}" tabindex="-1" aria-hidden="true">
+            <img src="${esc(h.img)}" alt="${esc(h.name)} — ${esc(h.city[window.HTE.lang] || h.city.en)}" width="800" height="500">
+          </a>
+          <div class="ev-exh-body">
+            <h3>${label(`hospital.${h.id}.name`)}</h3>
+            <p class="ev-exh-loc">${svg("pin", "ico")}${label(`hospital.${h.id}.city`)}</p>
+            <div class="ev-exh-tags">
+              ${topSpecs.map((sid) => `<span class="ev-exh-tag">${esc(SPEC[sid]?.name[window.HTE.lang] || SPEC[sid]?.name.en || sid)}</span>`).join("")}
+              ${extra > 0 ? `<span class="ev-exh-tag more">+${extra}</span>` : ""}
+            </div>
+            <a class="btn btn-link" href="exhibitor.html?id=${encodeURIComponent(h.id)}" data-i18n-aria="event.hospital.${h.id}.profile" aria-label="${esc(t(`event.hospital.${h.id}.profile`))}">
+              ${label("profile")}${svg("arrow", "ico")}
+            </a>
+          </div>
+        </article>`;
+      }).join("");
+    } else {
+      exhEl.innerHTML = "";
+    }
+
     byId("eventSpecialties").innerHTML = SPECS.map(({ id }) => (
       `<li>${svg(id, "ico")}${label(`specialty.${id}`)}</li>`
     )).join("");
+
     if (upcoming) {
       const days = [["day1", ["opening", "b2b", "exhibition"]], ["day2", ["b2b", "exhibition"]]];
       byId("eventSchedule").innerHTML = days.map(([day, items]) => (
-        `<article class="pg-card event-day"><h3>${label(day)}</h3><ul>${
-          items.map((item) => `<li>${label(item)}${item === "b2b" ? label("b2bAudience") : ""}</li>`).join("")
+        `<article class="pg-card event-day"><h3>${label(day)}</h3><ul>${items.map((item) => `<li>${label(item)}${item === "b2b" ? label("b2bAudience") : ""}</li>`).join("")
         }</ul></article>`
       )).join("");
     }
 
+    /* Enrich travel section with structured transit cards when available */
+    const travelSec = document.querySelector("#travel .wrap");
+    if (travelSec && travel?.cards) {
+      let cardsBox = travelSec.querySelector(".event-travel-grid");
+      if (!cardsBox) {
+        cardsBox = document.createElement("div");
+        cardsBox.className = "pg-grid c3 event-travel-grid";
+        const srcLink = byId("eventTravelSource");
+        travelSec.insertBefore(cardsBox, srcLink);
+      }
+      cardsBox.innerHTML = travel.cards.map((c) => `
+        <article class="pg-card who event-travel-card">
+          <span class="ic">${svg(c.i, "ico")}</span>
+          <h3>${esc(c.t[langIdx])}</h3>
+          <p>${esc(c.d[langIdx])}</p>
+        </article>`).join("");
+    }
+
+    /* Brand custom SVG +/- accordion (zero native <details> disclosure triangle) */
     const open = [...byId("eventAnswers").querySelectorAll("details")].map((item) => item.open);
     byId("eventAnswers").innerHTML = questions.map((_, index) => (
       `<details${open[index] ? " open" : ""}>
-        <summary>${label(`faq.${index}.question`)}</summary>
+        <summary>
+          <span>${label(`faq.${index}.question`)}</span>
+          <span class="ev-faq-pm" aria-hidden="true">${svg("plus", "ico ic-plus")}${svg("minus", "ico ic-minus")}</span>
+        </summary>
         <p>${label(`faq.${index}.answer`)}</p>
       </details>`
     )).join("");
+
+    /* Sync compact jump labels after lang switch */
+    if (jumpFeatured) jumpFeatured.textContent = t("event.featuredJump");
+    if (jumpFaq) jumpFaq.textContent = t("event.questionsJump");
+    const tagEl = photoFig?.querySelector(".event-hero-tag");
+    if (tagEl) tagEl.textContent = t(upcoming ? "event.tagUp" : "event.tagPast");
   }
 
   onLang(render);

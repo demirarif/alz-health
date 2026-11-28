@@ -1,4 +1,6 @@
-/* about.html · ALZ International & Health Tourism Expos (Gemini · G6) */
+/* about.html · ALZ International & Health Tourism Expos (Gemini · G6 + M17-g visual track record) */
+import { events } from "./_event-data.js";
+
 (() => {
   const H = window.HTE; if (!H) return;
   const $ = (s) => document.querySelector(s);
@@ -37,6 +39,7 @@
       "about.timeL": "From our first Amsterdam edition in 2022 to London and Düsseldorf in 2027 — select any edition to explore details.",
       "about.allCalendar": "Open full calendar",
       "about.upcoming": "Upcoming",
+      "about.past": "Past",
       "about.offEy": "Our offices",
       "about.offT": "ALZ International in Ankara and İstanbul",
       "about.ankT": "Ankara Headquarters",
@@ -79,6 +82,7 @@
       "about.timeL": "2022'deki ilk Amsterdam fuarından 2027 Londra ve Düsseldorf'a — detayları görmek için herhangi bir fuara tıklayın.",
       "about.allCalendar": "Tüm fuar takvimi",
       "about.upcoming": "Yaklaşan",
+      "about.past": "Geçmiş",
       "about.offEy": "Ofislerimiz",
       "about.offT": "Ankara ve İstanbul'daki ALZ International ofisleri",
       "about.ankT": "Ankara Merkez Ofis",
@@ -110,22 +114,27 @@
       `<article class="pg-card who"><span class="ic">${H.svg(c.i, "ico")}</span><h3>${H.esc(H.L(c.t))}</h3><p>${H.esc(H.L(c.d))}</p></article>`
     ).join("");
 
-    const events = H.data.EVENTS || [];
     const byYear = {};
     events.forEach((e) => { (byYear[e.year] = byYear[e.year] || []).push(e); });
     const years = Object.keys(byYear).sort((a, b) => Number(b) - Number(a));
 
     $("#abTimeline").innerHTML = years.map((yr) => {
-      const items = byYear[yr].sort((a, b) => b.iso.localeCompare(a.iso));
+      const items = byYear[yr].sort((a, b) => a.up ? a.iso.localeCompare(b.iso) : b.iso.localeCompare(a.iso));
       return `<div class="ab-year-row">
         <div class="ab-year-lbl">${yr}</div>
-        <div class="ab-year-items">
+        <div class="ab-year-items" data-count="${items.length}">
           ${items.map((ev) => {
             const city = H.L(H.data.CITIES[ev.city]?.name || ev.city);
-            return `<a class="ab-ev-pill${ev.up ? " is-up" : ""}" href="event.html?id=${encodeURIComponent(ev.id)}">
-              <b><span>${H.esc(city)}</span>${ev.up ? `<em>${H.esc(H.t("about.upcoming"))}</em>` : ""}</b>
-              <span>${H.esc(H.L(ev.dates))}</span>
-              <span>${H.esc(ev.venue)}</span>
+            return `<a class="ab-ev-pill${ev.up ? " is-up" : " is-past"}" href="event.html?id=${encodeURIComponent(ev.id)}">
+              <span class="ab-ev-thumb">
+                <img src="${H.esc(ev.cardImg)}" alt="" width="320" height="200">
+                <em class="ab-ev-tag ${ev.up ? "up" : "past"}">${H.esc(H.t(ev.up ? "about.upcoming" : "about.past"))}</em>
+              </span>
+              <span class="ab-ev-info">
+                <b>${H.esc(city)}</b>
+                <span class="ab-ev-meta">${H.svg("calendar", "ico")}<span>${H.esc(H.L(ev.dates))}</span></span>
+                <span class="ab-ev-meta">${H.svg("pin", "ico")}<span>${H.esc(ev.venue)}</span></span>
+              </span>
             </a>`;
           }).join("")}
         </div>

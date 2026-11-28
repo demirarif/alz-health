@@ -225,7 +225,7 @@
       const name = sp ? H.L(sp.name) : id;
       return `<a class="pg-card exhp-spec-card" href="treatments.html?spec=${encodeURIComponent(id)}">
         <span class="ic">${H.svg(id, "ico")}</span>
-        <div><strong>${H.esc(name)}</strong><span>${H.esc(H.t("exhp.viewSpec"))} →</span></div>
+        <div><strong>${H.esc(name)}</strong><span class="exhp-spec-link">${H.esc(H.t("exhp.viewSpec"))}${H.svg("arrow", "gl")}</span></div>
       </a>`;
     }).join("");
 
@@ -244,7 +244,7 @@
     if (match) {
       $("#exhpVoiceBox").innerHTML = `
         <figure class="pg-card voice">
-          <img src="${H.esc(match.img)}" alt="${H.esc(H.L(match.name))}" width="800" height="500" loading="lazy">
+          <img src="${H.esc(match.img)}" alt="${H.esc(H.L(match.name))}" width="800" height="500">
           <blockquote>“${H.esc(H.L(match.quote))}”</blockquote>
           <figcaption>${H.esc(H.L(match.name))}</figcaption>
         </figure>`;
@@ -253,7 +253,7 @@
     const others = (H.data.HOSPITALS || []).filter((x) => x.id !== h.id).slice(0, 3);
     $("#exhpOtherGrid").innerHTML = others.map((o) => `
       <a class="pg-card exhp-other-card" href="exhibitor.html?id=${encodeURIComponent(o.id)}">
-        <img src="${H.esc(o.img)}" alt="${H.esc(o.name)} — ${H.esc(H.L(o.city))}" width="800" height="500" loading="lazy">
+        <img src="${H.esc(o.img)}" alt="${H.esc(o.name)} — ${H.esc(H.L(o.city))}" width="800" height="500">
         <div class="exhp-other-body">
           <h3>${H.esc(o.name)}</h3>
           <p>${H.esc(H.L(o.city))}</p>

@@ -1,4 +1,11 @@
-.contact-page .page-hero { --b-ink: #fff; --ring: var(--g-dark); --focus: var(--mint); }
+.contact-page .page-hero {
+  background-image: var(--page-photo-shade), url("../../media/expo/b2b-meeting.jpg");
+  --page-photo-position: right 45%;
+  --page-photo-mobile-position: 44% center;
+  --b-ink: #fff;
+  --ring: var(--g-dark);
+  --focus: var(--mint);
+}
 .contact-layout { display: grid; grid-template-columns: minmax(0, .84fr) minmax(0, 1fr); align-items: start; gap: clamp(28px, 5vw, 78px); }
 .contact-details .pg-head { margin-bottom: 20px; }
 .contact-details .pg-card + .pg-card { margin-top: 12px; }
@@ -7,9 +14,12 @@
 .contact-office-icon .ico, .contact-links .ico { width: 19px; height: 19px; }
 .contact-office p { margin-top: 5px; font-size: 16px; }
 .contact-office .btn-link { height: 34px; }
+.contact-channels h3, .contact-form-card h2 { display: flex; align-items: center; gap: 10px; text-wrap: initial; }
+.contact-channels h3 .ico, .contact-form-card h2 .ico { flex: none; width: 24px; height: 24px; color: #087A72; }
 .contact-channels .btn { justify-self: start; }
 .contact-links { display: grid; gap: 8px; margin-bottom: 4px; }
 .contact-links p { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; font-size: 16px; overflow-wrap: anywhere; }
+.contact-links p a { white-space: nowrap; }
 .contact-links .ico { color: #087A72; }
 .contact-links a { color: #0B2A6F; }
 .contact-form-card { scroll-margin-top: 100px; padding: clamp(24px, 3.1vw, 48px); border-top: 3px solid #1FD1C6; }
@@ -26,10 +36,12 @@
 .contact-submit .contact-status.is-error { color: #A50F31; }
 .contact-submit .contact-status:empty { display: none; }
 @media (max-width: 767px) {
+  .contact-page .page-hero .actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); width: min(100%, 420px); }
+  .contact-page .page-hero .actions .btn { height: auto; min-height: 44px; padding: 8px; white-space: normal; text-align: center; line-height: 1.25; }
   .contact-layout, .contact-form-row { grid-template-columns: minmax(0, 1fr); }
   .contact-office .btn-link { height: auto; min-height: 44px; }
   .contact-links p { gap: 4px 10px; }
+  .contact-links p a { white-space: normal; }
   .contact-links a { display: inline-flex; align-items: center; min-height: 44px; }
   .contact-form input, .contact-form select, .contact-form textarea { font-size: 16px; min-height: 46px; }
-  .contact-main { padding-bottom: 72px; }
 }

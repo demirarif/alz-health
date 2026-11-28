@@ -1,4 +1,9 @@
-.faq-page .page-hero h1 { max-width: 28ch; }
+.faq-page .page-hero {
+  background-image: var(--page-photo-shade), url("../../media/event/london-qeii.webp");
+  --page-photo-position: right 42%;
+  --page-photo-mobile-position: 77% center;
+}
+.faq-page .page-hero h1 { max-width: 21ch; }
 .faq-search { margin-bottom: 24px; }
 .faq-search .field { max-width: 36rem; }
 .faq-search-field { position: relative; }
@@ -9,23 +14,30 @@
 .faq-sidebar { display: grid; gap: 16px; }
 .faq-topics { gap: 0; }
 .faq-topics h2 { margin: 0 0 10px; color: #0B2A6F; font-size: 18px; }
-.faq-topics a { display: block; padding: 10px 2px; border-bottom: 1px solid var(--line); color: #0B2A6F; font-weight: 600; text-decoration: none; }
-.faq-topics a:last-child { border-bottom: 0; }
-.faq-topics a:hover { color: #087A72; text-decoration: underline; }
+.faq-topics a { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 7px 6px; border-radius: var(--r); color: #0B2A6F; font-weight: 600; text-decoration: none; }
+.faq-topics a:hover { background: #E0F8F6; color: #087A72; }
+.faq-topics .ico, .faq-contact h3 .ico { flex: none; width: 19px; height: 19px; color: #087A72; }
+.faq-contact h3 { display: flex; align-items: center; gap: 10px; }
 .faq-contact .btn { justify-self: start; }
 .faq-groups { display: grid; gap: 34px; }
 .faq-groups section { scroll-margin-top: 96px; }
 .faq-groups h2 { margin-bottom: 14px; color: #0B2A6F; font-size: 28px; }
 .faq-groups details { margin-bottom: 8px; padding: 0 18px; border: 1px solid var(--line); border-radius: var(--r); background: #fff; }
 .faq-groups details[open] { border-left: 3px solid #1FD1C6; padding-left: 16px; }
-.faq-groups summary { padding-block: 15px; color: #0B2A6F; font-size: 17px; font-weight: 700; cursor: pointer; }
+.faq-groups summary { display: grid; grid-template-columns: minmax(0, 1fr) 20px; align-items: center; gap: 12px; padding-block: 15px; color: #0B2A6F; font-size: 17px; font-weight: 700; list-style: none; cursor: pointer; }
+.faq-groups summary::-webkit-details-marker { display: none; }
+.faq-groups summary .gl { width: 20px; height: 20px; stroke-width: 2.5; color: #087A72; }
+.faq-groups details[open] summary .gl { transform: rotate(180deg); }
+.faq-groups details:hover { border-color: #71BDB7; }
 .faq-groups details p { max-width: 75ch; padding-bottom: 14px; color: var(--ink-2); font-size: 16px; }
 .faq-groups details a { display: inline-block; margin-bottom: 16px; color: #0B2A6F; font-weight: 600; }
 @media (max-width: 767px) {
   .faq-layout { grid-template-columns: minmax(0, 1fr); }
-  .faq-topics a { display: flex; align-items: center; min-height: 44px; }
+  .faq-page .page-hero h1 { max-width: none; }
+  .faq-topics { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 8px; }
+  .faq-topics h2 { grid-column: 1 / -1; }
+  .faq-topics a { font-size: 14px; overflow-wrap: anywhere; }
   .faq-contact .btn { --h: 44px; min-height: 44px; }
   .faq-groups summary { min-height: 44px; }
   .faq-groups details a { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 8px; }
-  .faq-content { padding-bottom: 72px; }
 }

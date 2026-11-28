@@ -281,6 +281,13 @@
 }
 
 @media (max-width: 767px) {
+  .vis-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .vis-facts li { gap: 6px; padding: 6px 8px; font-size: 12px; border-radius: var(--r); }
   .vis-day-head {
     align-items: center;
   }
@@ -299,8 +306,5 @@
   .visitors-page .acc-q {
     min-height: 44px;
     padding-block: 12px;
-  }
-  .visitors-page .cta-band {
-    padding-bottom: 72px;
   }
 }

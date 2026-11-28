@@ -20,6 +20,9 @@ import { events as eventRecords } from "./_event-data.js";
       "events.next": "Explore London 2027", "events.calendar": "Find an expo",
       "events.status": "Event status", "events.all": "All expos",
       "events.upcoming": "Upcoming", "events.past": "Past",
+      "events.tagUp": "UPCOMING", "events.tagPast": "PAST",
+      "events.groupUp": "Upcoming 2027 expos", "events.groupPast": "Past editions · 2022–2026",
+      "events.freePass": "Free pass",
       "events.year": "Year", "events.allYears": "All years",
       "events.count": "{n} expos", "events.one": "1 expo", "events.details": "Expo details",
       "events.detailsAria": "Expo details: {name}", "events.venueUnknown": "Venue details unavailable",
@@ -33,6 +36,9 @@ import { events as eventRecords } from "./_event-data.js";
       "events.next": "Londra 2027’yi keşfedin", "events.calendar": "Fuar bulun",
       "events.status": "Fuar durumu", "events.all": "Tümü",
       "events.upcoming": "Yaklaşan", "events.past": "Geçmiş",
+      "events.tagUp": "YAKLAŞAN", "events.tagPast": "GEÇMİŞ",
+      "events.groupUp": "Yaklaşan 2027 fuarları", "events.groupPast": "Geçmiş fuarlar · 2022–2026",
+      "events.freePass": "Ücretsiz bilet",
       "events.year": "Yıl", "events.allYears": "Tüm yıllar",
       "events.count": "{n} fuar", "events.one": "1 fuar", "events.details": "Fuar detayları",
       "events.detailsAria": "Fuar detayları: {name}", "events.venueUnknown": "Mekân bilgisi mevcut değil",
@@ -49,10 +55,16 @@ import { events as eventRecords } from "./_event-data.js";
     }
     for (const event of events) {
       const prefix = `events.card.${event.id}`;
+      const rawShort = event.short ? event.short[lang] : "";
+      const pillDate = rawShort && !rawShort.includes(String(event.year))
+        ? `${rawShort} ${event.year}`
+        : event.dates[lang];
       dict[lang][`${prefix}.city`] = CITIES[event.city].name[lang];
       dict[lang][`${prefix}.title`] = event.edition[lang];
       dict[lang][`${prefix}.date`] = event.dates[lang];
+      dict[lang][`${prefix}.shortDate`] = pillDate;
       dict[lang][`${prefix}.venue`] = event.venue;
+      dict[lang][`${prefix}.alt`] = event.mediaAlt[lang];
       dict[lang][`${prefix}.detailsAria`] = fill(dict[lang]["events.detailsAria"], { name: event.edition[lang] });
     }
   }
@@ -70,6 +82,43 @@ import { events as eventRecords } from "./_event-data.js";
 
   function label(key) {
     return `<span data-i18n="${key}">${esc(t(key))}</span>`;
+  }
+
+  function cardHTML(event, featured = false) {
+    const prefix = `events.card.${event.id}`;
+    const upcoming = isUpcoming(event);
+    const venueKey = event.venue === CITIES[event.city].name.en ? "events.venueUnknown" : `${prefix}.venue`;
+    const cls = `pg-card events-card${upcoming ? " is-upcoming" : " is-past"}${featured ? " is-featured" : ""}`;
+    return `<article class="${cls}">
+      <a class="events-media" href="event.html?id=${encodeURIComponent(event.id)}" tabindex="-1" aria-hidden="true">
+        <img src="${esc(event.cardImg)}" alt="${esc(t(`${prefix}.alt`))}" width="800" height="450">
+        <span class="events-tag ${upcoming ? "up" : "past"}">${label(upcoming ? "events.tagUp" : "events.tagPast")}</span>
+        <span class="events-date-pill">${svg("calendar", "ico")}${label(`${prefix}.shortDate`)}</span>
+      </a>
+      <div class="events-body">
+        <div class="events-card-top">
+          <h3>${label(`${prefix}.city`)}</h3>
+          <span class="events-yr">${event.year}</span>
+        </div>
+        <p class="events-edition">${label(`${prefix}.title`)}</p>
+        <ul class="events-meta">
+          <li>${svg("calendar", "ico")}${label(`${prefix}.date`)}</li>
+          <li>${svg("pin", "ico")}${label(venueKey)}</li>
+        </ul>
+        <div class="events-actions">
+          ${upcoming ? `<a class="btn btn-cta btn-sm" href="free-pass.html">${label("events.freePass")}${svg("arrow", "gl")}</a>` : ""}
+          <a class="btn btn-link" href="event.html?id=${encodeURIComponent(event.id)}" data-i18n-aria="${prefix}.detailsAria" aria-label="${esc(t(`${prefix}.detailsAria`))}">
+            ${label("events.details")}${svg("arrow", "ico")}
+          </a>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  function gridClass(len) {
+    if (len === 1) return "events-subgrid is-single";
+    if (len === 2 || len === 4) return "pg-grid c2 events-subgrid";
+    return "pg-grid c3 events-subgrid";
   }
 
   function render() {
@@ -91,25 +140,37 @@ import { events as eventRecords } from "./_event-data.js";
     count.dataset.i18n = countKey;
     count.textContent = t(countKey);
     empty.hidden = matches.length > 0;
-    grid.innerHTML = matches.map((event) => {
-      const prefix = `events.card.${event.id}`;
-      const upcoming = isUpcoming(event);
-      const venueKey = event.venue === CITIES[event.city].name.en ? "events.venueUnknown" : `${prefix}.venue`;
-      return `<article class="pg-card events-card${upcoming ? " is-upcoming" : ""}">
-        <div class="events-card-top">
-          <h3>${label(`${prefix}.city`)}</h3>
-          <span class="events-badge">${label(upcoming ? "events.upcoming" : "events.past")}</span>
+
+    if (!matches.length) {
+      grid.className = "events-stack";
+      grid.innerHTML = "";
+      return;
+    }
+
+    const upMatches = matches.filter(isUpcoming);
+    const pastMatches = matches.filter((e) => !isUpcoming(e));
+
+    if (status === "all" && !year && upMatches.length && pastMatches.length) {
+      grid.className = "events-stack";
+      grid.innerHTML = `
+        <div class="events-group">
+          <div class="events-group-head">
+            <h3 class="events-group-title">${label("events.groupUp")}</h3>
+            <span class="events-group-pill is-up">${upMatches.length}</span>
+          </div>
+          <div class="pg-grid c2 events-subgrid">${upMatches.map((e) => cardHTML(e, true)).join("")}</div>
         </div>
-        <p class="events-edition">${label(`${prefix}.title`)}</p>
-        <ul class="events-meta">
-          <li>${svg("calendar", "ico")}${label(`${prefix}.date`)}</li>
-          <li>${svg("pin", "ico")}${label(venueKey)}</li>
-        </ul>
-        <a class="btn btn-link" href="event.html?id=${encodeURIComponent(event.id)}" data-i18n-aria="${prefix}.detailsAria" aria-label="${esc(t(`${prefix}.detailsAria`))}">
-          ${label("events.details")}${svg("arrow", "ico")}
-        </a>
-      </article>`;
-    }).join("");
+        <div class="events-group">
+          <div class="events-group-head">
+            <h3 class="events-group-title">${label("events.groupPast")}</h3>
+            <span class="events-group-pill">${pastMatches.length}</span>
+          </div>
+          <div class="pg-grid c3 events-subgrid">${pastMatches.map((e) => cardHTML(e, false)).join("")}</div>
+        </div>`;
+    } else {
+      grid.className = gridClass(matches.length);
+      grid.innerHTML = matches.map((e) => cardHTML(e, matches.length <= 2)).join("");
+    }
   }
 
   statusButtons.forEach((button) => button.addEventListener("click", () => {

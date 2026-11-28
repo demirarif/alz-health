@@ -1,1 +1,125 @@
-/* exhibit.html page styles (Claude). Shared inner-page components live in _page.css. */
+/* exhibit.html page styles (Claude + Codex voices/spacing fix + Gemini M17-g visual cards). */
+
+.pg-sec + .pg-sec[aria-labelledby="exVoices"] {
+  padding-top: clamp(28px, 4.5vw, 52px);
+}
+
+/* Accent bar on dark KPI cards */
+.nums .pg-card {
+  border-top: 3px solid #1FD1C6;
+}
+
+/* Rich upcoming stand cards */
+.ex-next-card {
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+  grid-template-rows: auto 1fr;
+  border-top: 3px solid var(--red, #D71942);
+  transition: transform .24s var(--ease, ease), box-shadow .24s, border-color .24s;
+}
+.ex-next-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(215, 25, 66, .45);
+  box-shadow: 0 22px 44px -26px rgba(11, 42, 111, .45);
+}
+.ex-next-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: linear-gradient(135deg, #12306F, #0A1636);
+}
+.ex-next-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5, 13, 36, .24) 0%, rgba(5, 13, 36, 0) 45%, rgba(5, 13, 36, .35) 100%);
+  pointer-events: none;
+}
+.ex-next-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .55s var(--ease, ease);
+}
+.ex-next-card:hover .ex-next-media img { transform: scale(1.04); }
+.ex-next-tag {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  z-index: 2;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 9px;
+  border-radius: var(--r-sm, 4px);
+  background: var(--red, #D71942);
+  color: #FFFFFF;
+  font: 700 10.5px/1 var(--f);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.ex-next-date {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: var(--r-sm, 4px);
+  background: rgba(10, 22, 54, .82);
+  color: #FFFFFF;
+  font: 600 12.5px/1.1 var(--f);
+  backdrop-filter: blur(4px);
+}
+.ex-next-date .ico { width: 14px; height: 14px; color: #7FF0E8; }
+
+.ex-next-body {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 10px;
+  padding: clamp(18px, 2vw, 24px);
+}
+.ex-next-body .eyebrow { margin: 0; }
+.ex-next-body h3 { font-size: 20px; line-height: 1.25; }
+.ex-next-body h3 a { color: inherit; text-decoration: none; }
+.ex-next-body h3 a:hover { color: #2F6BFF; text-decoration: underline; }
+.ex-next-meta {
+  display: grid;
+  gap: 7px;
+  margin: 2px 0 4px;
+  padding: 0;
+  list-style: none;
+}
+.ex-next-meta li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 14.5px;
+  line-height: 1.4;
+  color: var(--ink-2, #3B4660);
+}
+.ex-next-meta .ico { width: 17px; height: 17px; color: #087A72; flex: none; margin-top: 2px; }
+.ex-next-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line, #E2E8F2);
+}
+.ex-next-actions .btn-sm { --h: 40px; padding: 0 16px; font-size: 13px; }
+
+#exVoiceList .voice { margin: 0; }
+#exVoiceList .voice img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: center 16%; }
+#exVoiceList .voice img[src$="/still-bayparker.jpg"] { object-position: center 20%; }
+#exVoiceList .voice img[src$="/still-dentakay.jpg"] { object-position: center 11%; }
+
+@media (max-width: 767px) {
+  [aria-labelledby="exNums"] .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ex-next-actions .btn-sm { --h: 44px; min-height: 44px; }
+}

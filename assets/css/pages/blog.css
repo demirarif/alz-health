@@ -1,1 +1,13 @@
-/* blog.html page styles (Claude). Shared inner-page components live in _page.css. */
+/* blog.html page styles (Claude + Gemini M17-g card alignment & hover polish). */
+#blogList .pg-card.guide {
+  grid-template-rows: auto auto auto 1fr auto;
+}
+#blogList .pg-card.guide .g-img img {
+  transition: transform .45s var(--ease, ease);
+}
+#blogList .pg-card.guide:hover .g-img img {
+  transform: scale(1.04);
+}
+@media (max-width: 767px) {
+  main > .pg-sec { padding-bottom: 72px; }
+}

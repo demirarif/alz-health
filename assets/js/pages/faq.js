@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const { addDict, data: { FAQ }, esc, onLang, t } = window.HTE;
+  const { addDict, data: { FAQ }, esc, onLang, svg, t } = window.HTE;
   const copy = {
     "docTitle": [
       "Frequently asked questions · ALZ International",
@@ -173,7 +173,7 @@
         if (item.group !== list.dataset.faqGroup) return "";
         const id = `faq-question-${index}`;
         return `<details id="${id}"${expanded.has(id) ? " open" : ""}>
-          <summary>${label(`q.${index}`)}</summary>
+          <summary>${label(`q.${index}`)}${svg("chev")}</summary>
           <p>${label(`a.${index}`)}</p>
           ${item.link ? `<a href="${item.link}">${label(`link.${index}`)}</a>` : ""}
         </details>`;

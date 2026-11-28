@@ -656,16 +656,17 @@
 }
 
 @media (max-width: 767px) {
-  .fp-types,
   .fp-days,
   .fp-dl,
   .fp-pass,
   .fp-pass-meta {
     grid-template-columns: minmax(0, 1fr);
   }
-  .fp-stepper {
-    grid-template-columns: minmax(0, 1fr);
-  }
+  .fp-stepper, .fp-types { gap: 6px; }
+  .fp-step { display: grid; justify-items: center; align-content: start; gap: 4px; padding: 8px 4px; font-size: 11px; text-align: center; }
+  .fp-step .num { width: 24px; height: 24px; }
+  .fp-type { padding: 9px; }
+  .fp-type b { overflow-wrap: anywhere; }
   .fp-card {
     padding: 18px 16px;
     overflow: hidden;
@@ -726,9 +727,6 @@
     min-height: 44px;
     padding: 10px 14px;
     text-align: center;
-  }
-  .fp-page .pg-sec {
-    padding-bottom: 84px;
   }
 }
 

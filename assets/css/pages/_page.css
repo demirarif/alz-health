@@ -21,10 +21,12 @@ body.inner { background: #FFFFFF; }
 .crumbs [aria-current="page"] { color: #FFFFFF; }
 
 /* ---------- content sections ---------- */
-.pg-sec { padding: clamp(56px, 8vh, 96px) 0; }
+.pg-sec { --pg-space: clamp(56px, 8vh, 96px); padding: var(--pg-space) 0; }
 .pg-sec.soft { background: var(--off, #F5F8FC); }
 .pg-sec.dark { background: linear-gradient(180deg, #0A1636, #0B1D4B); color: #FFFFFF; }
-.pg-sec + .pg-sec:not(.soft):not(.dark) { padding-top: 0; }
+.pg-sec + .pg-sec:not(.soft, .dark) { padding-top: 0; }
+:where(body.inner:has(> .page):not(:has(.contact-page, .faq-page, .legal-layout)))
+  .pg-sec:where(.soft, .dark) + .pg-sec:not(.soft, .dark) { padding-top: var(--pg-space); }
 .pg-head { display: grid; gap: 10px; max-width: 760px; margin-bottom: clamp(24px, 4vh, 40px); }
 .pg-head h2 { margin: 0; font: 800 clamp(26px, 2.6vw, 38px)/1.12 var(--f); letter-spacing: -.02em; }
 .pg-head p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--ink-2, #3B4660); }
@@ -51,14 +53,29 @@ body.inner { background: #FFFFFF; }
 /* short desktop screens */
 @media (min-width: 768px) and (max-height: 720px) { .page-hero { padding-top: calc(120px + 28px); } }
 
+/* narrow desktop & tablet: keep 4-col card rows spacious */
+@media (max-width: 1024px) {
+  .pg-grid.c4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 /* ---------- phones ---------- */
 @media (max-width: 767px) {
   .page-hero { padding: calc(66px + env(safe-area-inset-top, 0px) + 28px) 0 40px; }
   .page-hero h1 { font-size: clamp(30px, 8.6vw, 40px); max-width: none; }
   .page-hero .lead { font-size: 15px; }
-  .pg-sec { padding: 48px 0; }
+  .pg-sec { --pg-space: 48px; }
+  :where(body.inner:has(> .page):not(:has(.contact-page, .faq-page, .legal-layout))) .pg-sec { --pg-space: 36px; }
   .pg-grid.c2, .pg-grid.c3, .pg-grid.c4 { grid-template-columns: minmax(0, 1fr); }
   .pg-prose { font-size: 15.5px; }
+}
+@media (max-width: 767px) and (max-height: 700px) {
+  :where(.page:not(.contact-page, .faq-page, :has(.legal-layout))) .page-hero { padding-block: calc(82px + env(safe-area-inset-top, 0px)) 24px; }
+  :where(.page:not(.contact-page, .faq-page, :has(.legal-layout))) .page-hero .wrap { gap: 8px; }
+  :where(.page:not(.contact-page, .faq-page, :has(.legal-layout))) .page-hero h1 { font-size: clamp(28px, 8vw, 38px); }
+  :where(.page:not(.contact-page, .faq-page, :has(.legal-layout))) .page-hero .lead { line-height: 1.45; }
+  :where(.page:not(.contact-page, .faq-page, :has(.legal-layout))) .page-hero .actions { margin-top: 4px; }
+  :where(.page:not(.contact-page, .faq-page, :has(.legal-layout))) .pg-sec { --pg-space: 28px; }
+  :where(.page:not(.contact-page, .faq-page, :has(.legal-layout))) .pg-head { margin-bottom: 18px; }
 }
 
 /* ---------- shared inner-page components (Claude) ---------- */
@@ -113,3 +130,97 @@ body.inner { background: #FFFFFF; }
 }
 
 @media (max-width: 767px) { .crumbs a { min-width: 44px; justify-content: center; } }
+
+/* A clear edge for the fixed WhatsApp button on the expo, guide and exhibitor pages. */
+@media screen {
+  body.inner:has(> .page):not(:has(.contact-page, .faq-page, .legal-layout)) {
+    --page-wa-clear: 96px;
+  }
+  body.inner:has(> .page):not(:has(.contact-page, .faq-page, .legal-layout)) :is(.page .wrap, .closing .wrap) {
+    padding-inline-end: max(var(--gut), var(--page-wa-clear) - max(0px, (100% - var(--wrap) - 2 * var(--gut)) / 2));
+  }
+}
+@media (min-width: 768px) {
+  body.inner:has(> .page):not(:has(.contact-page, .faq-page, .legal-layout)) :is(.wa-bubble, .wa-msg, .wa-ticks) {
+    animation: none;
+  }
+  body.inner:has(> .page):not(:has(.contact-page, .faq-page, .legal-layout)) :is(.wa-msg, .wa-ticks) { opacity: 1; }
+  body.inner:has(> .page):not(:has(.contact-page, .faq-page, .legal-layout)) .wa-typing { display: none; }
+}
+@media (max-width: 767px) {
+  body.inner:has(> .page):not(:has(.contact-page, .faq-page, .legal-layout)) {
+    --page-wa-right: max(8px, env(safe-area-inset-right, 0px));
+    --page-wa-clear: calc(var(--page-wa-right) + 56px);
+  }
+  body.inner:has(> .page):not(:has(.contact-page, .faq-page, .legal-layout)) .wa-fab {
+    --wa-bottom: 14px;
+    right: var(--page-wa-right);
+    width: 44px;
+    height: 44px;
+  }
+  body.inner:has(> .page):not(:has(.contact-page, .faq-page, .legal-layout)) .wa-fab svg { width: 23px; height: 23px; }
+  body.inner:has(> .page):not(:has(.contact-page, .faq-page, .legal-layout)) .wa-fab::after { animation: none; }
+  body.inner:has(> .page):not(:has(.contact-page, .faq-page, .legal-layout)) #footer .ftr-bottom {
+    padding-inline-end: var(--page-wa-clear) !important;
+  }
+  body.inner:has(> .page):not(:has(.contact-page, .faq-page, .legal-layout)) .closing .ftr-acc::after {
+    width: 16px;
+    height: 16px;
+    border: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%239AF5EE' stroke-width='2.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    transform: none;
+  }
+  body.inner:has(> .page):not(:has(.contact-page, .faq-page, .legal-layout)) .closing .ftr-col.open .ftr-acc::after { transform: rotate(180deg); }
+  :where(body.inner:has(> .page):not(:has(.contact-page, .faq-page, .legal-layout))) .page :is(.page-hero, .pg-sec) .btn {
+    max-width: 100%;
+    height: auto;
+    min-height: 44px;
+    padding-block: 8px;
+    line-height: 1.25;
+    white-space: normal;
+    text-align: center;
+  }
+  :where(body.inner:has(> .page):not(:has(.contact-page, .faq-page, .legal-layout))) .page .btn :is(.gl, .ico) { flex: none; }
+}
+
+.pg-rail-controls { display: none; }
+@media (max-width: 767px) {
+  .page :is(.pg-grid, .events-subgrid).pg-rail-track {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 2px;
+    scrollbar-width: none;
+    padding: 4px 2px 8px;
+  }
+  .pg-rail-track > * { min-width: 0; scroll-snap-align: start; }
+  .pg-rail-track > :focus-within { scroll-margin-inline: 2px; }
+  .pg-rail-controls {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    color: var(--navy);
+  }
+  .pg-sec.dark .pg-rail-controls { color: var(--mint); }
+  .pg-rail-controls button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid currentColor;
+    border-radius: var(--r);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+  .pg-rail-controls button[aria-disabled="true"] { opacity: .5; cursor: default; }
+  .pg-rail-controls .gl { width: 19px; height: 19px; stroke-width: 2.75; }
+  .pg-rail-controls button:first-child .gl { transform: rotate(180deg); }
+  .pg-rail-controls output { min-width: 3.75ch; text-align: center; font: 700 13px/1 var(--f); }
+}

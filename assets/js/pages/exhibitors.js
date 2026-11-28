@@ -187,7 +187,7 @@
         const extra = (h.specs || []).length - shownSpecs.length;
         return `<article class="pg-card exh-item">
           <div class="exh-media">
-            <img src="${H.esc(h.img)}" alt="${H.esc(h.name)} — ${H.esc(H.L(h.city))}" width="800" height="500" loading="lazy">
+            <img src="${H.esc(h.img)}" alt="${H.esc(h.name)} — ${H.esc(H.L(h.city))}" width="800" height="500">
             <span class="exh-brand-badge">${H.svg("building", "ico")}<span>${H.esc(m.badge)}</span></span>
             <span class="exh-type-pill">${H.esc(H.L(TYPES[m.type]))}</span>
           </div>
