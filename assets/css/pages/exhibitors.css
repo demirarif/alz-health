@@ -199,6 +199,17 @@
 @media (max-width: 767px) {
   .exhs-filters {
     gap: 8px;
+    padding-inline: 12px;
+  }
+  .exhs-filters .field {
+    grid-template-rows: auto 1fr;
+  }
+  .exhs-filters .form-select {
+    display: grid;
+  }
+  .exhs-filters .form-select-trigger {
+    gap: 4px;
+    padding-inline: 8px;
   }
   .exhs-filters input,
   .exhs-filters select {
@@ -212,4 +223,8 @@
     --h: 44px;
     min-height: 44px;
   }
+}
+
+@media (max-width: 479px) {
+  .exhs-filters .exhs-wide { grid-column: 1 / -1; }
 }

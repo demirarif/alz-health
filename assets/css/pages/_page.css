@@ -94,6 +94,10 @@ body.inner { background: #FFFFFF; }
 .nums .pg-card { gap: 4px; }
 .nums b { font: 800 clamp(30px, 3.2vw, 44px)/1 var(--f); letter-spacing: -.02em; color: var(--navy, #0B2A6F); }
 .pg-sec.dark .nums b { color: #FFFFFF; }
+@media (max-width: 767px) {
+  .nums.c4 .pg-card { padding-inline: 10px; }
+  .nums.c4 b { font-size: clamp(20px, 6.5vw, 30px); }
+}
 /* call-to-action band */
 .cta-band .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; }
 .cta-band h2 { margin: 0 0 6px; font: 800 clamp(24px, 2.4vw, 34px)/1.15 var(--f); letter-spacing: -.02em; }

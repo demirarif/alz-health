@@ -31,6 +31,7 @@
       "ev.passed": "This expo has taken place.", "ev.next": "Next: London 2027", "ev.mapFail": "The map could not load. The event list still works.",
       "pop.up": "UPCOMING", "pop.past": "PAST", "pop.also": "Also here:", "pop.photo": "Photo: {x}",
       "st.s1": "expos since 2022", "st.s2": "cities · 6 countries", "st.s3": "visitors", "st.s4": "treatment agreements",
+      "st.n3": "20,000+", "st.n4": "5,000+",
       "care.eyebrow": "Treatments & hospitals · London 2027", "care.title": "Find the right care", "care.byT": "By treatment", "care.byH": "By hospital", "care.all": "View all",
       "care.featured": "Featured hospitals · London 2027", "care.offer": "{n} hospitals offer {x}", "care.offer1": "1 hospital offers {x}", "care.treats": "{name} · {n} treatments",
       "care.nHosp": "{n} hospitals at London 2027", "care.nHosp1": "1 hospital at London 2027", "care.nTreat": "{city} · {n} treatments", "care.nTreat1": "{city} · 1 treatment", "care.treats1": "{name} · 1 treatment", "care.hint": "Select to see the hospitals",
@@ -120,6 +121,7 @@
       "ev.passed": "Bu fuar tamamlandı.", "ev.next": "Sıradaki: Londra 2027", "ev.mapFail": "Harita yüklenemedi. Fuar listesi çalışmaya devam ediyor.",
       "pop.up": "YAKLAŞAN", "pop.past": "GEÇMİŞ", "pop.also": "Burada ayrıca:", "pop.photo": "Fotoğraf: {x}",
       "st.s1": "fuar · 2022'den beri", "st.s2": "şehir · 6 ülke", "st.s3": "ziyaretçi", "st.s4": "tedavi anlaşması",
+      "st.n3": "20.000+", "st.n4": "5.000+",
       "care.eyebrow": "Tedaviler ve hastaneler · Londra 2027", "care.title": "Doğru tedaviyi bulun", "care.byT": "Tedaviye göre", "care.byH": "Hastaneye göre", "care.all": "Tümünü gör",
       "care.featured": "Öne çıkan hastaneler · Londra 2027", "care.offer": "{x} sunan {n} hastane", "care.offer1": "{x} sunan 1 hastane", "care.treats": "{name} · {n} tedavi",
       "care.nHosp": "Londra 2027'de {n} hastane", "care.nHosp1": "Londra 2027'de 1 hastane", "care.nTreat": "{city} · {n} tedavi", "care.nTreat1": "{city} · 1 tedavi", "care.treats1": "{name} · 1 tedavi", "care.hint": "Hastanelerini görmek için seçin",
@@ -195,7 +197,8 @@
     }
   };
   let lang = "en";
-  const t = (k) => (DICT[lang] && DICT[lang][k] !== undefined ? DICT[lang][k] : (DICT.en[k] !== undefined ? DICT.en[k] : k));
+  const translation = (key) => DICT[lang][key] ?? DICT.en[key];
+  const t = (key) => translation(key) ?? key;
   const L = (o) => (o && typeof o === "object" ? (o[lang] !== undefined ? o[lang] : o.en) : o);
 
   /* =============================== data =============================== */
@@ -1644,11 +1647,20 @@
   function setWa() { $$("[data-wa]").forEach((a) => { a.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t("wa.msg"))}`; }); }
   function setLang(l) {
     lang = l === "tr" ? "tr" : "en";
-    document.documentElement.lang = lang; document.title = t(document.body.dataset.title || "doc.title");
-    $$("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
-    $$("[data-i18n-aria]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
-    $$("[data-i18n-ph]").forEach((el) => el.setAttribute("placeholder", t(el.dataset.i18nPh)));
-    $$("[data-i18n-alt]").forEach((el) => el.setAttribute("alt", t(el.dataset.i18nAlt)));
+    document.documentElement.lang = lang;
+    const title = translation(document.body.dataset.title || "doc.title");
+    if (title !== undefined) document.title = title;
+    // Page scripts register their dictionaries after the shared app starts.
+    $$("[data-i18n]").forEach((el) => {
+      const value = translation(el.dataset.i18n);
+      if (value !== undefined) el.textContent = value;
+    });
+    for (const [binding, attr] of [["data-i18n-aria", "aria-label"], ["data-i18n-ph", "placeholder"], ["data-i18n-alt", "alt"]]) {
+      $$(`[${binding}]`).forEach((el) => {
+        const value = translation(el.getAttribute(binding));
+        if (value !== undefined) el.setAttribute(attr, value);
+      });
+    }
     $$("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
     renderAll();
     { const fb = $("#mapFallback"); if (fb && !fb.hidden) fb.textContent = t("ev.mapFail"); }

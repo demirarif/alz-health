@@ -5,7 +5,7 @@
 }
 
 /* Accent bar on dark KPI cards */
-.nums .pg-card {
+[aria-labelledby="exNums"] .nums .pg-card {
   border-top: 3px solid #1FD1C6;
 }
 

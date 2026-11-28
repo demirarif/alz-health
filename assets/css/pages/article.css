@@ -111,5 +111,11 @@
 
 @media (max-width: 767px) {
   .art-promo-body .btn { min-height: 44px; }
+  #artMoreList .pg-card.guide.row {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+  #artMoreList .pg-card.guide.row .g-img { aspect-ratio: 16 / 9; }
+  .art-more-txt .btn-link .gl { flex: none; }
   main > .pg-sec.soft { padding-bottom: 72px; }
 }
