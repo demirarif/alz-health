@@ -1206,11 +1206,10 @@
 }
 
 @media (max-width: 767px) {
-  /* Full-screen mobile sections (100svh) cleanly centered below the floating island — zero shortened sections, zero WA left-shift. */
+  /* Keep section boundaries stable while the browser toolbar opens and closes. */
   body:not(.inner) :is(#tickets, #care, #exhibit, #b2b, #voices, #faq).sec.fit:not(.ev-full),
   body:not(.inner) #events.map-sec:not(.ev-full) {
     min-height: 100svh !important;
-    min-height: 100dvh !important;
     height: auto !important;
     display: flex !important;
     flex-direction: column !important;
@@ -1310,6 +1309,23 @@
   .closing #footer > .ftr-bottom { margin-top: 0 !important; }
   body:not(.inner) #footer > .ftr-bottom {
     padding-inline: 16px !important;
+  }
+
+  @media (orientation: portrait) {
+    #b2b .b2b-media img { height: clamp(164px, 26svh, 228px); }
+    #b2b .glass-card {
+      right: auto;
+      width: max-content;
+      max-width: calc(100% - 20px);
+      padding: 7px 10px;
+    }
+
+    body:not(.inner) #faq.sec.fit:not(.ev-full) {
+      padding-bottom: calc(clamp(24px, 4svh, 34px) + env(safe-area-inset-bottom, 0px)) !important;
+    }
+    #faq .faq-wrap { gap: clamp(14px, 2svh, 20px); }
+    #faq .faq-col { gap: clamp(9px, 1.6svh, 15px); }
+    #faq .acc-q { min-height: clamp(46px, 5.8svh, 49px); }
   }
 }
 
