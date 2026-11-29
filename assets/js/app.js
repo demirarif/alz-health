@@ -24,6 +24,7 @@
       "menu.b2b": "Enquire about B2B",
       "aria.search": "Search", "aria.menu": "Menu", "aria.pause": "Pause background video", "aria.play": "Play background video", "aria.close": "Close",
       "aria.island": "Quick actions", "aria.clear": "Clear search", "aria.zin": "Zoom in", "aria.zout": "Zoom out", "aria.zfit": "Show all cities", "aria.prev": "Previous", "aria.next": "Next",
+      "deck.choose": "Choose a card", "deck.card": "Card {i} of {n}", "deck.next": "Show next card",
       "hero.eyebrow": "4th International Health Tourism Expo", "hero.city": "London", "hero.meta": "5–6 February 2027 · QEII Centre, Westminster · Free entry", "hero.date": "5–6 February 2027", "hero.dateDM": "5–6 February", "hero.venue": "QEII Centre, Westminster", "hero.free": "Free entry", "pg.home": "Home", "nav.about": "About ALZ", "nav.guides": "Guides", "lg.terms": "Terms and Conditions", "lg.privacy": "Privacy Statement", "lg.cookies": "Cookie Policy", "lg.imprint": "Imprint", "lg.disclaimer": "Disclaimer", "lg.group": "Legal", "aud.pub": "General Visitors / Potential Patients", "aud.b2b": "General Professional", "aud.b2bSub": "Hospitals, Clinics & Health Tourism Agencies", "wa.tip": "Write on WhatsApp", "wa.bubble": "Hi! Can I get information about the London expo?", "wa.aria": "Write to us on WhatsApp", "wa.ex": "Write on WhatsApp", "wa.now": "Chat with the exhibitor team", "wa.msg": "Hello! I have a question about Health Tourism Expo London 2027.", "f.phoneReq": "Mobile phone (with country code)",
       "cd.d": "Days", "cd.h": "Hours", "cd.m": "Min", "cd.s": "Sec", "hero.programme": "View programme", "hero.all": "All 2027 events",
       "ev.eyebrow": "Events", "ev.title": "Meet us in your city", "ev.all": "All", "ev.up": "Upcoming", "ev.past": "Past", "ev.legendUp": "Upcoming", "ev.legendPast": "Past",
@@ -114,6 +115,7 @@
       "menu.b2b": "B2B bilgisi al",
       "aria.search": "Ara", "aria.menu": "Menü", "aria.pause": "Arka plan videosunu durdur", "aria.play": "Arka plan videosunu oynat", "aria.close": "Kapat",
       "aria.island": "Hızlı işlemler", "aria.clear": "Aramayı temizle", "aria.zin": "Yakınlaştır", "aria.zout": "Uzaklaştır", "aria.zfit": "Tüm şehirleri göster", "aria.prev": "Önceki", "aria.next": "Sonraki",
+      "deck.choose": "Kart seçin", "deck.card": "{n} karttan {i}. kart", "deck.next": "Sonraki kartı göster",
       "hero.eyebrow": "4. Uluslararası Sağlık Turizmi Fuarı", "hero.city": "Londra", "hero.meta": "5–6 Şubat 2027 · QEII Centre, Westminster · Giriş ücretsiz", "hero.date": "5–6 Şubat 2027", "hero.dateDM": "5–6 Şubat", "hero.venue": "QEII Centre, Westminster", "hero.free": "Giriş ücretsiz", "pg.home": "Anasayfa", "nav.about": "ALZ hakkında", "nav.guides": "Rehberler", "lg.terms": "Şartlar ve Koşullar", "lg.privacy": "Gizlilik Bildirimi", "lg.cookies": "Çerez Politikası", "lg.imprint": "Künye", "lg.disclaimer": "Sorumluluk Reddi", "lg.group": "Yasal", "aud.pub": "Genel Ziyaretçiler / Potansiyel Hastalar", "aud.b2b": "Genel Profesyonel", "aud.b2bSub": "Hastaneler, Klinikler ve Sağlık Turizmi Acenteleri", "wa.tip": "WhatsApp'tan yazın", "wa.bubble": "Merhaba! Londra fuarı hakkında bilgi alabilir miyim?", "wa.aria": "Bize WhatsApp'tan yazın", "wa.ex": "WhatsApp'tan yazın", "wa.now": "Katılımcı ekibiyle yazışın", "wa.msg": "Merhaba! Health Tourism Expo Londra 2027 hakkında bir sorum var.", "f.phoneReq": "Cep telefonu (ülke koduyla)",
       "cd.d": "Gün", "cd.h": "Saat", "cd.m": "Dk", "cd.s": "Sn", "hero.programme": "Programı gör", "hero.all": "Tüm 2027 fuarları",
       "ev.eyebrow": "Fuarlar", "ev.title": "Şehrinizde buluşalım", "ev.all": "Tümü", "ev.up": "Yaklaşan", "ev.past": "Geçmiş", "ev.legendUp": "Yaklaşan", "ev.legendPast": "Geçmiş",
@@ -658,7 +660,7 @@
   });
 
   /* =============================== treatments × hospitals =============================== */
-  const care = { mode: "treatment", idx: { treatment: 5, hospital: 0 }, interacted: false, hover: false, visible: false, timer: null, drag: null, suppress: false };
+  const care = { mode: "treatment", idx: { treatment: 5, hospital: 0 }, interacted: false, hover: false, visible: false, timer: null, drag: null };
   const careItems = () => (care.mode === "treatment" ? SPECS : HOSPITALS);
   function buildCarousel() {
     const list = careItems();
@@ -671,10 +673,12 @@
   }
   /* Flat cards, depth from shading only: the centre card is large and lit, cards further out get smaller, darker and flatter
      shadows. Positions are spread evenly so the outermost visible cards reach the arrows. */
-  function layoutCarousel() {
+  function layoutCarousel(releaseDrag = false) {
     const track = $("#carTrack"), list = careItems(), n = list.length, c = care.idx[care.mode];
     const mobile = mqMobile.matches;
     const W = track.clientWidth, H = track.clientHeight || 150, isH = care.mode === "hospital";
+    // Measure the still-dragged layout first. Clearing the offset and moving the cards share one style update.
+    if (releaseDrag) clearCareDrag(track);
     if (!W) return;
     // the earlier layout with every card 1.25x larger (linear); on desktop the track is 1.25x taller to hold them (see .car-track)
     const K = 1.25, H0 = (H + 2) / K;
@@ -760,14 +764,14 @@
     const id = SPECS[care.idx.treatment].id;
     isl.spec = id; if (kindOf(isl.role) === "b2b") { ddSecond.value = id; renderIsland(); }
   }
-  function carGo(i, user) {
+  function carGo(i, user, releaseDrag = false) {
     const n = careItems().length;
     care.idx[care.mode] = ((i % n) + n) % n;
     if (user && !care.interacted) { care.interacted = true; stopAuto(); }
-    layoutCarousel(); renderCaption(); renderResults();
+    layoutCarousel(releaseDrag); renderCaption(); renderResults();
     if (user) syncIsland();
   }
-  const carMove = (d, user = true) => carGo(care.idx[care.mode] + d, user);
+  const carMove = (d, user = true, releaseDrag = false) => carGo(care.idx[care.mode] + d, user, releaseDrag);
   function setCareMode(mode, centerId) {
     care.mode = mode;
     if (centerId) { const list = careItems(); const i = list.findIndex((x) => x.id === centerId); if (i >= 0) care.idx[mode] = i; }
@@ -780,16 +784,21 @@
   }
   function stopAuto() { if (care.timer) { clearInterval(care.timer); care.timer = null; } }
   const track = $("#carTrack");
+  let ignoreCareClickUntil = 0;
+  function selectCareCard(card) {
+    if (!card || !track.contains(card) || card.classList.contains("off")) return;
+    const i = +card.dataset.ci;
+    if (i !== care.idx[care.mode] || !care.interacted) carGo(i, true);
+  }
   track.addEventListener("click", (e) => {
-    const b = e.target.closest(".ci"); if (!b || care.suppress) return;
-    const i = +b.dataset.ci;
-    if (i !== care.idx[care.mode]) carGo(i, true); else if (!care.interacted) carGo(i, true);
+    if (e.detail && performance.now() < ignoreCareClickUntil) return;
+    selectCareCard(e.target.closest(".ci"));
   });
   $("#carPrev")?.addEventListener("click", () => carMove(-1));
   $("#carNext")?.addEventListener("click", () => carMove(1));
   track.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") { e.preventDefault(); carMove(-1); } else if (e.key === "ArrowRight") { e.preventDefault(); carMove(1); } });
   track.addEventListener("pointerdown", (e) => {
-    if (e.isPrimary && e.button === 0) care.drag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
+    if (e.isPrimary && e.button === 0) care.drag = { id: e.pointerId, x: e.clientX, y: e.clientY, card: e.target.closest(".ci"), moved: false };
   });
   addEventListener("pointermove", (e) => {
     const drag = care.drag;
@@ -799,17 +808,28 @@
     if (Math.abs(dx) > 8) { drag.moved = true; track.classList.add("is-drag"); }
     if (drag.moved && mqMobile.matches) track.style.setProperty("--care-drag-x", `${Math.max(-72, Math.min(72, dx / 2))}px`);
   });
+  function clearCareDrag(carouselTrack) {
+    carouselTrack.classList.remove("is-drag");
+    carouselTrack.style.removeProperty("--care-drag-x");
+  }
   function finishCareDrag(e) {
     const drag = care.drag;
     if (!drag || drag.id !== e.pointerId) return;
     care.drag = null;
-    track.classList.remove("is-drag");
-    track.style.removeProperty("--care-drag-x");
-    if (e.type !== "pointerup" || !drag.moved) return;
     const dx = e.clientX - drag.x;
-    if (Math.abs(dx) > (mqMobile.matches ? 28 : 40)) carMove(-Math.sign(dx) * Math.min(3, Math.max(1, Math.round(Math.abs(dx) / 110))));
-    care.suppress = true;
-    setTimeout(() => { care.suppress = false; }, 80);
+    if (e.type !== "pointerup" || !drag.moved) {
+      clearCareDrag(track);
+      if (e.type === "pointerup" && e.pointerType === "touch" && drag.card && Math.hypot(dx, e.clientY - drag.y) < 8) {
+        // Some touch sequences send pointerup without a subsequent click.
+        ignoreCareClickUntil = performance.now() + 350;
+        selectCareCard(drag.card);
+      }
+      return;
+    }
+    if (Math.abs(dx) > (mqMobile.matches ? 28 : 40)) {
+      carMove(-Math.sign(dx) * Math.min(3, Math.max(1, Math.round(Math.abs(dx) / 110))), true, true);
+    } else clearCareDrag(track);
+    ignoreCareClickUntil = performance.now() + (e.pointerType === "touch" ? 350 : 80);
   }
   addEventListener("pointerup", finishCareDrag);
   addEventListener("pointercancel", finishCareDrag);
@@ -1719,12 +1739,26 @@
 
   const LIGHT = [$("#care"), $("#voices"), $("#tickets"), $("#faq")];
   const floatingWhatsApp = $(".wa-fab");
-  const voiceControls = $("#voDots");
-  function clearVoiceControls() {
-    if (!floatingWhatsApp || !voiceControls) return;
-    const fab = floatingWhatsApp.getBoundingClientRect(), controls = voiceControls.getBoundingClientRect();
-    const overlap = mqMobile.matches && fab.width > 0 && controls.width > 0 && fab.left < controls.right && fab.right > controls.left && fab.top < controls.bottom && fab.bottom > controls.top;
-    floatingWhatsApp.classList.toggle("is-over-voice-controls", overlap);
+  const protectedControls = new Set($$("#voDots, #tickets .venue [data-ics], #evOpen"));
+  const closing = $(".closing") || $("#footer");
+  let waFrame = 0;
+  function updateFloatingWhatsApp() {
+    waFrame = 0;
+    const mobile = mqMobile.matches;
+    const footer = closing?.getBoundingClientRect();
+    const lift = mobile && footer ? Math.max(0, innerHeight - footer.top) : 0;
+    const hideForFooter = mobile ? lift >= 72 : !!footer && footer.top < innerHeight && footer.bottom > 0;
+    const nextLift = `${lift}px`;
+    if (floatingWhatsApp.style.getPropertyValue("--wa-lift") !== nextLift) floatingWhatsApp.style.setProperty("--wa-lift", nextLift);
+    const fab = floatingWhatsApp.getBoundingClientRect();
+    const overlap = mobile && !hideForFooter && fab.width > 0 && [...protectedControls].some((element) => {
+      const controls = element.getBoundingClientRect();
+      return controls.width > 0 && fab.left < controls.right && fab.right > controls.left && fab.top < controls.bottom && fab.bottom > controls.top;
+    });
+    floatingWhatsApp.classList.toggle("is-away", hideForFooter || overlap);
+  }
+  function scheduleWhatsApp() {
+    if (floatingWhatsApp && !waFrame) waFrame = requestAnimationFrame(updateFloatingWhatsApp);
   }
   let lastY = scrollY;
   const onScroll = () => {
@@ -1737,20 +1771,20 @@
     island.classList.toggle("over-light", over(innerHeight - 46));
     if (mqMobile.matches) { if (y > lastY + 6 && y > 240) away.scroll = true; else if (y < lastY - 6) away.scroll = false; }
     else away.scroll = false;
-    lastY = y; updIsland(); clearVoiceControls();
+    lastY = y; updIsland(); scheduleWhatsApp();
   };
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
-  addEventListener("resize", clearVoiceControls);
+  addEventListener("resize", scheduleWhatsApp);
+  window.visualViewport?.addEventListener("resize", scheduleWhatsApp);
 
   if ("IntersectionObserver" in window) {
     const rv = new IntersectionObserver((ens) => ens.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-in"); rv.unobserve(en.target); } }), { threshold: 0.12 });
     $$(".rv").forEach((el) => rv.observe(el));
-    new IntersectionObserver(([en]) => {
+    if (closing) new IntersectionObserver(([en]) => {
       away.footer = en.isIntersecting;
-      if (floatingWhatsApp) floatingWhatsApp.hidden = en.isIntersecting;
       updIsland();
-      clearVoiceControls();
-    }, { threshold: 0 }).observe(document.querySelector(".closing") || $("#footer"));
+      scheduleWhatsApp();
+    }, { threshold: 0 }).observe(closing);
     new IntersectionObserver(([en]) => { if (en.isIntersecting && !mqMobile.matches) loadMap(); }, { rootMargin: "100% 0px" }).observe($("#events"));
     const so = new IntersectionObserver(([en]) => { if (en.isIntersecting && !counted) { counted = true; renderStats(true); so.disconnect(); } }, { threshold: 0.35 });
     so.observe($("#events"));
@@ -1780,56 +1814,156 @@
     "#treatHospGrid", "#treatGuidesGrid", "#blogList", "#artMoreList"
   ].join(", ");
   if (pageMain?.querySelector(`#eventsGrid, ${pageCardRails}`)) {
-    const rails = new WeakMap();
-    function prepareRail(track) {
+    const decks = new Map();
+    const manualDecks = new WeakSet();
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const deckObserver = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        const deck = decks.get(entry.target);
+        if (deck) deck.setVisible(entry.intersectionRatio >= 0.15);
+      }
+    }, { threshold: 0.15 }) : null;
+
+    function prepareDeck(deckTrack) {
       const controls = document.createElement("div");
-      controls.className = "pg-rail-controls";
-      controls.innerHTML = `
-        <button type="button" data-i18n-aria="aria.prev" aria-label="${t("aria.prev")}">${ARROW()}</button>
-        <output aria-live="polite"></output>
-        <button type="button" data-i18n-aria="aria.next" aria-label="${t("aria.next")}">${ARROW()}</button>`;
-      const [prev, next] = controls.querySelectorAll("button");
-      const position = controls.querySelector("output");
-      const offset = (card) => card.getBoundingClientRect().left - track.firstElementChild.getBoundingClientRect().left;
-      const current = () => {
-        const second = track.children[1];
-        if (!second || !mqMobile.matches) return 0;
-        const index = Math.round(track.scrollLeft / Math.max(1, offset(second)));
-        return Math.min(track.children.length - 1, Math.max(0, index));
-      };
-      const syncRail = () => {
-        const count = track.children.length;
-        const enabled = count > 1 && track.matches(pageCardRails);
-        track.classList.toggle("pg-rail-track", enabled);
-        controls.hidden = !enabled;
-        if (!enabled) return;
-        const index = current();
-        const label = `${index + 1} / ${count}`;
-        if (position.value !== label) position.value = label;
-        prev.setAttribute("aria-disabled", String(index === 0));
-        next.setAttribute("aria-disabled", String(index === count - 1));
-      };
-      const step = (delta) => {
-        const card = track.children[current() + delta];
-        if (card) track.scrollTo({ left: offset(card), behavior: reduce ? "instant" : "smooth" });
-      };
-      prev.addEventListener("click", () => step(-1));
-      next.addEventListener("click", () => step(1));
-      track.addEventListener("scroll", syncRail, { passive: true });
-      track.after(controls);
-      rails.set(track, syncRail);
-      return syncRail;
+      controls.className = "pg-deck-progress";
+      controls.setAttribute("role", "group");
+      const peek = document.createElement("button");
+      peek.type = "button";
+      peek.className = "pg-deck-peek";
+      protectedControls.add(controls);
+      const originalInert = new WeakMap();
+      const listeners = new AbortController();
+      const options = { signal: listeners.signal };
+      let cards = [], dots = [], index = 0, timer = 0, visible = false, pointer = null, suppressClick = false;
+
+      function schedule() {
+        clearTimeout(timer);
+        if (!visible || cards.length < 2 || document.hidden || motion.matches || manualDecks.has(deckTrack)) return;
+        timer = setTimeout(() => { if (stack.length) schedule(); else show(index + 1); }, 4200);
+      }
+      function stopAutoDeck() {
+        manualDecks.add(deckTrack);
+        clearTimeout(timer);
+      }
+      function show(nextIndex) {
+        const n = cards.length;
+        index = (nextIndex % n + n) % n;
+        cards.forEach((card, i) => {
+          card.dataset.deckCard = i === index ? "front" : i === (index + 1) % n ? "next" : "off";
+          card.inert = i !== index || originalInert.get(card);
+          dots[i].tabIndex = i === index ? 0 : -1;
+          dots[i].setAttribute("aria-current", String(i === index));
+        });
+        schedule();
+      }
+      function labelControls() {
+        controls.setAttribute("aria-label", t("deck.choose"));
+        peek.setAttribute("aria-label", t("deck.next"));
+        dots.forEach((dot, i) => dot.setAttribute("aria-label", fill(t("deck.card"), { i: i + 1, n: dots.length })));
+      }
+      function restoreCard(card) {
+        delete card.dataset.deckCard;
+        card.inert = originalInert.get(card);
+      }
+      function update(nextCards) {
+        deckTrack.classList.add("pg-card-deck");
+        if (peek.parentElement !== deckTrack) deckTrack.append(peek);
+        if (controls.previousElementSibling !== deckTrack) deckTrack.after(controls);
+        if (nextCards.length === cards.length && nextCards.every((card, i) => card === cards[i])) return;
+        cards.filter((card) => !nextCards.includes(card)).forEach(restoreCard);
+        cards = nextCards;
+        dots = cards.map((card) => {
+          if (!originalInert.has(card)) originalInert.set(card, card.inert);
+          const dot = document.createElement("button");
+          dot.type = "button";
+          return dot;
+        });
+        controls.replaceChildren(...dots);
+        controls.style.setProperty("--deck-cards", String(cards.length));
+        labelControls();
+        show(Math.min(index, cards.length - 1));
+        scheduleWhatsApp();
+      }
+      function onKey(e) {
+        if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest("input, select, textarea, [contenteditable]")) return;
+        const target = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: cards.length - 1 }[e.key];
+        if (target === undefined) return;
+        e.preventDefault();
+        stopAutoDeck();
+        show(target);
+        if (controls.contains(e.target) || cards.some((card) => card !== cards[index] && card.contains(e.target))) {
+          dots[index].focus({ preventScroll: true });
+        }
+      }
+      controls.addEventListener("keydown", onKey, options);
+      controls.addEventListener("focusin", stopAutoDeck, options);
+      controls.addEventListener("click", (e) => {
+        const target = dots.indexOf(e.target.closest("button"));
+        if (target >= 0) { stopAutoDeck(); show(target); }
+      }, options);
+      deckTrack.addEventListener("keydown", onKey, options);
+      deckTrack.addEventListener("focusin", stopAutoDeck, options);
+      peek.addEventListener("click", () => { stopAutoDeck(); show(index + 1); }, options);
+      deckTrack.addEventListener("pointerdown", (e) => {
+        if (!e.isPrimary || e.button !== 0) return;
+        stopAutoDeck();
+        suppressClick = false;
+        pointer = { id: e.pointerId, x: e.clientX, y: e.clientY, onPeek: e.target === peek };
+      }, options);
+      deckTrack.addEventListener("pointercancel", () => { pointer = null; }, options);
+      deckTrack.addEventListener("pointerup", (e) => {
+        if (pointer?.id !== e.pointerId) return;
+        const dx = e.clientX - pointer.x, dy = e.clientY - pointer.y;
+        const tapPeek = pointer.onPeek && e.pointerType === "touch" && Math.hypot(dx, dy) < 8;
+        pointer = null;
+        const swipe = Math.abs(dx) >= 36 && Math.abs(dx) > Math.abs(dy);
+        if (!tapPeek && !swipe) return;
+        suppressClick = true;
+        show(tapPeek ? index + 1 : index - Math.sign(dx));
+      }, options);
+      deckTrack.addEventListener("click", (e) => {
+        if (!suppressClick || !e.detail) return;
+        suppressClick = false;
+        e.preventDefault();
+        e.stopPropagation();
+      }, { ...options, capture: true });
+      deckObserver?.observe(deckTrack);
+      return { peek, update, labelControls, schedule, setVisible(value) { visible = value; schedule(); }, dispose() {
+        clearTimeout(timer);
+        deckObserver?.unobserve(deckTrack);
+        listeners.abort();
+        deckTrack.classList.remove("pg-card-deck");
+        cards.forEach(restoreCard);
+        protectedControls.delete(controls);
+        controls.remove();
+        peek.remove();
+        scheduleWhatsApp();
+      } };
     }
-    const refreshRails = () => {
-      pageMain.querySelectorAll(pageCardRails).forEach((track) => (rails.get(track) || prepareRail(track))());
-      pageMain.querySelectorAll(".pg-rail-controls").forEach((controls) => {
-        const track = controls.previousElementSibling;
-        if (!track?.matches(pageCardRails)) rails.get(track)?.();
-      });
-    };
-    refreshRails();
-    new MutationObserver(refreshRails).observe(pageMain, { childList: true, subtree: true });
-    mqMobile.addEventListener("change", refreshRails);
+
+    function refreshDecks() {
+      const active = new Set();
+      if (mqMobile.matches) for (const deckTrack of pageMain.querySelectorAll(pageCardRails)) {
+        let deck = decks.get(deckTrack);
+        const cards = [...deckTrack.children].filter((card) => card !== deck?.peek);
+        if (cards.length < 2) continue;
+        active.add(deckTrack);
+        if (!deck) { deck = prepareDeck(deckTrack); decks.set(deckTrack, deck); }
+        deck.update(cards);
+      }
+      for (const [deckTrack, deck] of decks) if (!active.has(deckTrack)) {
+        deck.dispose();
+        decks.delete(deckTrack);
+      }
+    }
+    refreshDecks();
+    new MutationObserver(refreshDecks).observe(pageMain, { childList: true, subtree: true });
+    mqMobile.addEventListener("change", refreshDecks);
+    const refreshTimers = () => decks.forEach((deck) => deck.schedule());
+    motion.addEventListener("change", refreshTimers);
+    document.addEventListener("visibilitychange", refreshTimers);
+    langHooks.push(() => decks.forEach((deck) => deck.labelControls()));
   }
   setWa(); new MutationObserver(setWa).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   window.HTE = {

@@ -56,7 +56,7 @@
      ===================================================================== */
   #tickets .tk-wrap {
     display: grid;
-    gap: clamp(7px, 1.2svh, 13px);
+    gap: clamp(7px, 1.4svh, 16px);
     width: 100%;
   }
 
@@ -87,12 +87,12 @@
   #tickets .tickets {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: clamp(7px, 1.15svh, 12px);
+    gap: clamp(7px, 1.3svh, 15px);
   }
 
   #tickets .ticket {
-    padding: clamp(9px, 1.35svh, 15px) 14px;
-    gap: clamp(5px, 0.8svh, 9px);
+    padding: clamp(9px, 1.5svh, 16px) 14px;
+    gap: clamp(5px, 0.9svh, 10px);
     box-shadow: 0 6px 20px -14px rgba(10, 20, 48, .22);
   }
 
@@ -148,32 +148,25 @@
     font-size: 11.5px;
   }
 
-  /* Media and venue details share the card without crowding the calendar button. */
+  /* Venue bar: crisp 2-column horizontal bar (QEII details left, Add to calendar button right) */
   #tickets .venue {
     display: grid;
-    grid-template-columns: 78px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     align-items: stretch;
     box-shadow: 0 6px 20px -14px rgba(10, 20, 48, .18);
   }
 
   #tickets .v-media {
-    height: 100%;
-  }
-
-  #tickets .v-media img {
-    height: 100%;
-    min-height: 98px;
-    object-fit: cover;
+    display: none;
   }
 
   #tickets .v-body {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    align-content: center;
-    justify-items: start;
-    gap: 4px;
-    padding: 9px 12px;
+    column-gap: 10px;
+    row-gap: 3px;
+    padding: 12px 13px;
   }
 
   #tickets .v-body .eyebrow,
@@ -184,15 +177,17 @@
 
   #tickets .v-body h3 {
     grid-column: 1;
+    grid-row: 1;
     font-size: 15px;
     line-height: 1.15;
   }
 
   #tickets .v-addr {
     grid-column: 1;
+    grid-row: 2;
     grid-template-columns: 14px minmax(0, 1fr);
-    gap: 6px;
-    font-size: 12px;
+    gap: 5px;
+    font-size: 11.5px;
     line-height: 1.25;
   }
 
@@ -201,19 +196,21 @@
     height: 14px;
   }
 
-  /* Full-width symmetric venue calendar button */
+  /* Calendar button sits neatly on the right side filling the horizontal bar */
   #tickets .v-body .btn {
-    grid-column: 1;
-    grid-row: auto;
-    justify-self: start;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    justify-self: end;
+    align-self: center;
     --h: 44px;
     width: auto;
     max-width: 100%;
-    margin-top: 2px;
-    padding: 0 12px;
-    gap: 6px;
-    font-size: 11.5px;
-    letter-spacing: .04em;
+    margin-top: 0;
+    padding: 0 11px;
+    gap: 5px;
+    font-size: 10.5px;
+    letter-spacing: .03em;
+    white-space: nowrap;
   }
 
   #tickets .v-body .btn .ico {
@@ -227,55 +224,20 @@
     }
 
     #tickets .ticket {
-      padding: 10px 13px;
-      gap: 6px;
+      padding: clamp(10px, 1.55svh, 14px) 13px;
+      gap: clamp(6px, 0.95svh, 9px);
     }
   }
 
-  /* Short phone budget (360x640, 375x667): tighten Tickets to <= 552px inner */
-  @media (max-height: 740px) {
-
+  /* Ultra-short phones (360x640 only, <= 645px): guarantee strictly <= 640px without cramping real iPhones */
+  @media (max-height: 645px) {
     #tickets .lead,
-    #tickets .t-for,
-    #tickets .v-media {
+    #tickets .t-for {
       display: none;
     }
 
-    #tickets .venue {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    #tickets .ticket {
-      padding: 9px 12px;
-      gap: 5px;
-    }
-
-    #tickets .t-list li {
-      font-size: 12px;
-      line-height: 1.22;
-    }
-
-    #tickets .v-body {
-      padding: 8px 12px;
-    }
-
-    #tickets .v-body .btn {
-      max-width: 100%;
-    }
-
-    #tickets .v-body h3 {
-      font-size: 14.5px;
-    }
-
-    #tickets .v-addr {
-      font-size: 11.5px;
-    }
-  }
-
-  /* Ultra-short phones (360x640 with M9b 72+16px padding): guarantee strictly <= 640px */
-  @media (max-height: 655px) {
     #tickets .tk-wrap {
-      gap: 5px;
+      gap: 6px;
     }
 
     #tickets h2 {
@@ -283,11 +245,11 @@
     }
 
     #tickets .tickets {
-      gap: 5px;
+      gap: 6px;
     }
 
     #tickets .ticket {
-      padding: 7px 11px;
+      padding: 8px 11px;
       gap: 4px;
     }
 
@@ -296,7 +258,7 @@
     }
 
     #tickets .t-list {
-      gap: 2px;
+      gap: 3px;
     }
 
     #tickets .t-list li {
@@ -305,12 +267,22 @@
     }
 
     #tickets .v-body {
-      padding: 6px 11px;
-      gap: 2px;
+      padding: 8px 11px;
+      column-gap: 8px;
+      row-gap: 2px;
+    }
+
+    #tickets .v-body h3 {
+      font-size: 14px;
+    }
+
+    #tickets .v-addr {
+      font-size: 11px;
     }
 
     #tickets .v-body .btn {
-      margin-top: 0;
+      padding: 0 9px;
+      font-size: 10px;
     }
   }
 
@@ -320,13 +292,13 @@
   #exhibit .exh-wrap {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: clamp(6px, 1.15svh, 13px);
+    gap: clamp(7px, 1.4svh, 16px);
     width: 100%;
   }
 
   #exhibit .exh-main {
     display: grid;
-    gap: clamp(6px, 1.05svh, 12px);
+    gap: clamp(6px, 1.2svh, 14px);
     min-width: 0;
   }
 
@@ -383,8 +355,8 @@
   #exhibit .exh-card {
     grid-column: 1;
     grid-row: auto;
-    padding: clamp(10px, 1.5svh, 16px) 14px;
-    gap: clamp(5px, 0.85svh, 9px);
+    padding: clamp(10px, 1.6svh, 17px) 14px;
+    gap: clamp(5px, 0.95svh, 11px);
     box-shadow: 0 20px 50px -24px rgba(0, 0, 0, .55);
   }
 
@@ -429,14 +401,17 @@
     margin-top: 2px;
   }
 
-  /* Keep phone + round WhatsApp button on row 1, email full-width on row 2 */
+  /* Clean phone + email contact rows — remove duplicate inline WhatsApp circle on mobile */
   #exhibit .exh-contact {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
     align-items: center;
-    column-gap: 8px;
-    row-gap: 2px;
-    padding-top: 6px;
+    row-gap: 4px;
+    padding-top: 8px;
+  }
+
+  #exhibit .exh-contact > .exh-c.wa {
+    display: none !important;
   }
 
   #exhibit .exh-c {
@@ -450,13 +425,6 @@
     width: 32px;
     height: 32px;
     padding: 7px;
-  }
-
-  /* Keep full 22px crisp WhatsApp glyph inside round mobile exhibitor button */
-  #exhibit .exh-contact>.exh-c.wa .ico {
-    width: 22px;
-    height: 22px;
-    padding: 0;
   }
 
   #exhibit .exh-c small {
@@ -481,27 +449,28 @@
     gap: 8px;
     margin-top: 0;
     margin-right: 0;
-    padding-top: 7px;
+    padding-top: 8px;
     padding-right: 0;
     font-size: 11.5px;
-    line-height: 1.3;
+    line-height: 1.32;
   }
 
   #exhibit .trust-strip .btn-link {
     display: none;
   }
 
-  /* Standard phones (360x800, 390x844): drop prose lead so Exhibit fits 100svh cleanly */
+  /* Standard phones: drop prose lead so Exhibit fits 100svh cleanly */
   @media (max-height: 860px) {
     #exhibit .exh-head .lead {
       display: none;
     }
   }
 
-  @media (max-height: 740px) {
+  /* Ultra-short phones (360x640 only, <= 645px) */
+  @media (max-height: 645px) {
     #exhibit .exh-wrap,
     #exhibit .exh-main {
-      gap: 5px;
+      gap: 6px;
     }
 
     #exhibit .exh-stats div {
@@ -510,15 +479,7 @@
 
     #exhibit .exh-card {
       padding: 9px 12px;
-      gap: 4px;
-    }
-
-    #exhibit .exh-contact {
-      grid-template-columns: minmax(0, 1fr) auto;
-    }
-
-    #exhibit .exh-contact>.exh-c:nth-child(2) {
-      grid-column: 1 / -1;
+      gap: 5px;
     }
 
     #exhibit .exh-why li:nth-child(3) {
@@ -536,7 +497,7 @@
   #b2b .b2b-wrap {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: clamp(10px, 1.8svh, 18px);
+    gap: clamp(12px, 2.2svh, 20px);
     width: 100%;
   }
 
@@ -546,7 +507,7 @@
 
   #b2b .b2b-copy {
     display: grid;
-    gap: clamp(7px, 1.2svh, 13px);
+    gap: clamp(9px, 1.6svh, 15px);
     min-width: 0;
   }
 
@@ -561,7 +522,7 @@
   }
 
   #b2b .steps {
-    gap: clamp(7px, 1.15svh, 11px);
+    gap: clamp(9px, 1.5svh, 14px);
   }
 
   #b2b .steps::before {
@@ -646,18 +607,19 @@
     font-size: 12px;
   }
 
-  /* Standard phones (360x800, 390x844): hide long lead so B2B stays crisp and fills 100svh cleanly */
+  /* Standard phones (including real iPhone Safari 664-740px): keep photo + note visible so B2B fills 100svh cleanly */
   @media (max-height: 860px) {
     #b2b .b2b-copy .lead {
       display: none;
     }
 
     #b2b .b2b-media img {
-      height: clamp(130px, 19.5svh, 174px);
+      height: clamp(122px, 18.5svh, 174px);
     }
   }
 
-  @media (max-height: 740px) {
+  /* Ultra-short phones (360x640 only, <= 645px) */
+  @media (max-height: 645px) {
     #b2b .b2b-media img {
       display: none;
     }
@@ -687,14 +649,14 @@
   #faq .faq-wrap {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: clamp(10px, 1.6svh, 18px);
+    gap: clamp(8px, 1.6svh, 18px);
     width: 100%;
     min-width: 0;
   }
 
   #faq .faq-col {
     display: grid;
-    gap: clamp(6px, 1svh, 12px);
+    gap: clamp(6px, 1.2svh, 14px);
     min-width: 0;
   }
 
@@ -851,12 +813,12 @@
 
   @media (max-height: 860px) {
     #faq .faq-wrap {
-      gap: 10px;
+      gap: 12px;
       margin-bottom: 0;
     }
 
     #faq .acc-a p {
-      padding-bottom: 6px;
+      padding-bottom: 8px;
     }
 
     #faq .faq-help>div:first-child span {
@@ -864,16 +826,18 @@
     }
 
     #faq .g-card {
-      min-height: 74px;
+      min-height: 76px;
     }
 
     #faq .g-media {
-      height: 58px;
+      height: 60px;
     }
   }
 
-  @media (max-height: 760px) {
+  /* Ultra-short phones (360x640 only, <= 645px): hide Guides so FAQ fits 640px cleanly */
+  @media (max-height: 645px) {
     #faq .faq-wrap {
+      gap: 8px;
       margin-bottom: 0;
     }
 
@@ -974,14 +938,14 @@
     display: none;
   }
 
-  /* Footer core — cohesive top-aligned groups, bottom bar permanently anchored & clear of WhatsApp FAB */
+  /* Footer core — generous top breathing below blue newsletter band so ALZ logo sits cleanly separated */
   .closing .ftr {
     flex: 1;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    gap: clamp(10px, 2svh, 22px);
-    padding: clamp(12px, 1.8svh, 20px) 0 calc(16px + env(safe-area-inset-bottom, 0px));
+    gap: clamp(12px, 2svh, 22px);
+    padding: clamp(24px, 3.6svh, 34px) 0 calc(18px + env(safe-area-inset-bottom, 0px));
     font-size: 12.5px;
   }
 
@@ -993,7 +957,7 @@
 
   .closing .ftr-brand {
     max-width: none;
-    padding-bottom: 8px;
+    padding-bottom: 12px;
     border-bottom: 1px solid rgba(255, 255, 255, .1);
     gap: 4px;
   }
@@ -1217,15 +1181,16 @@
     background: #FFFFFF;
   }
 
-  @media (max-height: 700px) {
+  /* Ultra-short phones (360x640 only, <= 645px): compact footer while keeping clear top separation above ALZ logo */
+  @media (max-height: 645px) {
 
     .closing .ftr {
-      padding-top: 10px;
+      padding-top: 20px;
       padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
     }
 
     .closing .ftr-brand {
-      padding-bottom: 4px;
+      padding-bottom: 6px;
     }
 
     .closing .ftr-brand .logo {
@@ -1268,7 +1233,8 @@
     padding-top: calc(76px + env(safe-area-inset-top, 0px)) !important;
     padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
   }
-  body:not(.inner) :is(#care, #exhibit, #voices, #b2b, #faq, #newsletter) { scroll-margin-top: calc(74px + env(safe-area-inset-top, 0px)); }
+  body:not(.inner) :is(#care, #exhibit, #voices, #b2b, #faq) { scroll-margin-top: 0; }
+  body:not(.inner) #newsletter { scroll-margin-top: calc(74px + env(safe-area-inset-top, 0px)); }
 
   /* Consistent symmetric 16px horizontal padding across every homepage mobile section */
   #care .wrap,
@@ -1277,11 +1243,18 @@
     padding-inline: 16px;
   }
 
-  #care .care-wrap { gap: clamp(10px, 1.8svh, 18px); }
-  #care .car-track { height: clamp(114px, 16svh, 144px); }
-  #care .hc-media { height: clamp(92px, 14svh, 130px); }
+  /* #events: generous vertical spacing on standard phones */
+  #events.map-sec:not(.ev-full) .map-grid { gap: clamp(14px, 2.4svh, 22px); }
+  #events.map-sec:not(.ev-full) .ev-list { padding: 8px; }
+  #events.map-sec:not(.ev-full) .map-stats { gap: 12px; }
+  #events.map-sec:not(.ev-full) .map-stats div { padding: 12px 14px; }
+
+  /* #care: open vertical rhythm, centered midline carousel, balanced single-treatment hospital row */
+  #care .care-wrap { gap: clamp(12px, 2.2svh, 20px); }
+  #care .car-track { height: clamp(118px, 17svh, 146px); }
+  #care .hc-media { height: clamp(92px, 14.5svh, 130px); }
   #care .care-title { grid-column: 1 / -1; gap: 4px; }
-  #care .care-head { column-gap: 6px; row-gap: 6px; }
+  #care .care-head { column-gap: 6px; row-gap: 8px; }
   #care .care-head .seg { grid-column: 1; justify-self: stretch; }
   #careMode button {
     flex: 1 1 0;
@@ -1294,9 +1267,10 @@
   #careAll { font-size: 11px; letter-spacing: .03em; white-space: normal; text-align: end; }
   #careAll .gl { flex: none; width: 14px; }
   #care .res-foot { padding-inline-end: 0; flex-wrap: wrap; gap: 4px 8px; }
-  #care .res-row { --result-gap: 8px; }
-  #care .hc-body { padding-inline: 8px; }
-  #care .tag { min-height: 18px; height: auto; padding: 3px 4px; }
+  #care .res-row { --result-gap: 10px; }
+  #care .tc-row:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+  #care .hc-body { padding-inline: 9px; }
+  #care .tag { min-height: 18px; height: auto; padding: 3px 5px; }
 
   /* Full symmetric CTA buttons and section widths — never clip or shift left for WhatsApp */
   :is(#tickets .ticket .btn, #exhibit .exh-card .btn-cta, #b2b .actions .btn-cta) {
@@ -1309,18 +1283,23 @@
     line-height: 1.2;
   }
   #exhibit .exh-contact { margin-inline-end: 0; }
-  #exhibit .exh-contact > .exh-c.wa > span:not(.ico) { display: none; }
 
+  /* #voices: taller portrait card + smaller lower-anchored quote so faces stay 100% unobstructed (mechanics untouched) */
   #voices {
     --quote-track: min(calc(100vw - 32px), 420px);
     --vq-w: calc(var(--quote-track) - 42px);
-    --vq-h: min(calc(var(--vq-w) * 1.48), 58svh);
+    --vq-h: clamp(376px, 59svh, 515px);
   }
   #voices .vo-wrap { justify-items: stretch; gap: 14px; }
   #voices .vo-intro { gap: 6px; }
   #voices .vo-intro::before { left: auto; right: 0; top: -14px; font-size: 52px; }
-  #voices .vo-area { justify-items: center; gap: 4px; }
+  #voices .vo-area { justify-items: center; gap: 6px; }
   #voices .vo-stack { width: var(--quote-track) !important; }
+  #voices .vq img { object-position: center 15%; }
+  #voices .vq::after { background: linear-gradient(180deg, rgba(5, 13, 36, 0) 52%, rgba(5, 13, 36, .62) 70%, rgba(5, 13, 36, .93) 100%); }
+  #voices .vq figcaption { padding: 14px 15px 13px; gap: 6px; }
+  #voices .vq blockquote { font-size: clamp(12.5px, 3.45vw, 14.5px); line-height: 1.34; }
+  #voices .vq cite { font-size: 10.5px; letter-spacing: .1em; }
   #voices .vq[data-pos="next"] { transform: translateX(calc(var(--quote-track) - var(--vq-w) * .86)) scale(.86); }
   #voices .vo-dots {
     display: grid;
@@ -1355,7 +1334,8 @@
 }
 
 
-@media (max-width: 767px) and (max-height: 740px) {
+/* Ultra-short phones only (360x640, <= 645px) — never triggers on real iPhones (664-740px) */
+@media (max-width: 767px) and (max-height: 645px) {
   #care .care-wrap { gap: 6px; }
   #care .car-track { height: 98px; }
   #care .hc-media { height: 56px; }
