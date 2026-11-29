@@ -229,8 +229,8 @@
     }
   }
 
-  /* Ultra-short phones (360x640 only, <= 645px): guarantee strictly <= 640px without cramping real iPhones */
-  @media (max-height: 645px) {
+  /* Compact ticket cards in landscape. Portrait sections can grow with the copy. */
+  @media (max-height: 645px) and (orientation: landscape) {
     #tickets .lead,
     #tickets .t-for {
       display: none;
@@ -466,8 +466,7 @@
     }
   }
 
-  /* Ultra-short phones (360x640 only, <= 645px) */
-  @media (max-height: 645px) {
+  @media (max-height: 645px) and (orientation: landscape) {
     #exhibit .exh-wrap,
     #exhibit .exh-main {
       gap: 6px;
@@ -618,8 +617,7 @@
     }
   }
 
-  /* Ultra-short phones (360x640 only, <= 645px) */
-  @media (max-height: 645px) {
+  @media (max-height: 645px) and (orientation: landscape) {
     #b2b .b2b-media img {
       display: none;
     }
@@ -834,8 +832,7 @@
     }
   }
 
-  /* Ultra-short phones (360x640 only, <= 645px): hide Guides so FAQ fits 640px cleanly */
-  @media (max-height: 645px) {
+  @media (max-height: 645px) and (orientation: landscape) {
     #faq .faq-wrap {
       gap: 8px;
       margin-bottom: 0;
@@ -861,7 +858,7 @@
         Accordions via button.ftr-acc + .ftr-col.open; phone/email tappable
      ===================================================================== */
   .closing {
-    min-height: 100svh;
+    min-height: 0;
     height: auto;
     display: flex;
     flex-direction: column;
@@ -938,14 +935,14 @@
     display: none;
   }
 
-  /* Footer core — generous top breathing below blue newsletter band so ALZ logo sits cleanly separated */
+  /* Footer core */
   .closing .ftr {
     flex: 1;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
     gap: clamp(12px, 2svh, 22px);
-    padding: clamp(24px, 3.6svh, 34px) 0 calc(18px + env(safe-area-inset-bottom, 0px));
+    padding: 0 0 calc(18px + env(safe-area-inset-bottom, 0px));
     font-size: 12.5px;
   }
 
@@ -957,7 +954,7 @@
 
   .closing .ftr-brand {
     max-width: none;
-    padding-bottom: 12px;
+    padding-block: clamp(12px, 2svh, 18px);
     border-bottom: 1px solid rgba(255, 255, 255, .1);
     gap: 4px;
   }
@@ -1181,24 +1178,11 @@
     background: #FFFFFF;
   }
 
-  /* Ultra-short phones (360x640 only, <= 645px): compact footer while keeping clear top separation above ALZ logo */
+  /* Compact supporting rows on short screens. */
   @media (max-height: 645px) {
 
     .closing .ftr {
-      padding-top: 20px;
       padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-    }
-
-    .closing .ftr-brand {
-      padding-bottom: 6px;
-    }
-
-    .closing .ftr-brand .logo {
-      min-height: 36px;
-    }
-
-    .closing .ftr-brand .logo img {
-      height: 24px;
     }
 
     .closing .ftr-cred {
@@ -1226,6 +1210,7 @@
   body:not(.inner) :is(#tickets, #care, #exhibit, #b2b, #voices, #faq).sec.fit:not(.ev-full),
   body:not(.inner) #events.map-sec:not(.ev-full) {
     min-height: 100svh !important;
+    min-height: 100dvh !important;
     height: auto !important;
     display: flex !important;
     flex-direction: column !important;
@@ -1322,20 +1307,15 @@
     top: calc(50% - 1.5px);
   }
 
-  body:not(.inner) .closing {
-    min-height: 0 !important;
-    padding-top: 0;
-  }
+  .closing #footer > .ftr-bottom { margin-top: 0 !important; }
   body:not(.inner) #footer > .ftr-bottom {
-    margin-top: auto !important;
     padding-inline: 16px !important;
   }
-  body:not(.inner) #footer > .ftr-legal-col { margin-bottom: 8px; }
 }
 
 
-/* Ultra-short phones only (360x640, <= 645px) — never triggers on real iPhones (664-740px) */
-@media (max-width: 767px) and (max-height: 645px) {
+/* Compact media and controls when the phone is held horizontally. */
+@media (max-width: 767px) and (max-height: 645px) and (orientation: landscape) {
   #care .care-wrap { gap: 6px; }
   #care .car-track { height: 98px; }
   #care .hc-media { height: 56px; }

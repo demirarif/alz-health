@@ -1818,11 +1818,10 @@ html:has(#menu[data-menu-mode="drawer"]:not([hidden])) { background: #0B1D4B; }
   .ftr-legal-col .ftr-legal a { min-height: 44px; }
 }
 
-@media (max-width: 767px) { .ftr-legal-col { margin-bottom: 22px; } }
-/* ultra-short phones (360x640): compact closing rhythm while preserving ALZ logo top breathing room */
+@media (max-width: 767px) { .ftr-legal-col { margin-bottom: 8px; } }
+/* Keep the short-screen footer rows close together. */
 @media (max-width: 767px) and (max-height: 645px) {
   html body #footer.ftr { row-gap: 6px !important; }
-  html body .ftr-legal-col { margin-bottom: 14px; }
 }
 
 /* Shared form controls */
