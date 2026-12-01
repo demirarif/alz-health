@@ -3,20 +3,21 @@ import { events } from "./_event-data.js";
 (() => {
   "use strict";
 
-  const { addDict, data: { CITIES, HOSPITALS, SPECS, SPEC, FAQ }, esc, onLang, svg, t } = window.HTE;
+  const { addDict, data: { CITIES, HOSPITALS, SPECS, SPEC, PROGRAMME }, esc, L, onLang, svg, t } = window.HTE;
   const byId = (id) => document.getElementById(id);
   const params = new URLSearchParams(location.search);
   const event = events.find(({ id }) => id === (params.get("id") ?? "london"));
   const city = event && CITIES[event.city].name;
   const upcoming = Boolean(event?.up);
+  const isLondon = event?.id === "london";
   const hasVenue = Boolean(event?.venue && event.venue !== city.en);
   const travelByVenue = {
     "QEII Centre, Westminster": {
-      url: "https://qeiicentre.london/about/location/",
-      text: ["The QEII Centre is a short walk from Westminster and St James’s Park Underground stations. Westminster offers step-free access.", "QEII Centre, Westminster ve St James’s Park metro istasyonlarına yürüme mesafesindedir. Westminster istasyonuna basamaksız erişim vardır."],
+      url: "https://www.qeiicc.co.uk/about/location/",
+      text: ["The QEII Centre is a short walk from Westminster (~5 min) and St James’s Park (~5 min) Underground stations, and around 14 minutes on foot from London Victoria. Westminster offers step-free access.", "QEII Centre, Westminster (~5 dk) ve St James’s Park (~5 dk) metro istasyonlarına kısa yürüyüş mesafesindedir; London Victoria istasyonuna yürüyerek yaklaşık 14 dakikadır. Westminster istasyonuna basamaksız erişim vardır."],
       cards: [
-        { i: "pin", t: ["Underground (Tube)", "Metro (Tube)"], d: ["Westminster (Jubilee, Circle & District — 4 min walk) and St James's Park (5 min walk).", "Westminster (4 dk yürüyüş) ve St James's Park (5 dk yürüyüş) istasyonları."] },
-        { i: "clock", t: ["National Rail", "Tren istasyonları"], d: ["London Victoria (12 min walk) and Waterloo across Westminster Bridge (15 min walk).", "London Victoria (12 dk yürüyüş) ve Waterloo (Westminster Köprüsü'nden 15 dk)."] },
+        { i: "pin", t: ["Underground (Tube)", "Metro (Tube)"], d: ["Westminster (Jubilee, Circle & District — ~5 min walk) and St James's Park (Circle & District — ~5 min walk).", "Westminster (Jubilee, Circle & District — ~5 dk yürüyüş) ve St James's Park (Circle & District — ~5 dk yürüyüş)."] },
+        { i: "clock", t: ["National Rail", "Tren istasyonları"], d: ["London Victoria (~14 min walk) and Waterloo across Westminster Bridge (~15 min walk).", "London Victoria (~14 dk yürüyüş) ve Waterloo (Westminster Köprüsü'nden ~15 dk)."] },
         { i: "globe", t: ["From London Airports", "Havalimanlarından"], d: ["Heathrow via Elizabeth Line (~40 min); Gatwick via Gatwick Express to Victoria (~35 min).", "Heathrow'dan Elizabeth Line (~40 dk); Gatwick'ten Victoria'ya ekspres (~35 dk)."] }
       ]
     },
@@ -34,7 +35,7 @@ import { events } from "./_event-data.js";
   const copy = {
     breadcrumb: ["Breadcrumb", "Sayfa yolu"],
     home: ["Home", "Ana sayfa"],
-    events: ["Events", "Etkinlikler"],
+    events: ["Expos", "Fuarlar"],
     eyebrow: ["Explore the Expo", "Fuarı keşfedin"],
     tagUp: ["UPCOMING", "YAKLAŞAN"],
     tagPast: ["PAST", "GEÇMİŞ"],
@@ -42,40 +43,50 @@ import { events } from "./_event-data.js";
     back: ["Browse all expos", "Tüm fuarları görün"],
     jump: ["On this page", "Bu sayfada"],
     overview: ["Overview", "Genel bakış"],
-    original: ["View original event information", "Fuarın kaynak bilgilerini görün"],
+    original: ["View original expo information", "Fuarın kaynak bilgilerini görün"],
     overviewText: upcoming ? [
-      "Meet hospitals and clinics from Türkiye and other health tourism destinations. Ask about treatment pathways, costs and follow-up care. Health tourism professionals can also enquire with ALZ about the B2B programme.",
-      "Türkiye’den ve diğer sağlık turizmi destinasyonlarından hastane ve kliniklerle tanışın. Tedavi süreci, maliyetler ve tedavi sonrası takip hakkında bilgi alın. Sağlık turizmi profesyonelleri B2B programı için ALZ’ye danışabilir."
+      "Meet hospitals, clinics, health centres and health tourism agencies from Türkiye and international healthcare destinations. Ask specialists about treatment options, estimated timelines and follow-up care. Exhibitors with stands and invited industry professionals can also join ALZ-coordinated B2B meetings.",
+      "Türkiye’den ve uluslararası sağlık turizmi destinasyonlarından hastane, klinik, sağlık merkezi ve sağlık turizmi acenteleriyle tanışın. Uzmanlara tedavi seçenekleri, tahmini süreç ve tedavi sonrası takip hakkında bilgi alın. Standlı katılımcılar ve davetli sektör profesyonelleri ALZ’nin koordine ettiği B2B görüşmelerine de katılabilir."
     ] : [
-      "This edition has ended. The expo archive records the date and location of the event.",
-      "Bu fuar sona erdi. Etkinliğin tarih ve konum bilgilerini fuar arşivinde bulabilirsiniz."
+      "This edition has ended. The expo archive records the date and location of the expo.",
+      "Bu fuar sona erdi. Fuarın tarih ve konum bilgilerini fuar arşivinde bulabilirsiniz."
     ],
     dateLabel: ["Date", "Tarih"],
     statusLabel: ["Status", "Durum"],
     status: upcoming ? ["Upcoming expo", "Yaklaşan fuar"] : ["Past expo", "Geçmiş fuar"],
     why: upcoming ? ["Why attend", "Neden katılmalı?"] : ["What the expos offer", "Fuarlar neler sunuyor?"],
-    meet: ["Meet hospital teams", "Hastane ekipleriyle tanışın"],
-    meetText: ["Speak directly with hospital and clinic representatives about their services.", "Hastane ve klinik temsilcileriyle hizmetleri hakkında yüz yüze konuşun."],
-    compare: ["Compare care options", "Tedavi seçeneklerini karşılaştırın"],
-    compareText: ["Ask what a treatment plan includes and how follow-up would work after you return home.", "Tedavi planının kapsamını ve eve döndükten sonra takibin nasıl yürütüleceğini sorun."],
+    meet: ["Meet specialists face to face", "Uzmanlarla yüz yüze görüşün"],
+    meetText: ["Speak directly with doctors, clinic representatives and international healthcare teams about their services.", "Doktorlar, klinik temsilcileri ve uluslararası sağlık ekipleriyle hizmetleri hakkında yüz yüze konuşun."],
+    compare: ["Compare healthcare options", "Sağlık seçeneklerini karşılaştırın"],
+    compareText: ["Bring recent medical reports or scans if you wish, and ask about possible pathways, estimated timelines and follow-up care.", "Dilerseniz güncel raporlarınızı veya tetkiklerinizi getirerek olası süreçler, tahmini takvim ve tedavi sonrası takip hakkında bilgi alın."],
     professional: ["Build professional connections", "Sektörden profesyonellerle tanışın"],
-    professionalText: ["ALZ’s B2B programme brings together exhibitors and invited healthcare businesses.", "ALZ’nin B2B programı standlı katılımcıları ve davetli sağlık sektörü firmalarını bir araya getirir."],
-    featured: ["Featured exhibitors", "Öne çıkan katılımcılar"],
+    professionalText: ["ALZ’s B2B programme brings together exhibitors with stands and invited healthcare professionals.", "ALZ’nin B2B programı standlı katılımcıları ve davetli sektör profesyonellerini bir araya getirir."],
+    featured: ["Our exhibitors", "Katılımcılarımız"],
     featuredJump: ["Exhibitors", "Katılımcılar"],
     featuredLead: upcoming ? [
-      "Explore example hospital profiles from our directory while the exhibitor list is being confirmed.",
-      "Katılımcı listesi kesinleşirken rehberimizdeki örnek hastane profillerini inceleyin."
+      "Sample profiles from our directory while the confirmed exhibitor list for this edition is finalised.",
+      "Bu edisyonun kesinleşen katılımcı listesi hazırlanırken rehberimizdeki örnek profilleri inceleyin."
     ] : ["The exhibitor list for this edition is unavailable in the archive.", "Bu fuarın katılımcı listesi arşivde mevcut değil."],
+    sampleBadge: ["Sample profile", "Örnek profil"],
     profile: ["View profile", "Profili görüntüle"],
     treatments: ["Treatments", "Tedaviler"],
     treatmentsLead: ["Explore treatment areas in the exhibitor directory. Availability varies by edition.", "Katılımcı rehberindeki tedavi alanlarını inceleyin. Sunulan hizmetler fuara göre değişebilir."],
     schedule: ["Programme", "Program"],
-    scheduleLead: upcoming ? ["The outline covers both days. Session times are to be confirmed.", "Bu taslak iki günü kapsıyor. Oturum saatleri henüz kesinleşmedi."] : ["See the original event information for available programme details.", "Varsa program detaylarını fuarın kaynak bilgilerinde bulabilirsiniz."],
+    scheduleLead: isLondon ? [
+      "All times are in London local time (GMT). General visitor admission is open on both days from 11:00 to 18:00.",
+      "Tüm saatler Londra yerel saatidir (GMT). Ziyaretçi girişi her iki gün 11:00–18:00 arasındadır."
+    ] : (upcoming ? [
+      "The outline covers both expo days. Session times are to be confirmed.",
+      "Bu taslak iki fuar gününü kapsar. Oturum saatleri henüz kesinleşmedi."
+    ] : [
+      "See the original expo information for available programme details.",
+      "Varsa program detaylarını fuarın kaynak bilgilerinde bulabilirsiniz."
+    ]),
     day1: ["Day 1", "1. gün"],
     day2: ["Day 2", "2. gün"],
     opening: ["Opening ceremony", "Açılış töreni"],
-    b2b: ["B2B meetings", "B2B görüşmeleri"],
-    b2bAudience: ["Invited professionals", "Davetli profesyoneller"],
+    b2b: ["One-to-one B2B meetings", "B2B ikili iş görüşmeleri"],
+    b2bAudience: ["Exhibitors with stands & invited professionals", "Standlı katılımcılar ve davetli profesyoneller"],
     exhibition: ["Expo", "Fuar"],
     venue: ["Venue", "Mekân"],
     map: ["Open in Maps", "Haritada aç"],
@@ -121,9 +132,22 @@ import { events } from "./_event-data.js";
   }
 
   const questions = upcoming
-    ? FAQ.slice(0, 3).map(({ q, a }) => [[q.en, q.tr], [a.en, a.tr]])
+    ? [
+      [
+        ["Is entry to the expo free?", "Fuara giriş ücretsiz mi?"],
+        ["Yes. Entry is free on both days with a Visitor Pass. Register online in around 1 minute to receive your QR pass for quick entry.", "Evet. Ziyaretçi biletiyle her iki gün giriş ücretsizdir. Hızlı giriş için QR biletinizi yaklaşık 1 dakikada online oluşturabilirsiniz."]
+      ],
+      [
+        ["Can I bring my medical reports or X-rays?", "Tıbbi raporlarımı veya röntgenlerimi getirebilir miyim?"],
+        ["Yes, if you wish. Bringing recent reports, X-rays or scans—printed or on your phone—helps specialists share more relevant information about possible options and timelines.", "Evet, dilerseniz getirebilirsiniz. Güncel rapor, röntgen veya tetkik sonuçlarınızı basılı ya da telefonunuzda getirmeniz, uzmanların olası seçenekler ve süreç hakkında daha doğru bilgi paylaşmasına yardımcı olur."]
+      ],
+      [
+        ["Can I bring family members with me?", "Ailemi de getirebilir miyim?"],
+        ["Yes, family members are welcome. Each adult needs their own free Visitor Pass, and you can register for 1 or 2 passes together online.", "Evet, ailenizle birlikte gelebilirsiniz. Her yetişkinin kendi ücretsiz ziyaretçi biletine sahip olması gerekir; online formdan 1 veya 2 bilet oluşturabilirsiniz."]
+      ]
+    ]
     : [
-      [["Can I still attend this expo?", "Bu fuara hâlâ katılabilir miyim?"], ["This edition has ended. Visit the Events page for upcoming dates.", "Bu fuar sona erdi. Yaklaşan tarihler için Etkinlikler sayfasına bakın."]]
+      [["Can I still attend this expo?", "Bu fuara hâlâ katılabilir miyim?"], ["This edition has ended. Visit the Expos page for upcoming dates.", "Bu fuar sona erdi. Yaklaşan tarihler için Fuarlar sayfasına bakın."]]
     ];
   questions.forEach(([question, answer], index) => {
     copy[`faq.${index}.question`] = question;
@@ -211,6 +235,7 @@ import { events } from "./_event-data.js";
         return `<article class="pg-card event-exhibitor">
           <a class="ev-exh-media" href="exhibitor.html?id=${encodeURIComponent(h.id)}" tabindex="-1" aria-hidden="true">
             <img src="${esc(h.img)}" alt="${esc(h.name)} — ${esc(h.city[window.HTE.lang] || h.city.en)}" width="800" height="500">
+            <span class="ev-exh-sample">${label("sampleBadge")}</span>
           </a>
           <div class="ev-exh-body">
             <h3>${label(`hospital.${h.id}.name`)}</h3>
@@ -234,11 +259,25 @@ import { events } from "./_event-data.js";
     )).join("");
 
     if (upcoming) {
-      const days = [["day1", ["opening", "b2b", "exhibition"]], ["day2", ["b2b", "exhibition"]]];
-      byId("eventSchedule").innerHTML = days.map(([day, items]) => (
-        `<article class="pg-card event-day"><h3>${label(day)}</h3><ul>${items.map((item) => `<li>${label(item)}${item === "b2b" ? label("b2bAudience") : ""}</li>`).join("")
-        }</ul></article>`
-      )).join("");
+      if (isLondon && Array.isArray(PROGRAMME) && PROGRAMME.length) {
+        byId("eventSchedule").innerHTML = PROGRAMME.map((day) => (
+          `<article class="pg-card event-day"><h3>${esc(L(day.day))}</h3><ul>${(day.items || []).map((item) => (
+            `<li class="ev-prog-row">
+              <div class="ev-prog-main">
+                <strong class="ev-prog-title">${esc(L(item.t))}</strong>
+                ${item.s ? `<span class="ev-prog-note">${esc(L(item.s))}</span>` : ""}
+              </div>
+              ${item.time ? `<span class="ev-prog-time">${esc(item.time)}</span>` : ""}
+            </li>`
+          )).join("")}</ul></article>`
+        )).join("");
+      } else {
+        const days = [["day1", ["opening", "b2b", "exhibition"]], ["day2", ["b2b", "exhibition"]]];
+        byId("eventSchedule").innerHTML = days.map(([day, items]) => (
+          `<article class="pg-card event-day"><h3>${label(day)}</h3><ul>${items.map((item) => `<li>${label(item)}${item === "b2b" ? label("b2bAudience") : ""}</li>`).join("")
+          }</ul></article>`
+        )).join("");
+      }
     }
 
     /* Enrich travel section with structured transit cards when available */

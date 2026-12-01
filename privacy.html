@@ -24,14 +24,11 @@
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
 <!-- ================= HEADER: utility row + action bar (floating glass bar after scroll) ================= -->
-<header class="hdr" id="hdr">
+<header class="hdr" id="hdr" data-rev-shell>
   <div class="hdr-util">
     <div class="wrap util-row">
-      <p class="util-event"><span data-i18n="util.event">4th London International Health Tourism Expo · 5–6 Feb 2027 · QEII Centre, Westminster</span></p>
       <nav class="util-nav" aria-label="Secondary">
-        <button type="button" data-href="visitors.html" data-i18n="nav.visitors">Visitors</button>
-        <button type="button" data-href="exhibit.html" data-i18n="nav.exhibitors">Exhibitors</button>
-        <button type="button" data-href="b2b.html">B2B</button>
+        <button type="button" data-href="exhibitors.html" data-i18n="nav.hospitals">Exhibitors</button>
         <button type="button" data-drawer="programme" data-i18n="nav.programme">Programme</button>
         <button type="button" data-href="faq.html" data-i18n="nav.faq">FAQ</button>
         <button type="button" data-href="contact.html" data-i18n="nav.contact">Contact</button>
@@ -43,13 +40,14 @@
     <div class="wrap bar-row">
       <a class="logo" href="index.html#top"><img class="logo-w" src="assets/media/brand/alz-hte-logo-white.png" alt="ALZ Health Tourism Expos" width="173" height="46"><img class="logo-d" src="assets/media/brand/alz-hte-logo-navy.png" alt="" aria-hidden="true" width="173" height="46"></a>
       <nav class="pills" aria-label="Primary">
-        <button class="btn btn-sec pill-opt" type="button" data-href="exhibitors.html"><span data-i18n="nav.hospitals">Hospitals</span></button>
-        <button class="btn btn-sec pill-opt" type="button" data-href="events.html"><span data-i18n="nav.events">Events</span></button>
-        <button class="btn btn-sec" type="button" data-href="exhibit.html"><span data-i18n="nav.exhibit">Exhibit</span></button>
-        <a class="ibtn wa-hdr" data-wa href="https://wa.me/" target="_blank" rel="noopener" aria-label="Write to us on WhatsApp" data-i18n-aria="wa.aria"><i data-i="whatsapp"></i></a>
-        <button class="btn btn-cta" type="button" data-href="free-pass.html"><span data-i18n="nav.freepass">Free pass</span></button>
-        <button class="ibtn" type="button" data-overlay="search" aria-label="Search" data-i18n-aria="aria.search"><i data-i="search"></i></button>
-        <button class="ibtn" type="button" data-overlay="menu" aria-label="Menu" data-i18n-aria="aria.menu"><i data-i="menu"></i></button>
+        <button class="btn btn-sec pill-opt" type="button" data-href="events.html"><span data-i18n="nav.events">Expos</span></button>
+        <button class="btn btn-sec pill-opt" type="button" data-href="visitors.html"><span data-i18n="nav.visitors">Visitors</span></button>
+        <button class="btn btn-sec pill-opt" type="button" data-href="exhibit.html"><span data-i18n="nav.exhibit">Exhibit with a stand</span></button>
+        <button class="btn btn-sec pill-opt" type="button" data-href="b2b.html"><span data-i18n="nav.b2bEvent">B2B event</span></button>
+        <button class="btn btn-cta hdr-pass" type="button" data-href="free-pass.html"><span data-i18n="nav.freepass">Free pass</span></button>
+        <button class="ibtn hdr-search" type="button" data-overlay="search" aria-label="Search" data-i18n-aria="aria.search"><i data-i="search"></i></button>
+        <span class="lang hdr-menu-lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="tr" aria-pressed="false">TR</button></span>
+        <button class="ibtn hdr-menu-toggle" type="button" data-overlay="menu" aria-label="Menu" data-i18n-aria="aria.menu"><span class="hdr-menu-lines" aria-hidden="true"></span></button>
       </nav>
     </div>
   </div>
@@ -152,31 +150,11 @@
       <button type="button" data-href="faq.html" data-i18n="nav.faq">FAQ</button>
     </div>
     <div class="ftr-col ftr-contact">
-      <h3><button type="button" class="ftr-acc" aria-expanded="false" data-i18n="ft.contact">Contact</button></h3>
-      <p class="ftr-c"><i data-i="phone" data-c="ico"></i><span><a href="tel:+903122190200">+90 312 219 02 00</a> · <a href="tel:+902164706142">+90 216 470 61 42</a></span></p>
-      <p class="ftr-c"><i data-i="mail" data-c="ico"></i><span><a href="mailto:info@alzgrup.com.tr">info@alzgrup.com.tr</a></span></p>
-      <p class="ftr-c"><i data-i="whatsapp" data-c="ico"></i><span><a data-wa href="https://wa.me/" target="_blank" rel="noopener" data-i18n="wa.tip">Write on WhatsApp</a></span></p>
-      <p class="ftr-c"><i data-i="building" data-c="ico"></i><span><b data-i18n="ft.ank">Ankara</b> Dumlupınar Blv. No:6, Armada İş Merkezi K:6, Söğütözü</span></p>
-      <p class="ftr-c"><i data-i="building" data-c="ico"></i><span><b data-i18n="ft.ist">İstanbul</b> Örnek Mah. Dumankaya İkon A3/136, Ataşehir</span></p>
-    </div>
-  </div>
-  <div class="wrap ftr-cred">
-    <div class="cred-text">
-      <h3 data-i18n="ft.credT">Licences and partners</h3>
-      <ul>
-        <li data-i18n="ft.cred1">First private-sector fair company licensed by the Ministry of Trade of Türkiye to organise fairs abroad</li>
-        <li data-i18n="ft.cred2">Ministry of Trade licence for national participation in fairs abroad (2024)</li>
-        <li data-i18n="ft.cred3">Strategic alliance with Global Healthcare Accreditation (GHA)</li>
-        <li data-i18n="ft.cred4">Supported by the Ministry of Trade of Türkiye, TOBB, DEİK, TÜRSAB and HİB</li>
-      </ul>
-    </div>
-    <div class="cred-logos" role="list" aria-label="Supporting institutions" data-i18n-aria="ft.logos">
-      <img role="listitem" src="assets/media/logos/ticaret.png" alt="T.C. Ticaret Bakanlığı" width="278" height="82" loading="lazy">
-      <img role="listitem" src="assets/media/logos/tobb.png" alt="TOBB" width="476" height="86" loading="lazy">
-      <img role="listitem" src="assets/media/logos/deik.png" alt="DEİK" width="182" height="67" loading="lazy">
-      <img role="listitem" src="assets/media/logos/tursab.png" alt="TÜRSAB" width="141" height="55" loading="lazy">
-      <img role="listitem" src="assets/media/logos/hib.png" alt="HİB" width="330" height="186" loading="lazy">
-      <img role="listitem" src="assets/media/logos/gha-only.svg" alt="Global Healthcare Accreditation" width="300" height="148" loading="lazy">
+      <details class="ftr-contact-details">
+        <summary data-i18n="ft.contact">Contact</summary>
+        <p class="ftr-c"><i data-i="phone" data-c="ico"></i><a href="tel:+903122190200">+90 312 219 02 00</a></p>
+      </details>
+      <p class="ftr-c ftr-email"><i data-i="mail" data-c="ico"></i><a href="mailto:info@alzgrup.com.tr">info@alzgrup.com.tr</a></p>
     </div>
   </div>
   <nav class="wrap ftr-legal" aria-label="Legal" data-i18n-aria="lg.group">
@@ -199,11 +177,45 @@
 </div>
 
 <!-- ================= ISLAND (floating glass bar · full on the hero, compact after) ================= -->
-<a class="wa-fab" data-wa href="https://wa.me/" target="_blank" rel="noopener" aria-label="Write to us on WhatsApp" data-i18n-aria="wa.aria"><i data-i="whatsapp"></i><span class="wa-tip" data-i18n="wa.tip">Write on WhatsApp</span><span class="wa-bubble" aria-hidden="true"><span class="wa-typing"><i></i><i></i><i></i></span><span class="wa-msg" data-i18n="wa.bubble">Hi! Can I get information about the London expo?</span><span class="wa-ticks">✓✓</span></span></a>
+<div class="site-actions">
+  <div class="site-social" aria-label="Social links and tickets" data-i18n-aria="action.social">
+    <a class="site-action" data-wa href="https://wa.me/" target="_blank" rel="noopener" aria-label="Write to us on WhatsApp" data-i18n-aria="wa.aria"><i data-i="whatsapp"></i></a>
+    <a class="site-action site-action-ticket" href="free-pass.html" aria-label="Free pass" data-i18n-aria="nav.freepass"><span data-i18n="nav.freepass">Free pass</span><i data-i="arrow"></i></a>
+    <button class="site-action site-social-toggle" type="button" data-overlay="socialPanel" aria-label="Social links and tickets" data-i18n-aria="action.social" aria-haspopup="dialog" aria-controls="socialPanel"><i data-i="whatsapp"></i></button>
+  </div>
+  <button class="site-action site-chat-toggle" type="button" data-overlay="chatPanel" aria-label="Expo assistant" data-i18n-aria="action.chat" aria-haspopup="dialog" aria-controls="chatPanel"><i data-i="chat"></i><span class="site-chat-hint" data-i18n="chat.hint">I can help with questions about the expo.</span></button>
+</div>
 
 
 <!-- ================= OVERLAYS ================= -->
 <div class="scrim" id="scrim" hidden></div>
+
+<section class="overlay action-panel" id="socialPanel" role="dialog" aria-modal="true" aria-labelledby="socialPanelTitle" hidden>
+  <div class="action-panel-head">
+    <h2 id="socialPanelTitle" data-i18n="action.social">Social links and tickets</h2>
+    <button class="ibtn" type="button" data-close aria-label="Close" data-i18n-aria="aria.close"><i data-i="x"></i></button>
+  </div>
+  <div class="action-panel-links">
+    <a class="btn btn-sec" data-wa href="https://wa.me/" target="_blank" rel="noopener"><i data-i="whatsapp"></i><span>WhatsApp</span></a>
+    <a class="btn btn-cta" href="free-pass.html"><span data-i18n="nav.freepass">Free pass</span><i data-i="arrow"></i></a>
+  </div>
+</section>
+
+<section class="overlay action-panel" id="chatPanel" role="dialog" aria-modal="true" aria-labelledby="chatPanelTitle" hidden>
+  <div class="action-panel-head">
+    <h2 id="chatPanelTitle" data-i18n="action.chat">Expo assistant</h2>
+    <button class="ibtn" type="button" data-close aria-label="Close" data-i18n-aria="aria.close"><i data-i="x"></i></button>
+  </div>
+  <p class="chat-preview" data-i18n="chat.preview">Online chat is coming soon. You can find answers in the FAQ or contact the ALZ team.</p>
+  <div class="action-panel-links">
+    <a class="btn btn-sec" href="faq.html"><span data-i18n="chat.faq">View FAQ</span></a>
+    <a class="btn btn-sec" href="contact.html"><span data-i18n="nav.contact">Contact</span></a>
+  </div>
+  <div class="chat-composer">
+    <input type="text" placeholder="Write your question" data-i18n-ph="chat.input" aria-label="Write your question" data-i18n-aria="chat.input" disabled>
+    <button class="btn btn-cta" type="button" disabled data-i18n="chat.send">Send</button>
+  </div>
+</section>
 
 <div class="overlay" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
   <div class="ov-top wrap">
@@ -214,11 +226,11 @@
     <nav class="menu-links" aria-label="Menu">
       <button type="button" class="m-only" data-overlay="search" data-i18n="nav.search">Search</button>
       <button type="button" data-href="events.html" data-i18n="nav.events">Events</button>
+      <button type="button" data-href="visitors.html" data-i18n="nav.visitors">Visitors</button>
+      <button type="button" data-href="exhibit.html" data-i18n="nav.exhibit">Exhibit with a stand</button>
+      <button type="button" data-href="b2b.html" data-i18n="nav.b2bEvent">B2B event</button>
       <button type="button" data-href="exhibitors.html" data-i18n="nav.hospitals">Hospitals</button>
       <button type="button" data-href="treatments.html" data-i18n="ft.treat">Treatments</button>
-      <button type="button" data-href="visitors.html" data-i18n="nav.visitors">Visitors</button>
-      <button type="button" data-href="exhibit.html" data-i18n="nav.exhibitMenu">Exhibit at HTE</button>
-      <button type="button" data-href="b2b.html">B2B</button>
       <button type="button" data-href="about.html" data-i18n="nav.about">About ALZ</button>
       <button type="button" data-href="blog.html" data-i18n="nav.guides">Guides</button>
       <button type="button" data-href="faq.html" data-i18n="nav.faq">FAQ</button>

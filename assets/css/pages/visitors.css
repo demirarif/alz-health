@@ -1,4 +1,4 @@
-/* visitors.html · General Visitors / Potential Patients (Gemini · G1) */
+/* visitors.html · Visitors (Gemini · G1) */
 
 .visitors-page .page-hero .eyebrow.aud.pub b {
   color: #FFFFFF;
@@ -43,47 +43,40 @@
   align-items: center;
 }
 
-.vis-steps {
+.vis-benefits {
   display: grid;
-  gap: 14px;
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.vis-steps li {
+.vis-benefits li {
   display: grid;
-  grid-template-columns: 40px minmax(0, 1fr);
-  gap: 14px;
-  align-items: start;
-  padding: 16px 18px;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 14px 16px;
   border-radius: var(--r, 4px);
   background: #FFFFFF;
   border: 1px solid var(--line, #E2E8F2);
-}
-
-.vis-steps .n {
-  display: inline-grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--navy, #0B2A6F);
-  color: #FFFFFF;
-  font: 700 15px/1 var(--f);
-}
-
-.vis-steps h3 {
-  margin: 0 0 4px;
-  font: 700 16.5px/1.3 var(--f);
+  font: 600 15.5px/1.4 var(--f);
   color: var(--ink, #0B1D4B);
 }
 
-.vis-steps p {
-  margin: 0;
-  font-size: 14.5px;
-  line-height: 1.5;
-  color: var(--ink-2, #3B4660);
+.vis-benefits .chk {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #E0F8F6;
+  color: #087A72;
+}
+
+.vis-benefits .chk .ico {
+  width: 17px;
+  height: 17px;
 }
 
 .vis-quick {

@@ -1,4 +1,4 @@
-/* exhibitors.html · Participating Hospitals Directory (Gemini · G3) */
+/* exhibitors.html · Exhibitors Directory (Gemini · ALZ Revizyon 1 Ara 2026) */
 (() => {
   const H = window.HTE; if (!H) return;
   const $ = (s) => document.querySelector(s);
@@ -9,15 +9,15 @@
       "exhs.breadcrumb": "Breadcrumb",
       "exhs.home": "Home",
       "exhs.crumb": "Exhibitors",
-      "exhs.eyebrow": "London 2027 · Participating hospitals",
-      "exhs.title": "Meet our participating hospitals and clinics",
-      "exhs.lead": "Filter accredited hospitals and specialist centres by country, city, treatment or institution type. Visit their profiles to explore services before meeting them face to face in London.",
+      "exhs.eyebrow": "Exhibitors · Directory",
+      "exhs.title": "Our exhibitors",
+      "exhs.lead": "Explore participating healthcare providers and health tourism agencies — hospitals, clinics, health centres and agencies. Filter by country, city, treatment or institution type before meeting them face to face in London.",
       "exhs.ctaPass": "Get your free pass",
       "exhs.byTreat": "Browse by treatment",
-      "exhs.dirTitle": "Exhibitor directory",
+      "exhs.dirTitle": "Exhibitors",
       "exhs.filterAria": "Filter exhibitors",
       "exhs.searchLbl": "Search",
-      "exhs.searchPh": "Hospital, city, treatment",
+      "exhs.searchPh": "Institution, city, treatment",
       "exhs.countryLbl": "Country",
       "exhs.cityLbl": "City",
       "exhs.serviceLbl": "Treatment / Service",
@@ -27,16 +27,17 @@
       "exhs.allSpecs": "All treatments",
       "exhs.allTypes": "All types",
       "exhs.reset": "Clear filters",
-      "exhs.count": "Showing {n} of {total} featured exhibitors",
+      "exhs.count": "Showing {n} of {total} exhibitors (sample profiles marked)",
+      "exhs.sampleTag": "Sample profile",
       "exhs.viewProfile": "View profile",
       "exhs.specOne": "1 specialty",
       "exhs.specsCount": "{n} specialties",
       "exhs.emptyT": "No exhibitors match these filters",
       "exhs.emptyS": "Try broadening your search or clearing one of the filters.",
       "exhs.pastEy": "Across 19 international expos",
-      "exhs.pastT": "Leading institutions that have exhibited at HTE",
-      "exhs.pastL": "The London 2027 exhibitor list is updated continuously as new hospitals confirm their participation.",
-      "exhs.ctaT": "Meet these hospital teams in person in London",
+      "exhs.pastT": "Our exhibitors across HTE editions",
+      "exhs.pastL": "The London 2027 exhibitor list is updated as participating healthcare providers and health tourism agencies confirm their stands.",
+      "exhs.ctaT": "Meet participating teams in person in London",
       "exhs.ctaL": "Entry to the QEII Centre expo floor on 5–6 February 2027 is completely free with your QR pass."
     },
     tr: {
@@ -44,15 +45,15 @@
       "exhs.breadcrumb": "Sayfa yolu",
       "exhs.home": "Anasayfa",
       "exhs.crumb": "Katılımcılar",
-      "exhs.eyebrow": "Londra 2027 · Katılımcı hastaneler",
-      "exhs.title": "Katılımcı hastane ve klinikleri keşfedin",
-      "exhs.lead": "Akredite hastane ve uzmanlık merkezlerini ülke, şehir, tedavi veya kurum türüne göre filtreleyin. Londra'da yüz yüze görüşmeden önce profillerini inceleyin.",
+      "exhs.eyebrow": "Katılımcılar · Dizin",
+      "exhs.title": "Katılımcılarımız",
+      "exhs.lead": "Sağlık kuruluşları ve sağlık turizmi acentelerini — hastaneler, klinikler, sağlık merkezleri ve acenteler — ülke, şehir, tedavi veya kurum türüne göre filtreleyin. Londra’da yüz yüze görüşmeden önce profillerini inceleyin.",
       "exhs.ctaPass": "Ücretsiz biletinizi alın",
       "exhs.byTreat": "Tedaviye göre ara",
-      "exhs.dirTitle": "Katılımcı rehberi",
+      "exhs.dirTitle": "Katılımcılar",
       "exhs.filterAria": "Katılımcıları filtrele",
       "exhs.searchLbl": "Ara",
-      "exhs.searchPh": "Hastane, şehir, tedavi",
+      "exhs.searchPh": "Kurum, şehir, tedavi",
       "exhs.countryLbl": "Ülke",
       "exhs.cityLbl": "Şehir",
       "exhs.serviceLbl": "Tedavi / Hizmet",
@@ -62,27 +63,48 @@
       "exhs.allSpecs": "Tüm tedaviler",
       "exhs.allTypes": "Tüm türler",
       "exhs.reset": "Filtreleri temizle",
-      "exhs.count": "{total} öne çıkan katılımcıdan {n} tanesi gösteriliyor",
+      "exhs.count": "{total} katılımcıdan {n} tanesi gösteriliyor (örnek kayıtlar işaretlidir)",
+      "exhs.sampleTag": "Örnek profil",
       "exhs.viewProfile": "Profili gör",
       "exhs.specOne": "1 branş",
       "exhs.specsCount": "{n} branş",
       "exhs.emptyT": "Bu filtrelere uyan katılımcı bulunamadı",
       "exhs.emptyS": "Aramanızı genişletmeyi veya filtrelerden birini temizlemeyi deneyin.",
       "exhs.pastEy": "19 uluslararası fuardan seçkiler",
-      "exhs.pastT": "HTE fuarlarında yer alan önde gelen kurumlar",
-      "exhs.pastL": "Londra 2027 katılımcı listesi, yeni hastanelerin katılımıyla sürekli güncellenmektedir.",
-      "exhs.ctaT": "Bu hastane ekipleriyle Londra'da yüz yüze görüşün",
+      "exhs.pastT": "Fuarlarımızda yer alan katılımcılarımız",
+      "exhs.pastL": "Londra 2027 katılımcı listesi, yeni sağlık kuruluşları ve sağlık turizmi acentelerinin katılımıyla güncellenmektedir.",
+      "exhs.ctaT": "Katılımcı ekiplerle Londra’da yüz yüze görüşün",
       "exhs.ctaL": "5–6 Şubat 2027 QEII Centre fuar alanına giriş ücretsiz QR biletinizle tamamen ücretsizdir."
     }
   });
 
+  /* Approved 4 institution types per ALZ plan: hospital, clinic, center, agency */
+  const TYPES = {
+    hospital: { en: "Hospital", tr: "Hastane" },
+    clinic: { en: "Clinic", tr: "Klinik" },
+    center: { en: "Health centre", tr: "Sağlık merkezi" },
+    agency: { en: "Health tourism agency", tr: "Sağlık turizmi acentesi" }
+  };
+
+  const TYPE_ALIASES = {
+    group: "hospital",
+    specialty: "hospital",
+    university: "hospital",
+    hospital: "hospital",
+    clinic: "clinic",
+    center: "center",
+    centre: "center",
+    medical_center: "center",
+    agency: "agency"
+  };
+
   const META = {
-    acibadem: { country: "tr", city: "istanbul", type: "group", badge: "ACIBADEM" },
-    liv: { country: "tr", city: "istanbul", type: "group", badge: "LIV HOSPITAL" },
-    dunyagoz: { country: "tr", city: "istanbul", type: "specialty", badge: "DÜNYAGÖZ" },
-    bangkok: { country: "th", city: "bangkok", type: "group", badge: "BANGKOK HOSPITAL" },
-    lilavati: { country: "in", city: "mumbai", type: "hospital", badge: "LILAVATI" },
-    bezmialem: { country: "tr", city: "istanbul", type: "university", badge: "BEZMİÂLEM" }
+    acibadem: { country: "tr", city: "istanbul", type: "hospital", badge: "ACIBADEM", sample: true },
+    liv: { country: "tr", city: "istanbul", type: "hospital", badge: "LIV HOSPITAL", sample: true },
+    dunyagoz: { country: "tr", city: "istanbul", type: "hospital", badge: "DÜNYAGÖZ", sample: true },
+    bangkok: { country: "th", city: "bangkok", type: "hospital", badge: "BANGKOK HOSPITAL", sample: true },
+    lilavati: { country: "in", city: "mumbai", type: "hospital", badge: "LILAVATI", sample: true },
+    bezmialem: { country: "tr", city: "istanbul", type: "hospital", badge: "BEZMİÂLEM", sample: true }
   };
 
   const COUNTRIES = {
@@ -95,13 +117,6 @@
     istanbul: { en: "Istanbul", tr: "İstanbul" },
     bangkok: { en: "Bangkok", tr: "Bangkok" },
     mumbai: { en: "Mumbai", tr: "Mumbai" }
-  };
-
-  const TYPES = {
-    group: { en: "Hospital Group", tr: "Hastane Grubu" },
-    hospital: { en: "Multi-specialty Hospital", tr: "Genel Hastane" },
-    specialty: { en: "Specialty Hospital", tr: "Dal Hastanesi" },
-    university: { en: "University Hospital", tr: "Üniversite Hastanesi" }
   };
 
   const PAST = [
@@ -134,18 +149,41 @@
     type: qp.get("type") || ""
   };
 
+  function resolveMeta(h) {
+    const base = META[h.id] || {};
+    const rawType = h.type || base.type || "hospital";
+    const type = TYPE_ALIASES[rawType] || "hospital";
+    const country = h.country || base.country || "tr";
+    const cityKey = h.cityKey || base.city || (h.city?.en || "").split(",")[0].trim().toLowerCase() || "istanbul";
+    const badge = h.badge || base.badge || h.short || h.name;
+    const sample = h.sample !== undefined ? Boolean(h.sample) : Boolean(base.sample !== false);
+    return { country, city: cityKey, type, badge, sample };
+  }
+
   function populateSelects() {
+    const all = H.data.HOSPITALS || [];
+    const presentSpecs = new Set();
+    const countryOpts = { ...COUNTRIES };
+    const cityOpts = { ...CITIES };
+    all.forEach((h) => {
+      const m = resolveMeta(h);
+      (h.specs || []).forEach((sid) => presentSpecs.add(sid));
+      if (m.country && !countryOpts[m.country]) countryOpts[m.country] = { en: m.country, tr: m.country };
+      if (m.city && !cityOpts[m.city]) cityOpts[m.city] = { en: (h.city?.en || m.city).split(",")[0], tr: (h.city?.tr || m.city).split(",")[0] };
+    });
+
     $("#exhsCountry").innerHTML = `<option value="">${H.esc(H.t("exhs.allCountries"))}</option>` +
-      Object.entries(COUNTRIES).map(([k, v]) => `<option value="${k}"${filters.country === k ? " selected" : ""}>${H.esc(H.L(v))}</option>`).join("");
+      Object.entries(countryOpts).map(([k, v]) => `<option value="${H.esc(k)}"${filters.country === k ? " selected" : ""}>${H.esc(H.L(v))}</option>`).join("");
 
     $("#exhsCity").innerHTML = `<option value="">${H.esc(H.t("exhs.allCities"))}</option>` +
-      Object.entries(CITIES).map(([k, v]) => `<option value="${k}"${filters.city === k ? " selected" : ""}>${H.esc(H.L(v))}</option>`).join("");
+      Object.entries(cityOpts).map(([k, v]) => `<option value="${H.esc(k)}"${filters.city === k ? " selected" : ""}>${H.esc(H.L(v))}</option>`).join("");
 
+    const specList = (H.data.SPECS || []).filter((s) => !presentSpecs.size || presentSpecs.has(s.id));
     $("#exhsSpec").innerHTML = `<option value="">${H.esc(H.t("exhs.allSpecs"))}</option>` +
-      (H.data.SPECS || []).map((s) => `<option value="${s.id}"${filters.spec === s.id ? " selected" : ""}>${H.esc(H.L(s.name))}</option>`).join("");
+      specList.map((s) => `<option value="${H.esc(s.id)}"${filters.spec === s.id ? " selected" : ""}>${H.esc(H.L(s.name))}</option>`).join("");
 
     $("#exhsType").innerHTML = `<option value="">${H.esc(H.t("exhs.allTypes"))}</option>` +
-      Object.entries(TYPES).map(([k, v]) => `<option value="${k}"${filters.type === k ? " selected" : ""}>${H.esc(H.L(v))}</option>`).join("");
+      Object.entries(TYPES).map(([k, v]) => `<option value="${H.esc(k)}"${filters.type === k ? " selected" : ""}>${H.esc(H.L(v))}</option>`).join("");
 
     $("#exhsQ").value = filters.q;
   }
@@ -154,7 +192,7 @@
     const all = H.data.HOSPITALS || [];
     const q = filters.q.trim().toLowerCase();
     const list = all.filter((h) => {
-      const m = META[h.id] || { country: "tr", city: "istanbul", type: "hospital", badge: h.name };
+      const m = resolveMeta(h);
       if (filters.country && m.country !== filters.country) return false;
       if (filters.city && m.city !== filters.city) return false;
       if (filters.spec && !(h.specs || []).includes(filters.spec)) return false;
@@ -164,7 +202,9 @@
           const sp = H.data.SPEC[id];
           return sp ? `${sp.name.en} ${sp.name.tr}` : id;
         }).join(" ");
-        const hay = `${h.name} ${h.city.en} ${h.city.tr} ${specText}`.toLowerCase();
+        const typeObj = TYPES[m.type];
+        const typeText = typeObj ? `${typeObj.en} ${typeObj.tr}` : "";
+        const hay = `${h.name} ${h.city?.en || ""} ${h.city?.tr || ""} ${typeText} ${specText}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -182,14 +222,16 @@
     } else {
       empty.hidden = true;
       grid.innerHTML = list.map((h) => {
-        const m = META[h.id] || { type: "hospital", badge: h.name };
-        const shownSpecs = (h.specs || []).slice(0, 4);
-        const extra = (h.specs || []).length - shownSpecs.length;
+        const m = resolveMeta(h);
+        const realSpecs = (h.specs || []).filter((id) => Boolean(H.data.SPEC[id]));
+        const shownSpecs = realSpecs.slice(0, 4);
+        const extra = realSpecs.length - shownSpecs.length;
         return `<article class="pg-card exh-item">
           <div class="exh-media">
             <img src="${H.esc(h.img)}" alt="${H.esc(h.name)} — ${H.esc(H.L(h.city))}" width="800" height="500">
+            ${m.sample ? `<span class="exh-sample-pill">${H.esc(H.t("exhs.sampleTag"))}</span>` : ""}
             <span class="exh-brand-badge">${H.svg("building", "ico")}<span>${H.esc(m.badge)}</span></span>
-            <span class="exh-type-pill">${H.esc(H.L(TYPES[m.type]))}</span>
+            <span class="exh-type-pill">${H.esc(H.L(TYPES[m.type] || TYPES.hospital))}</span>
           </div>
           <div class="exh-body">
             <h3>${H.esc(h.name)}</h3>
@@ -199,7 +241,7 @@
               ${extra > 0 ? `<span class="exh-tag more">+${extra}</span>` : ""}
             </div>
             <div class="exh-foot">
-              <span class="exh-loc">${H.esc((h.specs || []).length === 1 ? H.t("exhs.specOne") : H.t("exhs.specsCount").replace("{n}", String((h.specs || []).length)))}</span>
+              <span class="exh-loc">${H.esc(realSpecs.length === 1 ? H.t("exhs.specOne") : H.t("exhs.specsCount").replace("{n}", String(realSpecs.length)))}</span>
               <a class="btn btn-sec" href="exhibitor.html?id=${encodeURIComponent(h.id)}"><span>${H.esc(H.t("exhs.viewProfile"))}</span>${H.svg("arrow", "gl")}</a>
             </div>
           </div>

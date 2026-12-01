@@ -1,68 +1,137 @@
-/* b2b.html · B2B / Professionals (Claude · K2 + Gemini M17-g visual showcase). */
+/* b2b.html · B2B Event (Gemini · ALZ Revizyon 1 Ara 2026) */
 (() => {
   const H = window.HTE; if (!H) return;
   const $ = (s) => document.querySelector(s);
+
   H.addDict({
     en: {
-      "b2b.docTitle": "B2B meetings · ALZ Health Tourism Expos", "b2b.crumb": "B2B meetings",
+      "b2b.docTitle": "B2B Event · ALZ Health Tourism Expos",
+      "b2b.crumb": "B2B Event",
+      "b2bp.eyebrowTag": "B2B Event",
+      "b2bp.eyebrowSub": "Exhibitors with stands & invited professionals",
       "b2bp.title": "B2B meetings that open new partnerships",
-      "b2bp.lead": "On the B2B day of every expo, ALZ brings exhibiting hospitals, clinics and agencies together with local health tourism agencies, insurers and doctors in pre-arranged one-to-one meetings.",
-      "b2bp.howEy": "How it works", "b2bp.howT": "Three steps, arranged by ALZ",
-      "b2bp.s1t": "Tell us who you are and which markets you want to reach.",
-      "b2bp.s2t": "We match you with agencies, insurers and doctors from the host country and set the appointments.",
-      "b2bp.s3": "Meet at the expo", "b2bp.s3t": "On the B2B day you sit down for pre-scheduled one-to-one meetings at the venue.",
-      "b2bp.whoEy": "Who you meet", "b2bp.whoT": "The people who send patients",
-      "b2bp.whoL": "Every meeting is set by appointment between exhibitors and professionals working in the host country.",
-      "b2bp.profEy": "Exhibitor profile", "b2bp.profT": "Who exhibits and joins the meetings",
-      "b2bp.profL": "Senior representatives of healthcare providers and health tourism agencies take part; private-sector and NGO representatives join as visitors.",
-      "b2bp.dayEy": "London 2027 · B2B day", "b2bp.dayT": "Saturday 6 February 2027", "b2bp.dayL": "10:15–19:00 · QEII Centre, Westminster · by appointment, arranged by ALZ",
-      "b2bp.photoAlt": "Pre-scheduled one-to-one B2B meetings at Health Tourism Expos",
-      "b2bp.photoT": "Dedicated B2B Lounge · QEII Centre",
-      "b2bp.photoS": "Pre-matched tables with UK agencies, insurance representatives and physicians.",
-      "b2bp.n1": "pre-scheduled meetings", "b2bp.n2": "treatment agreements at past expos", "b2bp.n3": "expos since 2022",
-      "b2bp.ctaT": "Reserve your place in the B2B meetings", "b2bp.ctaL": "Our sales team replies within one working day."
+      "b2bp.lead": "The B2B Event is open exclusively to exhibitors with stands and invited industry professionals. ALZ connects exhibiting hospitals, clinics, health centres and health tourism agencies with local agencies and physicians in pre-arranged one-to-one meetings. A free Professionals expo pass does not grant B2B access.",
+      "b2bp.joinCta": "Join the B2B Event",
+      "b2bp.howEy": "How it works",
+      "b2bp.howT": "Three steps, coordinated by ALZ",
+      "b2bp.s1t": "Share your organisation details, target markets and the expo you wish to join.",
+      "b2bp.s2t": "Our team reviews eligibility and matches exhibitors with invited health tourism agencies and physicians from the host country.",
+      "b2bp.s3": "Meet at the expo",
+      "b2bp.s3t": "Hold structured one-to-one meetings in the dedicated B2B area across both expo days.",
+      "b2bp.whoEy": "Who you meet",
+      "b2bp.whoT": "Industry professionals in the B2B area",
+      "b2bp.whoL": "B2B access is curated by ALZ exclusively for exhibitors with stands and invited healthcare professionals.",
+      "b2bp.profEy": "Exhibitor profile",
+      "b2bp.profT": "Who exhibits and joins the meetings",
+      "b2bp.profL": "Senior representatives of exhibiting healthcare providers and health tourism agencies meet invited industry partners in the B2B area.",
+      "b2bp.dayEy": "Programme · London",
+      "b2bp.dayT": "5–6 February 2027 · B2B Event",
+      "b2bp.dayL": "Fri 5 Feb 14:00–18:00 · Sat 6 Feb 11:00–18:00 (London time) · QEII Centre, Westminster · Exhibitors with stands and invited professionals only.",
+      "b2bp.photoAlt": "One-to-one B2B meetings at Health Tourism Expos",
+      "b2bp.photoT": "Dedicated B2B Area · QEII Centre",
+      "b2bp.photoS": "Matched one-to-one meeting tables for exhibiting providers, invited health tourism agencies and physicians.",
+      "b2bp.n1b": "One-to-one",
+      "b2bp.n1": "one-to-one B2B meetings",
+      "b2bp.n2": "treatment agreements across expos",
+      "b2bp.n3": "expos",
+      "b2bp.ctaT": "Join the B2B Event",
+      "b2bp.ctaL": "Contact the ALZ team for B2B participation criteria and application details. Our team replies within one working day."
     },
     tr: {
-      "b2b.docTitle": "B2B görüşmeleri · ALZ Health Tourism Expos", "b2b.crumb": "B2B görüşmeleri",
+      "b2b.docTitle": "B2B Etkinliği · ALZ Health Tourism Expos",
+      "b2b.crumb": "B2B Etkinliği",
+      "b2bp.eyebrowTag": "B2B Etkinliği",
+      "b2bp.eyebrowSub": "Standlı katılımcılar ve davetli sektör profesyonelleri",
       "b2bp.title": "Yeni iş birliklerinin kapısını açan B2B görüşmeleri",
-      "b2bp.lead": "Her fuarın B2B gününde ALZ; standlı katılımcı hastane, klinik ve acenteleri, fuarın düzenlendiği ülkedeki sağlık turizmi acenteleri, sigorta şirketleri ve hekimlerle önceden planlanmış ikili görüşmelerde buluşturur.",
-      "b2bp.howEy": "Nasıl işler", "b2bp.howT": "ALZ'nin planladığı üç adım",
-      "b2bp.s1t": "Kim olduğunuzu ve hangi pazarlara ulaşmak istediğinizi bize iletin.",
-      "b2bp.s2t": "Sizi fuarın düzenlendiği ülkedeki acente, sigorta ve hekimlerle eşleştirir, randevuları ayarlarız.",
-      "b2bp.s3": "Fuarda buluşun", "b2bp.s3t": "B2B gününde fuar alanında önceden planlanmış ikili görüşmelere katılırsınız.",
-      "b2bp.whoEy": "Kimlerle görüşürsünüz", "b2bp.whoT": "Hasta yönlendiren profesyoneller",
-      "b2bp.whoL": "Her görüşme, katılımcılar ile fuarın düzenlendiği ülkede çalışan profesyoneller arasında randevuyla planlanır.",
-      "b2bp.profEy": "Katılımcı profili", "b2bp.profT": "Kimler katılıyor ve görüşmelere giriyor",
-      "b2bp.profL": "Sağlık hizmeti sunan kuruluşların ve sağlık turizmi acentelerinin üst düzey temsilcileri katılır; özel sektör ve STK temsilcileri ziyaretçi olarak yer alır.",
-      "b2bp.dayEy": "Londra 2027 · B2B günü", "b2bp.dayT": "6 Şubat 2027 Cumartesi", "b2bp.dayL": "10:15–19:00 · QEII Centre, Westminster · randevulu, ALZ planlar",
-      "b2bp.photoAlt": "Health Tourism Expos kapsamında önceden planlanmış ikili B2B görüşmeleri",
+      "b2bp.lead": "B2B Etkinliği, yalnızca standlı katılımcılara ve özel olarak davet edilen sektör profesyonellerine açıktır. ALZ; standlı hastane, klinik, sağlık merkezi ve sağlık turizmi acentelerini yerel acenteler ve hekimlerle önceden planlanmış ikili görüşmelerde buluşturur. Ücretsiz profesyonel fuar bileti B2B daveti yerine geçmez.",
+      "b2bp.joinCta": "B2B Etkinliğine Katılın",
+      "b2bp.howEy": "Nasıl işler",
+      "b2bp.howT": "ALZ’nin yürüttüğü üç adım",
+      "b2bp.s1t": "Kurum bilgilerinizi, hedef pazarlarınızı ve ilgilendiğiniz fuarı ekibimize iletin.",
+      "b2bp.s2t": "Ekibimiz uygunluk ve davet sürecini yürütür; standlı katılımcıları ev sahibi ülkedeki sağlık turizmi acenteleri ve hekimlerle eşleştirir.",
+      "b2bp.s3": "Fuarda buluşun",
+      "b2bp.s3t": "Fuarın iki gününde ayrı B2B alanında planlanan ikili iş görüşmelerinizi gerçekleştirin.",
+      "b2bp.whoEy": "Kimlerle görüşürsünüz",
+      "b2bp.whoT": "B2B alanında sektör profesyonelleri",
+      "b2bp.whoL": "B2B alanı yalnızca standlı katılımcılar ve ALZ tarafından davet edilen sağlık sektörü profesyonellerine açıktır.",
+      "b2bp.profEy": "Katılımcı profili",
+      "b2bp.profT": "Kimler katılıyor ve görüşmelere giriyor",
+      "b2bp.profL": "Standlı sağlık kuruluşları ve sağlık turizmi acentelerinin üst düzey temsilcileri, davetli sektör ortaklarıyla B2B alanında bir araya gelir.",
+      "b2bp.dayEy": "Program · Londra",
+      "b2bp.dayT": "5–6 Şubat 2027 · B2B Etkinliği",
+      "b2bp.dayL": "5 Şubat Cuma 14:00–18:00 · 6 Şubat Cumartesi 11:00–18:00 (Londra yerel saati) · QEII Centre, Westminster · Yalnızca standlı katılımcılar ve davetli profesyoneller.",
+      "b2bp.photoAlt": "Health Tourism Expos kapsamında ikili B2B iş görüşmeleri",
       "b2bp.photoT": "Özel B2B Görüşme Alanı · QEII Centre",
-      "b2bp.photoS": "Birleşik Krallık acenteleri, sigorta yetkilileri ve hekimlerle eşleştirilmiş masalar.",
-      "b2bp.n1": "önceden planlanmış görüşme", "b2bp.n2": "geçmiş fuarlarda tedavi anlaşması", "b2bp.n3": "fuar · 2022'den beri",
-      "b2bp.ctaT": "B2B görüşmelerindeki yerinizi ayırtın", "b2bp.ctaL": "Satış ekibimiz bir iş günü içinde dönüş yapar."
+      "b2bp.photoS": "Standlı katılımcılar ile davetli sağlık turizmi acenteleri ve hekimler için eşleştirilmiş ikili görüşme masaları.",
+      "b2bp.n1b": "Bire bir",
+      "b2bp.n1": "ikili B2B görüşmeleri",
+      "b2bp.n2": "fuarlarda tedavi anlaşması",
+      "b2bp.n3": "fuar",
+      "b2bp.ctaT": "B2B Etkinliğine Katılın",
+      "b2bp.ctaL": "B2B katılım koşulları ve başvuru süreci için ALZ ekibine ulaşın. Ekibimiz bir iş günü içinde dönüş yapar."
     }
   });
+
   const WHO = [
-    { i: "users", t: { en: "Local health tourism agencies", tr: "Yerel sağlık turizmi acenteleri" }, d: { en: "Facilitators who send patients abroad from the host country.", tr: "Fuarın düzenlendiği ülkeden yurt dışına hasta yönlendiren acenteler." } },
-    { i: "verified", t: { en: "Insurance companies", tr: "Sigorta şirketleri" }, d: { en: "Insurers looking for partner hospitals and treatment packages.", tr: "Anlaşmalı hastane ve tedavi paketi arayan sigorta şirketleri." } },
-    { i: "cardio", t: { en: "Doctors", tr: "Hekimler" }, d: { en: "Family physicians first, and doctors from every speciality.", tr: "Başta aile hekimleri olmak üzere tüm branşlardan hekimler." } },
-    { i: "building", t: { en: "Hospitals and clinics", tr: "Hastaneler ve klinikler" }, d: { en: "Exhibiting providers meet one another for referrals and partnerships.", tr: "Standlı katılımcılar yönlendirme ve iş birliği için birbirleriyle de görüşür." } }
+    { i: "users",
+      t: { en: "Health tourism agencies", tr: "Sağlık turizmi acenteleri" },
+      d: { en: "Invited facilitators and partner agencies active in the host country.", tr: "Fuarın düzenlendiği ülkede faaliyet gösteren davetli sağlık turizmi acenteleri." } },
+    { i: "cardio",
+      t: { en: "Physicians & specialists", tr: "Hekimler ve uzmanlar" },
+      d: { en: "Invited physicians across specialties exploring clinical collaborations.", tr: "Klinik iş birlikleri ve yönlendirme ağları için davet edilen hekimler." } },
+    { i: "building",
+      t: { en: "Exhibiting hospitals & clinics", tr: "Standlı hastane ve klinikler" },
+      d: { en: "Exhibiting providers connect for international referrals and partnerships.", tr: "Standlı sağlık kuruluşları uluslararası iş birliği için bir araya gelir." } },
+    { i: "briefcase",
+      t: { en: "Health centres & medical coordinators", tr: "Sağlık merkezleri ve koordinatörler" },
+      d: { en: "Invited healthcare representatives and international coordination teams.", tr: "Davetli sağlık merkezi yöneticileri ve uluslararası koordinasyon ekipleri." } }
   ];
+
   const PROF = [
-    ["Hospitals", "Hastaneler"], ["Aesthetic & reconstructive surgery clinics", "Estetik ve rekonstrüktif cerrahi klinikleri"], ["Dental health & aesthetic clinics", "Diş sağlığı ve estetik klinikleri"],
-    ["Eye hospitals", "Göz hastaneleri"], ["Hair transplant clinics", "Saç ekimi klinikleri"], ["IVF and infertility centres", "Tüp bebek ve infertilite merkezleri"],
-    ["Health tourism agencies", "Sağlık turizmi acenteleri"], ["Elderly care and living centres", "Yaşlı bakım ve yaşam merkezleri"], ["Bariatric surgery clinics", "Bariatrik cerrahi klinikleri"],
-    ["Gastroenterology clinics", "Gastroenteroloji klinikleri"], ["Transplant services", "Organ nakli hizmetleri"], ["Oncology clinics", "Onkoloji klinikleri"],
-    ["Physiotherapy & rehabilitation centres", "Fizik tedavi ve rehabilitasyon merkezleri"], ["Spa and wellness centres", "SPA ve sağlık merkezleri"], ["Hotels", "Oteller"],
-    ["Weight-loss and diet clinics", "Zayıflama ve diyet klinikleri"], ["Thermal health and spa resorts", "Termal sağlık ve kür merkezleri"], ["Disability and geriatric centres", "Engelli ve geriatri merkezleri"]
+    ["Hospitals", "Hastaneler"],
+    ["Clinics", "Klinikler"],
+    ["Health centres", "Sağlık merkezleri"],
+    ["Health tourism agencies", "Sağlık turizmi acenteleri"],
+    ["Aesthetic & reconstructive surgery clinics", "Estetik ve rekonstrüktif cerrahi klinikleri"],
+    ["Dental health & aesthetic clinics", "Diş sağlığı ve estetik klinikleri"],
+    ["Eye hospitals", "Göz hastaneleri"],
+    ["Hair transplant clinics", "Saç ekimi klinikleri"],
+    ["IVF and fertility centres", "Tüp bebek ve doğurganlık merkezleri"],
+    ["Bariatric surgery clinics", "Obezite cerrahisi klinikleri"],
+    ["Oncology centres", "Onkoloji merkezleri"],
+    ["Organ transplant centres", "Organ nakli merkezleri"],
+    ["Physiotherapy & rehabilitation centres", "Fizik tedavi ve rehabilitasyon merkezleri"],
+    ["Thermal health & wellness resorts", "Termal sağlık ve kür merkezleri"],
+    ["Hotels", "Oteller"]
   ];
+
   const NUM_ICONS = ["briefcase", "verified", "globe"];
+
+  function formatB2BLine() {
+    const prog = H.data.PROGRAMME || [];
+    const slots = [];
+    prog.forEach((day) => {
+      const b2b = (day.items || []).find((it) => /b2b/i.test(it.t?.en || "") || /b2b/i.test(it.t?.tr || ""));
+      if (!b2b) return;
+      const dayLabel = (H.L(day.day) || "").split(" · ").slice(1).join(" · ") || H.L(day.day);
+      slots.push(`${dayLabel} ${b2b.time}`);
+    });
+    if (!slots.length) return H.t("b2bp.dayL");
+    return H.lang === "tr"
+      ? `${slots.join(" · ")} (Londra yerel saati) · QEII Centre, Westminster · Yalnızca standlı katılımcılar ve davetli sektör profesyonelleri.`
+      : `${slots.join(" · ")} (London time) · QEII Centre, Westminster · Exhibitors with stands and invited professionals only.`;
+  }
+
   function render() {
     const lang = H.lang;
-    $("#b2bWhoList").innerHTML = WHO.map((w) => `<div class="pg-card who"><span class="ic">${H.svg(w.i, "ico")}</span><h3>${H.esc(H.L(w.t))}</h3><p>${H.esc(H.L(w.d))}</p></div>`).join("");
+    $("#b2bWhoList").innerHTML = WHO.map((w) =>
+      `<div class="pg-card who"><span class="ic">${H.svg(w.i, "ico")}</span><h3>${H.esc(H.L(w.t))}</h3><p>${H.esc(H.L(w.d))}</p></div>`
+    ).join("");
     $("#b2bProfList").innerHTML = PROF.map((p) => `<li>${H.esc(lang === "tr" ? p[1] : p[0])}</li>`).join("");
 
-    /* Enrich B2B Day section with real ALZ B2B networking photography + KPI card icons */
+    const schedEl = $("#b2bScheduleLine");
+    if (schedEl) schedEl.textContent = formatB2BLine();
+
     const dayWrap = document.querySelector(".wrap.day");
     if (dayWrap) {
       let split = dayWrap.querySelector(".b2b-day-split");

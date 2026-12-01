@@ -14,19 +14,14 @@
       "contact.message": "Write to us",
       "contact.faq": "Frequently asked questions",
       "contact.detailsAria": "Contact information and form",
-      "contact.offices": "Our offices",
+      "contact.offices": "Our office",
       "contact.company": "ALZ Grup Uluslararası Fuar Kongre ve Danışmanlık A.Ş.",
-      "contact.ankara": "Ankara",
+      "contact.ankara": "Ankara Headquarters",
       "contact.ankaraAddress": "Dumlupınar Bulvarı No: 6, Armada İş Merkezi, 6th floor, Söğütözü, Ankara, Türkiye",
-      "contact.istanbul": "Istanbul",
-      "contact.istanbulAddress": "Örnek Mah., Dumankaya İkon A3/136, Ataşehir, Istanbul, Türkiye",
       "contact.directions": "Directions",
       "contact.ankaraDirections": "Directions to the Ankara office",
-      "contact.istanbulDirections": "Directions to the Istanbul office",
       "contact.channels": "Phone, email and WhatsApp",
       "contact.ankaraPhone": "+90 312 219 02 00",
-      "contact.ankaraPhone2": "+90 312 219 02 22",
-      "contact.istanbulPhone": "+90 216 470 61 42",
       "contact.emailValue": "info@alzgrup.com.tr",
       "contact.whatsapp": "Chat on WhatsApp",
       "contact.demo": "This is a demo form. It checks your entries in the browser. Use the email link for a reply.",
@@ -57,19 +52,14 @@
       "contact.message": "Bize yazın",
       "contact.faq": "Sıkça sorulan sorular",
       "contact.detailsAria": "İletişim bilgileri ve formu",
-      "contact.offices": "Ofislerimiz",
+      "contact.offices": "Ofisimiz",
       "contact.company": "ALZ Grup Uluslararası Fuar Kongre ve Danışmanlık A.Ş.",
-      "contact.ankara": "Ankara",
+      "contact.ankara": "Ankara Merkez Ofis",
       "contact.ankaraAddress": "Dumlupınar Bulvarı No: 6, Armada İş Merkezi, Kat: 6, Söğütözü, Ankara, Türkiye",
-      "contact.istanbul": "İstanbul",
-      "contact.istanbulAddress": "Örnek Mah., Dumankaya İkon A3/136, Ataşehir, İstanbul, Türkiye",
       "contact.directions": "Yol tarifi",
       "contact.ankaraDirections": "Ankara ofisine yol tarifi",
-      "contact.istanbulDirections": "İstanbul ofisine yol tarifi",
       "contact.channels": "Telefon, e-posta ve WhatsApp",
       "contact.ankaraPhone": "+90 312 219 02 00",
-      "contact.ankaraPhone2": "+90 312 219 02 22",
-      "contact.istanbulPhone": "+90 216 470 61 42",
       "contact.emailValue": "info@alzgrup.com.tr",
       "contact.whatsapp": "WhatsApp’tan yazın",
       "contact.demo": "Bu demo formu bilgilerinizi tarayıcıda doğrular. Yanıt almak için e-posta bağlantısını kullanın.",
@@ -94,7 +84,6 @@
   const form = document.querySelector("#contactForm");
   const status = document.querySelector("#contactStatus");
   const whatsApp = document.querySelector("#contactWhatsApp");
-  const sharedWhatsApp = document.querySelector(".wa-fab");
   const requiredFields = ["name", "email", "message"].map((name) => form.elements.namedItem(name));
 
   function renderLinks() {
@@ -102,9 +91,17 @@
       const address = t(`contact.${link.dataset.contactMap}Address`);
       link.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
     }
-    const url = new URL(sharedWhatsApp.href);
-    url.searchParams.set("text", t("contact.whatsappMessage"));
-    whatsApp.href = url.href;
+    const sharedWhatsApp = document.querySelector(".wa-fab[data-wa], .site-actions [data-wa], [data-wa]");
+    const baseHref = sharedWhatsApp?.href && !sharedWhatsApp.href.endsWith("wa.me/")
+      ? sharedWhatsApp.href
+      : "https://wa.me/903122190200";
+    try {
+      const url = new URL(baseHref);
+      url.searchParams.set("text", t("contact.whatsappMessage"));
+      whatsApp.href = url.href;
+    } catch {
+      whatsApp.href = `https://wa.me/903122190200?text=${encodeURIComponent(t("contact.whatsappMessage"))}`;
+    }
   }
 
   function showStatus(key) {

@@ -1,64 +1,64 @@
-/* treatments.html · Find Your Treatment (Gemini · G5) */
+/* treatments.html · Find Your Treatment (Gemini · ALZ Revizyon 1 Ara 2026) */
 (() => {
   const H = window.HTE; if (!H) return;
   const $ = (s) => document.querySelector(s);
 
   H.addDict({
     en: {
-      "treat.docTitle": "Find Your Treatment · ALZ Health Tourism Expos",
+      "treat.docTitle": "Treatments · ALZ Health Tourism Expos",
       "treat.breadcrumb": "Breadcrumb",
       "treat.home": "Home",
       "treat.crumb": "Treatments",
-      "treat.eyebrow": "16 specialties · London 2027",
+      "treat.eyebrow": "Medical specialties · London 2027",
       "treat.title": "Find the right treatment at London 2027",
-      "treat.lead": "Choose any of the 16 treatment categories represented at the expo to see participating accredited hospitals, view their profiles and prepare your questions for 5–6 February 2027.",
+      "treat.lead": "Select a treatment area represented at the expo to explore participating healthcare providers, view their profiles and prepare your questions for 5–6 February 2027.",
       "treat.ctaPass": "Get your free pass",
       "treat.allExh": "See all exhibitors",
       "treat.catEy": "Medical specialties",
       "treat.catT": "Select a treatment area",
       "treat.searchLbl": "Filter treatments",
-      "treat.searchPh": "Filter 16 specialties…",
+      "treat.searchPh": "Filter specialties…",
       "treat.tabAria": "Treatment categories",
-      "treat.oneHosp": "1 hospital",
-      "treat.manyHosp": "{n} hospitals",
+      "treat.oneHosp": "1 exhibitor",
+      "treat.manyHosp": "{n} exhibitors",
       "treat.viewProfile": "View profile",
       "treat.filterExh": "Filter in exhibitor directory",
-      "treat.moreNote": "More hospitals and specialist clinics are confirmed regularly ahead of London 2027.",
-      "treat.gEy": "Patient guides",
+      "treat.moreNote": "More healthcare providers and specialist clinics are added regularly ahead of London 2027.",
+      "treat.gEy": "Blog",
       "treat.gT": "Reading before your visit",
-      "treat.allGuides": "All guides",
-      "treat.readGuide": "Read guide",
-      "treat.guideTag": "Guide",
-      "treat.ctaT": "Compare written treatment plans face to face",
-      "treat.ctaL": "Bring recent reports or scans to the QEII Centre on 5–6 February 2027. Free Visitor Pass takes under 2 minutes."
+      "treat.allGuides": "All blog articles",
+      "treat.readGuide": "Read article",
+      "treat.guideTag": "Blog",
+      "treat.ctaT": "Compare treatment options face to face",
+      "treat.ctaL": "Bring recent reports or scans to the QEII Centre on 5–6 February 2027 if you wish. Your free visitor pass takes around 1 minute."
     },
     tr: {
-      "treat.docTitle": "Tedavini Bul · ALZ Health Tourism Expos",
+      "treat.docTitle": "Tedaviler · ALZ Health Tourism Expos",
       "treat.breadcrumb": "Sayfa yolu",
       "treat.home": "Anasayfa",
       "treat.crumb": "Tedaviler",
-      "treat.eyebrow": "16 branş · Londra 2027",
-      "treat.title": "Londra 2027'de doğru tedaviyi bulun",
-      "treat.lead": "Fuarda yer alan 16 tedavi alanından birini seçerek ilgili akredite hastaneleri görün, profillerini inceleyin ve 5–6 Şubat 2027 görüşmelerinize hazırlanın.",
+      "treat.eyebrow": "Tıbbi branşlar · Londra 2027",
+      "treat.title": "Londra 2027’de doğru tedaviyi bulun",
+      "treat.lead": "Fuarda yer alan tedavi alanlarından birini seçerek katılımcı sağlık kuruluşlarını görün, profillerini inceleyin ve 5–6 Şubat 2027 görüşmelerinize hazırlanın.",
       "treat.ctaPass": "Ücretsiz biletinizi alın",
       "treat.allExh": "Tüm katılımcıları gör",
       "treat.catEy": "Tıbbi branşlar",
       "treat.catT": "Bir tedavi alanı seçin",
       "treat.searchLbl": "Tedavileri filtrele",
-      "treat.searchPh": "16 branş içinde ara…",
+      "treat.searchPh": "Branşlar içinde ara…",
       "treat.tabAria": "Tedavi kategorileri",
-      "treat.oneHosp": "1 hastane",
-      "treat.manyHosp": "{n} hastane",
+      "treat.oneHosp": "1 katılımcı",
+      "treat.manyHosp": "{n} katılımcı",
       "treat.viewProfile": "Profili gör",
-      "treat.filterExh": "Katılımcı rehberinde filtrele",
-      "treat.moreNote": "Londra 2027 öncesinde yeni hastane ve uzman klinikler listeye eklenmeye devam ediyor.",
-      "treat.gEy": "Hasta rehberleri",
+      "treat.filterExh": "Katılımcı dizininde filtrele",
+      "treat.moreNote": "Londra 2027 öncesinde yeni sağlık kuruluşları ve uzman klinikler listeye eklenmeye devam ediyor.",
+      "treat.gEy": "Blog",
       "treat.gT": "Ziyaret öncesi okuma",
-      "treat.allGuides": "Tüm rehberler",
-      "treat.readGuide": "Rehberi oku",
-      "treat.guideTag": "Rehber",
-      "treat.ctaT": "Yazılı tedavi planlarını yüz yüze karşılaştırın",
-      "treat.ctaL": "Güncel rapor veya tetkiklerinizi 5–6 Şubat 2027'de QEII Centre'a getirin. Ücretsiz bilet 2 dakikadan kısa sürer."
+      "treat.allGuides": "Tüm blog yazıları",
+      "treat.readGuide": "Yazıyı oku",
+      "treat.guideTag": "Blog",
+      "treat.ctaT": "Tedavi seçeneklerini yüz yüze karşılaştırın",
+      "treat.ctaL": "Dilerseniz güncel rapor veya tetkiklerinizi 5–6 Şubat 2027’de QEII Centre’a getirin. Ücretsiz ziyaretçi bileti yaklaşık 1 dakika sürer."
     }
   });
 
@@ -75,7 +75,7 @@
     neuro: { en: "Neurosurgery, stroke recovery, movement disorders and advanced neurological diagnostics.", tr: "Beyin ve sinir cerrahisi, inme rehabilitasyonu, hareket bozuklukları ve nörolojik tanı." },
     uro: { en: "Robotic urology, prostate care, kidney stone treatment and reconstructive urology.", tr: "Robotik üroloji, prostat tedavileri, böbrek taşı ve rekonstrüktif üroloji." },
     gyn: { en: "Minimally invasive gynaecological surgery, women's health and preventive screenings.", tr: "Minimal invaziv jinekolojik cerrahi, kadın sağlığı ve koruyucu taramalar." },
-    stem: { en: "Cellular and regenerative medicine protocols offered in accredited hospital centres.", tr: "Akredite hastane merkezlerinde sunulan hücresel ve rejeneratif tıp protokolleri." },
+    stem: { en: "Cellular and regenerative medicine protocols offered in specialist hospital centres.", tr: "Uzman hastane merkezlerinde sunulan hücresel ve rejeneratif tıp protokolleri." },
     checkup: { en: "Executive and comprehensive preventive health screenings completed in 1–2 days.", tr: "1–2 günde tamamlanan kapsamlı koruyucu sağlık taramaları ve check-up paketleri." },
     transplant: { en: "Liver, kidney and bone marrow transplantation at high-volume tertiary centres.", tr: "Yüksek hacimli üçüncü basamak merkezlerde karaciğer, böbrek ve kemik iliği nakli." },
     wellness: { en: "Thermal springs, physical therapy, musculoskeletal rehabilitation and recovery stays.", tr: "Termal kür, fizik tedavi, kas-iskelet rehabilitasyonu ve iyileşme konaklamaları." }
@@ -134,8 +134,8 @@
           <p class="th-loc">${H.svg("pin", "ico")}<span>${H.esc(H.L(h.city))}</span></p>
           <div class="th-tags">
             ${(h.specs || []).slice(0, 4).map((sid) =>
-              `<span class="th-tag${sid === sp.id ? " is-hit" : ""}">${H.esc(H.L(H.data.SPEC[sid]?.name || sid))}</span>`
-            ).join("")}
+      `<span class="th-tag${sid === sp.id ? " is-hit" : ""}">${H.esc(H.L(H.data.SPEC[sid]?.name || sid))}</span>`
+    ).join("")}
           </div>
           <div class="th-foot">
             <a class="btn btn-sec btn-sm" href="exhibitor.html?id=${encodeURIComponent(h.id)}"><span>${H.esc(H.t("treat.viewProfile"))}</span>${H.svg("arrow", "gl")}</a>

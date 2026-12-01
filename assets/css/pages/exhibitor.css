@@ -182,7 +182,7 @@
   margin-top: 2px;
 }
 
-/* Brochures + Voices dual column */
+/* Voices + Visitor CTA dual column */
 .exhp-dual {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -248,6 +248,35 @@
   margin-top: 2px;
   font-size: 13px;
   color: var(--gray, #5B6577);
+}
+
+.exhp-visit-card {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  padding: clamp(22px, 3vw, 32px);
+  background: #F6F9FD;
+  border-top: 3px solid var(--red, #D71942);
+}
+
+.exhp-visit-card h2 {
+  margin: 0;
+  font: 800 clamp(22px, 2.2vw, 30px)/1.16 var(--f);
+  color: var(--ink, #0B1D4B);
+}
+
+.exhp-visit-card p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--ink-2, #3B4660);
+}
+
+.exhp-visit-card .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
 }
 
 .exhp-other-head {

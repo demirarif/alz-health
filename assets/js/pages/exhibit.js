@@ -1,35 +1,80 @@
-/* exhibit.html · Exhibit with us (Claude · K3, upgraded M17-g by Gemini). */
+/* exhibit.html · Exhibiting with a stand (Gemini · ALZ Revizyon 1 Ara 2026) */
 (() => {
   const H = window.HTE; if (!H) return;
   const $ = (s) => document.querySelector(s);
   H.addDict({
     en: {
-      "exhibit.docTitle": "Exhibit with us · ALZ Health Tourism Expos",
-      "exp.lead": "Meet patients who are actively looking for treatment, face to face, and spend a full B2B day with the agencies, insurers and doctors of the host country.",
-      "exp.pack": "Get the exhibitor pack", "exp.whyEy": "Why exhibit", "exp.whyT": "Two days that fill your patient pipeline",
-      "exp.numEy": "In numbers", "exp.numT": "An expo series that keeps growing",
-      "exp.nextEy": "Upcoming expos", "exp.nextT": "Choose your next stand", "exp.details": "Expo details",
-      "exp.tagUp": "UPCOMING", "exp.bookStand": "Request stand pack",
-      "exp.profT": "Who exhibits", "b2bp.profEy": "Exhibitor profile", "exp.voT": "What exhibitors say",
-      "exp.ctaT": "Get the exhibitor pack", "exp.ctaL": "Stand options, prices and the B2B programme, sent by our exhibitor team."
+      "exhibit.docTitle": "Exhibit with a stand · ALZ Health Tourism Expos",
+      "exp.crumb": "Exhibiting with a stand",
+      "exp.eyebrowTag": "Exhibiting with a stand",
+      "exp.eyebrowSub": "Healthcare providers & health tourism agencies",
+      "exp.title": "Connect your organisation with visitors and industry professionals",
+      "exp.lead": "Meet visitors exploring treatment options abroad face to face, and build new partnerships across two days of one-to-one B2B meetings with health tourism agencies and industry professionals in the host country.",
+      "exp.contactCta": "Contact us now",
+      "exp.whyEy": "Why exhibit",
+      "exp.whyT": "Two full days of expo and B2B",
+      "exp.numEy": "In numbers",
+      "exp.numT": "Our global reach in numbers",
+      "exp.st1": "expos",
+      "exp.nextEy": "Upcoming expos",
+      "exp.nextT": "Choose your next stand",
+      "exp.details": "Expo details",
+      "exp.tagUp": "UPCOMING",
+      "exp.profT": "Who exhibits",
+      "b2bp.profEy": "Exhibitor profile",
+      "exp.voT": "What exhibitors say",
+      "exp.ctaT": "Get in touch to exhibit with a stand",
+      "exp.ctaL": "Contact the ALZ team directly for stand options, participation details and the B2B programme."
     },
     tr: {
-      "exhibit.docTitle": "Katılımcı olun · ALZ Health Tourism Expos",
-      "exp.lead": "Tedavi arayan hastalarla yüz yüze görüşün; fuarın düzenlendiği ülkenin acenteleri, sigorta şirketleri ve hekimleriyle tam bir B2B günü geçirin.",
-      "exp.pack": "Katılımcı paketini isteyin", "exp.whyEy": "Neden katılmalı", "exp.whyT": "Hasta akışınızı dolduran iki gün",
-      "exp.numEy": "Rakamlarla", "exp.numT": "Büyümeye devam eden bir fuar serisi",
-      "exp.nextEy": "Yaklaşan fuarlar", "exp.nextT": "Bir sonraki standınızı seçin", "exp.details": "Fuar detayları",
-      "exp.tagUp": "YAKLAŞAN", "exp.bookStand": "Stand paketi isteyin",
-      "exp.profT": "Kimler katılıyor", "b2bp.profEy": "Katılımcı profili", "exp.voT": "Katılımcılar ne diyor",
-      "exp.ctaT": "Katılımcı paketini isteyin", "exp.ctaL": "Stand seçenekleri, fiyatlar ve B2B programı katılımcı ekibimizden gelir."
+      "exhibit.docTitle": "Standlı Katılım · ALZ Health Tourism Expos",
+      "exp.crumb": "Standlı katılım",
+      "exp.eyebrowTag": "Standlı katılım",
+      "exp.eyebrowSub": "Sağlık kuruluşları ve sağlık turizmi acenteleri",
+      "exp.title": "Kurumunuzu ziyaretçiler ve sektör profesyonelleriyle buluşturun",
+      "exp.lead": "Yurt dışında tedavi seçeneklerini araştıran ziyaretçilerle yüz yüze görüşün; fuarın düzenlendiği ülkedeki sağlık turizmi acenteleri ve sektör profesyonelleriyle iki gün boyunca ikili B2B görüşmeleri gerçekleştirerek yeni iş birlikleri kurun.",
+      "exp.contactCta": "Hemen bize ulaşın",
+      "exp.whyEy": "Neden katılmalı",
+      "exp.whyT": "Fuar ve B2B için iki tam gün",
+      "exp.numEy": "Rakamlarla",
+      "exp.numT": "Sayılarla Küresel Başarımız",
+      "exp.st1": "fuar",
+      "exp.nextEy": "Yaklaşan fuarlar",
+      "exp.nextT": "Bir sonraki standınızı seçin",
+      "exp.details": "Fuar detayları",
+      "exp.tagUp": "YAKLAŞAN",
+      "exp.profT": "Kimler katılıyor",
+      "b2bp.profEy": "Katılımcı profili",
+      "exp.voT": "Katılımcılar ne diyor",
+      "exp.ctaT": "Standlı katılım için bize ulaşın",
+      "exp.ctaL": "Stand seçenekleri, katılım koşulları ve B2B programı için ALZ ekibiyle doğrudan iletişime geçin."
     }
   });
+
+  /* Short benefit cards per PDF p.4 (descriptions removed; Ministry of Trade card carries official badge) */
   const WHY = [
-    { i: "users", t: { en: "Patients, face to face", tr: "Hastalarla yüz yüze" }, d: { en: "Visitors arrive with a treatment in mind and ask for written plans at your stand.", tr: "Ziyaretçiler bir tedavi planıyla gelir ve standınızda yazılı plan ister." } },
-    { i: "briefcase", t: { en: "A full B2B day", tr: "Tam bir B2B günü" }, d: { en: "Pre-scheduled meetings with agencies, insurers and doctors of the host country.", tr: "Fuarın düzenlendiği ülkenin acente, sigorta ve hekimleriyle önceden planlanmış görüşmeler." } },
-    { i: "globe", t: { en: "Visibility in source markets", tr: "Kaynak pazarlarda görünürlük" }, d: { en: "Your brand in front of patients and partners before and during the expo.", tr: "Fuar öncesinde ve süresince markanız hasta ve iş ortaklarının önünde." } },
-    { i: "ministry", t: { en: "Licensed organiser", tr: "Lisanslı organizatör" }, d: { en: "Organised by ALZ International, licensed by the Ministry of Trade of Türkiye.", tr: "T.C. Ticaret Bakanlığı lisanslı ALZ International tarafından düzenlenir." } }
+    {
+      i: "users",
+      t: { en: "Meet visitors one to one", tr: "Ziyaretçilerle birebir görüşün" },
+      sub: { en: "Face-to-face stand conversations", tr: "Standınızda doğrudan görüşmeler" }
+    },
+    {
+      i: "briefcase",
+      t: { en: "2 days · Expo and B2B", tr: "2 gün · Fuar ve B2B" },
+      sub: { en: "One-to-one meetings", tr: "İkili görüşmeler" }
+    },
+    {
+      i: "globe",
+      t: { en: "Visibility in your target market", tr: "Hedef pazarınızda görünürlük" },
+      sub: { en: "Before and during the expo", tr: "Fuar öncesinde ve süresince" }
+    },
+    {
+      i: "ministry",
+      ministry: true,
+      t: { en: "Organiser licensed by the Ministry of Trade of Türkiye", tr: "T.C. Ticaret Bakanlığı tarafından yetkilendirilmiş organizatör" }
+    }
   ];
+
   const NEXT_MEDIA = {
     london: {
       img: "assets/media/event/london-westminster.webp",
@@ -40,10 +85,42 @@
       alt: { en: "Düsseldorf Medienhafen waterfront skyline", tr: "Düsseldorf Medienhafen sahil silüeti" }
     }
   };
-  const PROF = ["Hospitals|Hastaneler", "Aesthetic & reconstructive surgery|Estetik ve rekonstrüktif cerrahi", "Dental clinics|Diş klinikleri", "Eye hospitals|Göz hastaneleri", "Hair transplant|Saç ekimi", "IVF centres|Tüp bebek merkezleri", "Health tourism agencies|Sağlık turizmi acenteleri", "Bariatric surgery|Bariatrik cerrahi", "Oncology|Onkoloji", "Transplant|Organ nakli", "Rehabilitation|Rehabilitasyon", "Spa & wellness|SPA ve sağlık", "Thermal resorts|Termal tesisler", "Hotels|Oteller"];
+
+  const PROF = [
+    "Hospitals|Hastaneler",
+    "Clinics|Klinikler",
+    "Health centres|Sağlık merkezleri",
+    "Health tourism agencies|Sağlık turizmi acenteleri",
+    "Aesthetic & reconstructive surgery|Estetik ve rekonstrüktif cerrahi",
+    "Dental clinics|Diş klinikleri",
+    "Eye hospitals|Göz hastaneleri",
+    "Hair transplant|Saç ekimi",
+    "IVF centres|Tüp bebek merkezleri",
+    "Bariatric surgery|Obezite cerrahisi",
+    "Oncology|Onkoloji",
+    "Organ transplant|Organ nakli",
+    "Rehabilitation|Rehabilitasyon",
+    "Spa & wellness|SPA ve sağlık",
+    "Thermal resorts|Termal tesisler",
+    "Hotels|Oteller"
+  ];
+
   function render() {
     const lang = H.lang, D = H.data;
-    $("#exWhyList").innerHTML = WHY.map((w) => `<div class="pg-card who"><span class="ic">${H.svg(w.i, "ico")}</span><h3>${H.esc(H.L(w.t))}</h3><p>${H.esc(H.L(w.d))}</p></div>`).join("");
+    $("#exWhyList").innerHTML = WHY.map((w) => {
+      if (w.ministry) {
+        return `<article class="pg-card who ex-why-card is-ministry">
+          <span class="ex-ministry-badge"><img src="assets/media/logos/ticaret.png" alt="T.C. Ticaret Bakanlığı" width="278" height="82" loading="lazy"></span>
+          <h3>${H.esc(H.L(w.t))}</h3>
+        </article>`;
+      }
+      return `<article class="pg-card who ex-why-card">
+        <span class="ic">${H.svg(w.i, "ico")}</span>
+        <h3>${H.esc(H.L(w.t))}</h3>
+        ${w.sub ? `<p class="ex-why-sub">${H.esc(H.L(w.sub))}</p>` : ""}
+      </article>`;
+    }).join("");
+
     const up = D.EVENTS.filter((e) => e.up);
     $("#exNextList").innerHTML = up.map((e) => {
       const m = NEXT_MEDIA[e.id] || { img: "assets/media/city/london-1.webp", alt: e.edition };
@@ -62,13 +139,17 @@
             <li>${H.svg("pin", "ico")}<span>${H.esc(e.venue || "")}</span></li>
           </ul>
           <div class="ex-next-actions">
-            <button class="btn btn-cta btn-sm" type="button" data-modal="exhibit"><span>${H.esc(H.t("exp.bookStand"))}</span>${H.svg("arrow", "gl")}</button>
+            <button class="btn btn-cta btn-sm" type="button" data-modal="exhibit"><span>${H.esc(H.t("exp.contactCta"))}</span>${H.svg("arrow", "gl")}</button>
             <a class="btn-link" href="event.html?id=${encodeURIComponent(e.id)}"><span>${H.esc(H.t("exp.details"))}</span>${H.svg("arrow")}</a>
           </div>
         </div>
       </article>`;
     }).join("");
-    $("#exProfList").innerHTML = PROF.map((p) => `<li>${H.esc(p.split("|")[lang === "tr" ? 1 : 0])}</li>`).join("");
+
+    $("#exProfList").innerHTML = PROF.map((p, idx) =>
+      `<li style="--chip-i:${idx}">${H.esc(p.split("|")[lang === "tr" ? 1 : 0])}</li>`
+    ).join("");
+
     $("#exVoiceList").innerHTML = D.VOICES.slice(0, 3).map((v) => `<figure class="pg-card voice">
         <img src="${v.img}" alt="${H.esc(H.L(v.name))}" width="800" height="500">
         <blockquote>“${H.esc(H.L(v.quote))}”</blockquote>
