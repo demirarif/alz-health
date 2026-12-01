@@ -2072,11 +2072,9 @@ body:has(.hdr[data-rev-shell]) #menu[data-menu-mode="drawer"] .menu-links button
 .hdr-menu-toggle[aria-expanded="true"] .hdr-menu-lines { background-color: transparent; }
 .hdr-menu-toggle[aria-expanded="true"] .hdr-menu-lines::before { transform: rotate(45deg); }
 .hdr-menu-toggle[aria-expanded="true"] .hdr-menu-lines::after { transform: rotate(-45deg); }
-#footer .ftr-contact:has(.ftr-contact-details) { display: grid; gap: 5px; }
-#footer .ftr-contact > .ftr-contact-details { display: block; }
+#footer .ftr-contact > h3 { margin-bottom: 4px; }
 #footer .ftr-contact > .ftr-email { display: inline-flex; align-items: center; gap: 8px; }
-.ftr-contact-details summary { min-height: 30px; cursor: pointer; font-weight: 650; color: #fff; }
-#footer .ftr-contact-details .ftr-c { margin: 2px 0 8px; }
+#footer .ftr-email .ico { margin-top: 0; }
 #stats > h3 { position: absolute; left: 0; bottom: calc(100% + 10px); margin: 0; font-size: 14px; font-weight: 650; }
 
 /* Floating ticket, contact and chat controls */
@@ -2177,9 +2175,25 @@ body:has(.hdr[data-rev-shell]) #menu[data-menu-mode="drawer"] .menu-links button
 .chat-composer input::placeholder { color: #c3d0e8; }
 .chat-composer button:disabled { opacity: .65; cursor: default; }
 
-@media (min-width: 768px) {
-  .island .isl .isl-go { inline-size: 173px; justify-content: center; padding-inline: 10px; }
-  .island.is-compact .isl .isl-go { inline-size: 173px; }
+.island .isl .isl-go {
+  --isl-arrow: 16px;
+  display: inline-grid;
+  grid-template-columns: var(--isl-arrow) minmax(0, 1fr) var(--isl-arrow);
+  column-gap: 3px;
+  flex: none;
+  inline-size: 190px;
+  padding-inline: 7px;
+}
+.isl-go > span {
+  grid-column: 2;
+  text-align: center;
+  white-space: normal;
+  line-height: 1.12;
+}
+.isl .isl-go > :is(svg, i) {
+  grid-column: 3;
+  width: var(--isl-arrow);
+  height: var(--isl-arrow);
 }
 @media (max-width: 767px) {
   #stats > h3 { position: static; grid-column: 1 / -1; margin: 0; }
@@ -2205,8 +2219,12 @@ body:has(.hdr[data-rev-shell]) #menu[data-menu-mode="drawer"] .menu-links button
   body:has(.hdr[data-rev-shell]:not(.is-scrolled)) #menu[data-menu-mode="drawer"] { top: calc(66px + env(safe-area-inset-top, 0px)); }
   body:has(.hdr[data-rev-shell]) #menu[data-menu-mode="drawer"] .ov-top { display: none; }
   body:has(.hdr[data-rev-shell]) #menu[data-menu-mode="drawer"] .menu-links { grid-auto-rows: minmax(36px, 1fr); }
-  .island .isl .isl-go, .island.is-compact .isl .isl-go { inline-size: 113px; justify-content: center; padding-inline: 5px; }
-  .island .isl .isl-go span { max-inline-size: 76px; white-space: normal; line-height: 1.12; text-align: center; }
+  .island .isl .isl-go {
+    --isl-arrow: 13px;
+    inline-size: 121px;
+    padding-inline: 4px;
+  }
+  .island .isl .isl-go > span { font-size: 11px; letter-spacing: .01em; white-space: normal; }
   .site-social, .site-chat-toggle { bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
   .site-social { left: max(12px, env(safe-area-inset-left, 0px)); }
   .site-chat-toggle { right: max(12px, env(safe-area-inset-right, 0px)); }
