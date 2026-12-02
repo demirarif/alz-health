@@ -8619,13 +8619,13 @@ body:has(.hdr[data-rev-shell]) #menu[data-menu-mode="drawer"] .menu-links button
   margin-bottom: 4px;
 }
 
-#footer .ftr-contact>.ftr-email {
+#footer .ftr-contact>.ftr-c {
   display: inline-flex;
   align-items: center;
   gap: 8px;
 }
 
-#footer .ftr-email .ico {
+#footer .ftr-contact>.ftr-c .ico {
   margin-top: 0;
 }
 
@@ -8732,11 +8732,11 @@ body:has(#menu.is-on, #search.is-on, #modal.is-on, #drawer.is-on) .site-actions 
   box-shadow: 0 12px 28px -6px rgba(255, 0, 0, .52);
 }
 
-.site-action-fb:hover,
-.site-action-fb:focus-visible {
-  background: #1877F2;
+.site-action-li:hover,
+.site-action-li:focus-visible {
+  background: #0A66C2;
   border-color: #60A5FA;
-  box-shadow: 0 12px 28px -6px rgba(24, 119, 242, .52);
+  box-shadow: 0 12px 28px -6px rgba(10, 102, 194, .52);
 }
 
 .site-action-ig:hover,
@@ -9364,8 +9364,8 @@ html:lang(tr) .site-ticket-lbl>span {
   background: #FF0000;
 }
 
-.social-row-fb .social-row-ic {
-  background: #1877F2;
+.social-row-li .social-row-ic {
+  background: #0A66C2;
 }
 
 /* Live-feel Messaging Chatbot Panel (#chatPanel) */
@@ -10121,10 +10121,18 @@ html:lang(tr) .site-ticket-lbl>span {
     box-shadow: 0 12px 26px -8px rgba(230, 0, 0, .58);
   }
 
-  .site-social-toggle[data-orb="facebook"] {
-    background: #1877F2;
+  .site-social-toggle[data-orb="linkedin"] {
+    background: #0A66C2;
     border-color: rgba(255, 255, 255, .42);
-    box-shadow: 0 12px 26px -8px rgba(24, 119, 242, .62);
+    box-shadow: 0 12px 26px -8px rgba(10, 102, 194, .62);
+  }
+
+  #footer .ftr-contact>h3 {
+    padding-top: 12px;
+  }
+
+  #footer .ftr-contact>.ftr-c {
+    min-height: 36px;
   }
 
   .overlay.chat-panel {

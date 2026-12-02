@@ -1,4 +1,4 @@
-/* Free pass preview. Registration data stays in the browser. */
+/* Free pass requests for London and Düsseldorf. */
 (() => {
   const H = window.HTE;
   const stage = document.querySelector("#fpStage");
@@ -35,7 +35,7 @@
       "fp.optional": "Optional", "fp.branchHint": "Choose as many as you like.", "fp.moreBranches": "See all treatments", "fp.lessBranches": "Show fewer",
       "fp.extra": "Other information", "fp.branchCount": "{count} selected",
       "fp.select": "Select (optional)", "fp.deliveryLink": "Ticket delivery",
-      "fp.deliveryInfo": "Choose where ALZ should send your QR pass and visit reminders for this expo. Confirm the channels you want to use.",
+      "fp.deliveryInfo": "Choose how you want ALZ to contact you about your pass and this expo. The channels you choose are included in your request.",
       "fp.deliveryNote": "Delivery preference",
       "fp.deliveryEmail": "Email", "fp.deliverySms": "SMS", "fp.deliveryWhatsapp": "WhatsApp",
       "fp.deliveryRequired": "Choose at least one delivery channel.",
@@ -49,14 +49,13 @@
       "fp.termsMeetings": "A Professionals pass gives you expo entry. Scheduled business meetings require separate organiser approval. Arrange consultations directly with the exhibitor.",
       "fp.termsUpdates": "Check the current expo details before travelling. If the date or venue changes, refer to the organiser’s updates. Your statutory rights continue to apply.",
       "fp.privacyAbout": "This notice covers the free-pass form. Enter your name, email address and mobile number to complete the form, along with the name of the second attendee if you request a second pass.",
-      "fp.privacyInfo": "This preview uses the information you enter to build the sample QR pass and PDF in your browser. The form does not send your details to ALZ.",
-      "fp.privacyOptional": "Age range, gender and treatment interests are optional. In the delivery settings, choose the email, SMS or WhatsApp channels you want to use for this expo.",
+      "fp.privacyInfo": "You send your request to ALZ from your email app. Your draft includes your contact details, visit details and preferred delivery channels.",
+      "fp.privacyOptional": "Your age range, gender and treatment interests stay in this form and are left out of the email.",
       "fp.privacyContact": "For privacy enquiries or requests to access or correct personal data, contact ALZ Grup Uluslararası Fuar Kongre ve Danışmanlık A.Ş.",
       "fp.closeDialog": "Close", "fp.applyDelivery": "Confirm delivery",
-      "fp.submit": "Create my free QR pass", "fp.sample": "Preview only. No ticket is issued or sent.",
-      "fp.result": "Your QR pass preview", "fp.resultNote": "Sample tickets for layout and scanning checks. They are not valid for entry.",
-      "fp.dlPdf": "Download preview PDF", "fp.reset": "Start over", "fp.walletNote": "Wallet passes are available when live ticketing is connected.",
-      "fp.pdfError": "The preview PDF could not be created. Please try again.",
+      "fp.submit": "Prepare ticket request",
+      "fp.result": "Your ticket request is ready", "fp.resultNote": "Send the request to ALZ from your email app. Wait for your QR pass before travelling.",
+      "fp.sendRequest": "Open ticket request email", "fp.editRequest": "Edit details",
     },
     tr: {
       "fp.docTitle": "Ücretsiz Bilet · ALZ Sağlık Turizmi Fuarları",
@@ -88,7 +87,7 @@
       "fp.optional": "İsteğe bağlı", "fp.branchHint": "Birden fazla seçebilirsiniz.", "fp.moreBranches": "Tüm alanları göster", "fp.lessBranches": "Daha az göster",
       "fp.extra": "Diğer bilgiler", "fp.branchCount": "{count} seçili",
       "fp.select": "Seçiniz (isteğe bağlı)", "fp.deliveryLink": "Bilet gönderimi",
-      "fp.deliveryInfo": "ALZ’nin bu fuarın QR biletini ve ziyaret hatırlatmalarını nereden göndereceğini seçin. Kullanmak istediğiniz kanalları onaylayın.",
+      "fp.deliveryInfo": "Biletiniz ve bu fuar hakkında ALZ’nin size hangi kanallardan ulaşmasını istediğinizi seçin. Tercihleriniz talebinize eklenir.",
       "fp.deliveryNote": "Gönderim tercihi",
       "fp.deliveryEmail": "E-posta", "fp.deliverySms": "SMS", "fp.deliveryWhatsapp": "WhatsApp",
       "fp.deliveryRequired": "En az bir gönderim kanalı seçin.",
@@ -102,14 +101,13 @@
       "fp.termsMeetings": "Profesyonel bileti fuara giriş sağlar. Planlı iş görüşmeleri ayrıca organizatör onayı gerektirir. Randevularınızı doğrudan ilgili kurumla planlayın.",
       "fp.termsUpdates": "Yola çıkmadan önce fuarın güncel bilgilerini kontrol edin. Tarih veya yer değişirse organizatörün duyurularını takip edin. Yasal haklarınız saklıdır.",
       "fp.privacyAbout": "Bu bildirim ücretsiz bilet formunu kapsar. Formu tamamlamak için ad, soyad, e-posta adresi ve cep telefonu gerekir. İkinci bir bilet isterseniz katılacak kişinin adını ve soyadını da girersiniz.",
-      "fp.privacyInfo": "Bu önizleme, girdiğiniz bilgilerle örnek QR bileti ve PDF’yi tarayıcınızda oluşturur. Form bilgilerinizi ALZ’ye göndermez.",
-      "fp.privacyOptional": "Yaş aralığı, cinsiyet ve ilgilendiğiniz tedavi alanları isteğe bağlıdır. Bilet gönderiminde bu fuar için e-posta, SMS veya WhatsApp kanallarını seçebilirsiniz.",
+      "fp.privacyInfo": "Talebinizi ALZ’ye e-posta uygulamanızdan gönderirsiniz. Taslakta iletişim ve ziyaret bilgileriniz ile tercih ettiğiniz gönderim kanalları yer alır.",
+      "fp.privacyOptional": "Yaş aralığı, cinsiyet ve tedavi ilgi alanları bu formda kalır ve e-postaya eklenmez.",
       "fp.privacyContact": "Gizlilikle ilgili sorularınız veya kişisel verilerinize erişim ve düzeltme talepleriniz için ALZ Grup Uluslararası Fuar Kongre ve Danışmanlık A.Ş. ile iletişime geçebilirsiniz.",
       "fp.closeDialog": "Kapat", "fp.applyDelivery": "Gönderimi onayla",
-      "fp.submit": "Ücretsiz QR biletimi oluştur", "fp.sample": "Önizleme. Bilet düzenlenmez ve gönderim yapılmaz.",
-      "fp.result": "QR bilet önizlemeniz", "fp.resultNote": "Tasarım ve okutma kontrolü için örnek bilet. Girişte geçerli değildir.",
-      "fp.dlPdf": "Önizleme PDF’ini indir", "fp.reset": "Yeniden başla", "fp.walletNote": "Wallet, canlı bilet servisi bağlandığında kullanılabilir.",
-      "fp.pdfError": "Önizleme PDF’i oluşturulamadı. Lütfen tekrar deneyin.",
+      "fp.submit": "Bilet talebini hazırla",
+      "fp.result": "Bilet talebiniz hazır", "fp.resultNote": "Talebi e-posta uygulamanızdan ALZ’ye gönderin. Ziyaretten önce QR biletinizin gelmesini bekleyin.",
+      "fp.sendRequest": "Bilet talebi e-postasını aç", "fp.editRequest": "Bilgileri düzenle",
     },
   });
 
@@ -167,7 +165,7 @@
   ];
 
   const SOURCES = [
-    { id: "social", en: "Instagram / Facebook", tr: "Instagram / Facebook" },
+    { id: "social", en: "Instagram", tr: "Instagram" },
     { id: "search", en: "Google search", tr: "Google araması" },
     { id: "friend", en: "Friend or family", tr: "Arkadaş veya aile" },
     { id: "hospital", en: "A participating hospital or clinic", tr: "Katılımcı hastane veya klinik" },
@@ -191,107 +189,11 @@
   const expoIds = ["london", "dus"];
   const preferredExpo = expoIds.includes(params.get("expo")) ? params.get("expo") : "london";
   const branchHighlights = ["dental", "hair", "plastic", "eye", "ortho", "checkup", "derm", "ivf", "cardio", "rehab"];
-  const demo = params.get("demo") === "1" || params.get("demo") === "true";
   const defaultValues = { type: preferredType, expo: preferredExpo, dial: preferredExpo === "dus" ? "+49" : "+44", quantity: "1", day: "both" };
-  let receipt = demo ? { names: ["Sarah Mitchell"], type: preferredType, expo: preferredExpo, day: "both", preferences: {} } : null;
+  let request = null;
   let currentStep = 1;
   let deliveryPreference = [];
   let dialEdited = false;
-  const previewMatrices = { london: [
-  [
-    "111111101011101111111",
-    "100000100110101000001",
-    "101110101001001011101",
-    "101110100010101011101",
-    "101110100010101011101",
-    "100000101010001000001",
-    "111111101010101111111",
-    "000000000001000000000",
-    "101000110111100100101",
-    "101101001010001111111",
-    "000001110000001101101",
-    "011010010110100000110",
-    "100010111010010101000",
-    "000000001001000110010",
-    "111111101101111110110",
-    "100000100111001110001",
-    "101110100101111101001",
-    "101110100010000010000",
-    "101110101100011101111",
-    "100000100000100000001",
-    "111111101000011010111"
-  ],
-  [
-    "111111101010101111111",
-    "100000100101101000001",
-    "101110101101001011101",
-    "101110100010101011101",
-    "101110100110101011101",
-    "100000101010001000001",
-    "111111101010101111111",
-    "000000000111000000000",
-    "101000110101100100101",
-    "001010010110001111111",
-    "000000110000001101101",
-    "110000000110100000110",
-    "011011111010010101000",
-    "000000001001000110010",
-    "111111101001101110110",
-    "100000100001000110001",
-    "101110100101111101001",
-    "101110100100000010000",
-    "101110101100011101111",
-    "100000100010100000001",
-    "111111101110011010111"
-  ]
-  ], dus: [
-      [
-        "111111101111101111111",
-        "100000100101001000001",
-        "101110100110001011101",
-        "101110100111001011101",
-        "101110100010101011101",
-        "100000100001101000001",
-        "111111101010101111111",
-        "000000001111100000000",
-        "110110100110101000001",
-        "111100011100101111010",
-        "001100101100000001111",
-        "001001011001001011010",
-        "010110100110010111000",
-        "000000001010100000101",
-        "111111100010110100111",
-        "100000100010010010001",
-        "101110101101100010100",
-        "101110101011100001000",
-        "101110100101010100111",
-        "100000101000100001010",
-        "111111101101111100010"
-      ],
-      [
-        "111111101111101111111",
-        "100000100101001000001",
-        "101110100110001011101",
-        "101110100111001011101",
-        "101110100010101011101",
-        "100000100001101000001",
-        "111111101010101111111",
-        "000000001111100000000",
-        "110110100110101000001",
-        "000100000110101111010",
-        "111110111100000001111",
-        "001011010101001011010",
-        "000110111010010111000",
-        "000000001000100000101",
-        "111111100110110100111",
-        "100000100010110010001",
-        "101110101010100010100",
-        "101110101111100001000",
-        "101110100011010100111",
-        "100000101100100001010",
-        "111111101111111100010"
-      ]
-  ] };
   const t = (key) => H.esc(H.t(key));
   const label = (item) => H.esc(H.L(item));
   const field = (name) => stage.querySelector(`[name="${name}"]`);
@@ -352,7 +254,7 @@
 
   function policyDialogs() {
     const content = {
-      terms: `<p>${t("fp.termsEntry")}</p><p>${t("fp.termsTickets")}</p><p>${t("fp.termsMeetings")}</p><p>${t("fp.termsUpdates")}</p><p class="demo-note">${t("fp.sample")}</p>`,
+      terms: `<p>${t("fp.termsEntry")}</p><p>${t("fp.termsTickets")}</p><p>${t("fp.termsMeetings")}</p><p>${t("fp.termsUpdates")}</p>`,
       privacy: `<p>${t("fp.privacyAbout")}</p><p>${t("fp.privacyInfo")}</p><p>${t("fp.privacyOptional")}</p>
         <p>${t("fp.privacyContact")} <a href="mailto:info@alzgrup.com.tr">info@alzgrup.com.tr</a></p>`,
       delivery: `<p>${t("fp.deliveryInfo")}</p>
@@ -364,8 +266,7 @@
         <div class="fp-delivery-contact" data-fp-delivery-contact hidden>
           <p data-fp-delivery-needs-phone>${t("fp.deliveryNeedsPhone")}</p>
           <div class="fp-policy"><button type="button" data-fp-phone-edit></button></div>
-        </div>
-        <p class="demo-note">${t("fp.sample")}</p>`,
+        </div>`,
     };
     return policies.map(([id, key]) => `<dialog class="fp-policy-dialog" id="fp-policy-${id}" aria-labelledby="fp-policy-title-${id}">
       <div class="fp-dialog-body">
@@ -490,7 +391,6 @@
             <button type="button" class="btn btn-sec" data-fp-back>${t("fp.back")}</button>
             <button type="submit" class="btn btn-cta">${t("fp.submit")}${H.svg("arrow")}</button>
           </div>
-          <p class="demo-note">${t("fp.sample")}</p>
         </div>
       </fieldset>
       </div>
@@ -627,118 +527,47 @@
     badge.textContent = deliveryPreference.length ? formatDeliveryChannels(deliveryPreference) : H.t("fp.deliveryRequired");
   }
 
-  function qrCode(expo, index) {
-    return `ALZ-${expo === "dus" ? "DUS-" : ""}PREVIEW-${index + 1}`;
-  }
-
-  function qr(name, modules) {
-    const path = modules.map((row, y) =>
-      Array.from(row, (bit, x) => bit === "1" ? `M${x + 4},${y + 4}h1v1h-1z` : "").join("")
-    ).join("");
-    return `<svg viewBox="0 0 29 29" shape-rendering="crispEdges" role="img" aria-label="QR: ${H.esc(name)}"><rect width="29" height="29" fill="white"/><path d="${path}" fill="#0a1636"/></svg>`;
-  }
-
-  function renderReceipt() {
-    const expo = H.data.EV[receipt.expo];
+  function renderRequest() {
+    const expo = H.data.EV[request.expo];
     const title = H.L(expo.edition);
-    const hours = expo.id === "london" ? ` · ${H.data.LONDON_VISIT_HOURS}` : "";
-    const type = t(receipt.type === "pro" ? "fp.tPro" : "fp.tGeneral");
+    const type = H.t(request.type === "pro" ? "fp.tPro" : "fp.tGeneral");
+    const day = visitDay(expo, request.day);
+    const dial = request.dial === "other" ? "+" + request.otherDial.replace(/\D/g, "") : request.dial;
+    const national = request.phone.replace(/\D/g, "").replace(dial === "+44" || dial === "+90" ? /^0/ : /^$/, "");
+    const attendee = `${request.firstName} ${request.lastName}`;
+    const lines = [
+      title,
+      `${type} · ${day} · ${H.t("fp.quantity")}: ${request.quantity}`,
+      "",
+      attendee,
+      `${H.t("fp.email")}: ${request.email}`,
+      `${H.t("fp.phone")}: ${dial}${national}`,
+      `${H.t("fp.deliveryNote")}: ${formatDeliveryChannels(request.delivery)}`,
+    ];
+    if (request.secondName) lines.push(`${H.t("fp.secondName")}: ${request.secondName}`);
+    if (request.company) lines.push(`${H.t("fp.company")}: ${request.company}`);
+    const category = COMPANY_CATEGORIES.find(item => item.id === request.companyCategory);
+    if (category) lines.push(`${H.t("fp.companyCategory")}: ${H.L(category)}`);
+    if (request.website) lines.push(`${H.t("fp.website")}: ${request.website}`);
+    const source = SOURCES.find(item => item.id === request.source);
+    if (source) lines.push(`${H.t("fp.sources")} ${H.L(source)}`);
+    const href = H.emailDraft(`ALZ · ${H.t("fp.crumb")} · ${title}`, lines);
     renderExpoSummary(expo);
     stage.innerHTML = `<div class="fp-result">
-      <div class="fp-stage-head"><h3 id="fpResultTitle" tabindex="-1">${t("fp.result")}</h3><p role="status">${t("fp.resultNote")}</p></div>
-      ${receipt.names.map((name, index) => `<article class="fp-pass">
-        <div><span class="fp-pass-demo">DEMO</span><h4>${H.esc(name)}</h4><p class="fp-pass-venue">${H.esc(title)}</p>
-          <p class="fp-pass-venue">${type} · ${H.esc(visitDay(expo, receipt.day))}</p>
-          <p class="fp-pass-venue">${label(expo.dates)}</p>
-          <p class="fp-pass-venue">${H.esc(expo.venue + hours)}</p>
-        </div><div class="fp-qr-box">${qr(name, previewMatrices[expo.id][index])}<span class="fp-qr-code">${qrCode(expo.id, index)}</span></div>
-      </article>`).join("")}
+      <div class="fp-stage-head"><h3 id="fpResultTitle" tabindex="-1">${t("fp.result")}</h3><p>${t("fp.resultNote")}</p></div>
+      <article class="fp-pass">
+        <div>
+          <h4>${H.esc(title)}</h4>
+          <p class="fp-pass-venue">${label(expo.dates)} · ${H.esc(expo.venue)}</p>
+          <p class="fp-pass-venue">${H.esc(type)} · ${H.esc(day)} · ${t("fp.quantity")}: ${H.esc(request.quantity)}</p>
+        </div>
+      </article>
       <div class="fp-done-actions">
-        <button class="btn btn-cta" type="button" data-fp-pdf>${t("fp.dlPdf")}</button>
-        <button class="btn btn-sec" type="button" data-ics="${expo.id}" data-visit-day="${receipt.day}">${t("tk.cal")}</button>
-        <button class="btn btn-sec" type="button" disabled>Apple Wallet</button>
-        <button class="btn btn-sec" type="button" disabled>Google Wallet</button>
-        <button class="btn btn-link" type="button" data-fp-reset>${t("fp.reset")}</button>
+        <a class="btn btn-cta" href="${H.esc(href)}">${H.svg("mail")} ${t("fp.sendRequest")}</a>
+        <button class="btn btn-sec" type="button" data-ics="${expo.id}" data-visit-day="${request.day}">${t("tk.cal")}</button>
+        <button class="btn btn-link" type="button" data-fp-edit>${t("fp.editRequest")}</button>
       </div>
-      <p class="demo-note" id="fpResultNote">${t("fp.walletNote")}</p>
     </div>`;
-  }
-
-  function downloadPdf() {
-    const expo = H.data.EV[receipt.expo];
-    const hours = expo.id === "london" ? ` · ${H.data.LONDON_VISIT_HOURS}` : "";
-    const canvas = document.createElement("canvas");
-    canvas.width = 1190;
-    canvas.height = 1684;
-    const ctx = canvas.getContext("2d");
-    ctx.fillStyle = "white";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = "#101f42";
-    ctx.font = "bold 46px sans-serif";
-    ctx.fillText(H.t("fp.result"), 95, 110, 1000);
-    ctx.font = "27px sans-serif";
-    ctx.fillText(H.t("fp.resultNote"), 95, 165, 1000);
-    receipt.names.forEach((name, index) => {
-      const y = 240 + index * 485;
-      ctx.fillStyle = "#101f42";
-      ctx.fillRect(95, y, 1000, 365);
-      ctx.fillStyle = "white";
-      ctx.font = "bold 38px sans-serif";
-      ctx.fillText(name, 130, y + 82, 610);
-      ctx.font = "28px sans-serif";
-      [
-        H.L(expo.edition),
-        H.t(receipt.type === "pro" ? "fp.tPro" : "fp.tGeneral"),
-        visitDay(expo, receipt.day),
-        H.L(expo.dates),
-        expo.venue + hours,
-        qrCode(expo.id, index)
-      ].forEach((line, row) => ctx.fillText(line, 130, y + 134 + row * 34, 610));
-      ctx.fillRect(758, y + 44, 290, 290);
-      ctx.fillStyle = "#101f42";
-      previewMatrices[expo.id][index].forEach((row, i) => {
-        [...row].forEach((cell, j) => { if (cell === "1") ctx.fillRect(798 + j * 10, y + 84 + i * 10, 10, 10); });
-      });
-    });
-
-    canvas.toBlob(async (jpeg) => {
-      if (!jpeg) { stage.querySelector("#fpResultNote").textContent = H.t("fp.pdfError"); return; }
-      const bytes = new Uint8Array(await jpeg.arrayBuffer());
-      const encoder = new TextEncoder();
-      const chunks = [];
-      const offsets = [0];
-      let size = 0;
-      function append(part) {
-        const data = typeof part === "string" ? encoder.encode(part) : part;
-        chunks.push(data);
-        size += data.byteLength;
-      }
-      function object(parts) {
-        offsets.push(size);
-        append(`${offsets.length - 1} 0 obj\n`);
-        parts.forEach(append);
-        append("\nendobj\n");
-      }
-      append("%PDF-1.4\n");
-      object(["<< /Type /Catalog /Pages 2 0 R >>"]);
-      object(["<< /Type /Pages /Kids [3 0 R] /Count 1 >>"]);
-      object(["<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>"]);
-      object([`<< /Type /XObject /Subtype /Image /Width 1190 /Height 1684 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${bytes.byteLength} >>\nstream\n`, bytes, "\nendstream"]);
-      const drawing = "q 595 0 0 842 0 0 cm /Im0 Do Q\n";
-      object([`<< /Length ${drawing.length} >>\nstream\n${drawing}endstream`]);
-      const crossRef = size;
-      append(`xref\n0 ${offsets.length}\n0000000000 65535 f \n`);
-      offsets.slice(1).forEach((offset) => append(`${String(offset).padStart(10, "0")} 00000 n \n`));
-      append(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${crossRef}\n%%EOF\n`);
-      const url = URL.createObjectURL(new Blob(chunks, { type: "application/pdf" }));
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = `alz-${expo.id === "dus" ? "duesseldorf" : "london"}-bilet-onizleme.pdf`;
-      document.body.append(link);
-      link.click();
-      link.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 3000);
-    }, "image/jpeg", 0.92);
   }
 
   stage.addEventListener("change", (event) => {
@@ -796,17 +625,8 @@
       openPolicy(opener);
       return;
     }
-    const values = capture();
-    const names = [`${values.firstName} ${values.lastName}`];
-    if (values.quantity === "2") names.push(values.secondName);
-    receipt = {
-      names, type: values.type, expo: values.expo, day: values.day,
-      preferences: {
-        branches: values.branches, age: values.age, gender: values.gender, source: values.source,
-        company: values.company, companyCategory: values.companyCategory, website: values.website, delivery: values.delivery,
-      },
-    };
-    renderReceipt();
+    request = capture();
+    renderRequest();
     stage.querySelector("#fpResultTitle").focus();
   });
   stage.addEventListener("click", (event) => {
@@ -828,21 +648,12 @@
       branchToggle.innerHTML = `${t(expanded ? "fp.lessBranches" : "fp.moreBranches")} ${H.svg("chev")}`;
       stage.querySelector("#fpBranches").toggleAttribute("data-expanded", expanded);
     }
-    if (event.target.closest("[data-fp-pdf]")) downloadPdf();
-    if (!event.target.closest("[data-fp-reset]")) return;
-    receipt = null;
-    currentStep = 1;
-    deliveryPreference = [];
-    dialEdited = false;
-    if (demo) {
-      params.delete("demo");
-      const query = params.toString();
-      history.replaceState(null, "", location.pathname + (query ? "?" + query : "") + location.hash);
-    }
-    renderForm();
-    field("firstName").focus();
+    if (!event.target.closest("[data-fp-edit]")) return;
+    const saved = request;
+    request = null;
+    renderForm(saved);
+    setStep(2, true);
   });
-  H.onLang(() => receipt ? renderReceipt() : renderForm(capture()));
-  if (receipt) renderReceipt();
-  else renderForm();
+  H.onLang(() => request ? renderRequest() : renderForm(capture()));
+  renderForm();
 })();

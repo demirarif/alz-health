@@ -35,7 +35,7 @@
       "visitors.progL": "All times are London local time. Visit the expo floor between 11:00 and 18:00 on either day with your free QR pass. B2B sessions are open to exhibitors with stands and invited professionals only.",
       "visitors.venueEy": "Venue & getting there",
       "visitors.venueT": "QEII Centre, Broad Sanctuary, Westminster",
-      "visitors.venueL": "Right across from Westminster Abbey and Parliament Square, around a 5-minute walk from Westminster and St James's Park Underground stations.",
+      "visitors.venueL": "Right across from Westminster Abbey and Parliament Square, a 4-minute walk from St. James’s Park and a 5-minute walk from Westminster Underground station.",
       "visitors.venueAlt": "Health Tourism Expo flags outside Westminster Abbey next to the QEII Centre",
       "visitors.venueHours": "Friday 5 & Saturday 6 February 2027 · 11:00–18:00",
       "visitors.exploreLondon": "Explore London 2027",
@@ -77,7 +77,7 @@
       "visitors.progL": "Tüm saatler Londra yerel saatidir. Ücretsiz QR biletinizle her iki gün 11:00–18:00 arasında fuar alanını ziyaret edebilirsiniz. B2B oturumları yalnızca standlı katılımcılara ve davetli sektör profesyonellerine açıktır.",
       "visitors.venueEy": "Mekân ve ulaşım",
       "visitors.venueT": "QEII Centre, Broad Sanctuary, Westminster",
-      "visitors.venueL": "Westminster Abbey ve Parliament Square’in hemen karşısında; Westminster ve St James’s Park metro istasyonlarına yaklaşık 5 dakikalık yürüme mesafesinde.",
+      "visitors.venueL": "Westminster Abbey ve Parliament Square’in hemen karşısında; St. James’s Park’a 4 dk, Westminster metro istasyonuna 5 dk yürüme mesafesinde.",
       "visitors.venueAlt": "QEII Centre yanındaki Westminster Abbey önünde Sağlık Turizmi Fuarı bayrakları",
       "visitors.venueHours": "5 Şubat Cuma & 6 Şubat Cumartesi 2027 · 11:00–18:00",
       "visitors.exploreLondon": "Londra 2027 detayları",
@@ -119,18 +119,38 @@
   }
 
   const TRANSPORT = [
-    { i: "pin",
-      t: { en: "By Underground (Tube)", tr: "Metro (Tube) ile" },
-      d: { en: "Westminster (Jubilee, Circle & District — approx. 5 min walk, step-free access) and St James's Park (Circle & District — approx. 5 min walk).", tr: "Westminster (Jubilee, Circle, District — yaklaşık 5 dk yürüyüş, basamaksız erişim) ve St James’s Park (Circle, District — yaklaşık 5 dk yürüyüş)." } },
-    { i: "travel",
-      t: { en: "By National Rail", tr: "Tren ile" },
-      d: { en: "London Victoria (approx. 14 min walk or 1 Tube stop), Waterloo (15 min walk across Westminster Bridge) and Charing Cross (12 min walk).", tr: "London Victoria (yaklaşık 14 dk yürüyüş veya 1 metro durağı), Waterloo (15 dk) ve Charing Cross (12 dk yürüyüş)." } },
-    { i: "globe",
-      t: { en: "From London Airports", tr: "Havalimanlarından" },
-      d: { en: "Heathrow via Elizabeth Line or Piccadilly + District (~40 min). Gatwick via Gatwick Express to Victoria (~35 min).", tr: "Heathrow’dan Elizabeth Line veya metro ile (~40 dk). Gatwick’ten Gatwick Express ile Victoria’ya (~35 dk)." } },
-    { i: "clock",
-      t: { en: "By Bus & Taxi", tr: "Otobüs ve Taksi" },
-      d: { en: "Bus routes 11, 24, 88, 148 and 211 stop at Parliament Square / Westminster Abbey right outside the QEII Centre.", tr: "11, 24, 88, 148 ve 211 numaralı otobüsler QEII Centre önündeki Parliament Square durağında durur." } }
+    {
+      i: "metro",
+      t: { en: "Underground (Tube)", tr: "Metro (Tube)" },
+      items: [
+        { en: "St. James’s Park – 4 min", tr: "St. James’s Park – 4 dk" },
+        { en: "Westminster – 5 min", tr: "Westminster – 5 dk" },
+        { en: "Victoria – 14 min", tr: "Victoria – 14 dk" }
+      ],
+      note: { en: "Walking distance", tr: "Yürüme mesafesi" }
+    },
+    {
+      i: "train",
+      t: { en: "Train Stations", tr: "Tren İstasyonları" },
+      items: [
+        { en: "Charing Cross – 12 min", tr: "Charing Cross – 12 dk" },
+        { en: "Victoria – 14 min", tr: "Victoria – 14 dk" },
+        { en: "Waterloo – 18 min", tr: "Waterloo – 18 dk" }
+      ],
+      note: { en: "Walking distance", tr: "Yürüme mesafesi" }
+    },
+    {
+      i: "plane",
+      t: { en: "Airports", tr: "Havalimanları" },
+      items: [
+        { en: "London City – 26 min", tr: "London City – 26 dk" },
+        { en: "Gatwick – 44 min", tr: "Gatwick – 44 dk" },
+        { en: "Heathrow – 47 min", tr: "Heathrow – 47 dk" },
+        { en: "Luton – 47 min", tr: "Luton – 47 dk" },
+        { en: "Stansted – 65 min", tr: "Stansted – 65 dk" }
+      ],
+      note: { en: "Estimated travel time", tr: "Tahmini ulaşım süresi" }
+    }
   ];
 
   let openFaq = 0;
@@ -184,7 +204,12 @@
     renderProgramme();
 
     $("#visTransport").innerHTML = TRANSPORT.map((tr) =>
-      `<article class="pg-card who"><span class="ic">${H.svg(tr.i, "ico")}</span><h3>${H.esc(H.L(tr.t))}</h3><p>${H.esc(H.L(tr.d))}</p></article>`
+      `<article class="pg-card vis-tr-card">
+        <span class="tr-ic" aria-hidden="true">${H.svg(tr.i, "ico")}</span>
+        <h3>${H.esc(H.L(tr.t))}</h3>
+        <ul class="tr-list">${tr.items.map((row) => `<li>${H.esc(H.L(row))}</li>`).join("")}</ul>
+        <p class="tr-note">${H.esc(H.L(tr.note))}</p>
+      </article>`
     ).join("");
 
     renderFaq();

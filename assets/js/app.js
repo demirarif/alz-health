@@ -16,7 +16,7 @@
   /* =============================== i18n =============================== */
   const DICT = {
     en: {
-      "nav.b2bEvent": "B2B event", "st.title": "Our global reach in numbers", "care.ourExhibitors": "Our exhibitors", "b2b.join": "Enquire about B2B participation", "action.social": "Social links and tickets", "action.chat": "Expo assistant", "chat.title": "ALZ Expo Assistant", "chat.online": "Online · Replies instantly", "chat.today": "Today", "chat.reset": "New conversation", "chat.quickAria": "Suggested questions", "chat.directLabel": "Prefer direct support?", "chat.passSub": "London 2027 · Free QR entry", "chat.hint": "I can help with questions about the expo.", "chat.preview": "Online chat is coming soon. You can find answers in the FAQ or contact the ALZ team.", "chat.input": "Type your message…", "chat.send": "Send", "chat.faq": "View FAQ", "f.passPreview": "The demo does not send an email or issue an entry pass.",
+      "nav.b2bEvent": "B2B event", "st.title": "Our global reach in numbers", "care.ourExhibitors": "Our exhibitors", "b2b.join": "Enquire about B2B participation", "action.social": "Social links and tickets", "action.chat": "Expo assistant", "chat.title": "ALZ Expo Assistant", "chat.online": "Online · Replies instantly", "chat.today": "Today", "chat.reset": "New conversation", "chat.quickAria": "Suggested questions", "chat.directLabel": "Prefer direct support?", "chat.passSub": "London 2027 · Free QR entry", "chat.hint": "I can help with questions about the expo.", "chat.preview": "Online chat is coming soon. You can find answers in the FAQ or contact the ALZ team.", "chat.input": "Type your message…", "chat.send": "Send", "chat.faq": "View FAQ",
       "doc.title": "ALZ Health Tourism Expos · London 2027", skip: "Skip to content",
       "wa.exAria": "Chat with the exhibitor team on WhatsApp",
       "rule.ctx": "London · Feb 2027", "trust.line": "Licensed by the Republic of Türkiye Ministry of Trade to organise fairs abroad · Strategic alliance with GHA · Supported by TOBB, DEİK, TÜRSAB and HİB", "trust.src": "Sources", "care.fillB2B": "Find B2B matches", "care.fillB2Bs": "Meet {x} specialists on the B2B day", "care.fillAll": "All exhibitors", "care.fillAlls": "Browse every exhibitor", "g.topic": "Guide",
@@ -48,8 +48,8 @@
       "tk.v3": "Explore your healthcare options", "tk.p": "Professionals", "tk.pFor": "For industry professionals.", "tk.p1": "Access to the expo on both days",
       "tk.p2": "Meet exhibitors and healthcare professionals", "tk.p3": "Separate invitation required for B2B",
       "tk.vAlt": "HTE flags outside Westminster Abbey, next to the QEII Centre", "tk.venue": "Venue", "tk.hours": "5–6 Feb 2027 · 11:00–18:00", "tk.tube": "Nearest stations: Westminster and St James's Park.", "tk.cal": "Add to calendar",
-      "nl.title": "News from the expos", "nl.lead": "New cities, exhibitor lists and programme updates. One email a month.", "nl.btn": "Subscribe",
-      "nl.ok": "Thanks, you're subscribed. (Demo: nothing was sent.)", "nl.err": "Please enter a valid email address.", "f.email": "Email",
+      "nl.title": "News from the expos", "nl.lead": "New cities, exhibitor lists and programme updates. One email a month.", "nl.btn": "Request updates",
+      "nl.subject": "Subscribe to ALZ expo updates", "nl.request": "Please send expo updates to this email address.", "nl.err": "Please enter a valid email address.", "f.email": "Email",
       "ft.about": "International health tourism expos by ALZ International in London, Manchester, Düsseldorf, Frankfurt, Berlin, Amsterdam, Moscow, Almaty and Baku.", "ft.visitors": "Visitors", "ft.pass": "Free pass",
       "ft.treat": "Treatments", "ft.business": "Business", "ft.exhibit": "Exhibit with us", "ft.b2b": "B2B invitation", "ft.contact": "Contact",
       "ft.credits": "Hospital photos: Wikimedia Commons (CeeGee, CD kimyevi, Reise Reise, Grendelkhan, Philip Tellis · CC BY-SA). Expo photos: ALZ International. Map: OpenFreeMap © OpenMapTiles © OpenStreetMap contributors.",
@@ -67,11 +67,10 @@
       "f.standStd": "Standard stand", "f.standStdS": "Shell scheme", "f.standPre": "Premium stand", "f.standPreS": "Corner or island", "f.standNs": "Not sure yet", "f.standNsS": "We'll advise you",
       "f.consent": "I agree to receive my pass and event updates by email.", "f.consentB": "I agree to be contacted by ALZ International about B2B meetings.",
       "f.consentE": "I agree to be contacted by the exhibitor team.", "f.req": "This field is required.", "f.emailErr": "Please enter a valid email.", "f.consentErr": "Please tick the box to continue.",
-      "f.submitT": "Get my free pass", "f.submitB": "Send application", "f.submitE": "Contact the exhibitor team", "f.demo": "Demo: no data is sent.",
+      "f.submitB": "Prepare B2B enquiry", "f.submitE": "Prepare stand enquiry",
+      "f.draftHint": "Send your enquiry from your email app.", "f.draftReady": "Your enquiry is ready", "f.openEmail": "Open email app",
       "role.employer": "Employer / HR", "role.other": "Other",
-      "done.t.title": "You're on the list!", "done.t.text": "Your {type} pass for {event} is on its way to {email}. Show the QR code at the entrance.",
-      "done.b.title": "Thank you, {name}!", "done.b.text": "Our sales team will contact you at {email} about the B2B meetings at {event}.",
-      "done.e.title": "Thank you, {name}!", "done.e.text": "The exhibitor team can reply about stand options using {email}.", "done.close": "Close",
+      "done.close": "Close",
       "d.prog": "Programme", "d.matches": "B2B matches · London 2027", "d.matchesSub": "{n} exhibitors offering {spec}. Select who you'd like to meet.",
       "d.matchesAll": "{n} exhibitors at London 2027. Select who you'd like to meet.", "d.request": "Request meetings ({n})", "d.noMatch": "No exhibitor in this list offers {spec} yet. Apply anyway and we'll look for one.",
       "d.matchNote": "B2B meetings run on 5–6 February. ALZ coordinates meetings for exhibitors with stands and invited professionals.",
@@ -108,7 +107,7 @@
       "f.privacy": "I accept the privacy statement."
     },
     tr: {
-      "nav.b2bEvent": "B2B Etkinliği", "st.title": "Sayılarla Küresel Başarımız", "care.ourExhibitors": "Katılımcılarımız", "b2b.join": "B2B Etkinliğine Katılın", "action.social": "Sosyal bağlantılar ve bilet", "action.chat": "Fuar asistanı", "chat.title": "ALZ Fuar Asistanı", "chat.online": "Çevrimiçi · Anında yanıt", "chat.today": "Bugün", "chat.reset": "Yeni sohbet", "chat.quickAria": "Önerilen sorular", "chat.directLabel": "Doğrudan destek:", "chat.passSub": "Londra 2027 · Ücretsiz QR giriş", "chat.hint": "Fuarla ilgili sorularınızı yanıtlayabilirim.", "chat.preview": "Çevrimiçi sohbet yakında açılacak. SSS’ye bakabilir veya ALZ ekibine ulaşabilirsiniz.", "chat.input": "Mesajınızı yazın…", "chat.send": "Gönder", "chat.faq": "SSS’yi aç", "f.passPreview": "Demo e-posta göndermez ve geçerli giriş bileti oluşturmaz.",
+      "nav.b2bEvent": "B2B Etkinliği", "st.title": "Sayılarla Küresel Başarımız", "care.ourExhibitors": "Katılımcılarımız", "b2b.join": "B2B Etkinliğine Katılın", "action.social": "Sosyal bağlantılar ve bilet", "action.chat": "Fuar asistanı", "chat.title": "ALZ Fuar Asistanı", "chat.online": "Çevrimiçi · Anında yanıt", "chat.today": "Bugün", "chat.reset": "Yeni sohbet", "chat.quickAria": "Önerilen sorular", "chat.directLabel": "Doğrudan destek:", "chat.passSub": "Londra 2027 · Ücretsiz QR giriş", "chat.hint": "Fuarla ilgili sorularınızı yanıtlayabilirim.", "chat.preview": "Çevrimiçi sohbet yakında açılacak. SSS’ye bakabilir veya ALZ ekibine ulaşabilirsiniz.", "chat.input": "Mesajınızı yazın…", "chat.send": "Gönder", "chat.faq": "SSS’yi aç",
       "doc.title": "ALZ Health Tourism Expos · Londra 2027", skip: "İçeriğe geç",
       "wa.exAria": "WhatsApp'tan katılımcı ekibiyle yazışın",
       "rule.ctx": "Londra · Şubat 2027", "trust.line": "T.C. Ticaret Bakanlığı'ndan yurt dışında fuar düzenleme yetkisi · GHA ile stratejik iş birliği · TOBB, DEİK, TÜRSAB ve HİB desteğiyle", "trust.src": "Kaynaklar", "care.fillB2B": "B2B eşleşmesi bul", "care.fillB2Bs": "B2B gününde {x} uzmanlarıyla görüşün", "care.fillAll": "Tüm katılımcılar", "care.fillAlls": "Bütün katılımcılara göz atın", "g.topic": "Rehber",
@@ -140,8 +139,8 @@
       "tk.v3": "Sağlık seçenekleriniz hakkında bilgi alın", "tk.p": "Profesyoneller", "tk.pFor": "Sektör profesyonelleri için.", "tk.p1": "Her iki gün fuar alanına giriş",
       "tk.p2": "Katılımcılar ve sektör profesyonelleriyle tanışın", "tk.p3": "B2B için ayrı davet gerekir",
       "tk.vAlt": "Westminster Abbey önünde HTE bayrakları, QEII Centre'ın yanında", "tk.venue": "Mekân", "tk.hours": "5–6 Şubat 2027 · 11:00–18:00", "tk.tube": "En yakın istasyonlar: Westminster ve St James's Park.", "tk.cal": "Takvime ekle",
-      "nl.title": "Fuarlardan haberler", "nl.lead": "Yeni şehirler, katılımcı listeleri ve program güncellemeleri. Ayda bir e-posta.", "nl.btn": "Abone ol",
-      "nl.ok": "Teşekkürler, abone oldunuz. (Demo: bir şey gönderilmedi.)", "nl.err": "Lütfen geçerli bir e-posta adresi girin.", "f.email": "E-posta",
+      "nl.title": "Fuarlardan haberler", "nl.lead": "Yeni şehirler, katılımcı listeleri ve program güncellemeleri. Ayda bir e-posta.", "nl.btn": "Abonelik iste",
+      "nl.subject": "ALZ fuar bültenine abonelik", "nl.request": "Fuar güncellemelerini bu e-posta adresine göndermenizi rica ederim.", "nl.err": "Lütfen geçerli bir e-posta adresi girin.", "f.email": "E-posta",
       "ft.about": "ALZ International'ın Londra, Manchester, Düsseldorf, Frankfurt, Berlin, Amsterdam, Moskova, Almatı ve Bakü'de düzenlediği uluslararası sağlık turizmi fuarları.", "ft.visitors": "Ziyaretçiler", "ft.pass": "Ücretsiz bilet",
       "ft.treat": "Tedaviler", "ft.business": "İş dünyası", "ft.exhibit": "Katılımcı olun", "ft.b2b": "B2B daveti", "ft.contact": "İletişim",
       "ft.credits": "Hastane fotoğrafları: Wikimedia Commons (CeeGee, CD kimyevi, Reise Reise, Grendelkhan, Philip Tellis · CC BY-SA). Fuar fotoğrafları: ALZ International. Harita: OpenFreeMap © OpenMapTiles © OpenStreetMap katkıcıları.",
@@ -159,11 +158,10 @@
       "f.standStd": "Standart stand", "f.standStdS": "Hazır stand", "f.standPre": "Premium stand", "f.standPreS": "Köşe ya da ada", "f.standNs": "Henüz emin değilim", "f.standNsS": "Size önerelim",
       "f.consent": "Biletimi ve fuar bilgilerini e-postayla almayı kabul ediyorum.", "f.consentB": "ALZ International'ın B2B görüşmeleri için benimle iletişime geçmesini kabul ediyorum.",
       "f.consentE": "Katılımcı ekibinin benimle iletişime geçmesini kabul ediyorum.", "f.req": "Bu alan zorunlu.", "f.emailErr": "Geçerli bir e-posta girin.", "f.consentErr": "Devam etmek için kutuyu işaretleyin.",
-      "f.submitT": "Ücretsiz biletimi al", "f.submitB": "Başvuruyu gönder", "f.submitE": "Katılımcı ekibine ulaşın", "f.demo": "Demo: veri gönderilmez.",
+      "f.submitB": "B2B talebini hazırla", "f.submitE": "Stand talebini hazırla",
+      "f.draftHint": "Talebinizi e-posta uygulamanızdan gönderin.", "f.draftReady": "Talebiniz hazır", "f.openEmail": "E-posta uygulamasını aç",
       "role.employer": "İşveren / İK", "role.other": "Diğer",
-      "done.t.title": "Kaydınız alındı!", "done.t.text": "{event} için {type} biletiniz {email} adresine gönderiliyor. Girişte QR kodu gösterin.",
-      "done.b.title": "Teşekkürler, {name}!", "done.b.text": "Satış ekibimiz {event} B2B görüşmeleri için {email} adresinden size ulaşacak.",
-      "done.e.title": "Teşekkürler, {name}!", "done.e.text": "Katılımcı ekibi stand seçenekleri için {email} adresinden dönüş yapabilir.", "done.close": "Kapat",
+      "done.close": "Kapat",
       "d.prog": "Program", "d.matches": "B2B eşleşmeleri · Londra 2027", "d.matchesSub": "{spec} sunan {n} katılımcı. Görüşmek istediklerinizi seçin.",
       "d.matchesAll": "Londra 2027'de {n} katılımcı. Görüşmek istediklerinizi seçin.", "d.request": "Görüşme talep et ({n})", "d.noMatch": "Bu listede henüz {spec} sunan katılımcı yok. Yine de başvurun, sizin için arayalım.",
       "d.matchNote": "B2B görüşmeleri 5–6 Şubat’ta yapılır. ALZ, standlı katılımcılar ve davetli profesyoneller için görüşmeleri planlar.",
@@ -292,7 +290,7 @@
     },
     {
       q: { en: "How can my hospital or clinic exhibit?", tr: "Hastanem veya kliniğim nasıl katılımcı olabilir?" },
-      a: { en: "Contact our exhibitor team to discuss stand options and prices for your chosen expo. You can call +90 312 219 02 00.", tr: "Seçtiğiniz fuarın stand seçeneklerini ve fiyatlarını öğrenmek için katılımcı ekibimize +90 312 219 02 00 numarasından ulaşabilirsiniz." }
+      a: { en: "Contact our exhibitor team to discuss stand options and prices for your chosen expo. You can call +31 6 21343021 or +90 312 219 02 00.", tr: "Seçtiğiniz fuarın stand seçeneklerini ve fiyatlarını öğrenmek için katılımcı ekibimize +31 6 21343021 veya +90 312 219 02 00 numaralarından ulaşabilirsiniz." }
     }
   ];
   /* three posts from the old HTE blog (English originals; Turkish translations of the title and first two paragraphs) */
@@ -1562,7 +1560,6 @@
       const picked = (preset.hospitals || []).map((id) => HOSP[id] && (HOSP[id].short || HOSP[id].name)).filter(Boolean);
       body.innerHTML = contactForm("b2b", cat, picked.length ? fill(t("f.selected"), { x: picked.join(", ") }) : "", t("f.submitB"));
     } else {
-      // same fields as the exhibitor form on the current site (the backend stays as it is)
       $("#mEyebrow").textContent = t("m.ex.eyebrow"); $("#mTitle").textContent = t("m.ex.title");
       body.innerHTML = contactForm("exhibit", "catHosp", "", t("f.submitE"));
     }
@@ -1576,7 +1573,7 @@
         <div class="f-row">${field("website", t("f.website"), "url", { req: false, ac: "url" })}${field("phone", t("f.phone"), "tel", { req: false, ac: "tel" })}</div>
         ${countryField(false)}
         <label class="consent"><input type="checkbox" name="consent" required><span>${esc(t("f.privacy"))}</span></label>
-        <div class="f-foot"><span class="demo-note">${esc(t("f.demo"))}</span><button class="btn btn-cta" type="submit"><span>${esc(submit)}</span>${ARROW()}</button></div>
+        <div class="f-foot"><span>${esc(t("f.draftHint"))}</span><button class="btn btn-cta" type="submit"><span>${esc(submit)}</span>${ARROW()}</button></div>
       </form>`;
   }
   $("#mBody")?.addEventListener("change", (e) => {
@@ -1591,6 +1588,9 @@
     }
   });
   const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  function emailDraft(subject, lines) {
+    return `mailto:info@alzgrup.com.tr?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\r\n"))}`;
+  }
   function validateOne(inp) {
     const wrap = inp.closest(".field, .consent"); if (!wrap) return true;
     let msg = "";
@@ -1612,11 +1612,16 @@
     inputs.forEach((i) => { if (!validateOne(i) && !firstBad) firstBad = i; });
     if (firstBad) { firstBad.focus(); return; }
     const data = Object.fromEntries(new FormData(form).entries());
-    let title, text;
-    if (form.dataset.form === "b2b") { title = fill(t("done.b.title"), { name: (data.name || "").trim().split(/\s+/)[0] }); text = fill(t("done.b.text"), { email: data.email, event: `${cityName(EV.london)} 2027` }); }
-    else { title = fill(t("done.e.title"), { name: (data.name || "").trim().split(/\s+/)[0] }); text = fill(t("done.e.text"), { email: data.email }); }
+    const labels = { name: "name", email: "workEmail", org: "company", category: "category", website: "website", phone: "phone", country: "country" };
+    const lines = Object.entries(labels).filter(([key]) => data[key]?.trim()).map(([key, label]) => {
+      const value = key === "category" ? t("f." + data[key]) : data[key].trim();
+      return `${t("f." + label)}: ${value}`;
+    });
+    const selected = $(".d-note", form);
+    if (selected) lines.push(selected.textContent);
+    const href = emailDraft(`ALZ · ${t(form.dataset.form === "b2b" ? "m.b2b.eyebrow" : "m.ex.eyebrow")}`, lines);
     modalState.done = true;
-    $("#mBody").innerHTML = `<div class="done"><span class="tick">${svg("check")}</span><h3 tabindex="-1" id="doneTitle">${esc(title)}</h3><p>${esc(text)}</p><p class="demo-note">${esc(t("f.demo"))}</p><button class="btn btn-sec" type="button" data-close><span>${esc(t("done.close"))}</span></button></div>`;
+    $("#mBody").innerHTML = `<div class="done"><h3 tabindex="-1" id="doneTitle">${esc(t("f.draftReady"))}</h3><p>${esc(t("f.draftHint"))}</p><a class="btn btn-cta" href="${esc(href)}">${esc(t("f.openEmail"))}${svg("arrow")}</a><button class="btn btn-sec" type="button" data-close>${esc(t("done.close"))}</button></div>`;
     $("#doneTitle").focus();
   });
 
@@ -1843,8 +1848,14 @@
     e.preventDefault();
     const v = $("#nlEmail").value.trim(), msg = $("#nlMsg");
     if (!emailOk(v)) { msg.textContent = t("nl.err"); msg.style.color = "#FF8FA3"; $("#nlEmail").focus(); return; }
-    msg.style.color = ""; msg.textContent = t("nl.ok"); e.target.reset();
+    const link = document.createElement("a");
+    link.href = emailDraft(t("nl.subject"), [t("nl.request"), "", v]);
+    link.dataset.i18n = "f.openEmail";
+    link.textContent = t("f.openEmail");
+    msg.style.color = "";
+    msg.replaceChildren(link);
   });
+  $("#nlEmail")?.addEventListener("input", () => { $("#nlMsg").textContent = ""; });
 
   /* =============================== language =============================== */
   function renderAll() {
@@ -1853,8 +1864,25 @@
     if (mapState.map && mapState.map.isStyleLoaded()) recolor(mapState.map);
     if (mapState.popup && mapState.sel) mapState.popup.setHTML(popHTML(EV[mapState.sel]));
   }
-  const WA_NUMBER = "903122190200"; // placeholder: replace with ALZ's WhatsApp line
+  const WA_NUMBER = "31621343021";
   function setWa() { $$("[data-wa]").forEach((a) => { a.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t("wa.msg"))}`; }); }
+  function setSocialLinks() {
+    const isTr = lang === "tr";
+    const urls = {
+      youtube: "https://www.youtube.com/@ALZHealthTourismExpos",
+      linkedin: "https://www.linkedin.com/in/health-tourism-expos/?locale=tr",
+      instagram: isTr ? "https://www.instagram.com/health_tourism_expos/" : "https://www.instagram.com/healthtourismexpos/"
+    };
+    const igHandle = isTr ? "@health_tourism_expos" : "@healthtourismexpos";
+    $$("[data-social]").forEach((a) => {
+      const k = a.dataset.social;
+      if (urls[k]) a.href = urls[k];
+      if (k === "instagram") {
+        const sm = a.querySelector(".social-row-txt small");
+        if (sm) sm.textContent = igHandle;
+      }
+    });
+  }
   function setLang(l) {
     lang = l === "tr" ? "tr" : "en";
     document.documentElement.lang = lang;
@@ -1872,6 +1900,8 @@
       });
     }
     $$("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    setWa();
+    setSocialLinks();
     renderAll();
     { const fb = $("#mapFallback"); if (fb && !fb.hidden) fb.textContent = t("ev.mapFail"); }
     if (stack.some((s) => s.el.id === "modal") && modalState && !modalState.done) renderModal();
@@ -1945,17 +1975,9 @@
   const floatingWhatsApp = $(".wa-fab");
   const siteActions = $(".site-actions");
   const socialToggle = $(".site-social-toggle");
-  const SOCIAL_URLS = {
-    youtube: "https://www.youtube.com/@HealthTourismExpos",
-    facebook: "https://www.facebook.com/healthtourismexpos/",
-    instagram: "https://www.instagram.com/healthtourismexpos/"
-  };
-  $$("[data-social]").forEach((a) => {
-    const url = SOCIAL_URLS[a.dataset.social];
-    if (url) a.href = url;
-  });
+  setSocialLinks();
   if (socialToggle && !reduce) {
-    const ORBS = ["whatsapp", "ticket", "instagram", "youtube", "facebook"];
+    const ORBS = ["whatsapp", "ticket", "instagram", "youtube", "linkedin"];
     let orbIdx = 0;
     const stepOrb = () => {
       if (!mqMobile.matches || stack.length || siteActions?.inert || document.activeElement === socialToggle) return;
@@ -2047,8 +2069,8 @@
       if (pick("travel") || /(ulasim|travel|metro|tube|westminster|victoria|st james|qeii|adres|locat|nerede|where|mekan|venue|yol|direct|tren|train|havaliman|airport|heathrow|gatwick|nasil gid)/.test(q)) {
         return {
           text: tr
-            ? "Fuar, Londra’nın kalbinde QEII Centre’da (Broad Sanctuary, Westminster, SW1P 3EE) düzenleniyor.\n\n• Westminster Metro: ~5 dk yürüyüş (basamaksız erişim)\n• St James’s Park Metro: ~5 dk yürüyüş\n• London Victoria: ~14 dk yürüyüş"
-            : "The expo takes place at the QEII Centre (Broad Sanctuary, Westminster, London SW1P 3EE).\n\n• Westminster Underground: ~5 min walk (step-free access)\n• St James’s Park Underground: ~5 min walk\n• London Victoria: ~14 min walk",
+            ? "Fuar, Londra’nın kalbinde QEII Centre’da (Broad Sanctuary, Westminster, SW1P 3EE) düzenleniyor.\n\n• Metro (Tube): St. James’s Park (4 dk), Westminster (5 dk, basamaksız erişim), Victoria (14 dk)\n• Tren İstasyonları: Charing Cross (12 dk), Victoria (14 dk), Waterloo (18 dk)\n• Havalimanları: London City (26 dk), Gatwick (44 dk), Heathrow (47 dk), Luton (47 dk), Stansted (65 dk)"
+            : "The expo takes place at the QEII Centre (Broad Sanctuary, Westminster, London SW1P 3EE).\n\n• Underground (Tube): St. James’s Park (4 min), Westminster (5 min, step-free access), Victoria (14 min)\n• Train Stations: Charing Cross (12 min), Victoria (14 min), Waterloo (18 min)\n• Airports: London City (26 min), Gatwick (44 min), Heathrow (47 min), Luton (47 min), Stansted (65 min)",
           actions: [
             { label: tr ? "Ulaşım & harita" : "Travel & map", href: "event.html?id=london#travel", primary: true },
             { label: tr ? "Ücretsiz bilet al" : "Get free pass", href: "free-pass.html" }
@@ -2107,8 +2129,8 @@
       if (/(iletisim|telefon|phone|mail|e-posta|eposta|whatsapp|ulas|contact|numara|ara)/.test(q)) {
         return {
           text: tr
-            ? "ALZ ekibine doğrudan ulaşabilirsiniz:\n• Telefon: +90 312 219 02 00\n• E-posta: info@alzgrup.com.tr\n• WhatsApp üzerinden anında yazabilirsiniz."
-            : "You can reach the ALZ team directly:\n• Phone: +90 312 219 02 00\n• Email: info@alzgrup.com.tr\n• Or message us directly on WhatsApp.",
+            ? "ALZ ekibine doğrudan ulaşabilirsiniz:\n• Telefon: +31 6 21343021 · +90 312 219 02 00\n• E-posta: info@alzgrup.com.tr\n• WhatsApp üzerinden anında yazabilirsiniz."
+            : "You can reach the ALZ team directly:\n• Phone: +31 6 21343021 · +90 312 219 02 00\n• Email: info@alzgrup.com.tr\n• Or message us directly on WhatsApp.",
           actions: [
             { label: tr ? "WhatsApp’tan yaz" : "Write on WhatsApp", wa: true, primary: true },
             { label: tr ? "İletişim sayfası" : "Contact page", href: "contact.html" }
@@ -2136,8 +2158,8 @@
       }
       return {
         text: tr
-          ? "Bu konuda size en doğru bilgiyi verebilmem için aşağıdaki hızlı başlıklardan birini seçebilir ya da WhatsApp / +90 312 219 02 00 üzerinden ALZ ekibimizle doğrudan görüşebilirsiniz."
-          : "To help you fastest, choose one of the topics below — or reach the ALZ team directly on WhatsApp or +90 312 219 02 00.",
+          ? "Bu konuda size en doğru bilgiyi verebilmem için aşağıdaki hızlı başlıklardan birini seçebilir ya da WhatsApp / +31 6 21343021 / +90 312 219 02 00 üzerinden ALZ ekibimizle doğrudan görüşebilirsiniz."
+          : "To help you fastest, choose one of the topics below — or reach the ALZ team directly on WhatsApp, +31 6 21343021 or +90 312 219 02 00.",
         actions: [
           { label: tr ? "WhatsApp’tan yaz" : "Write on WhatsApp", wa: true, primary: true },
           { label: tr ? "SSS’yi aç" : "View FAQ", href: "faq.html" }
@@ -2156,7 +2178,7 @@
 
     function renderChatMessage(m) {
       const paras = String(m.text || "").split(/\n+/).map((p) => `<p>${esc(p)}</p>`).join("");
-      const waHref = `https://wa.me/903122190200?text=${encodeURIComponent(t("wa.msg"))}`;
+      const waHref = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t("wa.msg"))}`;
       const acts = (m.actions || []).length
         ? `<div class="chat-act-row">${m.actions.map((a) => {
           const cls = `chat-act${a.primary ? " is-primary" : ""}`;
@@ -2246,8 +2268,8 @@
   const contentRoot = document.querySelector("#main");
   const dockItems = siteActions ? $$(".site-social > a, .site-chat-toggle", siteActions) : [];
   const dockControls = 'a[href], button, input:not([type="hidden"]), select, textarea, label, summary, [role="combobox"]';
+  const dockVisuals = ".pg-card, .contact-office-icon, .tr-ic, .ic, .pg-card > b, .events-tag, .ab-ev-tag, .event-hero-tag, .ev-exh-sample";
   const readableContent = "h1, h2, h3, h4, h5, h6, p, blockquote, figcaption, li, dt, dd";
-  let dockContent;
   let checkingMobileDock = false;
 
   function updateMobileDockClearance(enabled) {
@@ -2271,15 +2293,16 @@
     }) : [];
     const contentBoxes = [];
     if (footprints.length) {
-      dockContent ??= $$(dockControls + ", " + readableContent, contentRoot);
+      const dockContent = $$(dockControls + ", " + dockVisuals + ", " + readableContent, contentRoot);
       const range = document.createRange();
       for (const element of dockContent) {
         const box = element.getBoundingClientRect();
-        if (!footprints.some(({ open }) => overlaps(box, open)) || element.closest('[inert], [aria-hidden="true"]')) continue;
+        const isVis = element.matches(dockVisuals);
+        if (!footprints.some(({ open }) => overlaps(box, open)) || element.closest("[inert]") || (!isVis && element.closest('[aria-hidden="true"]'))) continue;
         const style = getComputedStyle(element);
-        const control = element.matches(dockControls);
-        if (style.visibility !== "visible" || (control ? style.pointerEvents === "none" : style.opacity === "0")) continue;
-        if (control) contentBoxes.push(box);
+        const boxMode = isVis || element.matches(dockControls);
+        if (style.visibility !== "visible" || style.opacity === "0") continue;
+        if (boxMode) contentBoxes.push(box);
         else {
           range.selectNodeContents(element);
           contentBoxes.push(...range.getClientRects());
@@ -2351,6 +2374,7 @@
     lastY = y; updIsland(); scheduleWhatsApp();
   };
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  addEventListener("load", scheduleWhatsApp, { once: true });
   addEventListener("resize", scheduleWhatsApp);
   window.visualViewport?.addEventListener("resize", scheduleWhatsApp);
   const voiceStack = document.querySelector("#voStack");
@@ -2368,7 +2392,6 @@
     new MutationObserver((records) => {
       const structureChanged = records.some(({ addedNodes, removedNodes }) =>
         [...addedNodes, ...removedNodes].some((node) => node.nodeType === Node.ELEMENT_NODE));
-      if (structureChanged) dockContent = undefined;
       if (mqMobile.matches && (structureChanged || records.some(({ type }) => type === "attributes"))) scheduleWhatsApp();
     }).observe(contentRoot, { childList: true, subtree: true, attributes: true,
       attributeFilter: ["aria-expanded", "aria-hidden", "hidden", "inert"] });
@@ -2572,7 +2595,7 @@
   }
   setWa(); new MutationObserver(setWa).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   window.HTE = {
-    get lang() { return lang; }, t, L, esc, fill, svg, goTo, openModal, openDrawer,
+    get lang() { return lang; }, t, L, esc, fill, svg, goTo, openModal, openDrawer, emailDraft,
     addDict(d) { Object.keys(d).forEach((l) => Object.assign(DICT[l] || (DICT[l] = {}), d[l])); setLang(lang); },
     onLang(fn) { langHooks.push(fn); },
     data: { EVENTS, EV, CITIES, HOSPITALS, HOSP, SPECS, SPEC, FAQ, GUIDES, VOICES, PROGRAMME, LONDON_VISIT_HOURS }

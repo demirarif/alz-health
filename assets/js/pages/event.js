@@ -14,20 +14,52 @@ import { events } from "./_event-data.js";
   const travelByVenue = {
     "QEII Centre, Westminster": {
       url: "https://www.qeiicc.co.uk/about/location/",
-      text: ["The QEII Centre is a short walk from Westminster (~5 min) and St James’s Park (~5 min) Underground stations, and around 14 minutes on foot from London Victoria. Westminster offers step-free access.", "QEII Centre, Westminster (~5 dk) ve St James’s Park (~5 dk) metro istasyonlarına kısa yürüyüş mesafesindedir; London Victoria istasyonuna yürüyerek yaklaşık 14 dakikadır. Westminster istasyonuna basamaksız erişim vardır."],
+      text: [
+        "The QEII Centre is within walking distance of St. James’s Park (4 min), Westminster (5 min) and Victoria (14 min) Underground stations. Westminster offers step-free access.",
+        "QEII Centre, St. James’s Park (4 dk), Westminster (5 dk) ve Victoria (14 dk) metro istasyonlarına yürüme mesafesindedir. Westminster istasyonuna basamaksız erişim vardır."
+      ],
       cards: [
-        { i: "pin", t: ["Underground (Tube)", "Metro (Tube)"], d: ["Westminster (Jubilee, Circle & District — ~5 min walk) and St James's Park (Circle & District — ~5 min walk).", "Westminster (Jubilee, Circle & District — ~5 dk yürüyüş) ve St James's Park (Circle & District — ~5 dk yürüyüş)."] },
-        { i: "clock", t: ["National Rail", "Tren istasyonları"], d: ["London Victoria (~14 min walk) and Waterloo across Westminster Bridge (~15 min walk).", "London Victoria (~14 dk yürüyüş) ve Waterloo (Westminster Köprüsü'nden ~15 dk)."] },
-        { i: "globe", t: ["From London Airports", "Havalimanlarından"], d: ["Heathrow via Elizabeth Line (~40 min); Gatwick via Gatwick Express to Victoria (~35 min).", "Heathrow'dan Elizabeth Line (~40 dk); Gatwick'ten Victoria'ya ekspres (~35 dk)."] }
+        {
+          i: "metro",
+          t: ["Underground (Tube)", "Metro (Tube)"],
+          items: [
+            ["St. James’s Park – 4 min", "St. James’s Park – 4 dk"],
+            ["Westminster – 5 min", "Westminster – 5 dk"],
+            ["Victoria – 14 min", "Victoria – 14 dk"]
+          ],
+          note: ["Walking distance", "Yürüme mesafesi"]
+        },
+        {
+          i: "train",
+          t: ["Train Stations", "Tren İstasyonları"],
+          items: [
+            ["Charing Cross – 12 min", "Charing Cross – 12 dk"],
+            ["Victoria – 14 min", "Victoria – 14 dk"],
+            ["Waterloo – 18 min", "Waterloo – 18 dk"]
+          ],
+          note: ["Walking distance", "Yürüme mesafesi"]
+        },
+        {
+          i: "plane",
+          t: ["Airports", "Havalimanları"],
+          items: [
+            ["London City – 26 min", "London City – 26 dk"],
+            ["Gatwick – 44 min", "Gatwick – 44 dk"],
+            ["Heathrow – 47 min", "Heathrow – 47 dk"],
+            ["Luton – 47 min", "Luton – 47 dk"],
+            ["Stansted – 65 min", "Stansted – 65 dk"]
+          ],
+          note: ["Estimated travel time", "Tahmini ulaşım süresi"]
+        }
       ]
     },
     "Rheinterrasse Düsseldorf": {
       url: "https://www.rheinterrasse.de/besucherinfos/anfahrt",
       text: ["The D-Rheinterrasse bus stop is a short walk from the venue. The venue’s travel page lists nearby tram stops and parking.", "D-Rheinterrasse otobüs durağı mekâna kısa bir yürüyüş mesafesindedir. Yakındaki tramvay duraklarını ve otoparkı mekânın ulaşım sayfasında bulabilirsiniz."],
       cards: [
-        { i: "pin", t: ["Local transit", "Şehir içi ulaşım"], d: ["D-Rheinterrasse bus stop and Tonhalle / Ehrenhof U-Bahn station are a short walk away.", "D-Rheinterrasse otobüs durağı ve Tonhalle / Ehrenhof metro durağı yürüme mesafesindedir."] },
-        { i: "clock", t: ["Düsseldorf Hauptbahnhof", "Merkez Tren Garı"], d: ["About 12 minutes by U-Bahn (U74, U75, U76, U77) or taxi along the Rhine.", "U-Bahn (U74–U77) veya taksiyle Ren kıyısından yaklaşık 12 dakika."] },
-        { i: "globe", t: ["Düsseldorf Airport (DUS)", "Düsseldorf Havalimanı (DUS)"], d: ["Approximately 15 minutes by taxi or direct S-Bahn & U-Bahn connection.", "Taksiyle yaklaşık 15 dakika veya aktarmalı S-Bahn ve U-Bahn bağlantısı."] }
+        { i: "metro", t: ["Local transit", "Şehir içi ulaşım"], d: ["D-Rheinterrasse bus stop and Tonhalle / Ehrenhof U-Bahn station are a short walk away.", "D-Rheinterrasse otobüs durağı ve Tonhalle / Ehrenhof metro durağı yürüme mesafesindedir."] },
+        { i: "train", t: ["Düsseldorf Hauptbahnhof", "Merkez Tren Garı"], d: ["About 12 minutes by U-Bahn (U74, U75, U76, U77) or taxi along the Rhine.", "U-Bahn (U74–U77) veya taksiyle Ren kıyısından yaklaşık 12 dakika."] },
+        { i: "plane", t: ["Düsseldorf Airport (DUS)", "Düsseldorf Havalimanı (DUS)"], d: ["Approximately 15 minutes by taxi or direct S-Bahn & U-Bahn connection.", "Taksiyle yaklaşık 15 dakika veya aktarmalı S-Bahn ve U-Bahn bağlantısı."] }
       ]
     }
   };
@@ -290,7 +322,13 @@ import { events } from "./_event-data.js";
         const srcLink = byId("eventTravelSource");
         travelSec.insertBefore(cardsBox, srcLink);
       }
-      cardsBox.innerHTML = travel.cards.map((c) => `
+      cardsBox.innerHTML = travel.cards.map((c) => c.items ? `
+        <article class="pg-card event-travel-card is-list">
+          <span class="tr-ic" aria-hidden="true">${svg(c.i, "ico")}</span>
+          <h3>${esc(c.t[langIdx])}</h3>
+          <ul class="tr-list">${c.items.map((row) => `<li>${esc(row[langIdx])}</li>`).join("")}</ul>
+          ${c.note ? `<p class="tr-note">${esc(c.note[langIdx])}</p>` : ""}
+        </article>` : `
         <article class="pg-card who event-travel-card">
           <span class="ic">${svg(c.i, "ico")}</span>
           <h3>${esc(c.t[langIdx])}</h3>

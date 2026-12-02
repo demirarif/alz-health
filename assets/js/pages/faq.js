@@ -97,8 +97,8 @@
         "Hastanem veya kliniğim nasıl katılımcı olabilir?"
       ],
       answer: [
-        "To book stand space, our team can share stand options and pricing for your chosen expo. For detailed information and pricing, contact us on +90 312 219 02 00.",
-        "Stand alanı kiralamak için ekibimiz seçtiğiniz fuar için stand seçeneklerini ve fiyatları size iletsin. Detaylı bilgi ve fiyatlandırma için bize +90 312 219 02 00 numarasından ulaşabilirsiniz."
+        "To book stand space, our team can share stand options and pricing for your chosen expo. For detailed information and pricing, contact us on +31 6 21343021 or +90 312 219 02 00.",
+        "Stand alanı kiralamak için ekibimiz seçtiğiniz fuar için stand seçeneklerini ve fiyatları size iletsin. Detaylı bilgi ve fiyatlandırma için bize +31 6 21343021 veya +90 312 219 02 00 numaralarından ulaşabilirsiniz."
       ]
     },
     {
@@ -182,8 +182,8 @@
         "Londra fuarına yakın metro istasyonları hangileri?"
       ],
       answer: [
-        "The nearest Underground stations to the QEII Centre are St James’s Park and Westminster. You can walk to the venue from either station in around 5 minutes. Victoria station is around a 14-minute walk away.",
-        "QEII Centre’a en yakın metro istasyonları St James’s Park ve Westminster’dır. Her iki istasyondan da fuar alanına yaklaşık 5 dakikada yürüyerek ulaşabilirsiniz. Victoria istasyonu ise yaklaşık 14 dakikalık yürüme mesafesindedir."
+        "The nearest Underground stations to the QEII Centre are St. James’s Park (4-minute walk), Westminster (5-minute walk, step-free access) and Victoria (14-minute walk).",
+        "QEII Centre’a en yakın metro istasyonları St. James’s Park (4 dk yürüme mesafesi), Westminster (5 dk yürüme mesafesi, basamaksız erişim) ve Victoria’dır (14 dk yürüme mesafesi)."
       ],
       link: "event.html?id=london#travel",
       label: ["See London travel information", "Londra ulaşım bilgilerini görün"]

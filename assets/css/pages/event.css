@@ -407,10 +407,65 @@
 
 .event-travel-grid {
   margin: 22px 0 18px;
+  gap: 18px;
 }
 
 .event-travel-card p {
   font-size: 14.5px;
+}
+
+.event-travel-card.is-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 26px 24px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F2;
+  box-shadow: 0 8px 24px -18px rgba(11, 29, 75, .28);
+}
+
+.event-travel-card.is-list .tr-ic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: #0B2A6F;
+}
+
+.event-travel-card.is-list .tr-ic .ico {
+  width: 30px;
+  height: 30px;
+  stroke-width: 1.85;
+}
+
+.event-travel-card.is-list h3 {
+  margin: 0;
+  font: 700 18.5px/1.3 var(--f);
+  color: #0B1D4B;
+}
+
+.event-travel-card.is-list .tr-list {
+  display: grid;
+  gap: 11px;
+  width: 100%;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.event-travel-card.is-list .tr-list li {
+  font: 500 15.5px/1.45 var(--f);
+  font-variant-numeric: tabular-nums;
+  color: #1A2744;
+}
+
+.event-travel-card.is-list .tr-note {
+  margin: 4px 0 0;
+  font: 500 13.5px/1.4 var(--f);
+  color: #6B7894;
 }
 
 /* Custom SVG +/- FAQ accordion (no native browser triangles) */
@@ -522,6 +577,13 @@
   }
 }
 
+@media (max-width: 840px) {
+  .event-travel-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+
 @media (max-width: 767px) {
 
   .event-hero-grid.has-photo,
@@ -531,6 +593,24 @@
 
   .event-specialties {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .event-travel-card.is-list {
+    padding: 20px 18px;
+    border-radius: 14px;
+    gap: 11px;
+  }
+
+  .event-travel-card.is-list h3 {
+    font-size: 17px;
+  }
+
+  .event-travel-card.is-list .tr-list {
+    gap: 9px;
+  }
+
+  .event-travel-card.is-list .tr-list li {
+    font-size: 15px;
   }
 
   .event-jump a {

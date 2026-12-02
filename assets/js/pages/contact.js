@@ -1,7 +1,10 @@
+/* contact.html · Contact page (Gemini · ALZ 2. PDF Revizyon 2 Ara 2026) */
 (() => {
   "use strict";
 
-  const { addDict, onLang, t } = window.HTE;
+  const { addDict, onLang, t, emailDraft } = window.HTE;
+  const CONTACT_WA = "https://wa.me/31621343021";
+
   addDict({
     "en": {
       "contact.docTitle": "Contact · ALZ International",
@@ -21,24 +24,26 @@
       "contact.directions": "Directions",
       "contact.ankaraDirections": "Directions to the Ankara office",
       "contact.channels": "Phone, email and WhatsApp",
+      "contact.euPhone": "+31 6 21343021",
       "contact.ankaraPhone": "+90 312 219 02 00",
       "contact.emailValue": "info@alzgrup.com.tr",
       "contact.whatsapp": "Chat on WhatsApp",
-      "contact.demo": "This is a demo form. It checks your entries in the browser. Use the email link for a reply.",
+      "contact.formHint": "Write your message here, then send it from your email app.",
       "contact.name": "Name",
       "contact.email": "Email address",
-      "contact.phone": "Phone (optional)",
+      "contact.phone": "Phone number",
       "contact.topic": "Topic",
       "contact.general": "General enquiry",
       "contact.visitor": "Visiting the expo",
       "contact.exhibit": "Exhibiting",
       "contact.b2b": "B2B",
       "contact.body": "Your message",
-      "contact.submit": "Submit demo",
+      "contact.submit": "Prepare email", "contact.openDraft": "Open email app",
       "contact.nameError": "Enter your name.",
       "contact.emailError": "Enter a valid email address.",
+      "contact.phoneError": "Enter a valid phone number.",
       "contact.messageError": "Enter a message.",
-      "contact.success": "Demo validation succeeded. Your entries stayed in this browser.",
+      "contact.draftReady": "Your email is ready to send.",
       "contact.whatsappMessage": "Hello! I have a question about Health Tourism Expos."
     },
     "tr": {
@@ -59,49 +64,44 @@
       "contact.directions": "Yol tarifi",
       "contact.ankaraDirections": "Ankara ofisine yol tarifi",
       "contact.channels": "Telefon, e-posta ve WhatsApp",
+      "contact.euPhone": "+31 6 21343021",
       "contact.ankaraPhone": "+90 312 219 02 00",
       "contact.emailValue": "info@alzgrup.com.tr",
       "contact.whatsapp": "WhatsApp’tan yazın",
-      "contact.demo": "Bu demo formu bilgilerinizi tarayıcıda doğrular. Yanıt almak için e-posta bağlantısını kullanın.",
+      "contact.formHint": "Mesajınızı buraya yazın, ardından e-posta uygulamanızdan gönderin.",
       "contact.name": "Ad soyad",
       "contact.email": "E-posta adresi",
-      "contact.phone": "Telefon (isteğe bağlı)",
+      "contact.phone": "Telefon numarası",
       "contact.topic": "Konu",
       "contact.general": "Genel bilgi",
       "contact.visitor": "Fuar ziyareti",
       "contact.exhibit": "Standlı katılım",
       "contact.b2b": "B2B",
       "contact.body": "Mesajınız",
-      "contact.submit": "Demo formunu gönder",
+      "contact.submit": "E-postayı hazırla", "contact.openDraft": "E-posta uygulamasını aç",
       "contact.nameError": "Adınızı ve soyadınızı girin.",
       "contact.emailError": "Geçerli bir e-posta adresi girin.",
+      "contact.phoneError": "Geçerli bir telefon numarası girin.",
       "contact.messageError": "Mesajınızı girin.",
-      "contact.success": "Demo formu doğrulandı. Bilgileriniz bu tarayıcıda kaldı.",
+      "contact.draftReady": "E-postanız gönderilmeye hazır.",
       "contact.whatsappMessage": "Merhaba! Sağlık Turizmi Fuarları hakkında bir sorum var."
     }
   });
 
   const form = document.querySelector("#contactForm");
   const status = document.querySelector("#contactStatus");
+  const draft = document.querySelector("#contactDraft");
   const whatsApp = document.querySelector("#contactWhatsApp");
-  const requiredFields = ["name", "email", "message"].map((name) => form.elements.namedItem(name));
+  const requiredFields = ["name", "email", "phone", "message"].map((name) => form.elements.namedItem(name));
+  const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  const phoneOk = (v) => v.replace(/\D/g, "").length >= 7;
 
   function renderLinks() {
     for (const link of document.querySelectorAll("[data-contact-map]")) {
       const address = t(`contact.${link.dataset.contactMap}Address`);
       link.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
     }
-    const sharedWhatsApp = document.querySelector(".wa-fab[data-wa], .site-actions [data-wa], [data-wa]");
-    const baseHref = sharedWhatsApp?.href && !sharedWhatsApp.href.endsWith("wa.me/")
-      ? sharedWhatsApp.href
-      : "https://wa.me/903122190200";
-    try {
-      const url = new URL(baseHref);
-      url.searchParams.set("text", t("contact.whatsappMessage"));
-      whatsApp.href = url.href;
-    } catch {
-      whatsApp.href = `https://wa.me/903122190200?text=${encodeURIComponent(t("contact.whatsappMessage"))}`;
-    }
+    whatsApp.href = `${CONTACT_WA}?text=${encodeURIComponent(t("contact.whatsappMessage"))}`;
   }
 
   function showStatus(key) {
@@ -110,9 +110,24 @@
     status.classList.toggle("is-error", key.endsWith("Error"));
   }
 
+  function isFieldInvalid(field) {
+    const val = field.value.trim();
+    if (!val || !field.validity.valid) return true;
+    if (field.name === "email" && !emailOk(val)) return true;
+    if (field.name === "phone" && !phoneOk(val)) return true;
+    return false;
+  }
+
+  function draftHref() {
+    const fields = form.elements;
+    const topic = t(`contact.${fields.topic.value}`);
+    const lines = requiredFields.slice(0, 3).map((field) => `${t(`contact.${field.name}`)}: ${field.value.trim()}`);
+    return emailDraft(`ALZ · ${topic}`, [...lines, "", fields.message.value.trim()]);
+  }
+
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    const invalid = requiredFields.filter((field) => !field.validity.valid || !field.value.trim());
+    const invalid = requiredFields.filter(isFieldInvalid);
     requiredFields.forEach((field) => field.removeAttribute("aria-invalid"));
     if (invalid.length) {
       invalid.forEach((field) => field.setAttribute("aria-invalid", "true"));
@@ -120,16 +135,21 @@
       invalid[0].focus();
       return;
     }
-    form.reset();
-    showStatus("contact.success");
+    draft.href = draftHref();
+    draft.hidden = false;
+    showStatus("contact.draftReady");
   });
 
   form.addEventListener("input", ({ target }) => {
     target.removeAttribute("aria-invalid");
+    draft.hidden = true;
     status.removeAttribute("data-i18n");
     status.textContent = "";
   });
 
-  onLang(renderLinks);
+  onLang(() => {
+    renderLinks();
+    if (!draft.hidden) draft.href = draftHref();
+  });
   renderLinks();
 })();

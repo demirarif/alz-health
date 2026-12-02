@@ -23,16 +23,10 @@
       "about.storyT": "One trusted meeting point for visitors and healthcare leaders",
       "about.p1": "Health Tourism Expos brings hospitals, specialist clinics, health centres and health tourism agencies together with visitors exploring dental care, aesthetic surgery, hair transplantation, eye care, oncology, orthopaedics, obesity surgery and IVF.",
       "about.p2": "Across Amsterdam, Berlin, Frankfurt, Baku, Moscow, Almaty, Düsseldorf, Manchester and London, our expos connect visitors and industry professionals through face-to-face meetings and ALZ-coordinated B2B programmes.",
-      "about.p3": "Every edition is backed by official licensing, targeted promotion in the host city and dedicated on-site coordination by our Ankara team.",
       "about.imgAlt": "ALZ Health Tourism Expo flags at Westminster Abbey in London",
       "about.figT": "Ministry of Trade Licensed Organiser",
-      "about.figS": "Authorised by the Ministry of Trade of the Republic of Türkiye to organise international fairs abroad.",
-      "about.licEy": "Official authorisation",
-      "about.licT": "Licensed international fair organiser",
-      "about.licL": "ALZ International operates with official Ministry of Trade of the Republic of Türkiye authorisation for international fairs abroad.",
-      "about.timeEy": "Track record · 2022–2027",
+      "about.timeEy": "Track record",
       "about.timeT": "19 expos across 9 cities and 6 countries",
-      "about.timeL": "From our first Amsterdam edition in 2022 to London and Düsseldorf in 2027 — select any edition to explore details.",
       "about.allCalendar": "Open full calendar",
       "about.upcoming": "Upcoming",
       "about.past": "Past",
@@ -64,16 +58,10 @@
       "about.storyT": "Ziyaretçiler ve sağlık sektörü liderleri için güvenilir buluşma noktası",
       "about.p1": "Health Tourism Expos; hastaneleri, uzman klinikleri, sağlık merkezlerini ve sağlık turizmi acentelerini diş sağlığı, estetik cerrahi, saç ekimi, göz tedavileri, onkoloji, ortopedi, obezite cerrahisi ve tüp bebek seçeneklerini araştıran ziyaretçilerle bir araya getirir.",
       "about.p2": "Amsterdam, Berlin, Frankfurt, Bakü, Moskova, Almatı, Düsseldorf, Manchester ve Londra'da düzenlenen fuarlarımız; yüz yüze görüşmeler ve ALZ'nin koordine ettiği B2B programlarıyla ziyaretçileri ve sektör profesyonellerini buluşturur.",
-      "about.p3": "Her fuar; resmi yetki belgeleri, ev sahibi şehirde tanıtım çalışmaları ve Ankara merkezli ekibimizin saha koordinasyonuyla yürütülür.",
       "about.imgAlt": "Londra Westminster Abbey önünde ALZ Sağlık Turizmi Fuarı bayrakları",
       "about.figT": "T.C. Ticaret Bakanlığı Yetkili Organizatörü",
-      "about.figS": "T.C. Ticaret Bakanlığı tarafından yurt dışında uluslararası fuar düzenlemek üzere yetkilendirilmiş organizatör.",
-      "about.licEy": "Resmi yetki",
-      "about.licT": "Yetkili uluslararası fuar organizatörü",
-      "about.licL": "ALZ International, yurt dışında uluslararası fuar düzenleme alanında T.C. Ticaret Bakanlığı yetkisiyle faaliyet gösterir.",
-      "about.timeEy": "Fuar geçmişi · 2022–2027",
+      "about.timeEy": "Fuar geçmişi",
       "about.timeT": "9 şehir ve 6 ülkede 19 fuar",
-      "about.timeL": "2022'deki ilk Amsterdam fuarından 2027 Londra ve Düsseldorf'a — detayları görmek için herhangi bir fuara tıklayın.",
       "about.allCalendar": "Tüm fuar takvimi",
       "about.upcoming": "Yaklaşan",
       "about.past": "Geçmiş",
@@ -110,24 +98,7 @@
     ams22: "assets/media/city/amsterdam-1.webp"
   };
 
-  const CREDS = [
-    {
-      i: "ministry",
-      t: { en: "Authorised organiser by the Ministry of Trade of Türkiye", tr: "T.C. Ticaret Bakanlığı tarafından yetkilendirilmiş organizatör" },
-      d: { en: "ALZ International is the first private-sector fair company licensed by the Ministry of Trade of the Republic of Türkiye to organise fairs abroad.", tr: "ALZ International, T.C. Ticaret Bakanlığı'ndan yurt dışında fuar düzenleme yetkisi alan ilk özel sektör fuarcılık şirketidir." }
-    },
-    {
-      i: "verified",
-      t: { en: "National participation licence (2024)", tr: "Milli katılım yetki belgesi (2024)" },
-      d: { en: "Authorised by the Ministry of Trade of the Republic of Türkiye for national participation in international fairs abroad.", tr: "T.C. Ticaret Bakanlığı tarafından yurt dışı fuarlarda milli katılım organizasyonu yetkisine sahiptir." }
-    }
-  ];
-
   function render() {
-    $("#abCredGrid").innerHTML = CREDS.map((c) =>
-      `<article class="pg-card who"><span class="ic">${H.svg(c.i, "ico")}</span><h3>${H.esc(H.L(c.t))}</h3><p>${H.esc(H.L(c.d))}</p></article>`
-    ).join("");
-
     const events = H.data.EVENTS || [];
     const byYear = {};
     events.forEach((e) => { (byYear[e.year] = byYear[e.year] || []).push(e); });

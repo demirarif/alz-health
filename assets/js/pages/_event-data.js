@@ -132,7 +132,7 @@ const additions = {
   ber23: {
     iso: "2023-01-16",
     dates: { en: "16–17 January 2023", tr: "16–17 Ocak 2023" },
-    source: "https://td-ihk.de/Content/MainSite/assets/files/BERLIN%20HEALTH%20TOURI%CC%87SM%20EXPO%20BROCHURE%20GERMAN.pdf"
+    source: null
   },
   mos24: {
     iso: "2024-10-04",

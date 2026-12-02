@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261202-12">
-  <link rel="stylesheet" href="assets/css/mobile-sections.css?v=20261202-12">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261202-13">
+  <link rel="stylesheet" href="assets/css/mobile-sections.css">
   <link rel="stylesheet" href="assets/css/hero.css?v=20261202-12">
   <link rel="stylesheet" href="assets/css/map-mobile.css" media="(max-width: 767px)">
   <link rel="stylesheet" href="assets/css/icons-crisp.css">
@@ -111,12 +111,13 @@
             <h3><i data-i="phone" data-c="ico"></i><span data-i18n="contact.channels">Phone, email and WhatsApp</span>
             </h3>
             <div class="contact-links">
+              <p><i data-i="phone" data-c="ico"></i><a href="tel:+31621343021" data-i18n="contact.euPhone">+31 6 21343021</a></p>
               <p><i data-i="phone" data-c="ico"></i><a href="tel:+903122190200" data-i18n="contact.ankaraPhone">+90 312
                   219 02 00</a></p>
               <p><i data-i="mail" data-c="ico"></i><a href="mailto:info@alzgrup.com.tr"
                   data-i18n="contact.emailValue">info@alzgrup.com.tr</a></p>
             </div>
-            <a class="btn btn-sec" id="contactWhatsApp" href="https://wa.me/903122190200" target="_blank"
+            <a class="btn btn-sec" id="contactWhatsApp" href="https://wa.me/31621343021" target="_blank"
               rel="noopener"><i data-i="whatsapp" data-c="ico"></i><span data-i18n="contact.whatsapp">Chat on
                 WhatsApp</span></a>
           </div>
@@ -126,19 +127,18 @@
           <div class="pg-head">
             <h2 id="messageTitle"><i data-i="mail" data-c="ico"></i><span data-i18n="contact.message">Write to us</span>
             </h2>
-            <p id="contactDemo" data-i18n="contact.demo">This is a demo form. It checks your entries in the browser. Use
-              the email link for a reply.</p>
+            <p id="contactFormHint" data-i18n="contact.formHint">Write your message here, then send it from your email app.</p>
           </div>
           <form class="contact-form" id="contactForm" novalidate aria-labelledby="messageTitle"
-            aria-describedby="contactDemo">
+            aria-describedby="contactFormHint">
             <div class="contact-form-row">
               <label><span data-i18n="contact.name">Name</span><input type="text" name="name" autocomplete="name"
                   required></label>
               <label><span data-i18n="contact.email">Email address</span><input type="email" name="email"
                   autocomplete="email" required></label>
             </div>
-            <label><span data-i18n="contact.phone">Phone (optional)</span><input type="tel" name="phone"
-                autocomplete="tel"></label>
+            <label><span data-i18n="contact.phone">Phone number</span><input type="tel" name="phone"
+                autocomplete="tel" required></label>
             <label><span data-i18n="contact.topic">Topic</span>
               <select name="topic">
                 <option value="general" data-i18n="contact.general">General enquiry</option>
@@ -150,7 +150,8 @@
             <label><span data-i18n="contact.body">Your message</span><textarea name="message" rows="5"
                 required></textarea></label>
             <div class="contact-submit">
-              <button class="btn btn-cta" type="submit"><span data-i18n="contact.submit">Submit demo</span></button>
+              <button class="btn btn-cta" type="submit"><span data-i18n="contact.submit">Prepare email</span></button>
+              <a class="btn btn-sec" id="contactDraft" data-i18n="contact.openDraft" hidden>Open email app</a>
               <p id="contactStatus" class="contact-status" role="status" aria-live="polite"></p>
             </div>
           </form>
@@ -199,13 +200,11 @@
           <button type="button" data-href="faq.html" data-i18n="nav.faq">FAQ</button>
         </div>
         <div class="ftr-col ftr-contact">
-          <details class="ftr-contact-details">
-            <summary data-i18n="ft.contact">Contact</summary>
-            <p class="ftr-c"><i data-i="phone" data-c="ico"></i><a href="tel:+903122190200">+90 312 219 02 00</a></p>
-          </details>
-          <p class="ftr-c ftr-email"><i data-i="mail" data-c="ico"></i><a
-              href="mailto:info@alzgrup.com.tr">info@alzgrup.com.tr</a></p>
-        </div>
+      <h3 data-i18n="ft.contact">Contact</h3>
+      <p class="ftr-c"><i data-i="phone" data-c="ico"></i><a href="tel:+31621343021">+31 6 21343021</a></p>
+      <p class="ftr-c"><i data-i="phone" data-c="ico"></i><a href="tel:+903122190200">+90 312 219 02 00</a></p>
+      <p class="ftr-c ftr-email"><i data-i="mail" data-c="ico"></i><a href="mailto:info@alzgrup.com.tr">info@alzgrup.com.tr</a></p>
+    </div>
       </div>
       <nav class="wrap ftr-legal" aria-label="Legal" data-i18n-aria="lg.group">
         <a href="about.html" data-i18n="nav.about">About ALZ</a>
@@ -231,10 +230,10 @@
   <!-- ================= ISLAND (floating glass bar · full on the hero, compact after) ================= -->
   <div class="site-actions">
   <div class="site-social" aria-label="Social links and tickets" data-i18n-aria="action.social">
-    <a class="site-action site-action-yt" data-social="youtube" href="https://www.youtube.com/@HealthTourismExpos" target="_blank" rel="noopener" aria-label="YouTube"><i data-i="youtube"></i><span class="site-tip">YouTube</span></a>
-    <a class="site-action site-action-fb" data-social="facebook" href="https://www.facebook.com/healthtourismexpos/" target="_blank" rel="noopener" aria-label="Facebook"><i data-i="facebook"></i><span class="site-tip">Facebook</span></a>
+    <a class="site-action site-action-yt" data-social="youtube" href="https://www.youtube.com/@ALZHealthTourismExpos" target="_blank" rel="noopener" aria-label="YouTube"><i data-i="youtube"></i><span class="site-tip">YouTube</span></a>
+    <a class="site-action site-action-li" data-social="linkedin" href="https://www.linkedin.com/in/health-tourism-expos/?locale=tr" target="_blank" rel="noopener" aria-label="LinkedIn"><i data-i="linkedin"></i><span class="site-tip">LinkedIn</span></a>
     <a class="site-action site-action-ig" data-social="instagram" href="https://www.instagram.com/healthtourismexpos/" target="_blank" rel="noopener" aria-label="Instagram"><i data-i="instagram"></i><span class="site-tip">Instagram</span></a>
-    <a class="site-action site-action-wa" data-wa href="https://wa.me/" target="_blank" rel="noopener" aria-label="Write to us on WhatsApp" data-i18n-aria="wa.aria"><i data-i="whatsapp"></i><span class="site-tip">WhatsApp</span></a>
+    <a class="site-action site-action-wa" data-wa href="https://wa.me/31621343021" target="_blank" rel="noopener" aria-label="Write to us on WhatsApp" data-i18n-aria="wa.aria"><i data-i="whatsapp"></i><span class="site-tip">WhatsApp</span></a>
     <a class="site-action site-action-ticket" href="free-pass.html" aria-label="Free pass" data-i18n-aria="nav.freepass">
       <span class="site-ticket-ic"><i data-i="ticket"></i></span>
       <span class="site-ticket-lbl"><span data-i18n="nav.freepass">Free pass</span><i data-i="arrow"></i></span>
@@ -270,7 +269,7 @@
       <span class="social-row-txt"><strong data-i18n="nav.freepass">Free pass</strong><small data-i18n="chat.passSub">London 2027 · Free QR entry</small></span>
       <i data-i="arrow"></i>
     </a>
-    <a class="social-row social-row-wa" data-wa href="https://wa.me/" target="_blank" rel="noopener">
+    <a class="social-row social-row-wa" data-wa href="https://wa.me/31621343021" target="_blank" rel="noopener">
       <span class="social-row-ic"><i data-i="whatsapp"></i></span>
       <span class="social-row-txt"><strong>WhatsApp</strong><small data-i18n="wa.tip">Write on WhatsApp</small></span>
       <i data-i="arrowUR"></i>
@@ -280,14 +279,14 @@
       <span class="social-row-txt"><strong>Instagram</strong><small>@healthtourismexpos</small></span>
       <i data-i="arrowUR"></i>
     </a>
-    <a class="social-row social-row-yt" data-social="youtube" href="https://www.youtube.com/@HealthTourismExpos" target="_blank" rel="noopener">
+    <a class="social-row social-row-yt" data-social="youtube" href="https://www.youtube.com/@ALZHealthTourismExpos" target="_blank" rel="noopener">
       <span class="social-row-ic"><i data-i="youtube"></i></span>
-      <span class="social-row-txt"><strong>YouTube</strong><small>@HealthTourismExpos</small></span>
+      <span class="social-row-txt"><strong>YouTube</strong><small>@ALZHealthTourismExpos</small></span>
       <i data-i="arrowUR"></i>
     </a>
-    <a class="social-row social-row-fb" data-social="facebook" href="https://www.facebook.com/healthtourismexpos/" target="_blank" rel="noopener">
-      <span class="social-row-ic"><i data-i="facebook"></i></span>
-      <span class="social-row-txt"><strong>Facebook</strong><small>Health Tourism Expos</small></span>
+    <a class="social-row social-row-li" data-social="linkedin" href="https://www.linkedin.com/in/health-tourism-expos/?locale=tr" target="_blank" rel="noopener">
+      <span class="social-row-ic"><i data-i="linkedin"></i></span>
+      <span class="social-row-txt"><strong>LinkedIn</strong><small>Health Tourism Expos</small></span>
       <i data-i="arrowUR"></i>
     </a>
   </div>
@@ -315,7 +314,8 @@
   </form>
   <div class="chat-foot">
     <span data-i18n="chat.directLabel">Prefer direct support?</span>
-    <a data-wa href="https://wa.me/" target="_blank" rel="noopener"><i data-i="whatsapp"></i><span>WhatsApp</span></a>
+    <a data-wa href="https://wa.me/31621343021" target="_blank" rel="noopener"><i data-i="whatsapp"></i><span>WhatsApp</span></a>
+    <a href="tel:+31621343021"><i data-i="phone"></i><span>+31 6 21343021</span></a>
     <a href="tel:+903122190200"><i data-i="phone"></i><span>+90 312 219 02 00</span></a>
   </div>
 </section>
@@ -349,12 +349,13 @@
             B2B</span></button>
         <button class="btn btn-sec" type="button" data-href="exhibit.html"><span data-i18n="b2b.exhibit">Exhibit with
             us</span></button>
-        <a class="btn btn-sec wa" data-wa href="https://wa.me/" target="_blank" rel="noopener"><i
+        <a class="btn btn-sec wa" data-wa href="https://wa.me/31621343021" target="_blank" rel="noopener"><i
             data-i="whatsapp"></i><span data-i18n="wa.tip">Write on WhatsApp</span></a>
         <div class="menu-contact">
-          <p><i data-i="phone" data-c="ico"></i><a href="tel:+903122190200">+90 312 219 02 00</a></p>
-          <p><i data-i="mail" data-c="ico"></i><a href="mailto:info@alzgrup.com.tr">info@alzgrup.com.tr</a></p>
-        </div>
+        <p><i data-i="phone" data-c="ico"></i><a href="tel:+31621343021">+31 6 21343021</a></p>
+        <p><i data-i="phone" data-c="ico"></i><a href="tel:+903122190200">+90 312 219 02 00</a></p>
+        <p><i data-i="mail" data-c="ico"></i><a href="mailto:info@alzgrup.com.tr">info@alzgrup.com.tr</a></p>
+      </div>
         <span class="lang" role="group" aria-label="Language"><button type="button" data-lang="en"
             aria-pressed="true">EN</button><button type="button" data-lang="tr" aria-pressed="false">TR</button></span>
       </div>
@@ -399,12 +400,12 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/icons.js?v=20261202-12"></script>
+  <script src="assets/js/icons.js?v=20261202-13"></script>
   <script src="assets/js/map-light.js"></script>
-  <script src="assets/js/app.js?v=20261202-8"></script>
+  <script src="assets/js/app.js?v=20261202-13"></script>
   <script src="assets/js/legal-links.js"></script>
   <script src="assets/js/cookie-prefs.js"></script>
-  <script src="assets/js/pages/contact.js"></script>
+  <script src="assets/js/pages/contact.js?v=20261202-13"></script>
 </body>
 
 </html>
