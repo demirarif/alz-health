@@ -11,13 +11,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="assets/css/mobile-sections.css">
-<link rel="stylesheet" href="assets/css/hero.css">
+<link rel="stylesheet" href="assets/css/style.css?v=20261202-12">
+<link rel="stylesheet" href="assets/css/mobile-sections.css?v=20261202-12">
+<link rel="stylesheet" href="assets/css/hero.css?v=20261202-12">
 <link rel="stylesheet" href="assets/css/map-mobile.css" media="(max-width: 767px)">
 <link rel="stylesheet" href="assets/css/icons-crisp.css">
 <link rel="stylesheet" href="assets/css/pages/_page.css">
-<link rel="stylesheet" href="assets/css/pages/exhibit.css">
+<link rel="stylesheet" href="assets/css/pages/exhibit.css?v=20261202-12">
 <link rel="stylesheet" href="assets/css/cookie-prefs.css">
 </head>
 <body class="inner" data-title="exhibit.docTitle">
@@ -59,8 +59,8 @@
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html" data-i18n="pg.home">Home</a><span aria-hidden="true">/</span><span aria-current="page" data-i18n="exp.crumb">Exhibiting with a stand</span></nav>
       <p class="eyebrow on-dark aud b2b"><b data-i18n="exp.eyebrowTag">Exhibiting with a stand</b><span data-i18n="exp.eyebrowSub">Healthcare providers &amp; health tourism agencies</span></p>
       <h1 id="pgTitle" data-i18n="exp.title">Connect your organisation with visitors and industry professionals</h1>
-      <p class="lead" data-i18n="exp.lead">Meet visitors exploring treatment options abroad face to face, and build new partnerships across two days of one-to-one B2B meetings with health tourism agencies and industry professionals in the host country.</p>
-      <div class="actions"><button class="btn btn-cta" type="button" data-modal="exhibit"><span data-i18n="exp.contactCta">Contact us now</span><i data-i="arrow"></i></button><a class="btn btn-sec" href="tel:+903122190200"><i data-i="phone"></i><span>+90 312 219 02 00</span></a><a class="btn btn-sec wa" data-wa href="https://wa.me/" target="_blank" rel="noopener"><i data-i="whatsapp"></i><span data-i18n="wa.tip">Write on WhatsApp</span></a></div>
+      <p class="lead" data-i18n="exp.lead">Take your place at one of Europe’s largest health tourism expos. Meet patients seeking treatment face to face, and expand your international network through two days of B2B meetings with health tourism agencies and facilitators in the host country.</p>
+      <div class="actions"><button class="btn btn-cta" type="button" data-modal="exhibit"><span data-i18n="exp.contactCta">Become an Exhibitor</span><i data-i="arrow"></i></button><a class="btn btn-sec" href="tel:+903122190200"><i data-i="phone"></i><span>+90 312 219 02 00</span></a><a class="btn btn-sec wa" data-wa href="https://wa.me/" target="_blank" rel="noopener"><i data-i="whatsapp"></i><span data-i18n="wa.tip">Write on WhatsApp</span></a></div>
     </div>
   </section>
   <section class="pg-sec" aria-labelledby="exWhy">
@@ -82,7 +82,7 @@
   </section>
   <section class="pg-sec" aria-labelledby="exNext">
     <div class="wrap">
-      <div class="pg-head"><p class="eyebrow" data-i18n="exp.nextEy">Upcoming expos</p><h2 id="exNext" data-i18n="exp.nextT">Choose your next stand</h2></div>
+      <div class="pg-head"><h2 id="exNext" data-i18n="exp.nextT">Upcoming expos</h2></div>
       <div class="pg-grid c2" id="exNextList"></div>
     </div>
   </section>
@@ -101,7 +101,7 @@
   <section class="pg-sec soft cta-band" aria-labelledby="exCta">
     <div class="wrap">
       <div><h2 id="exCta" data-i18n="exp.ctaT">Get in touch to exhibit with a stand</h2><p data-i18n="exp.ctaL">Contact the ALZ team directly for stand options, participation details and the B2B programme.</p></div>
-      <div class="actions"><button class="btn btn-cta" type="button" data-modal="exhibit"><span data-i18n="exp.contactCta">Contact us now</span><i data-i="arrow"></i></button><a class="btn btn-sec wa" data-wa href="https://wa.me/" target="_blank" rel="noopener"><i data-i="whatsapp"></i><span data-i18n="wa.tip">Write on WhatsApp</span></a></div>
+      <div class="actions"><button class="btn btn-cta" type="button" data-modal="exhibit"><span data-i18n="exp.contactCta">Become an Exhibitor</span><i data-i="arrow"></i></button><a class="btn btn-sec wa" data-wa href="https://wa.me/" target="_blank" rel="noopener"><i data-i="whatsapp"></i><span data-i18n="wa.tip">Write on WhatsApp</span></a></div>
     </div>
   </section>
 </main>
@@ -170,41 +170,92 @@
 <!-- ================= ISLAND (floating glass bar · full on the hero, compact after) ================= -->
 <div class="site-actions">
   <div class="site-social" aria-label="Social links and tickets" data-i18n-aria="action.social">
-    <a class="site-action" data-wa href="https://wa.me/" target="_blank" rel="noopener" aria-label="Write to us on WhatsApp" data-i18n-aria="wa.aria"><i data-i="whatsapp"></i></a>
-    <a class="site-action site-action-ticket" href="free-pass.html" aria-label="Free pass" data-i18n-aria="nav.freepass"><span data-i18n="nav.freepass">Free pass</span><i data-i="arrow"></i></a>
-    <button class="site-action site-social-toggle" type="button" data-overlay="socialPanel" aria-label="Social links and tickets" data-i18n-aria="action.social" aria-haspopup="dialog" aria-controls="socialPanel"><i data-i="whatsapp"></i></button>
+    <a class="site-action site-action-yt" data-social="youtube" href="https://www.youtube.com/@HealthTourismExpos" target="_blank" rel="noopener" aria-label="YouTube"><i data-i="youtube"></i><span class="site-tip">YouTube</span></a>
+    <a class="site-action site-action-fb" data-social="facebook" href="https://www.facebook.com/healthtourismexpos/" target="_blank" rel="noopener" aria-label="Facebook"><i data-i="facebook"></i><span class="site-tip">Facebook</span></a>
+    <a class="site-action site-action-ig" data-social="instagram" href="https://www.instagram.com/healthtourismexpos/" target="_blank" rel="noopener" aria-label="Instagram"><i data-i="instagram"></i><span class="site-tip">Instagram</span></a>
+    <a class="site-action site-action-wa" data-wa href="https://wa.me/" target="_blank" rel="noopener" aria-label="Write to us on WhatsApp" data-i18n-aria="wa.aria"><i data-i="whatsapp"></i><span class="site-tip">WhatsApp</span></a>
+    <a class="site-action site-action-ticket" href="free-pass.html" aria-label="Free pass" data-i18n-aria="nav.freepass">
+      <span class="site-ticket-ic"><i data-i="ticket"></i></span>
+      <span class="site-ticket-lbl"><span data-i18n="nav.freepass">Free pass</span><i data-i="arrow"></i></span>
+    </a>
+    <button class="site-action site-social-toggle" type="button" data-overlay="socialPanel" aria-label="Social links and tickets" data-i18n-aria="action.social" aria-haspopup="dialog" aria-controls="socialPanel" data-orb="whatsapp"><i data-i="whatsapp"></i></button>
   </div>
-  <button class="site-action site-chat-toggle" type="button" data-overlay="chatPanel" aria-label="Expo assistant" data-i18n-aria="action.chat" aria-haspopup="dialog" aria-controls="chatPanel"><i data-i="chat"></i><span class="site-chat-hint" data-i18n="chat.hint">I can help with questions about the expo.</span></button>
+  <button class="site-action site-chat-toggle" type="button" data-overlay="chatPanel" aria-label="Expo assistant" data-i18n-aria="action.chat" aria-haspopup="dialog" aria-controls="chatPanel" aria-expanded="false">
+    <span class="site-chat-ic site-chat-ic-open"><i data-i="chat"></i></span>
+    <span class="site-chat-ic site-chat-ic-close" aria-hidden="true"><i data-i="x"></i></span>
+    <span class="site-chat-badge" aria-hidden="true">1</span>
+    <span class="site-chat-hint" aria-hidden="true">
+      <span class="site-chat-dots"><i></i><i></i><i></i></span>
+      <span class="site-chat-hint-txt" data-i18n="chat.hint">I can help with questions about the expo.</span>
+    </span>
+  </button>
 </div>
 
 
 <!-- ================= OVERLAYS ================= -->
 <div class="scrim" id="scrim" hidden></div>
 
-<section class="overlay action-panel" id="socialPanel" role="dialog" aria-modal="true" aria-labelledby="socialPanelTitle" hidden>
+<section class="overlay action-panel social-sheet" id="socialPanel" role="dialog" aria-modal="true" aria-labelledby="socialPanelTitle" hidden>
   <div class="action-panel-head">
-    <h2 id="socialPanelTitle" data-i18n="action.social">Social links and tickets</h2>
+    <div class="social-sheet-title">
+      <span class="social-sheet-eyebrow">ALZ International</span>
+      <h2 id="socialPanelTitle" data-i18n="action.social">Social links and tickets</h2>
+    </div>
     <button class="ibtn" type="button" data-close aria-label="Close" data-i18n-aria="aria.close"><i data-i="x"></i></button>
   </div>
-  <div class="action-panel-links">
-    <a class="btn btn-sec" data-wa href="https://wa.me/" target="_blank" rel="noopener"><i data-i="whatsapp"></i><span>WhatsApp</span></a>
-    <a class="btn btn-cta" href="free-pass.html"><span data-i18n="nav.freepass">Free pass</span><i data-i="arrow"></i></a>
+  <div class="social-sheet-list">
+    <a class="social-row social-row-ticket" href="free-pass.html">
+      <span class="social-row-ic"><i data-i="ticket"></i></span>
+      <span class="social-row-txt"><strong data-i18n="nav.freepass">Free pass</strong><small data-i18n="chat.passSub">London 2027 · Free QR entry</small></span>
+      <i data-i="arrow"></i>
+    </a>
+    <a class="social-row social-row-wa" data-wa href="https://wa.me/" target="_blank" rel="noopener">
+      <span class="social-row-ic"><i data-i="whatsapp"></i></span>
+      <span class="social-row-txt"><strong>WhatsApp</strong><small data-i18n="wa.tip">Write on WhatsApp</small></span>
+      <i data-i="arrowUR"></i>
+    </a>
+    <a class="social-row social-row-ig" data-social="instagram" href="https://www.instagram.com/healthtourismexpos/" target="_blank" rel="noopener">
+      <span class="social-row-ic"><i data-i="instagram"></i></span>
+      <span class="social-row-txt"><strong>Instagram</strong><small>@healthtourismexpos</small></span>
+      <i data-i="arrowUR"></i>
+    </a>
+    <a class="social-row social-row-yt" data-social="youtube" href="https://www.youtube.com/@HealthTourismExpos" target="_blank" rel="noopener">
+      <span class="social-row-ic"><i data-i="youtube"></i></span>
+      <span class="social-row-txt"><strong>YouTube</strong><small>@HealthTourismExpos</small></span>
+      <i data-i="arrowUR"></i>
+    </a>
+    <a class="social-row social-row-fb" data-social="facebook" href="https://www.facebook.com/healthtourismexpos/" target="_blank" rel="noopener">
+      <span class="social-row-ic"><i data-i="facebook"></i></span>
+      <span class="social-row-txt"><strong>Facebook</strong><small>Health Tourism Expos</small></span>
+      <i data-i="arrowUR"></i>
+    </a>
   </div>
 </section>
 
-<section class="overlay action-panel" id="chatPanel" role="dialog" aria-modal="true" aria-labelledby="chatPanelTitle" hidden>
-  <div class="action-panel-head">
-    <h2 id="chatPanelTitle" data-i18n="action.chat">Expo assistant</h2>
-    <button class="ibtn" type="button" data-close aria-label="Close" data-i18n-aria="aria.close"><i data-i="x"></i></button>
+<section class="overlay action-panel chat-panel" id="chatPanel" role="dialog" aria-modal="true" aria-labelledby="chatPanelTitle" hidden>
+  <div class="chat-head">
+    <div class="chat-agent">
+      <div class="chat-avatar" aria-hidden="true"><img src="assets/media/brand/alz-mark-white.png" alt="" width="26" height="12"></div>
+      <div class="chat-agent-meta">
+        <h2 id="chatPanelTitle" data-i18n="chat.title">ALZ Expo Assistant</h2>
+        <p class="chat-status"><span class="chat-status-dot" aria-hidden="true"></span><span data-i18n="chat.online">Online · Replies instantly</span></p>
+      </div>
+    </div>
+    <div class="chat-head-acts">
+      <button class="chat-hbtn" type="button" id="chatReset" aria-label="New conversation" data-i18n-aria="chat.reset"><i data-i="refresh"></i></button>
+      <button class="chat-hbtn" type="button" data-close aria-label="Close" data-i18n-aria="aria.close"><i data-i="x"></i></button>
+    </div>
   </div>
-  <p class="chat-preview" data-i18n="chat.preview">Online chat is coming soon. You can find answers in the FAQ or contact the ALZ team.</p>
-  <div class="action-panel-links">
-    <a class="btn btn-sec" href="faq.html"><span data-i18n="chat.faq">View FAQ</span></a>
-    <a class="btn btn-sec" href="contact.html"><span data-i18n="nav.contact">Contact</span></a>
-  </div>
-  <div class="chat-composer">
-    <input type="text" placeholder="Write your question" data-i18n-ph="chat.input" aria-label="Write your question" data-i18n-aria="chat.input" disabled>
-    <button class="btn btn-cta" type="button" disabled data-i18n="chat.send">Send</button>
+  <div class="chat-thread thin" id="chatThread" role="log" aria-live="polite" aria-relevant="additions"></div>
+  <div class="chat-quick" id="chatQuick" aria-label="Suggested questions" data-i18n-aria="chat.quickAria"></div>
+  <form class="chat-composer" id="chatForm" autocomplete="off">
+    <input id="chatInput" type="text" placeholder="Type your message…" data-i18n-ph="chat.input" aria-label="Type your message" data-i18n-aria="chat.input" maxlength="400">
+    <button class="chat-send" type="submit" id="chatSend" aria-label="Send" data-i18n-aria="chat.send"><i data-i="send"></i></button>
+  </form>
+  <div class="chat-foot">
+    <span data-i18n="chat.directLabel">Prefer direct support?</span>
+    <a data-wa href="https://wa.me/" target="_blank" rel="noopener"><i data-i="whatsapp"></i><span>WhatsApp</span></a>
+    <a href="tel:+903122190200"><i data-i="phone"></i><span>+90 312 219 02 00</span></a>
   </div>
 </section>
 
@@ -271,11 +322,11 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/icons.js"></script>
+<script src="assets/js/icons.js?v=20261202-12"></script>
 <script src="assets/js/map-light.js"></script>
-<script src="assets/js/app.js"></script>
+<script src="assets/js/app.js?v=20261202-8"></script>
 <script src="assets/js/legal-links.js"></script>
 <script src="assets/js/cookie-prefs.js"></script>
-<script src="assets/js/pages/exhibit.js"></script>
+<script src="assets/js/pages/exhibit.js?v=20261202-12"></script>
 </body>
 </html>

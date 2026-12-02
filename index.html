@@ -11,9 +11,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="assets/css/mobile-sections.css">
-<link rel="stylesheet" href="assets/css/hero.css">
+<link rel="stylesheet" href="assets/css/style.css?v=20261202-12">
+<link rel="stylesheet" href="assets/css/mobile-sections.css?v=20261202-11">
+<link rel="stylesheet" href="assets/css/hero.css?v=20261202-12">
 <link rel="stylesheet" href="assets/css/map-mobile.css" media="(max-width: 767px)">
 <link rel="stylesheet" href="assets/css/icons-crisp.css">
 <link rel="stylesheet" href="assets/css/cookie-prefs.css">
@@ -71,7 +71,8 @@
     </div>
     <div class="hero-actions">
       <button class="btn btn-sec" type="button" data-drawer="programme"><span data-i18n="hero.programme">View programme</span></button>
-      <button class="btn btn-sec" type="button" data-href="events.html?year=2027"><span data-i18n="hero.all">All 2027 events</span><i data-i="chev"></i></button>
+      <button class="btn btn-sec" id="heroExpoToggle" type="button" popovertarget="heroExpoList" aria-controls="heroExpoList" aria-expanded="false"><span data-i18n="hero.all">All 2027 expos</span><i data-i="chev"></i></button>
+      <ul class="hero-expo-list" id="heroExpoList" popover="auto" aria-labelledby="heroExpoToggle"></ul>
     </div>
   </div>
   <button class="ibtn vid-toggle" type="button" id="vidToggle" aria-label="Pause background video"><i data-i="pause"></i></button>
@@ -88,7 +89,7 @@
       </div>
       <div class="seg" role="tablist" aria-label="Browse by" id="careMode">
         <button type="button" role="tab" data-caremode="treatment" aria-selected="true"><span data-i18n="care.byT">By treatment</span></button>
-        <button type="button" role="tab" data-caremode="hospital" aria-selected="false"><span data-i18n="care.byH">By hospital</span></button>
+        <button type="button" role="tab" data-caremode="hospital" aria-selected="false"><span data-i18n="care.byH">By organisation</span></button>
       </div>
       <button class="btn-link" type="button" id="careAll"><span data-i18n="care.all">View all</span><i data-i="arrow"></i></button>
     </div>
@@ -160,8 +161,7 @@
           <li><i data-i="check"></i><span data-i18n="tk.v2">Meet specialists face to face</span></li>
           <li><i data-i="check"></i><span data-i18n="tk.v3">Explore your healthcare options</span></li>
         </ul>
-        <button class="btn btn-cta" type="button" data-href="free-pass.html"><span data-i18n="tk.vBtn">Get free pass</span><i data-i="arrow"></i></button>
-        <p class="t-meta" data-i18n="tk.meta">QR pass by email</p>
+        <button class="btn btn-cta" type="button" data-href="free-pass.html"><span data-i18n="nav.freepass">Free pass</span><i data-i="arrow"></i></button>
       </article>
       <article class="ticket pro rv">
         <div class="t-top"><span class="t-kind" data-i18n="tk.p">Professionals</span><span class="t-price" data-i18n="tk.free">Free</span></div>
@@ -171,8 +171,7 @@
           <li><i data-i="check"></i><span data-i18n="tk.p2">Meet exhibitors and healthcare professionals</span></li>
           <li><i data-i="check"></i><span data-i18n="tk.p3">Separate invitation required for B2B</span></li>
         </ul>
-        <button class="btn btn-sec" type="button" data-href="free-pass.html?type=professional"><span data-i18n="tk.pBtn">Get professional pass</span><i data-i="arrow"></i></button>
-        <p class="t-meta" data-i18n="tk.meta">QR pass by email</p>
+        <button class="btn btn-sec" type="button" data-href="free-pass.html?type=professional"><span data-i18n="nav.freepass">Free pass</span><i data-i="arrow"></i></button>
       </article>
       <article class="venue rv">
         <div class="v-media"><img src="assets/media/expo/london-westminster.jpg" alt="HTE flags outside Westminster Abbey, next to the QEII Centre" data-i18n-alt="tk.vAlt" loading="lazy"></div>
@@ -201,8 +200,8 @@
         <p class="lead" data-i18n="ex.lead">Meet visitors exploring healthcare options and take part in ALZ-coordinated B2B meetings.</p>
       </div>
       <div class="exh-stats">
-        <div><b data-i18n="ex.s1n">2 days</b><span data-i18n="ex.s1">Expo and B2B</span></div>
-        <div><b data-i18n="ex.s2n">One-to-one</b><span data-i18n="ex.s2">B2B meetings</span></div>
+        <div><b data-i18n="ex.s1n">2 days</b><span data-i18n="ex.s1">Expo access</span></div>
+        <div><b data-i18n="ex.s2n">One-to-one</b><span data-i18n="ex.s2">Scheduled meetings</span></div>
         <div><b data-i18n="ex.s3n">98%</b><span data-i18n="ex.s3">of visitors report a very positive experience</span></div>
       </div>
       <div class="exh-quotes">
@@ -240,7 +239,7 @@
       <p class="sec-rule" aria-hidden="true"><b>06 / 08</b><i></i><span data-i18n="rule.ctx">London · Feb 2027</span></p>
       <p class="eyebrow" data-i18n="vo.eyebrow">Exhibitor voices</p>
       <h2 id="voTitle" data-i18n="vo.title">Heard on the show floor</h2>
-      <p class="lead" data-i18n="vo.lead">Exhibitors talk about the visitors they met and their experiences at the expo.</p>
+      <p class="lead" data-i18n="vo.lead">Exhibitors describe the one-to-one meetings they held, the visitors they met at their stands and the new business relationships they built. Their accounts from the show floor explain why they return.</p>
     </div>
     <div class="vo-area">
       <div class="vo-stack" id="voStack" role="region" aria-roledescription="carousel" aria-label="Exhibitor quotes" data-i18n-aria="vo.listLabel"></div>
@@ -254,8 +253,8 @@
 <section class="sec fit dark" id="b2b" aria-labelledby="b2bTitle">
   <div class="blobs b" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wrap b2b-wrap">
+    <p class="sec-rule" aria-hidden="true"><b>07 / 08</b><i></i><span data-i18n="rule.ctx">London · Feb 2027</span></p>
     <div class="b2b-copy rv">
-      <p class="sec-rule" aria-hidden="true"><b>07 / 08</b><i></i><span data-i18n="rule.ctx">London · Feb 2027</span></p>
       <p class="eyebrow on-dark aud b2b"><b data-i18n="aud.b2b">Professionals</b><span data-i18n="aud.b2bSub">Hospitals, Clinics &amp; Health Tourism Agencies</span></p>
       <h2 id="b2bTitle" data-i18n="b2b.title">Meet healthcare professionals face to face</h2>
       <p class="lead" data-i18n="b2b.lead">ALZ coordinates one-to-one meetings for exhibitors with stands and invited healthcare professionals.</p>
@@ -279,9 +278,9 @@
 <!-- ================= 8 · FAQ + GUIDES ================= -->
 <section class="sec fit faq" id="faq" aria-labelledby="faqTitle">
   <div class="wrap faq-wrap">
+    <p class="sec-rule" aria-hidden="true"><b>08 / 08</b><i></i><span data-i18n="rule.ctx">London · Feb 2027</span></p>
     <div class="faq-col">
       <div class="faq-head">
-        <p class="sec-rule" aria-hidden="true"><b>08 / 08</b><i></i><span data-i18n="rule.ctx">London · Feb 2027</span></p>
         <p class="eyebrow" data-i18n="faq.eyebrow">FAQ</p>
         <h2 id="faqTitle" data-i18n="faq.title">Questions before your visit</h2>
       </div>
@@ -371,11 +370,25 @@
 <!-- ================= ISLAND (floating glass bar · full on the hero, compact after) ================= -->
 <div class="site-actions">
   <div class="site-social" aria-label="Social links and tickets" data-i18n-aria="action.social">
-    <a class="site-action" data-wa href="https://wa.me/" target="_blank" rel="noopener" aria-label="Write to us on WhatsApp" data-i18n-aria="wa.aria"><i data-i="whatsapp"></i></a>
-    <a class="site-action site-action-ticket" href="free-pass.html" aria-label="Free pass" data-i18n-aria="nav.freepass"><span data-i18n="nav.freepass">Free pass</span><i data-i="arrow"></i></a>
-    <button class="site-action site-social-toggle" type="button" data-overlay="socialPanel" aria-label="Social links and tickets" data-i18n-aria="action.social" aria-haspopup="dialog" aria-controls="socialPanel"><i data-i="whatsapp"></i></button>
+    <a class="site-action site-action-yt" data-social="youtube" href="https://www.youtube.com/@HealthTourismExpos" target="_blank" rel="noopener" aria-label="YouTube"><i data-i="youtube"></i><span class="site-tip">YouTube</span></a>
+    <a class="site-action site-action-fb" data-social="facebook" href="https://www.facebook.com/healthtourismexpos/" target="_blank" rel="noopener" aria-label="Facebook"><i data-i="facebook"></i><span class="site-tip">Facebook</span></a>
+    <a class="site-action site-action-ig" data-social="instagram" href="https://www.instagram.com/healthtourismexpos/" target="_blank" rel="noopener" aria-label="Instagram"><i data-i="instagram"></i><span class="site-tip">Instagram</span></a>
+    <a class="site-action site-action-wa" data-wa href="https://wa.me/" target="_blank" rel="noopener" aria-label="Write to us on WhatsApp" data-i18n-aria="wa.aria"><i data-i="whatsapp"></i><span class="site-tip">WhatsApp</span></a>
+    <a class="site-action site-action-ticket" href="free-pass.html" aria-label="Free pass" data-i18n-aria="nav.freepass">
+      <span class="site-ticket-ic"><i data-i="ticket"></i></span>
+      <span class="site-ticket-lbl"><span data-i18n="nav.freepass">Free pass</span><i data-i="arrow"></i></span>
+    </a>
+    <button class="site-action site-social-toggle" type="button" data-overlay="socialPanel" aria-label="Social links and tickets" data-i18n-aria="action.social" aria-haspopup="dialog" aria-controls="socialPanel" data-orb="whatsapp"><i data-i="whatsapp"></i></button>
   </div>
-  <button class="site-action site-chat-toggle" type="button" data-overlay="chatPanel" aria-label="Expo assistant" data-i18n-aria="action.chat" aria-haspopup="dialog" aria-controls="chatPanel"><i data-i="chat"></i><span class="site-chat-hint" data-i18n="chat.hint">I can help with questions about the expo.</span></button>
+  <button class="site-action site-chat-toggle" type="button" data-overlay="chatPanel" aria-label="Expo assistant" data-i18n-aria="action.chat" aria-haspopup="dialog" aria-controls="chatPanel" aria-expanded="false">
+    <span class="site-chat-ic site-chat-ic-open"><i data-i="chat"></i></span>
+    <span class="site-chat-ic site-chat-ic-close" aria-hidden="true"><i data-i="x"></i></span>
+    <span class="site-chat-badge" aria-hidden="true">1</span>
+    <span class="site-chat-hint" aria-hidden="true">
+      <span class="site-chat-dots"><i></i><i></i><i></i></span>
+      <span class="site-chat-hint-txt" data-i18n="chat.hint">I can help with questions about the expo.</span>
+    </span>
+  </button>
 </div>
 
 <div class="island" id="island" role="region" aria-label="Quick actions" data-i18n-aria="aria.island">
@@ -391,30 +404,67 @@
 <!-- ================= OVERLAYS ================= -->
 <div class="scrim" id="scrim" hidden></div>
 
-<section class="overlay action-panel" id="socialPanel" role="dialog" aria-modal="true" aria-labelledby="socialPanelTitle" hidden>
+<section class="overlay action-panel social-sheet" id="socialPanel" role="dialog" aria-modal="true" aria-labelledby="socialPanelTitle" hidden>
   <div class="action-panel-head">
-    <h2 id="socialPanelTitle" data-i18n="action.social">Social links and tickets</h2>
+    <div class="social-sheet-title">
+      <span class="social-sheet-eyebrow">ALZ International</span>
+      <h2 id="socialPanelTitle" data-i18n="action.social">Social links and tickets</h2>
+    </div>
     <button class="ibtn" type="button" data-close aria-label="Close" data-i18n-aria="aria.close"><i data-i="x"></i></button>
   </div>
-  <div class="action-panel-links">
-    <a class="btn btn-sec" data-wa href="https://wa.me/" target="_blank" rel="noopener"><i data-i="whatsapp"></i><span>WhatsApp</span></a>
-    <a class="btn btn-cta" href="free-pass.html"><span data-i18n="nav.freepass">Free pass</span><i data-i="arrow"></i></a>
+  <div class="social-sheet-list">
+    <a class="social-row social-row-ticket" href="free-pass.html">
+      <span class="social-row-ic"><i data-i="ticket"></i></span>
+      <span class="social-row-txt"><strong data-i18n="nav.freepass">Free pass</strong><small data-i18n="chat.passSub">London 2027 · Free QR entry</small></span>
+      <i data-i="arrow"></i>
+    </a>
+    <a class="social-row social-row-wa" data-wa href="https://wa.me/" target="_blank" rel="noopener">
+      <span class="social-row-ic"><i data-i="whatsapp"></i></span>
+      <span class="social-row-txt"><strong>WhatsApp</strong><small data-i18n="wa.tip">Write on WhatsApp</small></span>
+      <i data-i="arrowUR"></i>
+    </a>
+    <a class="social-row social-row-ig" data-social="instagram" href="https://www.instagram.com/healthtourismexpos/" target="_blank" rel="noopener">
+      <span class="social-row-ic"><i data-i="instagram"></i></span>
+      <span class="social-row-txt"><strong>Instagram</strong><small>@healthtourismexpos</small></span>
+      <i data-i="arrowUR"></i>
+    </a>
+    <a class="social-row social-row-yt" data-social="youtube" href="https://www.youtube.com/@HealthTourismExpos" target="_blank" rel="noopener">
+      <span class="social-row-ic"><i data-i="youtube"></i></span>
+      <span class="social-row-txt"><strong>YouTube</strong><small>@HealthTourismExpos</small></span>
+      <i data-i="arrowUR"></i>
+    </a>
+    <a class="social-row social-row-fb" data-social="facebook" href="https://www.facebook.com/healthtourismexpos/" target="_blank" rel="noopener">
+      <span class="social-row-ic"><i data-i="facebook"></i></span>
+      <span class="social-row-txt"><strong>Facebook</strong><small>Health Tourism Expos</small></span>
+      <i data-i="arrowUR"></i>
+    </a>
   </div>
 </section>
 
-<section class="overlay action-panel" id="chatPanel" role="dialog" aria-modal="true" aria-labelledby="chatPanelTitle" hidden>
-  <div class="action-panel-head">
-    <h2 id="chatPanelTitle" data-i18n="action.chat">Expo assistant</h2>
-    <button class="ibtn" type="button" data-close aria-label="Close" data-i18n-aria="aria.close"><i data-i="x"></i></button>
+<section class="overlay action-panel chat-panel" id="chatPanel" role="dialog" aria-modal="true" aria-labelledby="chatPanelTitle" hidden>
+  <div class="chat-head">
+    <div class="chat-agent">
+      <div class="chat-avatar" aria-hidden="true"><img src="assets/media/brand/alz-mark-white.png" alt="" width="26" height="12"></div>
+      <div class="chat-agent-meta">
+        <h2 id="chatPanelTitle" data-i18n="chat.title">ALZ Expo Assistant</h2>
+        <p class="chat-status"><span class="chat-status-dot" aria-hidden="true"></span><span data-i18n="chat.online">Online · Replies instantly</span></p>
+      </div>
+    </div>
+    <div class="chat-head-acts">
+      <button class="chat-hbtn" type="button" id="chatReset" aria-label="New conversation" data-i18n-aria="chat.reset"><i data-i="refresh"></i></button>
+      <button class="chat-hbtn" type="button" data-close aria-label="Close" data-i18n-aria="aria.close"><i data-i="x"></i></button>
+    </div>
   </div>
-  <p class="chat-preview" data-i18n="chat.preview">Online chat is coming soon. You can find answers in the FAQ or contact the ALZ team.</p>
-  <div class="action-panel-links">
-    <a class="btn btn-sec" href="faq.html"><span data-i18n="chat.faq">View FAQ</span></a>
-    <a class="btn btn-sec" href="contact.html"><span data-i18n="nav.contact">Contact</span></a>
-  </div>
-  <div class="chat-composer">
-    <input type="text" placeholder="Write your question" data-i18n-ph="chat.input" aria-label="Write your question" data-i18n-aria="chat.input" disabled>
-    <button class="btn btn-cta" type="button" disabled data-i18n="chat.send">Send</button>
+  <div class="chat-thread thin" id="chatThread" role="log" aria-live="polite" aria-relevant="additions"></div>
+  <div class="chat-quick" id="chatQuick" aria-label="Suggested questions" data-i18n-aria="chat.quickAria"></div>
+  <form class="chat-composer" id="chatForm" autocomplete="off">
+    <input id="chatInput" type="text" placeholder="Type your message…" data-i18n-ph="chat.input" aria-label="Type your message" data-i18n-aria="chat.input" maxlength="400">
+    <button class="chat-send" type="submit" id="chatSend" aria-label="Send" data-i18n-aria="chat.send"><i data-i="send"></i></button>
+  </form>
+  <div class="chat-foot">
+    <span data-i18n="chat.directLabel">Prefer direct support?</span>
+    <a data-wa href="https://wa.me/" target="_blank" rel="noopener"><i data-i="whatsapp"></i><span>WhatsApp</span></a>
+    <a href="tel:+903122190200"><i data-i="phone"></i><span>+90 312 219 02 00</span></a>
   </div>
 </section>
 
@@ -481,9 +531,9 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/icons.js"></script>
+<script src="assets/js/icons.js?v=20261202-12"></script>
 <script src="assets/js/map-light.js"></script>
-<script src="assets/js/app.js"></script>
+<script src="assets/js/app.js?v=20261202-11"></script>
 <script src="assets/js/legal-links.js"></script>
 <script src="assets/js/cookie-prefs.js"></script>
 </body>

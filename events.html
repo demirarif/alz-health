@@ -13,13 +13,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/mobile-sections.css">
-  <link rel="stylesheet" href="assets/css/hero.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261202-12">
+  <link rel="stylesheet" href="assets/css/mobile-sections.css?v=20261202-12">
+  <link rel="stylesheet" href="assets/css/hero.css?v=20261202-12">
   <link rel="stylesheet" href="assets/css/map-mobile.css" media="(max-width: 767px)">
   <link rel="stylesheet" href="assets/css/icons-crisp.css">
   <link rel="stylesheet" href="assets/css/pages/_page.css">
-  <link rel="stylesheet" href="assets/css/pages/events.css">
+  <link rel="stylesheet" href="assets/css/pages/events.css?v=20261202-12">
   <link rel="stylesheet" href="assets/css/cookie-prefs.css">
 </head>
 
@@ -154,7 +154,10 @@
           <button type="button" data-href="faq.html" data-i18n="nav.faq">FAQ</button>
         </div>
         <div class="ftr-col ftr-contact">
-          <h3 data-i18n="ft.contact">Contact</h3>
+          <details class="ftr-contact-details">
+            <summary data-i18n="ft.contact">Contact</summary>
+            <p class="ftr-c"><i data-i="phone" data-c="ico"></i><a href="tel:+903122190200">+90 312 219 02 00</a></p>
+          </details>
           <p class="ftr-c ftr-email"><i data-i="mail" data-c="ico"></i><a
               href="mailto:info@alzgrup.com.tr">info@alzgrup.com.tr</a></p>
         </div>
@@ -186,7 +189,10 @@
       <a class="site-action" data-wa href="https://wa.me/" target="_blank" rel="noopener"
         aria-label="Write to us on WhatsApp" data-i18n-aria="wa.aria"><i data-i="whatsapp"></i></a>
       <a class="site-action site-action-ticket" href="free-pass.html" aria-label="Free pass"
-        data-i18n-aria="nav.freepass"><span data-i18n="nav.freepass">Free pass</span><i data-i="arrow"></i></a>
+        data-i18n-aria="nav.freepass">
+        <span class="site-ticket-ic"><i data-i="ticket"></i></span>
+        <span class="site-ticket-lbl"><span data-i18n="nav.freepass">Free pass</span><i data-i="arrow"></i></span>
+      </a>
       <button class="site-action site-social-toggle" type="button" data-overlay="socialPanel"
         aria-label="Social links and tickets" data-i18n-aria="action.social" aria-haspopup="dialog"
         aria-controls="socialPanel"><i data-i="whatsapp"></i></button>
@@ -314,9 +320,9 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/icons.js?v=20261202-12"></script>
   <script src="assets/js/map-light.js"></script>
-  <script src="assets/js/app.js"></script>
+  <script src="assets/js/app.js?v=20261202-8"></script>
   <script src="assets/js/legal-links.js"></script>
   <script src="assets/js/cookie-prefs.js"></script>
   <script type="module" src="assets/js/pages/events.js"></script>

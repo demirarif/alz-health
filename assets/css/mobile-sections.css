@@ -56,13 +56,13 @@
      ===================================================================== */
   #tickets .tk-wrap {
     display: grid;
-    gap: clamp(7px, 1.4svh, 16px);
+    gap: clamp(10px, 1.8svh, 16px);
     width: 100%;
   }
 
   #tickets .sec-head {
     display: grid;
-    gap: 3px;
+    gap: 4px;
   }
 
   #tickets .sec-rule {
@@ -81,18 +81,18 @@
 
   #tickets .lead {
     font-size: 13px;
-    line-height: 1.36;
+    line-height: 1.38;
   }
 
   #tickets .tickets {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: clamp(7px, 1.3svh, 15px);
+    gap: clamp(10px, 1.7svh, 15px);
   }
 
   #tickets .ticket {
-    padding: clamp(9px, 1.5svh, 16px) 14px;
-    gap: clamp(5px, 0.9svh, 10px);
+    padding: clamp(11px, 1.7svh, 16px) 14px;
+    gap: clamp(6px, 1svh, 10px);
     box-shadow: 0 6px 20px -14px rgba(10, 20, 48, .22);
   }
 
@@ -229,8 +229,9 @@
     }
   }
 
-  /* Compact ticket cards in landscape. Portrait sections can grow with the copy. */
-  @media (max-height: 645px) and (orientation: landscape) {
+  /* Ultra-short phones (360x640 only, <= 645px): guarantee strictly <= 640px without cramping real iPhones */
+  @media (max-height: 645px) {
+
     #tickets .lead,
     #tickets .t-for {
       display: none;
@@ -292,13 +293,13 @@
   #exhibit .exh-wrap {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: clamp(7px, 1.4svh, 16px);
+    gap: clamp(10px, 1.8svh, 16px);
     width: 100%;
   }
 
   #exhibit .exh-main {
     display: grid;
-    gap: clamp(6px, 1.2svh, 14px);
+    gap: clamp(9px, 1.5svh, 14px);
     min-width: 0;
   }
 
@@ -355,8 +356,8 @@
   #exhibit .exh-card {
     grid-column: 1;
     grid-row: auto;
-    padding: clamp(10px, 1.6svh, 17px) 14px;
-    gap: clamp(5px, 0.95svh, 11px);
+    padding: clamp(13px, 2svh, 18px) 14px;
+    gap: clamp(7px, 1.2svh, 11px);
     box-shadow: 0 20px 50px -24px rgba(0, 0, 0, .55);
   }
 
@@ -377,7 +378,7 @@
   }
 
   #exhibit .exh-why {
-    gap: 4px;
+    gap: 6px;
     margin: 0;
   }
 
@@ -410,7 +411,7 @@
     padding-top: 8px;
   }
 
-  #exhibit .exh-contact > .exh-c.wa {
+  #exhibit .exh-contact>.exh-c.wa {
     display: none !important;
   }
 
@@ -466,7 +467,9 @@
     }
   }
 
-  @media (max-height: 645px) and (orientation: landscape) {
+  /* Ultra-short phones (360x640 only, <= 645px) */
+  @media (max-height: 645px) {
+
     #exhibit .exh-wrap,
     #exhibit .exh-main {
       gap: 6px;
@@ -617,7 +620,8 @@
     }
   }
 
-  @media (max-height: 645px) and (orientation: landscape) {
+  /* Ultra-short phones (360x640 only, <= 645px) */
+  @media (max-height: 645px) {
     #b2b .b2b-media img {
       display: none;
     }
@@ -647,14 +651,14 @@
   #faq .faq-wrap {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: clamp(8px, 1.6svh, 18px);
+    gap: clamp(12px, 2svh, 18px);
     width: 100%;
     min-width: 0;
   }
 
   #faq .faq-col {
     display: grid;
-    gap: clamp(6px, 1.2svh, 14px);
+    gap: clamp(8px, 1.4svh, 14px);
     min-width: 0;
   }
 
@@ -683,7 +687,7 @@
 
   #faq .acc-q {
     min-height: 44px;
-    padding: 4px 0;
+    padding: 6px 0;
     gap: 10px;
     font-size: clamp(13.5px, 1.85svh, 15px);
     line-height: 1.25;
@@ -832,7 +836,8 @@
     }
   }
 
-  @media (max-height: 645px) and (orientation: landscape) {
+  /* Ultra-short phones (360x640 only, <= 645px): hide Guides so FAQ fits 640px cleanly */
+  @media (max-height: 645px) {
     #faq .faq-wrap {
       gap: 8px;
       margin-bottom: 0;
@@ -858,7 +863,7 @@
         Accordions via button.ftr-acc + .ftr-col.open; phone/email tappable
      ===================================================================== */
   .closing {
-    min-height: 0;
+    min-height: 100svh;
     height: auto;
     display: flex;
     flex-direction: column;
@@ -935,14 +940,14 @@
     display: none;
   }
 
-  /* Footer core */
+  /* Footer core — generous top breathing below blue newsletter band so ALZ logo sits cleanly separated */
   .closing .ftr {
     flex: 1;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
     gap: clamp(12px, 2svh, 22px);
-    padding: 0 0 calc(18px + env(safe-area-inset-bottom, 0px));
+    padding: clamp(24px, 3.6svh, 34px) 0 calc(18px + env(safe-area-inset-bottom, 0px));
     font-size: 12.5px;
   }
 
@@ -954,7 +959,7 @@
 
   .closing .ftr-brand {
     max-width: none;
-    padding-block: clamp(12px, 2svh, 18px);
+    padding-bottom: 12px;
     border-bottom: 1px solid rgba(255, 255, 255, .1);
     gap: 4px;
   }
@@ -1178,11 +1183,24 @@
     background: #FFFFFF;
   }
 
-  /* Compact supporting rows on short screens. */
+  /* Ultra-short phones (360x640 only, <= 645px): compact footer while keeping clear top separation above ALZ logo */
   @media (max-height: 645px) {
 
     .closing .ftr {
+      padding-top: 20px;
       padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .closing .ftr-brand {
+      padding-bottom: 6px;
+    }
+
+    .closing .ftr-brand .logo {
+      min-height: 36px;
+    }
+
+    .closing .ftr-brand .logo img {
+      height: 24px;
     }
 
     .closing .ftr-cred {
@@ -1206,7 +1224,8 @@
 }
 
 @media (max-width: 767px) {
-  /* Keep section boundaries stable while the browser toolbar opens and closes. */
+
+  /* Full-screen mobile sections (100svh) cleanly centered below the floating island — zero shortened sections, zero WA left-shift. */
   body:not(.inner) :is(#tickets, #care, #exhibit, #b2b, #voices, #faq).sec.fit:not(.ev-full),
   body:not(.inner) #events.map-sec:not(.ev-full) {
     min-height: 100svh !important;
@@ -1217,8 +1236,10 @@
     padding-top: calc(76px + env(safe-area-inset-top, 0px)) !important;
     padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
   }
-  body:not(.inner) :is(#care, #exhibit, #voices, #b2b, #faq) { scroll-margin-top: 0; }
-  body:not(.inner) #newsletter { scroll-margin-top: calc(74px + env(safe-area-inset-top, 0px)); }
+
+  body:not(.inner) :is(#care, #exhibit, #voices, #b2b, #faq, #newsletter) {
+    scroll-margin-top: calc(74px + env(safe-area-inset-top, 0px));
+  }
 
   /* Consistent symmetric 16px horizontal padding across every homepage mobile section */
   #care .wrap,
@@ -1228,18 +1249,50 @@
   }
 
   /* #events: generous vertical spacing on standard phones */
-  #events.map-sec:not(.ev-full) .map-grid { gap: clamp(14px, 2.4svh, 22px); }
-  #events.map-sec:not(.ev-full) .ev-list { padding: 8px; }
-  #events.map-sec:not(.ev-full) .map-stats { gap: 12px; }
-  #events.map-sec:not(.ev-full) .map-stats div { padding: 12px 14px; }
+  #events.map-sec:not(.ev-full) .map-grid {
+    gap: clamp(14px, 2.4svh, 22px);
+  }
+
+  #events.map-sec:not(.ev-full) .ev-list {
+    padding: 8px;
+  }
+
+  #events.map-sec:not(.ev-full) .map-stats {
+    gap: 12px;
+  }
+
+  #events.map-sec:not(.ev-full) .map-stats div {
+    padding: 12px 14px;
+  }
 
   /* #care: open vertical rhythm, centered midline carousel, balanced single-treatment hospital row */
-  #care .care-wrap { gap: clamp(12px, 2.2svh, 20px); }
-  #care .car-track { height: clamp(118px, 17svh, 146px); }
-  #care .hc-media { height: clamp(92px, 14.5svh, 130px); }
-  #care .care-title { grid-column: 1 / -1; gap: 4px; }
-  #care .care-head { column-gap: 6px; row-gap: 8px; }
-  #care .care-head .seg { grid-column: 1; justify-self: stretch; }
+  #care .care-wrap {
+    gap: clamp(12px, 2.2svh, 20px);
+  }
+
+  #care .car-track {
+    height: clamp(118px, 17svh, 146px);
+  }
+
+  #care .hc-media {
+    height: clamp(92px, 14.5svh, 130px);
+  }
+
+  #care .care-title {
+    grid-column: 1 / -1;
+    gap: 4px;
+  }
+
+  #care .care-head {
+    column-gap: 6px;
+    row-gap: 8px;
+  }
+
+  #care .care-head .seg {
+    grid-column: 1;
+    justify-self: stretch;
+  }
+
   #careMode button {
     flex: 1 1 0;
     justify-content: center;
@@ -1248,13 +1301,42 @@
     text-align: center;
     line-height: 1.1;
   }
-  #careAll { font-size: 11px; letter-spacing: .03em; white-space: normal; text-align: end; }
-  #careAll .gl { flex: none; width: 14px; }
-  #care .res-foot { padding-inline-end: 0; flex-wrap: wrap; gap: 4px 8px; }
-  #care .res-row { --result-gap: 10px; }
-  #care .tc-row:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
-  #care .hc-body { padding-inline: 9px; }
-  #care .tag { min-height: 18px; height: auto; padding: 3px 5px; }
+
+  #careAll {
+    font-size: 11px;
+    letter-spacing: .03em;
+    white-space: normal;
+    text-align: end;
+  }
+
+  #careAll .gl {
+    flex: none;
+    width: 14px;
+  }
+
+  #care .res-foot {
+    padding-inline-end: 0;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+
+  #care .res-row {
+    --result-gap: 10px;
+  }
+
+  #care .tc-row:has(> :only-child) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #care .hc-body {
+    padding-inline: 9px;
+  }
+
+  #care .tag {
+    min-height: 18px;
+    height: auto;
+    padding: 3px 5px;
+  }
 
   /* Full symmetric CTA buttons and section widths — never clip or shift left for WhatsApp */
   :is(#tickets .ticket .btn, #exhibit .exh-card .btn-cta, #b2b .actions .btn-cta) {
@@ -1266,25 +1348,77 @@
     white-space: normal;
     line-height: 1.2;
   }
-  #exhibit .exh-contact { margin-inline-end: 0; }
+
+  #exhibit .exh-contact {
+    margin-inline-end: 0;
+  }
 
   /* #voices: taller portrait card + smaller lower-anchored quote so faces stay 100% unobstructed (mechanics untouched) */
   #voices {
     --quote-track: min(calc(100vw - 32px), 420px);
     --vq-w: calc(var(--quote-track) - 42px);
-    --vq-h: clamp(376px, 59svh, 515px);
+    --vq-h: clamp(390px, 61svh, 520px);
   }
-  #voices .vo-wrap { justify-items: stretch; gap: 14px; }
-  #voices .vo-intro { gap: 6px; }
-  #voices .vo-intro::before { left: auto; right: 0; top: -14px; font-size: 52px; }
-  #voices .vo-area { justify-items: center; gap: 6px; }
-  #voices .vo-stack { width: var(--quote-track) !important; }
-  #voices .vq img { object-position: center 15%; }
-  #voices .vq::after { background: linear-gradient(180deg, rgba(5, 13, 36, 0) 52%, rgba(5, 13, 36, .62) 70%, rgba(5, 13, 36, .93) 100%); }
-  #voices .vq figcaption { padding: 14px 15px 13px; gap: 6px; }
-  #voices .vq blockquote { font-size: clamp(12.5px, 3.45vw, 14.5px); line-height: 1.34; }
-  #voices .vq cite { font-size: 10.5px; letter-spacing: .1em; }
-  #voices .vq[data-pos="next"] { transform: translateX(calc(var(--quote-track) - var(--vq-w) * .86)) scale(.86); }
+
+  #voices .vo-wrap {
+    justify-items: stretch;
+    gap: 14px;
+  }
+
+  #voices .vo-intro {
+    gap: 6px;
+  }
+
+  #voices .vo-intro .lead {
+    display: block;
+    margin: 0;
+    font-size: clamp(13px, 3.55vw, 15px);
+    line-height: 1.48;
+  }
+
+  #voices .vo-intro::before {
+    left: auto;
+    right: 0;
+    top: -14px;
+    font-size: 52px;
+  }
+
+  #voices .vo-area {
+    justify-items: center;
+    gap: 6px;
+  }
+
+  #voices .vo-stack {
+    width: var(--quote-track) !important;
+  }
+
+  #voices .vq img {
+    object-position: center 15%;
+  }
+
+  #voices .vq::after {
+    background: linear-gradient(180deg, rgba(5, 13, 36, 0) 52%, rgba(5, 13, 36, .62) 70%, rgba(5, 13, 36, .93) 100%);
+  }
+
+  #voices .vq figcaption {
+    padding: 14px 15px 13px;
+    gap: 6px;
+  }
+
+  #voices .vq blockquote {
+    font-size: clamp(12.5px, 3.45vw, 14.5px);
+    line-height: 1.34;
+  }
+
+  #voices .vq cite {
+    font-size: 10.5px;
+    letter-spacing: .1em;
+  }
+
+  #voices .vq[data-pos="next"] {
+    transform: translateX(calc(var(--quote-track) - var(--vq-w) * .86)) scale(.86);
+  }
+
   #voices .vo-dots {
     display: grid;
     grid-template-columns: repeat(11, minmax(0, 1fr));
@@ -1292,12 +1426,14 @@
     width: var(--quote-track);
     padding-inline: 0;
   }
+
   #voices .vo-dots button {
     width: 100%;
     min-width: 0;
     min-height: 44px;
     padding: 0;
   }
+
   #voices .vo-dots button::before,
   #voices .vo-dots button::after {
     left: 0;
@@ -1306,77 +1442,159 @@
     top: calc(50% - 1.5px);
   }
 
-  .closing #footer > .ftr-bottom { margin-top: 0 !important; }
-  body:not(.inner) #footer > .ftr-bottom {
+  body:not(.inner) .closing {
+    min-height: 0 !important;
+    padding-top: 0;
+  }
+
+  body:not(.inner) #footer>.ftr-bottom {
+    margin-top: auto !important;
     padding-inline: 16px !important;
   }
 
-  @media (orientation: portrait) {
-    #b2b .b2b-media img { height: clamp(164px, 26svh, 228px); }
-    #b2b .glass-card {
-      right: auto;
-      width: max-content;
-      max-width: calc(100% - 20px);
-      padding: 7px 10px;
-    }
-
-    body:not(.inner) #faq.sec.fit:not(.ev-full) {
-      padding-bottom: calc(clamp(24px, 4svh, 34px) + env(safe-area-inset-bottom, 0px)) !important;
-    }
-    #faq .faq-wrap { gap: clamp(14px, 2svh, 20px); }
-    #faq .faq-col { gap: clamp(9px, 1.6svh, 15px); }
-    #faq .acc-q { min-height: clamp(46px, 5.8svh, 49px); }
+  body:not(.inner) #footer>.ftr-legal-col {
+    margin-bottom: 8px;
   }
 }
 
 
-/* Compact media and controls when the phone is held horizontally. */
-@media (max-width: 767px) and (max-height: 645px) and (orientation: landscape) {
-  #care .care-wrap { gap: 6px; }
-  #care .car-track { height: 98px; }
-  #care .hc-media { height: 56px; }
-  #voices { --vq-h: min(calc(var(--vq-w) * 1.3), 50svh); }
-  #events.map-sec:not(.ev-full) .map-grid { gap: 8px; }
-  #events.map-sec:not(.ev-full) .ev-list { padding: 4px; }
+/* Ultra-short phones only (360x640, <= 645px) — never triggers on real iPhones (664-740px) */
+@media (max-width: 767px) and (max-height: 645px) {
+  #care .care-wrap {
+    gap: 6px;
+  }
+
+  #care .car-track {
+    height: 98px;
+  }
+
+  #care .hc-media {
+    height: 56px;
+  }
+
+  #voices {
+    --vq-h: min(calc(var(--vq-w) * 1.3), 50svh);
+  }
+
+  #events.map-sec:not(.ev-full) .map-grid {
+    gap: 8px;
+  }
+
+  #events.map-sec:not(.ev-full) .ev-list {
+    padding: 4px;
+  }
+
   #events.map-sec:not(.ev-full) .evi.up:has(.ev-row-photo) {
     grid-template-columns: 44px minmax(0, 1fr);
     gap: 3px 8px;
     padding: 4px 6px;
   }
-  #events.map-sec:not(.ev-full) .ev-row-photo { grid-row: span 2; width: 44px; height: 44px; }
+
+  #events.map-sec:not(.ev-full) .ev-row-photo {
+    grid-row: span 2;
+    width: 44px;
+    height: 44px;
+  }
+
   #events.map-sec:not(.ev-full) .evi.up:has(.ev-row-photo) .date {
     grid-column: 2;
     justify-self: start;
     padding: 2px 4px;
   }
-  #events.map-sec:not(.ev-full) .map-stats { gap: 6px; }
-  #events.map-sec:not(.ev-full) .map-stats div { padding: 8px; }
-  #events.map-sec:not(.ev-full) .map-stats span { line-height: 1.25; }
 
-  #care .hc { min-height: 0; }
-  #care .hc-body { padding-block: 6px 8px; }
-  #care .hc-body b { line-height: 1.2; }
-  #care .hc-loc { line-height: 1.25; }
-  #care .hc .tags { gap: 3px; }
-  #care .car-caption { height: auto; }
-  #care .car-caption p { line-height: 1.25; }
+  #events.map-sec:not(.ev-full) .map-stats {
+    gap: 6px;
+  }
 
-  body:not(.inner) .closing .nl-form input { padding-inline: 8px; }
-  body:not(.inner) .closing .nl-form .btn { padding-inline: 10px; }
+  #events.map-sec:not(.ev-full) .map-stats div {
+    padding: 8px;
+  }
+
+  #events.map-sec:not(.ev-full) .map-stats span {
+    line-height: 1.25;
+  }
+
+  #care .hc {
+    min-height: 0;
+  }
+
+  #care .hc-body {
+    padding-block: 6px 8px;
+  }
+
+  #care .hc-body b {
+    line-height: 1.2;
+  }
+
+  #care .hc-loc {
+    line-height: 1.25;
+  }
+
+  #care .hc .tags {
+    gap: 3px;
+  }
+
+  #care .car-caption {
+    height: auto;
+  }
+
+  #care .car-caption p {
+    line-height: 1.25;
+  }
+
+  body:not(.inner) .closing .nl-form input {
+    padding-inline: 8px;
+  }
+
+  body:not(.inner) .closing .nl-form .btn {
+    padding-inline: 10px;
+  }
 }
 
 @media (min-width: 560px) and (max-width: 767px) and (max-height: 440px) and (orientation: landscape) {
-  #tickets .tk-wrap, #exhibit .exh-wrap {
+
+  #tickets .tk-wrap,
+  #exhibit .exh-wrap {
     padding-inline-end: var(--wa-clear);
   }
-  #tickets .sec-head { margin-bottom: 4px; }
-  #tickets .tickets { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
-  #tickets .t-top { align-items: start; }
-  #tickets .ticket .btn { max-width: 100%; padding-inline: 8px; font-size: 11.5px; }
-  #tickets .venue { grid-column: auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: 48px 1fr; }
-  #tickets .v-media { display: block; }
-  #tickets .v-media img { min-height: 0; }
-  #tickets .v-body { padding: 8px; }
+
+  #tickets .sec-head {
+    margin-bottom: 4px;
+  }
+
+  #tickets .tickets {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  #tickets .t-top {
+    align-items: start;
+  }
+
+  #tickets .ticket .btn {
+    max-width: 100%;
+    padding-inline: 8px;
+    font-size: 11.5px;
+  }
+
+  #tickets .venue {
+    grid-column: auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 48px 1fr;
+  }
+
+  #tickets .v-media {
+    display: block;
+  }
+
+  #tickets .v-media img {
+    min-height: 0;
+  }
+
+  #tickets .v-body {
+    padding: 8px;
+  }
+
   #tickets .v-body .btn {
     height: auto;
     min-height: var(--h);
@@ -1385,18 +1603,40 @@
     white-space: normal;
     line-height: 1.2;
   }
-  #tickets :is(.ticket, .v-body) .btn svg { flex: none; }
 
-  #events.map-sec:not(.ev-full) { min-height: 100svh !important; height: auto !important; }
+  #tickets :is(.ticket, .v-body) .btn svg {
+    flex: none;
+  }
+
+  #events.map-sec:not(.ev-full) {
+    min-height: 100svh !important;
+    height: auto !important;
+  }
+
   #events.map-sec:not(.ev-full) .map-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     padding-inline-end: var(--wa-clear);
   }
-  #events.map-sec:not(.ev-full) :is(.map-panel, .map-stats, .ev-open) { margin-inline-end: 0; }
-  #events.map-sec:not(.ev-full) .map-head { grid-column: 1 / -1; }
-  #events.map-sec:not(.ev-full) .map-panel { grid-column: 1; grid-row: 2 / span 2; }
-  #events.map-sec:not(.ev-full) .map-stats { grid-column: 2; grid-row: 2; }
+
+  #events.map-sec:not(.ev-full) :is(.map-panel, .map-stats, .ev-open) {
+    margin-inline-end: 0;
+  }
+
+  #events.map-sec:not(.ev-full) .map-head {
+    grid-column: 1 / -1;
+  }
+
+  #events.map-sec:not(.ev-full) .map-panel {
+    grid-column: 1;
+    grid-row: 2 / span 2;
+  }
+
+  #events.map-sec:not(.ev-full) .map-stats {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
   #events.map-sec:not(.ev-full) .ev-open {
     grid-column: 2;
     grid-row: 3;
@@ -1408,39 +1648,115 @@
     line-height: 1.2;
   }
 
-  #care .care-wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
-  #care :is(.care-head, .carousel, .car-caption) { grid-column: 1; }
-  #care .care-head { grid-row: 1; }
-  #care .carousel { grid-row: 2; }
-  #care .car-caption { grid-row: 3; }
-  #care .care-results { grid-column: 2; grid-row: 1 / span 3; }
+  #care .care-wrap {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+  }
 
-  #exhibit .exh-wrap { grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); gap: 16px; }
-  #exhibit .exh-card { grid-column: 2; grid-row: 1; }
-  #exhibit .exh-card .btn-cta { max-width: 100%; }
+  #care :is(.care-head, .carousel, .car-caption) {
+    grid-column: 1;
+  }
+
+  #care .care-head {
+    grid-row: 1;
+  }
+
+  #care .carousel {
+    grid-row: 2;
+  }
+
+  #care .car-caption {
+    grid-row: 3;
+  }
+
+  #care .care-results {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+  }
+
+  #exhibit .exh-wrap {
+    grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+    gap: 16px;
+  }
+
+  #exhibit .exh-card {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  #exhibit .exh-card .btn-cta {
+    max-width: 100%;
+  }
+
   #exhibit .exh-contact {
     grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr) 46px;
     column-gap: 4px;
     margin-inline-end: 0;
   }
-  #exhibit .exh-contact > button.exh-c { grid-template-columns: minmax(0, 1fr); padding-inline: 2px; }
-  #exhibit .exh-contact > button.exh-c .ico { display: none; }
-  #exhibit .exh-contact > .exh-c:nth-child(2) { grid-column: 2; grid-row: 1; }
-  #exhibit .exh-contact > .exh-c.wa { grid-column: 3; }
+
+  #exhibit .exh-contact>button.exh-c {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: 2px;
+  }
+
+  #exhibit .exh-contact>button.exh-c .ico {
+    display: none;
+  }
+
+  #exhibit .exh-contact>.exh-c:nth-child(2) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  #exhibit .exh-contact>.exh-c.wa {
+    grid-column: 3;
+  }
 
   #voices {
     --quote-track: clamp(214px, 45vw, 310px);
     --vq-h: clamp(188px, 100svh - var(--mobile-content-top) - 28px, 246px);
   }
-  #voices .vo-wrap { grid-template-columns: minmax(0, 1fr) var(--quote-track); }
-  #voices .vo-area { display: contents; }
-  #voices .vo-intro { grid-column: 1; grid-row: 1; align-self: end; }
-  #voices .vo-stack { grid-column: 2; grid-row: 1 / span 2; }
-  #voices .vo-dots { grid-column: 1; grid-row: 2; align-self: start; width: 100%; }
-  #voices .vq figcaption { padding: 12px; }
-  #voices .vq blockquote { font-size: 14px; line-height: 1.25; }
 
-  #faq .faq-col { grid-template-columns: minmax(0, 1fr) minmax(0, 220px); align-items: center; }
+  #voices .vo-wrap {
+    grid-template-columns: minmax(0, 1fr) var(--quote-track);
+  }
+
+  #voices .vo-area {
+    display: contents;
+  }
+
+  #voices .vo-intro {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: end;
+  }
+
+  #voices .vo-stack {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  #voices .vo-dots {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+    width: 100%;
+  }
+
+  #voices .vq figcaption {
+    padding: 12px;
+  }
+
+  #voices .vq blockquote {
+    font-size: 14px;
+    line-height: 1.25;
+  }
+
+  #faq .faq-col {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 220px);
+    align-items: center;
+  }
+
   #faq .acc {
     grid-column: 1 / -1;
     grid-row: 2;
@@ -1448,10 +1764,21 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 12px;
   }
-  #faq .faq-help { grid-column: 2; grid-row: 1; padding: 4px; }
-  #faq .faq-help > div:first-child { display: none; }
 
-  body:not(.inner) .closing .news-row { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); }
+  #faq .faq-help {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 4px;
+  }
+
+  #faq .faq-help>div:first-child {
+    display: none;
+  }
+
+  body:not(.inner) .closing .news-row {
+    grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
+  }
+
   body:not(.inner) .closing #footer {
     display: grid;
     grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
@@ -1460,17 +1787,34 @@
     align-items: start;
     padding-inline: 16px;
   }
-  body:not(.inner) .closing #footer > .wrap { padding-inline: 0; }
-  body:not(.inner) .closing #footer > .ftr-grid {
+
+  body:not(.inner) .closing #footer>.wrap {
+    padding-inline: 0;
+  }
+
+  body:not(.inner) .closing #footer>.ftr-grid {
     grid-column: 1;
     grid-row: 1 / span 3;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 10px;
   }
-  body:not(.inner) .closing .ftr-contact { grid-column: 1 / -1; }
-  body:not(.inner) .closing #footer > .ftr-cred { grid-column: 2; grid-row: 1; }
-  body:not(.inner) .closing #footer > .ftr-legal-col { grid-column: 2; grid-row: 2; margin-bottom: 0; }
-  body:not(.inner) .closing #footer > .ftr-bottom {
+
+  body:not(.inner) .closing .ftr-contact {
+    grid-column: 1 / -1;
+  }
+
+  body:not(.inner) .closing #footer>.ftr-cred {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  body:not(.inner) .closing #footer>.ftr-legal-col {
+    grid-column: 2;
+    grid-row: 2;
+    margin-bottom: 0;
+  }
+
+  body:not(.inner) .closing #footer>.ftr-bottom {
     grid-column: 2;
     grid-row: 3;
     margin-top: 0 !important;

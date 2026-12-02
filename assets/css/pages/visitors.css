@@ -4,7 +4,7 @@
   color: #FFFFFF;
 }
 
-.visitors-page .page-hero .eyebrow.aud.pub > span {
+.visitors-page .page-hero .eyebrow.aud.pub>span {
   color: #8FF2EA;
 }
 
@@ -266,6 +266,7 @@
 }
 
 @media (max-width: 960px) {
+
   .vis-split,
   .vis-venue,
   .vis-faq-wrap {
@@ -280,22 +281,33 @@
     gap: 6px;
     margin-top: 4px;
   }
-  .vis-facts li { gap: 6px; padding: 6px 8px; font-size: 12px; border-radius: var(--r); }
+
+  .vis-facts li {
+    gap: 6px;
+    padding: 6px 8px;
+    font-size: 12px;
+    border-radius: var(--r);
+  }
+
   .vis-day-head {
     align-items: center;
   }
+
   .vis-day-badge {
     white-space: nowrap;
     flex: none;
   }
+
   .vis-slots li {
     grid-template-columns: minmax(0, 1fr);
     gap: 3px;
   }
+
   .visitors-page .btn-sm {
     --h: 44px;
     min-height: 44px;
   }
+
   .visitors-page .acc-q {
     min-height: 44px;
     padding-block: 12px;

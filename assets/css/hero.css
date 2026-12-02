@@ -156,6 +156,106 @@
   }
 }
 
+/* Floating actions use the content width on desktop and the side rails on phones. */
+@media (min-width: 768px) {
+  #island {
+    inline-size: max-content;
+  }
+
+  #island #islForm {
+    background-color: #F8F8F9;
+  }
+
+  #islForm #islLbl2 {
+    flex: none;
+    text-align: start;
+  }
+
+  #islForm .dd {
+    flex: 0 1 auto;
+  }
+
+  #islForm .dd-btn {
+    inline-size: auto;
+    max-inline-size: 100%;
+    gap: 7px;
+    padding-inline: 12px;
+  }
+
+  #islForm .dd-val {
+    min-inline-size: 0;
+    line-height: 1.3;
+  }
+
+  #islForm .isl-go {
+    display: inline-flex;
+    inline-size: auto;
+    gap: 8px;
+    padding-inline: 15px;
+  }
+
+  #islCta {
+    white-space: nowrap;
+  }
+}
+
+html:lang(en) .site-ticket-lbl > span {
+  transform: translateY(.25px);
+}
+
+html:lang(tr) .site-ticket-lbl > span {
+  transform: translateY(1.25px);
+}
+
+@media (max-width: 767px) {
+  body:has(.hdr[data-rev-shell]) #island {
+    display: none !important;
+  }
+
+  body .site-actions > :is(.site-social, .site-chat-toggle) {
+    bottom: max(12px, calc(env(safe-area-inset-bottom, 0px) + 6px));
+  }
+
+  .site-actions > .site-social {
+    --phone-social-size: clamp(36px, 8dvh, 44px);
+    left: max(6px, env(safe-area-inset-left, 0px));
+    gap: 6px;
+  }
+
+  .site-actions .site-social > a:not(.site-action-ticket) {
+    display: grid;
+    width: var(--phone-social-size);
+    height: var(--phone-social-size);
+  }
+
+  .site-social > a:not(.site-action-ticket) :is(svg, .gl) {
+    width: 23px;
+    height: 23px;
+  }
+
+  .site-actions .site-social > .site-action-ticket {
+    display: inline-flex;
+  }
+
+  .site-social > .site-social-toggle {
+    display: none;
+  }
+
+  .site-actions .site-action.is-content-away {
+    visibility: hidden;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  .site-social > .site-action-ticket.is-content-compact .site-ticket-lbl {
+    animation: none;
+    transition: none;
+    max-width: 0;
+    padding-right: 0;
+    opacity: 0;
+  }
+}
+
 /* =====================================================================
    MOBILE (<= 767px) — Safe band: 72px top .. vh-16px bottom, zero blur
    ===================================================================== */
@@ -310,3 +410,76 @@
   text-underline-offset: .2em;
 }
 .hero .hero-meta a:is(:hover, :focus-visible) { text-decoration: underline; }
+
+.hero-expo-list {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 4px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  border: 1px solid rgba(255, 255, 255, .26);
+  border-radius: var(--r);
+  background: #0B1D4B;
+  color: #FFFFFF;
+  box-shadow: 0 10px 28px rgba(5, 13, 36, .38);
+}
+
+.hero-expo-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 3px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.hero-expo-list a:is(:hover, :focus-visible) { background: rgba(255, 255, 255, .12); }
+.hero-expo-list small { color: #C3D0E8; text-align: end; }
+#heroExpoToggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+#newsletter .nl-form { position: relative; }
+
+#newsletter .nl-msg:empty {
+  display: block;
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  min-block-size: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (min-width: 768px) {
+  #main .wrap,
+  #newsletter .news-row {
+    --wrap: 1216px;
+    --gut: clamp(82px, 5.8vw, 86px);
+    padding-inline: var(--gut);
+  }
+
+  #newsletter .news-row {
+    max-width: calc(var(--wrap) + 2 * var(--gut));
+    grid-template-columns: minmax(0, 1fr) minmax(0, min(470px, 48%));
+    gap: clamp(20px, 3vw, 40px);
+  }
+}
+
+@media (max-width: 767px) {
+  #newsletter .news-row { padding-inline: 16px; }
+}
+
+@media (max-width: 767px) and (max-height: 645px) {
+  #newsletter .nl-form input { padding-inline: 8px; }
+  #newsletter .nl-form .btn { padding-inline: 10px; }
+}
+
+@media (min-width: 560px) and (max-width: 767px) and (max-height: 440px) and (orientation: landscape) {
+  #newsletter .news-row {
+    grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
+  }
+}

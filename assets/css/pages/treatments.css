@@ -1,7 +1,12 @@
 /* treatments.html · Find Your Treatment (Gemini · G5) */
 
-.treat-page .page-hero .eyebrow.aud.pub b { color: #FFFFFF; }
-.treat-page .page-hero .eyebrow.aud.pub > span { color: #8FF2EA; }
+.treat-page .page-hero .eyebrow.aud.pub b {
+  color: #FFFFFF;
+}
+
+.treat-page .page-hero .eyebrow.aud.pub>span {
+  color: #8FF2EA;
+}
 
 .treat-bar {
   display: flex;
@@ -217,35 +222,54 @@
 }
 
 @media (max-width: 1180px) {
-  .treat-grid { gap: 10px; }
-  .treat-btn { padding: 12px 13px; gap: 10px; grid-template-columns: 40px minmax(0, 1fr); }
-  .treat-btn .ic { width: 40px; height: 40px; }
-  .treat-btn strong { font-size: 13.5px; }
+  .treat-grid {
+    gap: 10px;
+  }
+
+  .treat-btn {
+    padding: 12px 13px;
+    gap: 10px;
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+
+  .treat-btn .ic {
+    width: 40px;
+    height: 40px;
+  }
+
+  .treat-btn strong {
+    font-size: 13.5px;
+  }
 }
 
 @media (max-width: 920px) {
-  .treat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .treat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 767px) {
   .treat-grid {
-    gap: 6px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
   }
-  .treat-btn { min-height: 44px; grid-template-columns: 26px minmax(0, 1fr); gap: 6px; padding: 5px; }
-  .treat-btn .ic { width: 26px; height: 26px; }
-  .treat-btn .ic .ico { width: 17px; height: 17px; }
-  .treat-btn strong { font-size: 12px; overflow-wrap: anywhere; }
-  .treat-btn small { font-size: 11px; }
+
   .treat-search input {
     font-size: 16px;
     min-height: 44px;
   }
+
   .treat-res-title {
     align-items: flex-start;
   }
+
   .th-foot .btn {
     --h: 44px;
     min-height: 44px;
     width: 100%;
+  }
+
+  .treat-page .cta-band {
+    padding-bottom: 72px;
   }
 }

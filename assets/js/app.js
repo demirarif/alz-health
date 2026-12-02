@@ -16,10 +16,10 @@
   /* =============================== i18n =============================== */
   const DICT = {
     en: {
-      "nav.b2bEvent": "B2B event", "st.title": "Our global reach in numbers", "care.ourExhibitors": "Our exhibitors", "b2b.join": "Enquire about B2B participation", "action.social": "Social links and tickets", "action.chat": "Expo assistant", "chat.hint": "I can help with questions about the expo.", "chat.preview": "Online chat is coming soon. You can find answers in the FAQ or contact the ALZ team.", "chat.input": "Write your question", "chat.send": "Send", "chat.faq": "View FAQ", "f.passPreview": "The demo does not send an email or issue an entry pass.",
+      "nav.b2bEvent": "B2B event", "st.title": "Our global reach in numbers", "care.ourExhibitors": "Our exhibitors", "b2b.join": "Enquire about B2B participation", "action.social": "Social links and tickets", "action.chat": "Expo assistant", "chat.title": "ALZ Expo Assistant", "chat.online": "Online · Replies instantly", "chat.today": "Today", "chat.reset": "New conversation", "chat.quickAria": "Suggested questions", "chat.directLabel": "Prefer direct support?", "chat.passSub": "London 2027 · Free QR entry", "chat.hint": "I can help with questions about the expo.", "chat.preview": "Online chat is coming soon. You can find answers in the FAQ or contact the ALZ team.", "chat.input": "Type your message…", "chat.send": "Send", "chat.faq": "View FAQ", "f.passPreview": "The demo does not send an email or issue an entry pass.",
       "doc.title": "ALZ Health Tourism Expos · London 2027", skip: "Skip to content",
       "wa.exAria": "Chat with the exhibitor team on WhatsApp",
-      "rule.ctx": "London · Feb 2027", "trust.line": "Licensed by the Republic of Türkiye Ministry of Trade to organise fairs abroad · Strategic alliance with GHA · Supported by TOBB, DEİK, TÜRSAB and HİB", "trust.src": "Sources", "tk.meta": "QR pass by email", "care.fillB2B": "Find B2B matches", "care.fillB2Bs": "Meet {x} specialists on the B2B day", "care.fillAll": "All exhibitors", "care.fillAlls": "Browse every exhibitor", "g.topic": "Guide",
+      "rule.ctx": "London · Feb 2027", "trust.line": "Licensed by the Republic of Türkiye Ministry of Trade to organise fairs abroad · Strategic alliance with GHA · Supported by TOBB, DEİK, TÜRSAB and HİB", "trust.src": "Sources", "care.fillB2B": "Find B2B matches", "care.fillB2Bs": "Meet {x} specialists on the B2B day", "care.fillAll": "All exhibitors", "care.fillAlls": "Browse every exhibitor", "g.topic": "Guide",
       "nav.visitors": "Visitors", "nav.exhibitors": "Exhibitors", "nav.programme": "Programme", "nav.contact": "Contact",
       "nav.hospitals": "Exhibitors", "nav.events": "Expos", "nav.exhibit": "Exhibit with a stand", "nav.freepass": "Free pass",
       "menu.b2b": "Enquire about B2B",
@@ -34,7 +34,7 @@
       "pop.up": "UPCOMING", "pop.past": "PAST", "pop.also": "Also here:", "pop.photo": "Photo: {x}",
       "st.s1": "expos", "st.s2": "cities · 6 countries", "st.s3": "visitors", "st.s4": "treatment agreements",
       "st.n3": "30,000+", "st.n4": "8,000+",
-      "care.eyebrow": "Treatments and exhibitors · London 2027", "care.title": "Find the right care", "care.byT": "By treatment", "care.byH": "By exhibitor", "care.all": "View all",
+      "care.eyebrow": "Treatments and exhibitors · London 2027", "care.title": "Find the right care", "care.byT": "By treatment", "care.byH": "By organisation", "care.all": "View all",
       "care.featured": "Featured exhibitors · London 2027", "care.offer": "{n} hospitals offer {x}", "care.offer1": "1 hospital offers {x}", "care.treats": "{name} · {n} treatments",
       "care.nHosp": "{n} hospitals at London 2027", "care.nHosp1": "1 hospital at London 2027", "care.nTreat": "{city} · {n} treatments", "care.nTreat1": "{city} · 1 treatment", "care.treats1": "{name} · 1 treatment", "care.hint": "Select to see the hospitals",
       "care.hintH": "Select to see the treatments", "care.allT": "All treatments", "care.allH": "All exhibitors", "care.more": "more", "care.profile": "Profile", "care.meet": "B2B enquiry",
@@ -45,8 +45,8 @@
       "b2b.alt": "A B2B meeting at a past Health Tourism Expo", "b2b.capT": "5–6 February", "b2b.capS": "One-to-one meetings · London",
       "tk.eyebrow": "Free entry", "tk.title": "Get your free pass", "tk.lead": "Free on both days. Create your QR pass for quick entry.",
       "tk.v": "Visitor", "tk.free": "Free", "tk.vFor": "For visitors and families.", "tk.v1": "Both expo days, 11:00–18:00", "tk.v2": "Meet specialists face to face",
-      "tk.v3": "Explore your healthcare options", "tk.vBtn": "Get free pass", "tk.p": "Professionals", "tk.pFor": "For industry professionals.", "tk.p1": "Access to the expo on both days",
-      "tk.p2": "Meet exhibitors and healthcare professionals", "tk.p3": "Separate invitation required for B2B", "tk.pBtn": "Get professional pass",
+      "tk.v3": "Explore your healthcare options", "tk.p": "Professionals", "tk.pFor": "For industry professionals.", "tk.p1": "Access to the expo on both days",
+      "tk.p2": "Meet exhibitors and healthcare professionals", "tk.p3": "Separate invitation required for B2B",
       "tk.vAlt": "HTE flags outside Westminster Abbey, next to the QEII Centre", "tk.venue": "Venue", "tk.hours": "5–6 Feb 2027 · 11:00–18:00", "tk.tube": "Nearest stations: Westminster and St James's Park.", "tk.cal": "Add to calendar",
       "nl.title": "News from the expos", "nl.lead": "New cities, exhibitor lists and programme updates. One email a month.", "nl.btn": "Subscribe",
       "nl.ok": "Thanks, you're subscribed. (Demo: nothing was sent.)", "nl.err": "Please enter a valid email address.", "f.email": "Email",
@@ -54,7 +54,7 @@
       "ft.treat": "Treatments", "ft.business": "Business", "ft.exhibit": "Exhibit with us", "ft.b2b": "B2B invitation", "ft.contact": "Contact",
       "ft.credits": "Hospital photos: Wikimedia Commons (CeeGee, CD kimyevi, Reise Reise, Grendelkhan, Philip Tellis · CC BY-SA). Expo photos: ALZ International. Map: OpenFreeMap © OpenMapTiles © OpenStreetMap contributors.",
       "isl.im": "I'm a", "isl.roleLabel": "Who are you?", "isl.lookingFor": "looking for", "isl.goingTo": "going to", "isl.for": "for", "isl.secLabelB2B": "Treatment", "isl.secLabelEv": "Expo",
-      "isl.matches": "B2B enquiry", "isl.exhibit": "Exhibit with us", "isl.proPass": "Professional pass", "isl.freePass": "Free pass",
+      "isl.matches": "B2B enquiry", "isl.exhibit": "Exhibit with us",
       "role.grpB2B": "Business", "role.grpVis": "Visitors", "spec.all": "All specialties",
       "s.label": "Search treatments, exhibitors and expos", "s.ph": "Search treatments, exhibitors, expos", "s.treat": "Treatments", "s.hosp": "Exhibitors", "s.events": "Expos", "s.pages": "Sections",
       "s.popular": "Popular", "s.none": "No results for “{q}”.",
@@ -83,7 +83,7 @@
       "care.viewAllH": "View all {n} hospitals", "care.viewAllT": "View all {n} treatments",
       "ex.eyebrow": "Exhibit with a stand", "ex.title": "Meet visitors and industry professionals",
       "ex.lead": "Meet visitors exploring their healthcare options and join ALZ-coordinated B2B meetings.",
-      "ex.s1n": "2 days", "ex.s1": "Expo and B2B", "ex.s2n": "One-to-one", "ex.s2": "B2B meetings", "ex.s3n": "98%", "ex.s3": "of visitors report a very positive experience",
+      "ex.s1n": "2 days", "ex.s1": "Expo access", "ex.s2n": "One-to-one", "ex.s2": "Scheduled meetings", "ex.s3n": "98%", "ex.s3": "of visitors report a very positive experience",
       "ex.q1": "“The expo was very good for us. If we persist with the same discipline and determination at these expos, we believe that health tourism will be the next biggest source of income for our hospital.”",
       "ex.q1a": "TOBB ETÜ Hospital",
       "ex.q2": "“At the fair, we met local and international participants, opening up new business opportunities and a visionary perspective. We also observed how other health tourism businesses operate and manage their work.”",
@@ -93,7 +93,7 @@
       "ex.b3": "Brand visibility in the source market before and during the expo",
       "ex.cta": "Contact us", "ex.call": "Call the exhibitor team", "ex.mail": "Email", "ex.past": "Our exhibitors",
       "vo.eyebrow": "Exhibitor voices", "vo.title": "Heard on the show floor",
-      "vo.lead": "Exhibitors talk about the visitors they met and their experiences at the expo.",
+      "vo.lead": "Exhibitors describe the one-to-one meetings they held, the visitors they met at their stands and the new business relationships they built. Their accounts from the show floor explain why they return.",
       "vo.cta": "Exhibit at HTE", "vo.listLabel": "Exhibitor quotes", "vo.next": "Next quote: {x}", "vo.dots": "Choose a quote", "vo.dot": "Quote {i} of {n}: {x}",
       "faq.eyebrow": "FAQ", "faq.title": "Questions before your visit", "faq.helpT": "Still have questions?",
       "faq.helpS": "Our team is happy to help you before and during the expo.", "faq.email": "Email us", "faq.call": "Call us",
@@ -108,10 +108,10 @@
       "f.privacy": "I accept the privacy statement."
     },
     tr: {
-      "nav.b2bEvent": "B2B Etkinliği", "st.title": "Sayılarla Küresel Başarımız", "care.ourExhibitors": "Katılımcılarımız", "b2b.join": "B2B Etkinliğine Katılın", "action.social": "Sosyal bağlantılar ve bilet", "action.chat": "Fuar asistanı", "chat.hint": "Fuarla ilgili sorularınızı yanıtlayabilirim.", "chat.preview": "Çevrimiçi sohbet yakında açılacak. SSS’ye bakabilir veya ALZ ekibine ulaşabilirsiniz.", "chat.input": "Sorunuzu yazın", "chat.send": "Gönder", "chat.faq": "SSS’yi aç", "f.passPreview": "Demo e-posta göndermez ve geçerli giriş bileti oluşturmaz.",
+      "nav.b2bEvent": "B2B Etkinliği", "st.title": "Sayılarla Küresel Başarımız", "care.ourExhibitors": "Katılımcılarımız", "b2b.join": "B2B Etkinliğine Katılın", "action.social": "Sosyal bağlantılar ve bilet", "action.chat": "Fuar asistanı", "chat.title": "ALZ Fuar Asistanı", "chat.online": "Çevrimiçi · Anında yanıt", "chat.today": "Bugün", "chat.reset": "Yeni sohbet", "chat.quickAria": "Önerilen sorular", "chat.directLabel": "Doğrudan destek:", "chat.passSub": "Londra 2027 · Ücretsiz QR giriş", "chat.hint": "Fuarla ilgili sorularınızı yanıtlayabilirim.", "chat.preview": "Çevrimiçi sohbet yakında açılacak. SSS’ye bakabilir veya ALZ ekibine ulaşabilirsiniz.", "chat.input": "Mesajınızı yazın…", "chat.send": "Gönder", "chat.faq": "SSS’yi aç", "f.passPreview": "Demo e-posta göndermez ve geçerli giriş bileti oluşturmaz.",
       "doc.title": "ALZ Health Tourism Expos · Londra 2027", skip: "İçeriğe geç",
       "wa.exAria": "WhatsApp'tan katılımcı ekibiyle yazışın",
-      "rule.ctx": "Londra · Şubat 2027", "trust.line": "T.C. Ticaret Bakanlığı'ndan yurt dışında fuar düzenleme yetkisi · GHA ile stratejik iş birliği · TOBB, DEİK, TÜRSAB ve HİB desteğiyle", "trust.src": "Kaynaklar", "tk.meta": "QR bilet e-postayla gelir", "care.fillB2B": "B2B eşleşmesi bul", "care.fillB2Bs": "B2B gününde {x} uzmanlarıyla görüşün", "care.fillAll": "Tüm katılımcılar", "care.fillAlls": "Bütün katılımcılara göz atın", "g.topic": "Rehber",
+      "rule.ctx": "Londra · Şubat 2027", "trust.line": "T.C. Ticaret Bakanlığı'ndan yurt dışında fuar düzenleme yetkisi · GHA ile stratejik iş birliği · TOBB, DEİK, TÜRSAB ve HİB desteğiyle", "trust.src": "Kaynaklar", "care.fillB2B": "B2B eşleşmesi bul", "care.fillB2Bs": "B2B gününde {x} uzmanlarıyla görüşün", "care.fillAll": "Tüm katılımcılar", "care.fillAlls": "Bütün katılımcılara göz atın", "g.topic": "Rehber",
       "nav.visitors": "Ziyaretçiler", "nav.exhibitors": "Katılımcılar", "nav.programme": "Program", "nav.contact": "İletişim",
       "nav.hospitals": "Katılımcılar", "nav.events": "Fuarlar", "nav.exhibit": "Standlı Katılımcı Ol", "nav.freepass": "Ücretsiz bilet",
       "menu.b2b": "B2B bilgisi al",
@@ -126,7 +126,7 @@
       "pop.up": "YAKLAŞAN", "pop.past": "GEÇMİŞ", "pop.also": "Burada ayrıca:", "pop.photo": "Fotoğraf: {x}",
       "st.s1": "fuar", "st.s2": "şehir · 6 ülke", "st.s3": "ziyaretçi", "st.s4": "tedavi anlaşması",
       "st.n3": "30.000+", "st.n4": "8.000+",
-      "care.eyebrow": "Tedaviler ve katılımcılar · Londra 2027", "care.title": "Doğru tedaviyi bulun", "care.byT": "Tedaviye göre", "care.byH": "Katılımcıya göre", "care.all": "Tümünü gör",
+      "care.eyebrow": "Tedaviler ve katılımcılar · Londra 2027", "care.title": "Doğru tedaviyi bulun", "care.byT": "Tedaviye göre", "care.byH": "Kuruma göre", "care.all": "Tümünü gör",
       "care.featured": "Öne çıkan katılımcılar · Londra 2027", "care.offer": "{x} sunan {n} hastane", "care.offer1": "{x} sunan 1 hastane", "care.treats": "{name} · {n} tedavi",
       "care.nHosp": "Londra 2027'de {n} hastane", "care.nHosp1": "Londra 2027'de 1 hastane", "care.nTreat": "{city} · {n} tedavi", "care.nTreat1": "{city} · 1 tedavi", "care.treats1": "{name} · 1 tedavi", "care.hint": "Hastanelerini görmek için seçin",
       "care.hintH": "Tedavilerini görmek için seçin", "care.allT": "Tüm tedaviler", "care.allH": "Tüm katılımcılar", "care.more": "daha", "care.profile": "Profil", "care.meet": "B2B bilgisi",
@@ -137,8 +137,8 @@
       "b2b.alt": "Geçmiş bir Health Tourism Expo'da B2B görüşmesi", "b2b.capT": "5–6 Şubat", "b2b.capS": "İkili iş görüşmeleri · Londra",
       "tk.eyebrow": "Ücretsiz giriş", "tk.title": "Ücretsiz biletinizi alın", "tk.lead": "İki gün boyunca ücretsiz. Hızlı giriş için QR biletinizi oluşturun.",
       "tk.v": "Ziyaretçi", "tk.free": "Ücretsiz", "tk.vFor": "Ziyaretçiler ve aileler için.", "tk.v1": "İki fuar günü, 11:00–18:00", "tk.v2": "Uzmanlarla yüz yüze görüşün",
-      "tk.v3": "Sağlık seçenekleriniz hakkında bilgi alın", "tk.vBtn": "Ücretsiz bilet al", "tk.p": "Profesyoneller", "tk.pFor": "Sektör profesyonelleri için.", "tk.p1": "Her iki gün fuar alanına giriş",
-      "tk.p2": "Katılımcılar ve sektör profesyonelleriyle tanışın", "tk.p3": "B2B için ayrı davet gerekir", "tk.pBtn": "Profesyonel bilet al",
+      "tk.v3": "Sağlık seçenekleriniz hakkında bilgi alın", "tk.p": "Profesyoneller", "tk.pFor": "Sektör profesyonelleri için.", "tk.p1": "Her iki gün fuar alanına giriş",
+      "tk.p2": "Katılımcılar ve sektör profesyonelleriyle tanışın", "tk.p3": "B2B için ayrı davet gerekir",
       "tk.vAlt": "Westminster Abbey önünde HTE bayrakları, QEII Centre'ın yanında", "tk.venue": "Mekân", "tk.hours": "5–6 Şubat 2027 · 11:00–18:00", "tk.tube": "En yakın istasyonlar: Westminster ve St James's Park.", "tk.cal": "Takvime ekle",
       "nl.title": "Fuarlardan haberler", "nl.lead": "Yeni şehirler, katılımcı listeleri ve program güncellemeleri. Ayda bir e-posta.", "nl.btn": "Abone ol",
       "nl.ok": "Teşekkürler, abone oldunuz. (Demo: bir şey gönderilmedi.)", "nl.err": "Lütfen geçerli bir e-posta adresi girin.", "f.email": "E-posta",
@@ -146,7 +146,7 @@
       "ft.treat": "Tedaviler", "ft.business": "İş dünyası", "ft.exhibit": "Katılımcı olun", "ft.b2b": "B2B daveti", "ft.contact": "İletişim",
       "ft.credits": "Hastane fotoğrafları: Wikimedia Commons (CeeGee, CD kimyevi, Reise Reise, Grendelkhan, Philip Tellis · CC BY-SA). Fuar fotoğrafları: ALZ International. Harita: OpenFreeMap © OpenMapTiles © OpenStreetMap katkıcıları.",
       "isl.im": "Rolüm", "isl.roleLabel": "Rolünüz", "isl.lookingFor": "İlgi alanı", "isl.goingTo": "Fuar", "isl.for": "Fuar", "isl.secLabelB2B": "Tedavi", "isl.secLabelEv": "Fuar",
-      "isl.matches": "B2B başvurusu", "isl.exhibit": "Katılımcı olun", "isl.proPass": "Profesyonel bilet", "isl.freePass": "Ücretsiz bilet",
+      "isl.matches": "B2B başvurusu", "isl.exhibit": "Katılımcı olun",
       "role.grpB2B": "İş dünyası", "role.grpVis": "Ziyaretçiler", "spec.all": "Tüm branşlar",
       "s.label": "Tedavi, katılımcı ve fuar ara", "s.ph": "Tedavi, katılımcı ve fuar ara", "s.treat": "Tedaviler", "s.hosp": "Katılımcılar", "s.events": "Fuarlar", "s.pages": "Bölümler",
       "s.popular": "Popüler", "s.none": "“{q}” için sonuç yok.",
@@ -175,7 +175,7 @@
       "care.viewAllH": "{n} hastanenin tümünü gör", "care.viewAllT": "{n} tedavinin tümünü gör",
       "ex.eyebrow": "Standlı Katılım", "ex.title": "Kurumunuzu ziyaretçiler ve sektör profesyonelleriyle buluşturun",
       "ex.lead": "Sağlık seçeneklerini araştıran ziyaretçilerle tanışın ve ALZ’nin düzenlediği ikili görüşmelere katılın.",
-      "ex.s1n": "2 gün", "ex.s1": "Fuar ve B2B", "ex.s2n": "Bire bir", "ex.s2": "B2B görüşmeleri", "ex.s3n": "%98", "ex.s3": "ziyaretçinin deneyimi çok olumlu",
+      "ex.s1n": "2 gün", "ex.s1": "Fuar ziyareti", "ex.s2n": "Bire bir", "ex.s2": "Planlı iş görüşmeleri", "ex.s3n": "%98", "ex.s3": "ziyaretçinin deneyimi çok olumlu",
       "ex.q1": "“Fuar bizim için çok iyi geçti. Bu fuarlarda aynı disiplin ve kararlılıkla devam edersek, sağlık turizminin hastanemizin bir sonraki en büyük gelir kaynağı olacağına inanıyoruz.”",
       "ex.q1a": "TOBB ETÜ Hastanesi",
       "ex.q2": "“Fuarda yerli ve yabancı katılımcılarla tanıştık; yeni iş fırsatları ve vizyoner bir bakış açısı kazandık. Diğer sağlık turizmi işletmelerinin nasıl çalıştığını ve işlerini nasıl yönettiğini de gözlemledik.”",
@@ -185,7 +185,7 @@
       "ex.b3": "Fuar öncesinde ve fuar süresince hedef pazarda marka görünürlüğü",
       "ex.cta": "Hemen bize ulaşın", "ex.call": "Katılımcı ekibini arayın", "ex.mail": "E-posta", "ex.past": "Katılımcılarımız",
       "vo.eyebrow": "Katılımcılar anlatıyor", "vo.title": "Fuar alanından",
-      "vo.lead": "Katılımcılar fuarda görüştükleri ziyaretçileri ve deneyimlerini anlatıyor.",
+      "vo.lead": "Katılımcılar, fuarda yaptıkları bire bir görüşmeleri, stantlarında tanıştıkları ziyaretçileri ve kurdukları yeni iş bağlantılarını anlatıyor. Fuar alanında kaydedilen bu deneyimler, katılımcıların neden yeniden geldiğini de gösteriyor.",
       "vo.cta": "Katılımcı olun", "vo.listLabel": "Katılımcı yorumları", "vo.next": "Sonraki yorum: {x}", "vo.dots": "Yorum seçin", "vo.dot": "Yorum {i} / {n}: {x}",
       "faq.eyebrow": "SSS", "faq.title": "Ziyaretten önce merak edilenler", "faq.helpT": "Başka sorunuz mu var?",
       "faq.helpS": "Ekibimiz fuar öncesinde ve fuar süresince size yardımcı olmaktan memnuniyet duyar.", "faq.email": "E-posta gönderin", "faq.call": "Bizi arayın",
@@ -219,28 +219,50 @@
   const SPEC = Object.fromEntries(SPECS.map((s) => [s.id, s]));
   /* exhibitor quotes: one text-free still per interview and a short part of what was said, in the site language */
   const VOICES = [
-    { id: "elit-istanbul", img: "assets/media/voices/still-elit-istanbul.jpg", name: { en: "Elit İstanbul Medical Center", tr: "Özel Elit İstanbul Tıp Merkezi" },
-      quote: { tr: "Beklediğimizin çok üzerinde bir ilgiyle karşılaştık; dört kişilik ekiple yetişmekte zorlandık. Başka fuarlara da katıldık ama bizim için zirve noktası burası.", en: "Demand far exceeded our expectations; our four-person team could barely keep up. We have exhibited elsewhere, yet this expo is our top benchmark." } },
-    { id: "bayparker", img: "assets/media/voices/still-bayparker.jpg", name: { en: "Bayparker Medical Travel Consulting", tr: "Bayparker Medical Travel Consulting" },
-      quote: { tr: "Londra'daki bu fuara üçüncü katılışım. Yalnızca bugün 47 görüşme yaptım; Türkiye'den ve dünyadan tanınmış kliniklerle yeni iş birlikleri kurduk.", en: "It is my third time in London. Today alone I held 47 meetings and built new partnerships with well-known clinics from Türkiye and worldwide." } },
-    { id: "dentakay", img: "assets/media/voices/still-dentakay.jpg", name: { en: "Dentakay", tr: "Dentakay" },
-      quote: { tr: "Yüz yüze B2B görüşmeleri çok daha değerli. Amerika'dan ve Arap Emirlikleri'nden gelen firmalarla bu ağa dâhil olmak bizim için çok etkili.", en: "Face-to-face B2B meetings are far more valuable. Joining this network alongside companies from the Americas and the UAE is very impactful for us." } },
-    { id: "cakirtepe", img: "assets/media/voices/still-cakirtepe.jpg", name: { en: "Private Çakırtepe Hospital", tr: "Özel Çakırtepe Hastanesi" },
-      quote: { tr: "ALZ'nin ilk katıldığımız fuarından sonuncusuna kadar hepsinde yer alıyoruz. Her gelişimizde farklı alanlardan profesyonellerle ağımızı büyütüyoruz; bugün sekiz verimli görüşme yaptık.", en: "We have exhibited at every ALZ expo since our first. Each time we expand our network across new disciplines, holding eight productive meetings today." } },
-    { id: "gha", img: "assets/media/voices/still-gha.jpg", name: { en: "Global Healthcare Accreditation (GHA)", tr: "Global Healthcare Accreditation (GHA)" },
-      quote: { tr: "Çok sayıda fırsat, güçlü iş ağı ve harika hastane ile klinikler vardı. Kurumumuzun görünürlüğünü artırmak açısından son derece olumlu bir deneyimdi.", en: "A lot of opportunities, networking, and great hospitals and clinics. The experience has been very positive for increasing our visibility." } },
-    { id: "imithea", img: "assets/media/voices/still-imithea.jpg", name: { en: "Imithea Health Group", tr: "Imithea Health Group" },
-      quote: { tr: "Pek çok hasta ve acenteyle buluştuk, verimli B2B görüşmeleri yaptık. İlk katılımımız için bizim adımıza gerçekten çok başarılı bir fuar oldu.", en: "We connected with many patients and agents and held productive B2B meetings. For our first time here, it was a job well done." } },
-    { id: "postop-bridge", img: "assets/media/voices/still-postop-bridge.jpg", name: { en: "Post-Op Bridge", tr: "Post-Op Bridge" },
-      quote: { tr: "Fuara ilk katılımımız iş ağı kurmak açısından harika geçti. Gerçekten güçlü bağlantılar edindik ve toplamda on bir B2B görüşmesi gerçekleştirdik.", en: "Our first time at the expo has been amazing for networking. We made really strong leads and held eleven B2B meetings in total." } },
-    { id: "hlc", img: "assets/media/voices/still-hlc.jpg", name: { en: "HLC Polyclinic", tr: "Özel HLC Polikliniği" },
-      quote: { tr: "Benim için B2B görüşmeleri bugün çok verimliydi.", en: "For me, today's B2B meetings were very productive." } },
-    { id: "esteteeth", img: "assets/media/voices/still-esteteeth.jpg", name: { en: "Esteteeth Oral & Dental Health Polyclinic", tr: "Esteteeth Ağız ve Diş Sağlığı Polikliniği" },
-      quote: { tr: "40 hastayla görüştük… 5 tanesiyle randevulaştık.", en: "We met 40 patients… we booked appointments with 5 of them." } },
-    { id: "memorial", img: "assets/media/voices/still-memorial.jpg", name: { en: "Memorial Healthcare Group", tr: "Memorial Sağlık Grubu" },
-      quote: { en: "This year is getting better because we have more people coming in.", tr: "Bu yıl daha çok insan geldiği için daha da iyi gidiyor." } },
-    { id: "moodist", img: "assets/media/voices/still-moodist.jpg", name: { en: "Moodist Hospital", tr: "Özel Moodist Hastanesi" },
-      quote: { tr: "Çok fazla sayıda katılımcı geliyor. Bunlardan da bize hasta olarak dönen fazla sayıda hastamız oluyor.", en: "So many visitors come. And many of them come back to us as patients." } }
+    {
+      id: "elit-istanbul", img: "assets/media/voices/still-elit-istanbul.jpg", name: { en: "Elit İstanbul Medical Center", tr: "Özel Elit İstanbul Tıp Merkezi" },
+      quote: { tr: "Beklediğimizin çok üzerinde bir ilgiyle karşılaştık; dört kişilik ekiple yetişmekte zorlandık. Başka fuarlara da katıldık ama bizim için zirve noktası burası.", en: "Demand far exceeded our expectations; our four-person team could barely keep up. We have exhibited elsewhere, yet this expo is our top benchmark." }
+    },
+    {
+      id: "bayparker", img: "assets/media/voices/still-bayparker.jpg", name: { en: "Bayparker Medical Travel Consulting", tr: "Bayparker Medical Travel Consulting" },
+      quote: { tr: "Londra'daki bu fuara üçüncü katılışım. Yalnızca bugün 47 görüşme yaptım; Türkiye'den ve dünyadan tanınmış kliniklerle yeni iş birlikleri kurduk.", en: "It is my third time in London. Today alone I held 47 meetings and built new partnerships with well-known clinics from Türkiye and worldwide." }
+    },
+    {
+      id: "dentakay", img: "assets/media/voices/still-dentakay.jpg", name: { en: "Dentakay", tr: "Dentakay" },
+      quote: { tr: "Yüz yüze B2B görüşmeleri çok daha değerli. Amerika'dan ve Arap Emirlikleri'nden gelen firmalarla bu ağa dâhil olmak bizim için çok etkili.", en: "Face-to-face B2B meetings are far more valuable. Joining this network alongside companies from the Americas and the UAE is very impactful for us." }
+    },
+    {
+      id: "cakirtepe", img: "assets/media/voices/still-cakirtepe.jpg", name: { en: "Private Çakırtepe Hospital", tr: "Özel Çakırtepe Hastanesi" },
+      quote: { tr: "ALZ'nin ilk katıldığımız fuarından sonuncusuna kadar hepsinde yer alıyoruz. Her gelişimizde farklı alanlardan profesyonellerle ağımızı büyütüyoruz; bugün sekiz verimli görüşme yaptık.", en: "We have exhibited at every ALZ expo since our first. Each time we expand our network across new disciplines, holding eight productive meetings today." }
+    },
+    {
+      id: "gha", img: "assets/media/voices/still-gha.jpg", name: { en: "Global Healthcare Accreditation (GHA)", tr: "Global Healthcare Accreditation (GHA)" },
+      quote: { tr: "Çok sayıda fırsat, güçlü iş ağı ve harika hastane ile klinikler vardı. Kurumumuzun görünürlüğünü artırmak açısından son derece olumlu bir deneyimdi.", en: "A lot of opportunities, networking, and great hospitals and clinics. The experience has been very positive for increasing our visibility." }
+    },
+    {
+      id: "imithea", img: "assets/media/voices/still-imithea.jpg", name: { en: "Imithea Health Group", tr: "Imithea Health Group" },
+      quote: { tr: "Pek çok hasta ve acenteyle buluştuk, verimli B2B görüşmeleri yaptık. İlk katılımımız için bizim adımıza gerçekten çok başarılı bir fuar oldu.", en: "We connected with many patients and agents and held productive B2B meetings. For our first time here, it was a job well done." }
+    },
+    {
+      id: "postop-bridge", img: "assets/media/voices/still-postop-bridge.jpg", name: { en: "Post-Op Bridge", tr: "Post-Op Bridge" },
+      quote: { tr: "Fuara ilk katılımımız iş ağı kurmak açısından harika geçti. Gerçekten güçlü bağlantılar edindik ve toplamda on bir B2B görüşmesi gerçekleştirdik.", en: "Our first time at the expo has been amazing for networking. We made really strong leads and held eleven B2B meetings in total." }
+    },
+    {
+      id: "hlc", img: "assets/media/voices/still-hlc.jpg", name: { en: "HLC Polyclinic", tr: "Özel HLC Polikliniği" },
+      quote: { tr: "Benim için B2B görüşmeleri bugün çok verimliydi.", en: "For me, today's B2B meetings were very productive." }
+    },
+    {
+      id: "esteteeth", img: "assets/media/voices/still-esteteeth.jpg", name: { en: "Esteteeth Oral & Dental Health Polyclinic", tr: "Esteteeth Ağız ve Diş Sağlığı Polikliniği" },
+      quote: { tr: "40 hastayla görüştük… 5 tanesiyle randevulaştık.", en: "We met 40 patients… we booked appointments with 5 of them." }
+    },
+    {
+      id: "memorial", img: "assets/media/voices/still-memorial.jpg", name: { en: "Memorial Healthcare Group", tr: "Memorial Sağlık Grubu" },
+      quote: { en: "This year is getting better because we have more people coming in.", tr: "Bu yıl daha çok insan geldiği için daha da iyi gidiyor." }
+    },
+    {
+      id: "moodist", img: "assets/media/voices/still-moodist.jpg", name: { en: "Moodist Hospital", tr: "Özel Moodist Hastanesi" },
+      quote: { tr: "Çok fazla sayıda katılımcı geliyor. Bunlardan da bize hasta olarak dönen fazla sayıda hastamız oluyor.", en: "So many visitors come. And many of them come back to us as patients." }
+    }
   ];
   /* exhibitors seen in the client's photos and videos, on the old site and in the client's website draft (PDF) */
   const PAST_EXH = ["Acıbadem", { en: "Memorial Healthcare Group", tr: "Memorial Sağlık Grubu" }, "Medicana", "Medical Park", "Liv Hospital", { en: "Dünyagöz Hospital", tr: "Dünyagöz Hastanesi" },
@@ -248,53 +270,89 @@
     "Bangkok Hospital", "Lilavati Hospital", { en: "Moodist Hospital", tr: "Özel Moodist Hastanesi" }, { en: "HLC Polyclinic", tr: "Özel HLC Polikliniği" },
     "İstanbul Dental Center", "Esteteeth", "Tantalya Dental Clinic", { en: "İstinye University", tr: "İstinye Üniversitesi" }, "BAU Tıp", "Emsey Hospital", "Bupa", "Breyer"];
   const FAQ = [
-    { q: { en: "Is entry to the expo free?", tr: "Fuara giriş ücretsiz mi?" },
-      a: { en: "Yes. Entry is free on both days. Register online in advance and have your QR pass ready when you arrive.", tr: "Evet. Giriş iki gün boyunca ücretsiz. Önceden kayıt olun ve fuara gelirken QR biletinizi hazır bulundurun." } },
-    { q: { en: "Do I need to register in advance?", tr: "Önceden kayıt olmam gerekiyor mu?" },
-      a: { en: "We recommend registering in advance. It takes about a minute to create your QR pass for quick entry.", tr: "Önceden kayıt olmanızı öneririz. Hızlı giriş için QR biletinizi yaklaşık bir dakikada oluşturabilirsiniz." } },
-    { q: { en: "Can I bring my medical records or X-rays?", tr: "Tıbbi raporlarımı veya röntgenlerimi getirebilir miyim?" },
-      a: { en: "Yes. You can bring reports, X-rays or test results to discuss with the specialists you meet at the expo.", tr: "Evet. Dilerseniz fuarda tanıştığınız uzmanlarla görüşmek üzere rapor, röntgen veya tetkik sonuçlarınızı getirebilirsiniz." } },
-    { q: { en: "Are interpreters available at the expo?", tr: "Fuarda tercüman var mı?" },
-      a: { en: "Ask the team what language support is available before your visit.", tr: "Mevcut dil desteğini ziyaretinizden önce ekibimize sorabilirsiniz." } },
-    { q: { en: "Can I bring family members with me?", tr: "Ailemi de getirebilir miyim?" },
-      a: { en: "Yes, family members are welcome. Each adult needs their own free Visitor Pass.", tr: "Evet, aileniz de gelebilir. Her yetişkinin kendi ücretsiz ziyaretçi biletini alması yeterli." } },
-    { q: { en: "How can my hospital or clinic exhibit?", tr: "Hastanem veya kliniğim nasıl katılımcı olabilir?" },
-      a: { en: "Contact our exhibitor team to discuss stand options and prices for your chosen expo. You can call +90 312 219 02 00.", tr: "Seçtiğiniz fuarın stand seçeneklerini ve fiyatlarını öğrenmek için katılımcı ekibimize +90 312 219 02 00 numarasından ulaşabilirsiniz." } }
+    {
+      q: { en: "Is entry to the expo free?", tr: "Fuara giriş ücretsiz mi?" },
+      a: { en: "Yes. Entry is free on both days. Register online in advance and have your QR pass ready when you arrive.", tr: "Evet. Giriş iki gün boyunca ücretsiz. Önceden kayıt olun ve fuara gelirken QR biletinizi hazır bulundurun." }
+    },
+    {
+      q: { en: "Do I need to register in advance?", tr: "Önceden kayıt olmam gerekiyor mu?" },
+      a: { en: "We recommend registering in advance. It takes about a minute to create your QR pass for quick entry.", tr: "Önceden kayıt olmanızı öneririz. Hızlı giriş için QR biletinizi yaklaşık bir dakikada oluşturabilirsiniz." }
+    },
+    {
+      q: { en: "Can I bring my medical records or X-rays?", tr: "Tıbbi raporlarımı veya röntgenlerimi getirebilir miyim?" },
+      a: { en: "Yes. You can bring reports, X-rays or test results to discuss with the specialists you meet at the expo.", tr: "Evet. Dilerseniz fuarda tanıştığınız uzmanlarla görüşmek üzere rapor, röntgen veya tetkik sonuçlarınızı getirebilirsiniz." }
+    },
+    {
+      q: { en: "Are interpreters available at the expo?", tr: "Fuarda tercüman var mı?" },
+      a: { en: "Ask the team what language support is available before your visit.", tr: "Mevcut dil desteğini ziyaretinizden önce ekibimize sorabilirsiniz." }
+    },
+    {
+      q: { en: "Can I bring family members with me?", tr: "Ailemi de getirebilir miyim?" },
+      a: { en: "Yes, family members are welcome. Each adult needs their own free Visitor Pass.", tr: "Evet, aileniz de gelebilir. Her yetişkinin kendi ücretsiz ziyaretçi biletini alması yeterli." }
+    },
+    {
+      q: { en: "How can my hospital or clinic exhibit?", tr: "Hastanem veya kliniğim nasıl katılımcı olabilir?" },
+      a: { en: "Contact our exhibitor team to discuss stand options and prices for your chosen expo. You can call +90 312 219 02 00.", tr: "Seçtiğiniz fuarın stand seçeneklerini ve fiyatlarını öğrenmek için katılımcı ekibimize +90 312 219 02 00 numarasından ulaşabilirsiniz." }
+    }
   ];
   /* three posts from the old HTE blog (English originals; Turkish translations of the title and first two paragraphs) */
   const GUIDES = [
-    { id: "g1", img: "assets/media/blog/guide-1.jpg", date: "2024-05-27",
+    {
+      id: "g1", img: "assets/media/blog/guide-1.jpg", date: "2024-05-27",
       t: { en: "Why Londoners Are Flocking to Turkey for Healthcare Solutions: 3 Jaw-Dropping Reasons", tr: "Londralılar Neden Tedavi İçin Türkiye'ye Akın Ediyor? 3 Çarpıcı Neden" },
-      p: { en: ["As Londoners search for affordable and high-quality healthcare options, Turkey has emerged as a top health tourism destination. From dental work and weight-loss surgeries to cosmetic enhancements and fertility treatments, Turkey offers a medical utopia for those seeking quality care without emptying their wallets. So, buckle up as we embark on a journey to uncover why Londoners are flocking to Turkey for their healthcare needs!",
-        "Turkey’s got it all – dazzling smiles, slimmer waistlines, luscious locks, and more – at prices that won’t make you gasp. It’s no wonder Londoners are boarding flights to save up to 70% on their medical bills. Imagine getting dental implants for just £700, a fraction of the £2,000 you’d pay back home. That’s what we call a win-win situation!"],
+      p: {
+        en: ["As Londoners search for affordable and high-quality healthcare options, Turkey has emerged as a top health tourism destination. From dental work and weight-loss surgeries to cosmetic enhancements and fertility treatments, Turkey offers a medical utopia for those seeking quality care without emptying their wallets. So, buckle up as we embark on a journey to uncover why Londoners are flocking to Turkey for their healthcare needs!",
+          "Turkey’s got it all – dazzling smiles, slimmer waistlines, luscious locks, and more – at prices that won’t make you gasp. It’s no wonder Londoners are boarding flights to save up to 70% on their medical bills. Imagine getting dental implants for just £700, a fraction of the £2,000 you’d pay back home. That’s what we call a win-win situation!"],
         tr: ["Uygun fiyatlı ve kaliteli sağlık hizmeti arayan Londralılar için Türkiye, sağlık turizminde öne çıkan bir destinasyon haline geldi. Diş tedavilerinden kilo verme ameliyatlarına, estetik uygulamalardan tüp bebek tedavilerine kadar Türkiye, cüzdanını boşaltmadan kaliteli bakım arayanlar için adeta bir sağlık cenneti sunuyor. Hazırsanız, Londralıların sağlık ihtiyaçları için neden Türkiye'ye akın ettiğini birlikte keşfedelim!",
-        "Türkiye'de her şey var: göz kamaştıran gülüşler, incelen beller, gür saçlar ve daha fazlası, üstelik nefesinizi kesmeyecek fiyatlarla. Londralıların tedavi masraflarında %70'e varan tasarruf için uçağa binmesi şaşırtıcı değil. İngiltere'de ödeyeceğiniz 2.000 sterlin yerine yalnızca 700 sterline diş implantı yaptırdığınızı düşünün. İşte buna kazan-kazan denir!"] } },
-    { id: "g2", img: "assets/media/blog/guide-2.jpg", date: "2023-05-05",
+          "Türkiye'de her şey var: göz kamaştıran gülüşler, incelen beller, gür saçlar ve daha fazlası, üstelik nefesinizi kesmeyecek fiyatlarla. Londralıların tedavi masraflarında %70'e varan tasarruf için uçağa binmesi şaşırtıcı değil. İngiltere'de ödeyeceğiniz 2.000 sterlin yerine yalnızca 700 sterline diş implantı yaptırdığınızı düşünün. İşte buna kazan-kazan denir!"]
+      }
+    },
+    {
+      id: "g2", img: "assets/media/blog/guide-2.jpg", date: "2023-05-05",
       t: { en: "Affordable Dental Treatments in Global Medical Tourism Destinations: A Comprehensive Guide for International Patients", tr: "Sağlık Turizmi Destinasyonlarında Uygun Fiyatlı Diş Tedavileri: Uluslararası Hastalar İçin Kapsamlı Rehber" },
-      p: { en: ["For patients around the world seeking affordable dental treatments without sacrificing quality, countries like Hungary, Thailand, and India, similar to Turkey, have become popular destinations. These nations offer a blend of state-of-the-art facilities, highly skilled dental professionals, and competitive pricing, making them ideal choices for patients looking to enhance their oral health while experiencing diverse travel opportunities. This comprehensive guide explores the various aspects of dental care in these countries and the benefits they offer to international patients.",
-        "A primary reason patients choose these destinations for dental treatments is the significant cost savings. Procedures like implants, crowns, veneers, and orthodontic treatments are often more affordable in these countries compared to Western Europe and North America. This cost-effectiveness allows patients worldwide to access high-quality dental care economically."],
+      p: {
+        en: ["For patients around the world seeking affordable dental treatments without sacrificing quality, countries like Hungary, Thailand, and India, similar to Turkey, have become popular destinations. These nations offer a blend of state-of-the-art facilities, highly skilled dental professionals, and competitive pricing, making them ideal choices for patients looking to enhance their oral health while experiencing diverse travel opportunities. This comprehensive guide explores the various aspects of dental care in these countries and the benefits they offer to international patients.",
+          "A primary reason patients choose these destinations for dental treatments is the significant cost savings. Procedures like implants, crowns, veneers, and orthodontic treatments are often more affordable in these countries compared to Western Europe and North America. This cost-effectiveness allows patients worldwide to access high-quality dental care economically."],
         tr: ["Kaliteden ödün vermeden uygun fiyatlı diş tedavisi arayan dünyanın dört bir yanındaki hastalar için Türkiye gibi Macaristan, Tayland ve Hindistan da popüler destinasyonlar haline geldi. Bu ülkeler son teknoloji tesisleri, yetkin diş hekimliği uzmanlarını ve rekabetçi fiyatları bir araya getiriyor; ağız sağlığını iyileştirirken farklı seyahat deneyimleri yaşamak isteyen hastalar için ideal seçenekler sunuyor. Bu kapsamlı rehber, bu ülkelerdeki diş tedavisinin farklı yönlerini ve uluslararası hastalara sağladığı avantajları ele alıyor.",
-        "Hastaların diş tedavisi için bu destinasyonları seçmesinin başlıca nedeni ciddi maliyet tasarrufu. İmplant, kron, lamina ve ortodonti gibi tedaviler bu ülkelerde Batı Avrupa ve Kuzey Amerika'ya kıyasla çoğu zaman daha uygun fiyatlı. Bu da dünyanın her yerinden hastaların kaliteli diş tedavisine ekonomik biçimde ulaşmasını sağlıyor."] } },
-    { id: "g3", img: "assets/media/blog/guide-3.jpg", date: "2023-05-05",
+          "Hastaların diş tedavisi için bu destinasyonları seçmesinin başlıca nedeni ciddi maliyet tasarrufu. İmplant, kron, lamina ve ortodonti gibi tedaviler bu ülkelerde Batı Avrupa ve Kuzey Amerika'ya kıyasla çoğu zaman daha uygun fiyatlı. Bu da dünyanın her yerinden hastaların kaliteli diş tedavisine ekonomik biçimde ulaşmasını sağlıyor."]
+      }
+    },
+    {
+      id: "g3", img: "assets/media/blog/guide-3.jpg", date: "2023-05-05",
       t: { en: "Navigating Health Tourism in Turkey: Tips and Tricks for European Patients", tr: "Türkiye'de Sağlık Turizmi: Avrupalı Hastalar İçin İpuçları ve Püf Noktaları" },
-      p: { en: ["Turkey is becoming a popular destination for medical tourists, particularly those from Europe, thanks to its high-quality healthcare, affordable treatments, and attractive travel opportunities. If you’re a European patient considering health tourism in Turkey, this guide will provide valuable tips and tricks to help you navigate the process and ensure a smooth, successful experience.",
-        "Before embarking on your medical tourism journey, it’s crucial to research and select the right healthcare provider. Look for hospitals and clinics with a proven track record, positive patient reviews, and international accreditations like Joint Commission International (JCI). Don’t hesitate to ask for patient testimonials or contact previous patients to gather firsthand information about their experiences."],
+      p: {
+        en: ["Turkey is becoming a popular destination for medical tourists, particularly those from Europe, thanks to its high-quality healthcare, affordable treatments, and attractive travel opportunities. If you’re a European patient considering health tourism in Turkey, this guide will provide valuable tips and tricks to help you navigate the process and ensure a smooth, successful experience.",
+          "Before embarking on your medical tourism journey, it’s crucial to research and select the right healthcare provider. Look for hospitals and clinics with a proven track record, positive patient reviews, and international accreditations like Joint Commission International (JCI). Don’t hesitate to ask for patient testimonials or contact previous patients to gather firsthand information about their experiences."],
         tr: ["Türkiye; kaliteli sağlık hizmetleri, uygun fiyatlı tedavileri ve cazip seyahat olanaklarıyla başta Avrupa olmak üzere sağlık turistleri için giderek daha popüler bir destinasyon oluyor. Türkiye'de sağlık turizmini düşünen Avrupalı bir hastaysanız, bu rehber süreci kolayca yönetmeniz ve sorunsuz, başarılı bir deneyim yaşamanız için değerli ipuçları sunuyor.",
-        "Sağlık turizmi yolculuğunuza başlamadan önce doğru sağlık kuruluşunu araştırıp seçmek çok önemli. Kanıtlanmış bir geçmişe, olumlu hasta yorumlarına ve Joint Commission International (JCI) gibi uluslararası akreditasyonlara sahip hastane ve klinikleri tercih edin. Hasta deneyimlerini sormaktan ya da daha önce tedavi olmuş hastalarla iletişime geçip ilk elden bilgi almaktan çekinmeyin."] } }
+          "Sağlık turizmi yolculuğunuza başlamadan önce doğru sağlık kuruluşunu araştırıp seçmek çok önemli. Kanıtlanmış bir geçmişe, olumlu hasta yorumlarına ve Joint Commission International (JCI) gibi uluslararası akreditasyonlara sahip hastane ve klinikleri tercih edin. Hasta deneyimlerini sormaktan ya da daha önce tedavi olmuş hastalarla iletişime geçip ilk elden bilgi almaktan çekinmeyin."]
+      }
+    }
   ];
   const HOSPITALS = [
-    { id: "acibadem", name: "Acıbadem", city: { en: "Istanbul, Türkiye", tr: "İstanbul, Türkiye" }, img: "assets/media/hospitals/acibadem.jpg", specs: ["oncology", "cardio", "ivf", "hair", "aesthetic", "checkup", "gyn", "stem"],
-      about: { en: "Hospital group with facilities across Türkiye. Pictured: Acıbadem Altunizade Hospital, Istanbul.", tr: "Türkiye genelinde hastaneleri olan sağlık grubu. Fotoğrafta: Acıbadem Altunizade Hastanesi, İstanbul." }, credit: "CeeGee · CC BY-SA 4.0" },
-    { id: "liv", name: "Liv Hospital", city: { en: "Istanbul, Türkiye", tr: "İstanbul, Türkiye" }, img: "assets/media/hospitals/liv-hospital.jpg", specs: ["transplant", "oncology", "ortho", "neuro", "bariatric", "stem", "uro"],
-      about: { en: "Pictured: the reception of Liv Hospital Ulus, Istanbul.", tr: "Fotoğrafta: Liv Hospital Ulus girişi, İstanbul." }, credit: "CD kimyevi · CC BY-SA 4.0" },
-    { id: "dunyagoz", name: "Dünyagöz", city: { en: "Istanbul, Türkiye", tr: "İstanbul, Türkiye" }, img: "assets/media/hospitals/dunyagoz.jpg", specs: ["eye"],
-      about: { en: "Eye hospital group. Pictured: Dünyagöz Etiler, Istanbul.", tr: "Göz hastanesi grubu. Fotoğrafta: Dünyagöz Etiler, İstanbul." }, credit: "Reise Reise · CC BY-SA 3.0" },
-    { id: "bangkok", name: "Bangkok Hospital", city: { en: "Bangkok, Thailand", tr: "Bangkok, Tayland" }, img: "assets/media/hospitals/bangkok-hospital.jpg", specs: ["cardio", "neuro", "checkup", "ortho", "wellness"],
-      about: { en: "Exhibited at previous HTE expos. Pictured: Bangkok Hospital, Chinatown branch.", tr: "Önceki HTE fuarlarında katılımcı oldu. Fotoğrafta: Bangkok Hospital, Chinatown şubesi." }, credit: "Grendelkhan · CC BY-SA 3.0" },
-    { id: "lilavati", name: "Lilavati Hospital", city: { en: "Mumbai, India", tr: "Mumbai, Hindistan" }, img: "assets/media/hospitals/lilavati.jpg", specs: ["cardio", "ortho", "oncology", "uro", "transplant"],
-      about: { en: "Exhibited at previous HTE expos. Pictured: Lilavati Hospital, Bandra, Mumbai.", tr: "Önceki HTE fuarlarında katılımcı oldu. Fotoğrafta: Lilavati Hastanesi, Bandra, Mumbai." }, credit: "Philip Tellis · CC BY-SA 2.0" },
-    { id: "bezmialem", name: "Bezmiâlem Vakıf University Hospital", short: "Bezmiâlem", city: { en: "Istanbul, Türkiye", tr: "İstanbul, Türkiye" }, img: "assets/media/hospitals/bezmialem.jpg", specs: ["dental", "neuro", "gyn", "checkup", "wellness"],
-      about: { en: "University hospital. Pictured: the main building in Fatih, Istanbul.", tr: "Üniversite hastanesi. Fotoğrafta: Fatih'teki ana bina, İstanbul." }, credit: "CeeGee · CC BY-SA 4.0" }
+    {
+      id: "acibadem", name: "Acıbadem", city: { en: "Istanbul, Türkiye", tr: "İstanbul, Türkiye" }, img: "assets/media/hospitals/acibadem.jpg", specs: ["oncology", "cardio", "ivf", "hair", "aesthetic", "checkup", "gyn", "stem"],
+      about: { en: "Hospital group with facilities across Türkiye. Pictured: Acıbadem Altunizade Hospital, Istanbul.", tr: "Türkiye genelinde hastaneleri olan sağlık grubu. Fotoğrafta: Acıbadem Altunizade Hastanesi, İstanbul." }, credit: "CeeGee · CC BY-SA 4.0"
+    },
+    {
+      id: "liv", name: "Liv Hospital", city: { en: "Istanbul, Türkiye", tr: "İstanbul, Türkiye" }, img: "assets/media/hospitals/liv-hospital.jpg", specs: ["transplant", "oncology", "ortho", "neuro", "bariatric", "stem", "uro"],
+      about: { en: "Pictured: the reception of Liv Hospital Ulus, Istanbul.", tr: "Fotoğrafta: Liv Hospital Ulus girişi, İstanbul." }, credit: "CD kimyevi · CC BY-SA 4.0"
+    },
+    {
+      id: "dunyagoz", name: "Dünyagöz", city: { en: "Istanbul, Türkiye", tr: "İstanbul, Türkiye" }, img: "assets/media/hospitals/dunyagoz.jpg", specs: ["eye"],
+      about: { en: "Eye hospital group. Pictured: Dünyagöz Etiler, Istanbul.", tr: "Göz hastanesi grubu. Fotoğrafta: Dünyagöz Etiler, İstanbul." }, credit: "Reise Reise · CC BY-SA 3.0"
+    },
+    {
+      id: "bangkok", name: "Bangkok Hospital", city: { en: "Bangkok, Thailand", tr: "Bangkok, Tayland" }, img: "assets/media/hospitals/bangkok-hospital.jpg", specs: ["cardio", "neuro", "checkup", "ortho", "wellness"],
+      about: { en: "Exhibited at previous HTE expos. Pictured: Bangkok Hospital, Chinatown branch.", tr: "Önceki HTE fuarlarında katılımcı oldu. Fotoğrafta: Bangkok Hospital, Chinatown şubesi." }, credit: "Grendelkhan · CC BY-SA 3.0"
+    },
+    {
+      id: "lilavati", name: "Lilavati Hospital", city: { en: "Mumbai, India", tr: "Mumbai, Hindistan" }, img: "assets/media/hospitals/lilavati.jpg", specs: ["cardio", "ortho", "oncology", "uro", "transplant"],
+      about: { en: "Exhibited at previous HTE expos. Pictured: Lilavati Hospital, Bandra, Mumbai.", tr: "Önceki HTE fuarlarında katılımcı oldu. Fotoğrafta: Lilavati Hastanesi, Bandra, Mumbai." }, credit: "Philip Tellis · CC BY-SA 2.0"
+    },
+    {
+      id: "bezmialem", name: "Bezmiâlem Vakıf University Hospital", short: "Bezmiâlem", city: { en: "Istanbul, Türkiye", tr: "İstanbul, Türkiye" }, img: "assets/media/hospitals/bezmialem.jpg", specs: ["dental", "neuro", "gyn", "checkup", "wellness"],
+      about: { en: "University hospital. Pictured: the main building in Fatih, Istanbul.", tr: "Üniversite hastanesi. Fotoğrafta: Fatih'teki ana bina, İstanbul." }, credit: "CeeGee · CC BY-SA 4.0"
+    }
   ];
   const HOSP = Object.fromEntries(HOSPITALS.map((h) => [h.id, h]));
   const CITIES = {
@@ -352,16 +410,20 @@
     s: { en: "Exhibitors with stands and invited professionals only", tr: "Yalnız standlı katılımcılar ve davetli sektör profesyonelleri" }
   };
   const PROGRAMME = [
-    { day: { en: "Day 1 · Friday 5 February", tr: "1. gün · 5 Şubat Cuma" }, items: [
-      { time: "11:00–12:00", t: { en: "Protocol tour", tr: "Protokol fuar turu" } },
-      { time: "12:00–13:00", t: { en: "Opening ceremony", tr: "Açılış töreni" } },
-      { time: "14:00–18:00", ...londonB2B },
-      londonExpo
-    ] },
-    { day: { en: "Day 2 · Saturday 6 February", tr: "2. gün · 6 Şubat Cumartesi" }, items: [
-      { time: LONDON_VISIT_HOURS, ...londonB2B },
-      londonExpo
-    ] }
+    {
+      day: { en: "Day 1 · Friday 5 February", tr: "1. gün · 5 Şubat Cuma" }, items: [
+        { time: "11:00–12:00", t: { en: "Protocol tour", tr: "Protokol fuar turu" } },
+        { time: "12:00–13:00", t: { en: "Opening ceremony", tr: "Açılış töreni" } },
+        { time: "14:00–18:00", ...londonB2B },
+        londonExpo
+      ]
+    },
+    {
+      day: { en: "Day 2 · Saturday 6 February", tr: "2. gün · 6 Şubat Cumartesi" }, items: [
+        { time: LONDON_VISIT_HOURS, ...londonB2B },
+        londonExpo
+      ]
+    }
   ];
   const ROLES = [
     { id: "vis", kind: "vis", en: "Visitor", tr: "Ziyaretçi" },
@@ -401,15 +463,24 @@
     const f = (d) => new Date(d).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
     const icsText = (value) => value.replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/([,;])/g, "\\$1");
     const [open, close] = LONDON_VISIT_HOURS.split("–");
-    const londonDays = [e.start.slice(0, 10), e.end.slice(0, 10)];
-    const selectedDays = visitDay === "d1" ? londonDays.slice(0, 1) : visitDay === "d2" ? londonDays.slice(1) : londonDays;
-    const slots = id === "london"
-      ? selectedDays.map((date) => ({ start: `${date}T${open}:00Z`, end: `${date}T${close}:00Z` }))
-      : [{ start: e.start, end: e.end }];
+    const eventDays = [e.start.slice(0, 10), e.end.slice(0, 10)];
+    const selectedDays = visitDay === "d1" ? eventDays.slice(0, 1) : visitDay === "d2" ? eventDays.slice(1) : eventDays;
+    let slots = [{ start: e.start, end: e.end }];
+    if (id === "london") {
+      slots = selectedDays.map((date) => ({ start: `${date}T${open}:00Z`, end: `${date}T${close}:00Z` }));
+    } else if (id === "dus" && visitDay) {
+      slots = selectedDays.map((date) => ({
+        start: date,
+        end: new Date(Date.parse(date) + 86400000).toISOString().slice(0, 10),
+        allDay: true,
+      }));
+    }
     const stamp = f(Date.now());
-    const entries = slots.flatMap(({ start, end }) => [
+    const entries = slots.flatMap(({ start, end, allDay }) => [
       "BEGIN:VEVENT", `UID:${e.id}-${start.slice(0, 10)}@healthtourismexpos.com`, `DTSTAMP:${stamp}`,
-      `DTSTART:${f(start)}`, `DTEND:${f(end)}`, `SUMMARY:${icsText(L(e.edition))}`,
+      allDay ? `DTSTART;VALUE=DATE:${start.replaceAll("-", "")}` : `DTSTART:${f(start)}`,
+      allDay ? `DTEND;VALUE=DATE:${end.replaceAll("-", "")}` : `DTEND:${f(end)}`,
+      `SUMMARY:${icsText(L(e.edition))}`,
       `LOCATION:${icsText(`${e.venue}, ${e.addr}`)}`, "END:VEVENT"
     ]);
     const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ALZ International//Health Tourism Expos//EN", ...entries, "END:VCALENDAR", ""];
@@ -424,8 +495,10 @@
   const hdr = $("#hdr"), hero = $("#top");
   const vid = $("#heroVideo"), vt = $("#vidToggle");
   function setVid(play) {
-    if (play) { const src = vid.querySelector("source[data-src]"); if (src && !src.getAttribute("src")) { src.src = mqMobile.matches && src.dataset.srcM ? src.dataset.srcM : src.dataset.src; vid.load(); }
-      const p = vid.play(); if (p && p.catch) p.catch(() => {}); } else vid.pause();
+    if (play) {
+      const src = vid.querySelector("source[data-src]"); if (src && !src.getAttribute("src")) { src.src = mqMobile.matches && src.dataset.srcM ? src.dataset.srcM : src.dataset.src; vid.load(); }
+      const p = vid.play(); if (p && p.catch) p.catch(() => { });
+    } else vid.pause();
     vt.innerHTML = svg(play ? "pause" : "play");
     vt.setAttribute("aria-label", t(play ? "aria.pause" : "aria.play"));
   }
@@ -617,8 +690,10 @@
     $("#map").removeAttribute("aria-hidden");
     // cooperative gestures: a plain wheel/two-finger scroll keeps scrolling the page; a trackpad pinch or ctrl + wheel zooms the map (not the page)
     const ML = window.HTEMapLight, view = ML && (mqMobile.matches ? ML.viewMobile : ML.view);   // light on-brand map (Codex · M4-c / M5-c)
-    const m = new gl.Map({ container: "map", style: ML ? ML.style : "https://tiles.openfreemap.org/styles/dark", center: view ? view.center : [24, 48], zoom: view ? view.zoom : 3, minZoom: view ? view.minZoom : 1.2, maxZoom: 9, attributionControl: false,
-      scrollZoom: true, cooperativeGestures: true, dragRotate: false, pitchWithRotate: false, renderWorldCopies: false, fadeDuration: 0 });
+    const m = new gl.Map({
+      container: "map", style: ML ? ML.style : "https://tiles.openfreemap.org/styles/dark", center: view ? view.center : [24, 48], zoom: view ? view.zoom : 3, minZoom: view ? view.minZoom : 1.2, maxZoom: 9, attributionControl: false,
+      scrollZoom: true, cooperativeGestures: true, dragRotate: false, pitchWithRotate: false, renderWorldCopies: false, fadeDuration: 0
+    });
     m.touchZoomRotate.disableRotation();
     m.on("movestart", (e) => { if (!e.hteAuto) showReset(true); });
     window.__hteMap = m; window.__hteZoom = () => +m.getZoom().toFixed(3); // handles for the demo's automated checks
@@ -719,7 +794,7 @@
     let f = 1, g = 0;
     const sc = (a) => sideScales[a] * f;
     const minGap = mobile ? 6 : 14, minScale = mobile ? .5 : 1 / K;
-    for (;;) {
+    for (; ;) {
       let sum = 0; for (let a = 1; a <= R; a++) sum += bw * sc(a);
       g = (room - sum) / R;
       if (g >= minGap || f <= minScale + 0.001) break;
@@ -892,6 +967,7 @@
       let cur = items.find((i) => !i.group && i.id === self.value);
       if (!cur) { cur = items.find((i) => !i.group); self.value = cur.id; }
       val.textContent = mqMobile.matches && cur.short ? cur.short : cur.label;
+      val.title = cur.label;
       list.innerHTML = items.map((i) => (i.group
         ? `<li class="grp" role="presentation">${esc(i.group)}</li>`
         : `<li role="option" id="${host.id}-${i.id}" data-id="${i.id}" aria-selected="${i.id === self.value}"><span>${esc(i.label)}${i.sub ? ` <small>${esc(i.sub)}</small>` : ""}</span>${svg("check")}</li>`)).join("");
@@ -953,9 +1029,10 @@
   function renderIsland() {
     const k = kindOf(isl.role);
     $("#islLbl2").textContent = t(k === "b2b" ? "isl.lookingFor" : k === "exh" ? "isl.for" : "isl.goingTo");
-    const ticketForAnotherExpo = (k === "vis" || k === "pro") && isl.event !== "london";
-    $("#islCta").textContent = t(ticketForAnotherExpo ? "ev.details" : { b2b: "isl.matches", exh: "isl.exhibit", pro: "isl.proPass", vis: "isl.freePass" }[k]);
-    $(".isl-go").setAttribute("aria-label", $("#islCta").textContent);
+    const action = { b2b: "isl.matches", exh: "isl.exhibit" }[k];
+    const label = t(action || (isl.event === "london" ? "nav.freepass" : "ev.details"));
+    $("#islCta").textContent = label;
+    $(".isl-go").setAttribute("aria-label", label);
     ddRole.value = isl.role; ddRole.render(); ddSecond.render();
   }
   $("#islForm")?.addEventListener("submit", (e) => {
@@ -1022,8 +1099,9 @@
         return caption.id;
       }).join(" "));
       const label = select.getAttribute("aria-label") || select.name || (lang === "tr" ? "Seçenek" : "Option");
-      value.textContent = select.selectedOptions[0]?.label || "";
-      trigger.setAttribute("aria-label", label);
+      const selectedOption = select.selectedOptions[0];
+      value.textContent = selectedOption?.dataset.displayLabel || selectedOption?.label || "";
+      trigger.setAttribute("aria-label", selectedOption?.dataset.displayLabel ? `${label}, ${value.textContent}` : label);
       list.setAttribute("aria-label", label);
       [trigger, list].forEach((el) => {
         if (labelledBy) el.setAttribute("aria-labelledby", labelledBy);
@@ -1058,6 +1136,14 @@
         row.setAttribute("aria-selected", String(i === selected));
         if (option.matches(":disabled")) row.setAttribute("aria-disabled", "true");
         text.textContent = option.label;
+        if (option.dataset.flagOffset) {
+          const flag = document.createElement("span");
+          flag.className = "form-select-flag";
+          flag.style.backgroundPositionY = option.dataset.flagOffset;
+          flag.setAttribute("aria-hidden", "true");
+          text.className = "form-select-option-label";
+          text.prepend(flag);
+        }
         row.append(text);
         if (i === selected) row.insertAdjacentHTML("beforeend", svg("check"));
         return row;
@@ -1106,7 +1192,7 @@
         // Prefer the side that fits the list, or the one with more room.
         const rise = below < Math.min(list.scrollHeight + 2, 288) && above > below;
         list.style.left = `${rect.left}px`;
-        list.style.width = `${Math.min(rect.width, width - rect.left - 4)}px`;
+        list.style.width = `min(max(${rect.width}px, var(--form-select-popup-width, 0px)), ${width - rect.left - 4}px)`;
         list.style.maxHeight = `${Math.max(0, Math.min(288, rise ? above : below))}px`;
         list.style.top = rise ? "auto" : `${rect.bottom + 6}px`;
         list.style.bottom = rise ? `${height - rect.top + 6}px` : "auto";
@@ -1328,6 +1414,21 @@
       }
     }
     away.dialog = stack.length > 0;
+    const chatOpen = stack.some(({ el }) => el.id === "chatPanel");
+    const hideActionsForLayer = stack.some(({ el }) => el.id !== "chatPanel");
+    const actionsRoot = document.querySelector(".site-actions");
+    if (actionsRoot) {
+      actionsRoot.classList.toggle("is-layer-away", hideActionsForLayer);
+      if (hideActionsForLayer) actionsRoot.inert = true;
+      else if (typeof scheduleWhatsApp === "function") scheduleWhatsApp();
+    }
+    const chatBtn = document.querySelector(".site-chat-toggle");
+    if (chatBtn) {
+      chatBtn.classList.toggle("is-open", chatOpen);
+      chatBtn.setAttribute("aria-expanded", String(chatOpen));
+      if (chatOpen) chatBtn.classList.add("has-opened");
+    }
+    if (scrim) scrim.classList.toggle("is-soft", chatOpen && !mqMobile.matches && stack.length === 1);
     updIsland();
     openSelect?.close();
     dds.forEach((d) => d.hide());
@@ -1544,8 +1645,8 @@
           ${e.up ? `<div class="tags"><span class="tag free">${esc(t("ev.free"))}</span><span class="tag">${esc(t("ev.twoDays"))}</span>${e.b2b ? `<span class="tag t-b2b">${esc(t("ev.b2b"))}</span>` : ""}</div>` : `<p class="d-note">${esc(t("ev.passed"))}</p>`}
           ${e.id === "london" ? progHTML() : ""}
           <div class="d-actions">${e.up
-            ? `<button class="btn btn-cta" type="button" data-href="free-pass.html"><span>${esc(t("ev.pass"))}</span>${ARROW()}</button><button class="btn btn-sec" type="button" data-ics="${e.id}">${svg("calPlus", "ico")}<span>${esc(t("ev.cal"))}</span></button>`
-            : `<button class="btn btn-cta" type="button" data-drawer="event" data-id="london"><span>${esc(t("ev.next"))}</span>${ARROW()}</button>`}</div>
+          ? `<button class="btn btn-cta" type="button" data-href="free-pass.html"><span>${esc(t("ev.pass"))}</span>${ARROW()}</button><button class="btn btn-sec" type="button" data-ics="${e.id}">${svg("calPlus", "ico")}<span>${esc(t("ev.cal"))}</span></button>`
+          : `<button class="btn btn-cta" type="button" data-drawer="event" data-id="london"><span>${esc(t("ev.next"))}</span>${ARROW()}</button>`}</div>
           ${e.note ? `<p class="demo-note">${esc(fill(t("pop.photo"), { x: L(e.note) }))}</p>` : ""}
         </div>`;
     } else if (kind === "hospital") {
@@ -1621,9 +1722,16 @@
     if (el.dataset.overlay) {
       const ov = $("#" + el.dataset.overlay);
       if (!ov) return;
-      if (ov === menu && stack.at(-1)?.el === menu) { closeLayer(menu); return; }
+      if ((ov === menu || ov.id === "chatPanel" || ov.id === "socialPanel") && stack.at(-1)?.el === ov) { closeLayer(ov); return; }
       openLayer(ov, ov.classList.contains("action-panel") || (ov === menu && menu.dataset.menuMode === "drawer"), el);
       if (el.dataset.overlay === "search") { $("#q").value = ""; $("#sClear").hidden = true; renderSearch(""); }
+      if (el.dataset.overlay === "chatPanel") {
+        requestAnimationFrame(() => {
+          const th = document.querySelector("#chatThread");
+          if (th) th.scrollTop = th.scrollHeight;
+        });
+        if (!mqMobile.matches) setTimeout(() => document.querySelector("#chatInput")?.focus({ preventScroll: true }), 120);
+      }
       return;
     }
     const layer = el.closest(".overlay, .drawer");
@@ -1775,6 +1883,38 @@
   }
   const langHooks = [];
 
+  /* ---------- hero expo dropdown ---------- */
+  const heroExpoToggle = $("#heroExpoToggle");
+  const heroExpoList = $("#heroExpoList");
+  if (heroExpoList) {
+    const expos = EVENTS.filter((event) => event.year === 2027).sort((a, b) => a.iso.localeCompare(b.iso));
+    langHooks.push(() => {
+      heroExpoList.innerHTML = expos.map((event) => `<li><a href="event.html?id=${encodeURIComponent(event.id)}">
+        <b>${esc(cityName(event))}</b><small>${esc(L(event.short || event.dates))}</small>
+      </a></li>`).join("");
+    });
+    heroExpoList.addEventListener("beforetoggle", (event) => {
+      const opening = event.newState === "open";
+      heroExpoToggle.setAttribute("aria-expanded", String(opening));
+      if (!opening) return;
+      const edge = 12, gap = 6;
+      const { left, top, bottom, width } = heroExpoToggle.getBoundingClientRect();
+      const below = innerHeight - bottom - gap - edge;
+      const above = top - gap - Math.max(edge, hdr.getBoundingClientRect().bottom);
+      const rise = below < 112 && above > below;
+      const viewportWidth = document.documentElement.clientWidth;
+      const menuWidth = Math.min(Math.max(width, 224), viewportWidth - 2 * edge);
+      heroExpoList.style.inlineSize = `${menuWidth}px`;
+      heroExpoList.style.left = `${Math.max(edge, Math.min(left + width - menuWidth, viewportWidth - menuWidth - edge))}px`;
+      heroExpoList.style.top = rise ? "auto" : `${bottom + gap}px`;
+      heroExpoList.style.bottom = rise ? `${innerHeight - top + gap}px` : "auto";
+      heroExpoList.style.maxBlockSize = `${Math.max(0, rise ? above : below)}px`;
+    });
+    const closeHeroExpos = () => { if (heroExpoList.matches(":popover-open")) heroExpoList.hidePopover(); };
+    addEventListener("resize", closeHeroExpos);
+    addEventListener("scroll", closeHeroExpos, { passive: true });
+  }
+
   const syncTabs = () => $$('[role="tablist"]').forEach((tl) => {
     const tabs = $$('[role="tab"]', tl); const sel = tabs.find((b) => b.getAttribute("aria-selected") === "true") || tabs[0];
     tabs.forEach((b) => { b.tabIndex = b === sel ? 0 : -1; });
@@ -1805,16 +1945,359 @@
   const floatingWhatsApp = $(".wa-fab");
   const siteActions = $(".site-actions");
   const socialToggle = $(".site-social-toggle");
+  const SOCIAL_URLS = {
+    youtube: "https://www.youtube.com/@HealthTourismExpos",
+    facebook: "https://www.facebook.com/healthtourismexpos/",
+    instagram: "https://www.instagram.com/healthtourismexpos/"
+  };
+  $$("[data-social]").forEach((a) => {
+    const url = SOCIAL_URLS[a.dataset.social];
+    if (url) a.href = url;
+  });
   if (socialToggle && !reduce) {
-    let showTicket = false;
-    setInterval(() => {
-      if (!mqMobile.matches || stack.length || siteActions.inert || document.activeElement === socialToggle) return;
-      showTicket = !showTicket;
-      socialToggle.innerHTML = svg(showTicket ? "ticket" : "whatsapp");
-    }, 10000);
+    const ORBS = ["whatsapp", "ticket", "instagram", "youtube", "facebook"];
+    let orbIdx = 0;
+    const stepOrb = () => {
+      if (!mqMobile.matches || stack.length || siteActions?.inert || document.activeElement === socialToggle) return;
+      orbIdx = (orbIdx + 1) % ORBS.length;
+      const next = ORBS[orbIdx];
+      socialToggle.classList.add("is-swap");
+      setTimeout(() => {
+        socialToggle.dataset.orb = next;
+        socialToggle.innerHTML = svg(next);
+        socialToggle.classList.remove("is-swap");
+      }, 170);
+    };
+    setTimeout(() => { stepOrb(); setInterval(stepOrb, 10000); }, 3500);
+  }
+
+  /* =============================== Live-feel Expo Assistant Chatbot =============================== */
+  const chatPanel = document.querySelector("#chatPanel");
+  const chatThread = document.querySelector("#chatThread");
+  const chatQuick = document.querySelector("#chatQuick");
+  const chatForm = document.querySelector("#chatForm");
+  const chatInput = document.querySelector("#chatInput");
+  const chatReset = document.querySelector("#chatReset");
+  if (chatPanel && chatThread && chatQuick && chatForm && chatInput) {
+    const CHAT_KEY = "hte_chat_messages_v1";
+    const nowTime = () => {
+      const d = new Date();
+      return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+    };
+    const QUICK_TOPICS = [
+      { id: "pass", en: "Free pass", tr: "Ücretsiz bilet al" },
+      { id: "programme", en: "Programme & hours", tr: "Program ve saatler" },
+      { id: "travel", en: "QEII Centre travel", tr: "QEII Centre ulaşım" },
+      { id: "exhibit", en: "Exhibit with a stand", tr: "Standlı katılım" },
+      { id: "b2b", en: "B2B Event", tr: "B2B Etkinliği" },
+      { id: "reports", en: "Medical reports & language", tr: "Raporlar & tercüman" }
+    ];
+    let chatMsgs = [];
+    let chatTypingTimer = null;
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(CHAT_KEY) || "null");
+      if (Array.isArray(saved) && saved.length) chatMsgs = saved.slice(-30);
+    } catch { /* ignore storage errors */ }
+
+    const welcomeMsg = () => ({
+      role: "bot",
+      isWelcome: true,
+      time: nowTime(),
+      text: lang === "tr"
+        ? "Merhaba! Ben ALZ Fuar Asistanı.\n\nLondra 2027 (5–6 Şubat, QEII Centre) ücretsiz QR bileti, program, ulaşım, standlı katılım veya B2B hakkında doğrudan yazabilir ya da aşağıdan bir konu seçebilirsiniz."
+        : "Hi! I’m the ALZ Expo Assistant.\n\nAsk me anything about London 2027 (5–6 Feb, QEII Centre) — free QR passes, programme, travel, exhibiting with a stand or B2B — or choose a quick topic below.",
+      actions: []
+    });
+
+    const saveChat = () => { try { sessionStorage.setItem(CHAT_KEY, JSON.stringify(chatMsgs.slice(-30))); } catch { /* ignore */ } };
+
+    function buildReply(rawText, topicId) {
+      const q = String(rawText || "").toLowerCase()
+        .replace(/[ıİi̇]/g, "i").replace(/ğ/g, "g").replace(/ü/g, "u")
+        .replace(/ş/g, "s").replace(/ö/g, "o").replace(/ç/g, "c").trim();
+      const tr = lang === "tr";
+      const pick = (key) => topicId === key;
+
+      if (pick("pass") || /(bilet|pass|ticket|ucretsiz|free|\bqr\b|kayit|register|giris|entry)/.test(q)) {
+        return {
+          text: tr
+            ? "Fuara giriş her iki gün (5–6 Şubat 2027, 11:00–18:00) tamamen ücretsizdir.\n\nOnline kayıt yaklaşık 1 dakika sürer; Ziyaretçi veya Profesyoneller biletinizi oluşturduğunuzda QR biletiniz anında hazır olur. Tek seferde 1 veya 2 yetişkin bileti alabilirsiniz."
+            : "Admission is completely free on both days (5–6 February 2027, 11:00–18:00).\n\nOnline registration takes around 1 minute. Choose Visitor or Professionals to create 1 or 2 free QR passes for quick entry.",
+          actions: [
+            { label: tr ? "Ücretsiz bilet al" : "Get your free pass", href: "free-pass.html", primary: true },
+            { label: tr ? "Ziyaretçi rehberi" : "Visitor info", href: "visitors.html" }
+          ],
+          next: ["programme", "travel", "reports"]
+        };
+      }
+      if (pick("programme") || /(program|saat|hour|schedule|zaman|time|protokol|acilis|opening|ne zaman|when|tarih|date)/.test(q)) {
+        const d1 = PROGRAMME[0]?.items.map((it) => `${it.time} ${L(it.t)}`).join(" · ") || "";
+        const d2 = PROGRAMME[1]?.items.map((it) => `${it.time} ${L(it.t)}`).join(" · ") || "";
+        return {
+          text: tr
+            ? `Londra 2027 onaylı programı (Londra yerel saati / GMT):\n• 5 Şubat Cuma: ${d1}\n• 6 Şubat Cumartesi: ${d2}\n\nZiyaretçi girişi her iki gün 11:00–18:00 arasındadır.`
+            : `Approved London 2027 programme (London local time / GMT):\n• Fri 5 Feb: ${d1}\n• Sat 6 Feb: ${d2}\n\nGeneral visitor admission is open 11:00–18:00 on both days.`,
+          actions: [
+            { label: tr ? "Tam programı aç" : "Open full programme", drawer: "programme", primary: true },
+            { label: tr ? "Ücretsiz bilet al" : "Get free pass", href: "free-pass.html" }
+          ],
+          next: ["travel", "pass", "b2b"]
+        };
+      }
+      if (pick("travel") || /(ulasim|travel|metro|tube|westminster|victoria|st james|qeii|adres|locat|nerede|where|mekan|venue|yol|direct|tren|train|havaliman|airport|heathrow|gatwick|nasil gid)/.test(q)) {
+        return {
+          text: tr
+            ? "Fuar, Londra’nın kalbinde QEII Centre’da (Broad Sanctuary, Westminster, SW1P 3EE) düzenleniyor.\n\n• Westminster Metro: ~5 dk yürüyüş (basamaksız erişim)\n• St James’s Park Metro: ~5 dk yürüyüş\n• London Victoria: ~14 dk yürüyüş"
+            : "The expo takes place at the QEII Centre (Broad Sanctuary, Westminster, London SW1P 3EE).\n\n• Westminster Underground: ~5 min walk (step-free access)\n• St James’s Park Underground: ~5 min walk\n• London Victoria: ~14 min walk",
+          actions: [
+            { label: tr ? "Ulaşım & harita" : "Travel & map", href: "event.html?id=london#travel", primary: true },
+            { label: tr ? "Ücretsiz bilet al" : "Get free pass", href: "free-pass.html" }
+          ],
+          next: ["programme", "pass", "reports"]
+        };
+      }
+      if (pick("exhibit") || /(stand|stant|exhibit|katilimci ol|fiyat|price|cost|ucret|sponsor|hastane olarak|klinik olarak)/.test(q)) {
+        return {
+          text: tr
+            ? "Hastaneler, klinikler, sağlık merkezleri ve sağlık turizmi acenteleri standlı katılımcı olarak yer alabilir.\n\nT.C. Ticaret Bakanlığı yetkili organizatörü ALZ ekibi stand seçenekleri, katılım koşulları ve 2 günlük Fuar + B2B programı için size doğrudan dönüş yapar."
+            : "Hospitals, clinics, health centres and health tourism agencies can exhibit with a stand.\n\nContact the ALZ team directly for stand options, participation details and the 2-day Expo & B2B programme.",
+          actions: [
+            { label: tr ? "Standlı katılım" : "Exhibit with a stand", href: "exhibit.html", primary: true },
+            { label: tr ? "WhatsApp’tan yaz" : "Chat on WhatsApp", wa: true }
+          ],
+          next: ["b2b", "programme", "pass"]
+        };
+      }
+      if (pick("b2b") || /(b2b|ikili|gorusme|acente|agency|davet|invitat|partner|is birlig|profesyonel|professional)/.test(q)) {
+        return {
+          text: tr
+            ? "B2B Etkinliği yalnızca standlı katılımcılara ve ALZ tarafından özel davet edilen sektör profesyonellerine açıktır (ücretsiz profesyonel fuar bileti B2B daveti yerine geçmez).\n\nLondra B2B saatleri: 5 Şubat Cuma 14:00–18:00 ve 6 Şubat Cumartesi 11:00–18:00."
+            : "The B2B Event is open exclusively to exhibitors with stands and industry professionals invited by ALZ (a free Professionals expo pass does not grant B2B access).\n\nLondon B2B hours: Fri 5 Feb 14:00–18:00 & Sat 6 Feb 11:00–18:00.",
+          actions: [
+            { label: tr ? "B2B Etkinliği detayları" : "B2B Event details", href: "b2b.html", primary: true },
+            { label: tr ? "ALZ ile iletişime geç" : "Contact ALZ", href: "contact.html" }
+          ],
+          next: ["exhibit", "programme", "pass"]
+        };
+      }
+      if (pick("reports") || /(rapor|rontgen|\bmr\b|tetkik|report|scan|x-ray|tercuman|dil|interpret|language|aile|family|cocuk|tedavi|treatment|brans|dis |dental|sac |hair|estetik|ivf|goz |oncolog|hastane|klinik)/.test(q)) {
+        return {
+          text: tr
+            ? `Dilerseniz güncel tıbbi rapor, röntgen veya tetkiklerinizi basılı ya da telefonunuzda getirip ${SPECS.length}’dan fazla branşta uzmanlarla yüz yüze görüşebilirsiniz.\n\nStandlardaki ekipler İngilizce konuşur; aile bireyleriniz de kendi ücretsiz ziyaretçi biletleriyle gelebilir.`
+            : `You are welcome to bring recent medical reports, X-rays or scans (printed or on your phone) to speak face to face with specialists across ${SPECS.length} treatment areas.\n\nTeams at the stands speak English, and family members are welcome with their own free Visitor Pass.`,
+          actions: [
+            { label: tr ? "Tedavileri incele" : "Browse treatments", href: "treatments.html", primary: true },
+            { label: tr ? "Katılımcıları gör" : "Our exhibitors", href: "exhibitors.html" }
+          ],
+          next: ["pass", "travel", "programme"]
+        };
+      }
+      if (/(dusseldorf|almanya|germany|diger fuar|takvim|calendar|2027|sehir|city|cities)/.test(q)) {
+        return {
+          text: tr
+            ? "2027 takvimimizde iki yaklaşan uluslararası fuar yer alıyor:\n• 4. Londra Sağlık Turizmi Fuarı · 5–6 Şubat 2027 (QEII Centre)\n• 2. Düsseldorf Sağlık Turizmi Fuarı · 16–17 Nisan 2027 (Rheinterrasse)"
+            : "We have two upcoming international expos in 2027:\n• 4th London Expo · 5–6 February 2027 (QEII Centre)\n• 2nd Düsseldorf Expo · 16–17 April 2027 (Rheinterrasse)",
+          actions: [
+            { label: tr ? "Tüm fuarları gör" : "Explore all expos", href: "events.html", primary: true },
+            { label: tr ? "Düsseldorf 2027" : "Düsseldorf 2027", href: "event.html?id=dus" }
+          ],
+          next: ["pass", "exhibit", "b2b"]
+        };
+      }
+      if (/(iletisim|telefon|phone|mail|e-posta|eposta|whatsapp|ulas|contact|numara|ara)/.test(q)) {
+        return {
+          text: tr
+            ? "ALZ ekibine doğrudan ulaşabilirsiniz:\n• Telefon: +90 312 219 02 00\n• E-posta: info@alzgrup.com.tr\n• WhatsApp üzerinden anında yazabilirsiniz."
+            : "You can reach the ALZ team directly:\n• Phone: +90 312 219 02 00\n• Email: info@alzgrup.com.tr\n• Or message us directly on WhatsApp.",
+          actions: [
+            { label: tr ? "WhatsApp’tan yaz" : "Write on WhatsApp", wa: true, primary: true },
+            { label: tr ? "İletişim sayfası" : "Contact page", href: "contact.html" }
+          ],
+          next: ["pass", "exhibit", "b2b"]
+        };
+      }
+      if (/(merhaba|selam|slm|\bhey\b|\bhi\b|hello|iyi gunler|gunaydin)/.test(q)) {
+        return {
+          text: tr
+            ? "Merhaba! Hoş geldiniz. Londra 2027 ücretsiz bilet, fuar saatleri, QEII Centre ulaşımı, standlı katılım veya B2B hakkında nasıl yardımcı olabilirim?"
+            : "Hello and welcome! How can I help you with London 2027 free passes, programme hours, QEII Centre travel, exhibiting with a stand or B2B?",
+          actions: [],
+          next: ["pass", "programme", "travel", "exhibit"]
+        };
+      }
+      if (/(tesekkur|sagol|eyvallah|thanks|thank you)/.test(q)) {
+        return {
+          text: tr
+            ? "Rica ederim! Başka bir sorunuz olursa buradayım. Londra’da görüşmek üzere."
+            : "You’re very welcome! Feel free to ask if anything else comes up. We look forward to welcoming you in London.",
+          actions: [{ label: tr ? "Ücretsiz bilet al" : "Get free pass", href: "free-pass.html", primary: true }],
+          next: ["programme", "travel"]
+        };
+      }
+      return {
+        text: tr
+          ? "Bu konuda size en doğru bilgiyi verebilmem için aşağıdaki hızlı başlıklardan birini seçebilir ya da WhatsApp / +90 312 219 02 00 üzerinden ALZ ekibimizle doğrudan görüşebilirsiniz."
+          : "To help you fastest, choose one of the topics below — or reach the ALZ team directly on WhatsApp or +90 312 219 02 00.",
+        actions: [
+          { label: tr ? "WhatsApp’tan yaz" : "Write on WhatsApp", wa: true, primary: true },
+          { label: tr ? "SSS’yi aç" : "View FAQ", href: "faq.html" }
+        ],
+        next: ["pass", "programme", "travel", "exhibit", "b2b"]
+      };
+    }
+
+    function renderChatQuick(topicIds) {
+      const ids = Array.isArray(topicIds) && topicIds.length ? topicIds : QUICK_TOPICS.map((x) => x.id);
+      const list = ids.map((id) => QUICK_TOPICS.find((x) => x.id === id)).filter(Boolean);
+      chatQuick.innerHTML = list.map((item) =>
+        `<button class="chat-chip" type="button" data-chat-topic="${item.id}">${esc(item[lang] || item.en)}</button>`
+      ).join("");
+    }
+
+    function renderChatMessage(m) {
+      const paras = String(m.text || "").split(/\n+/).map((p) => `<p>${esc(p)}</p>`).join("");
+      const waHref = `https://wa.me/903122190200?text=${encodeURIComponent(t("wa.msg"))}`;
+      const acts = (m.actions || []).length
+        ? `<div class="chat-act-row">${m.actions.map((a) => {
+          const cls = `chat-act${a.primary ? " is-primary" : ""}`;
+          if (a.wa) return `<a class="${cls}" data-wa href="${esc(waHref)}" target="_blank" rel="noopener">${svg("whatsapp", "ico")}<span>${esc(a.label)}</span></a>`;
+          if (a.drawer) return `<button class="${cls}" type="button" data-drawer="${esc(a.drawer)}"><span>${esc(a.label)}</span>${svg("arrow", "ico")}</button>`;
+          return `<a class="${cls}" href="${esc(a.href)}"><span>${esc(a.label)}</span>${svg("arrow", "ico")}</a>`;
+        }).join("")}</div>`
+        : "";
+      const meta = m.role === "user"
+        ? `<span class="chat-meta">${esc(m.time || "")} <span class="chat-ticks" aria-hidden="true">✓✓</span></span>`
+        : `<span class="chat-meta">${esc(m.time || "")}</span>`;
+      return `<div class="chat-msg is-${m.role}">
+        ${m.role === "bot" ? `<span class="chat-mini-av" aria-hidden="true"><img src="assets/media/brand/alz-mark-white.png" alt="" width="17" height="8"></span>` : ""}
+        <div class="chat-bubble-wrap">
+          <div class="chat-bubble">${paras}${acts}</div>
+          ${meta}
+        </div>
+      </div>`;
+    }
+
+    function renderChatThread(nextTopics) {
+      if (!chatMsgs.length) chatMsgs = [welcomeMsg()];
+      else if (chatMsgs.length === 1 && chatMsgs[0].isWelcome) chatMsgs[0] = welcomeMsg();
+      chatThread.innerHTML = `<span class="chat-day">${esc(t("chat.today"))}</span>` + chatMsgs.map(renderChatMessage).join("");
+      chatThread.scrollTop = chatThread.scrollHeight;
+      renderChatQuick(nextTopics);
+    }
+
+    function sendUserMessage(text, topicId) {
+      const clean = String(text || "").trim();
+      if (!clean) return;
+      clearTimeout(chatTypingTimer);
+      chatThread.querySelector(".chat-msg.is-typing")?.remove();
+
+      const userMsg = { role: "user", time: nowTime(), text: clean };
+      chatMsgs.push(userMsg);
+      saveChat();
+      chatThread.insertAdjacentHTML("beforeend", renderChatMessage(userMsg));
+      chatThread.scrollTop = chatThread.scrollHeight;
+      chatQuick.innerHTML = "";
+
+      const typingEl = document.createElement("div");
+      typingEl.className = "chat-msg is-bot is-typing";
+      typingEl.innerHTML = `<span class="chat-mini-av" aria-hidden="true"><img src="assets/media/brand/alz-mark-white.png" alt="" width="17" height="8"></span><div class="chat-bubble-wrap"><div class="chat-bubble"><span class="chat-typing-dots" aria-label="Typing"><i></i><i></i><i></i></span></div></div>`;
+      const showTyping = () => {
+        chatThread.appendChild(typingEl);
+        chatThread.scrollTop = chatThread.scrollHeight;
+      };
+      const delay = reduce ? 40 : 680 + Math.floor(Math.random() * 260);
+      if (!reduce) setTimeout(showTyping, 120);
+      chatTypingTimer = setTimeout(() => {
+        typingEl.remove();
+        const reply = buildReply(clean, topicId);
+        const botMsg = { role: "bot", time: nowTime(), text: reply.text, actions: reply.actions || [] };
+        chatMsgs.push(botMsg);
+        saveChat();
+        chatThread.insertAdjacentHTML("beforeend", renderChatMessage(botMsg));
+        chatThread.scrollTop = chatThread.scrollHeight;
+        renderChatQuick(reply.next);
+      }, delay);
+    }
+
+    chatForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = chatInput.value.trim();
+      if (!val) return;
+      chatInput.value = "";
+      sendUserMessage(val);
+    });
+    chatQuick.addEventListener("click", (e) => {
+      const chip = e.target.closest("[data-chat-topic]");
+      if (!chip) return;
+      const topic = QUICK_TOPICS.find((x) => x.id === chip.dataset.chatTopic);
+      if (topic) sendUserMessage(topic[lang] || topic.en, topic.id);
+    });
+    chatReset?.addEventListener("click", () => {
+      clearTimeout(chatTypingTimer);
+      chatMsgs = [welcomeMsg()];
+      saveChat();
+      renderChatThread();
+    });
+
+    renderChatThread();
+    langHooks.push(() => renderChatThread());
   }
   const protectedControls = new Set($$("#voDots, #tickets .venue [data-ics], #evOpen"));
+  const contentRoot = document.querySelector("#main");
+  const dockItems = siteActions ? $$(".site-social > a, .site-chat-toggle", siteActions) : [];
+  const dockControls = 'a[href], button, input:not([type="hidden"]), select, textarea, label, summary, [role="combobox"]';
+  const readableContent = "h1, h2, h3, h4, h5, h6, p, blockquote, figcaption, li, dt, dd";
+  let dockContent;
+  let checkingMobileDock = false;
+
+  function updateMobileDockClearance(enabled) {
+    if (!contentRoot || !dockItems.length || (!enabled && !checkingMobileDock)) return;
+    checkingMobileDock = enabled;
+    const overlaps = (a, b) => a.width && a.height && a.left < b.right && a.right > b.left
+      && a.top < b.bottom && a.bottom > b.top;
+    const footprints = enabled ? dockItems.flatMap((item) => {
+      const box = item.getBoundingClientRect();
+      if (!box.width || !box.height) return [];
+      const base = { left: box.left - 3, right: box.right + 3, top: box.top - 3, bottom: box.bottom + 3 };
+      const label = item.querySelector(".site-ticket-lbl");
+      const icon = item.querySelector(".site-ticket-ic")?.getBoundingClientRect();
+      if (!label || !icon) return [{ item, base, open: base }];
+      const labelWidth = Array.from(label.children, (child) => child.getBoundingClientRect().width)
+        .reduce((total, width) => total + width, 0);
+      const gap = parseFloat(getComputedStyle(label).columnGap) || 0;
+      // Check the open pill even while it is collapsed or in the middle of its animation.
+      return [{ item, base: { ...base, right: icon.right + 4 },
+        open: { ...base, right: icon.right + labelWidth + gap + 16 } }];
+    }) : [];
+    const contentBoxes = [];
+    if (footprints.length) {
+      dockContent ??= $$(dockControls + ", " + readableContent, contentRoot);
+      const range = document.createRange();
+      for (const element of dockContent) {
+        const box = element.getBoundingClientRect();
+        if (!footprints.some(({ open }) => overlaps(box, open)) || element.closest('[inert], [aria-hidden="true"]')) continue;
+        const style = getComputedStyle(element);
+        const control = element.matches(dockControls);
+        if (style.visibility !== "visible" || (control ? style.pointerEvents === "none" : style.opacity === "0")) continue;
+        if (control) contentBoxes.push(box);
+        else {
+          range.selectNodeContents(element);
+          contentBoxes.push(...range.getClientRects());
+        }
+      }
+    }
+    for (const item of dockItems) {
+      const footprint = footprints.find((entry) => entry.item === item);
+      const blocked = !!footprint && contentBoxes.some((box) => overlaps(box, footprint.base));
+      const compact = !!footprint && !blocked && contentBoxes.some((box) => overlaps(box, footprint.open));
+      item.classList.toggle("is-content-away", blocked);
+      item.classList.toggle("is-content-compact", compact);
+      if (item.inert !== blocked) item.inert = blocked;
+    }
+  }
+
   const closing = $(".closing") || $("#footer");
+  const ticketStage = document.querySelector("#fpStage");
   let waFrame = 0;
   function updateFloatingWhatsApp() {
     waFrame = 0;
@@ -1825,13 +2308,19 @@
     if (siteActions) {
       const rail = $("#footer")?.getBoundingClientRect();
       const keyboard = mobile && window.visualViewport && innerHeight - visualViewport.height > 160;
-      const checkout = mobile ? $("#fpForm")?.getBoundingClientRect() : null;
-      const formInActionArea = !!checkout && checkout.top < innerHeight - 10 && checkout.bottom > innerHeight - 116;
-      const hidden = keyboard || formInActionArea || !!rail && rail.top < innerHeight && rail.bottom > 0;
+      const checkout = mobile ? ticketStage?.querySelector("#fpForm, .fp-result") : null;
+      const ticket = checkout?.getBoundingClientRect();
+      const ticketAway = !!ticket && (checkout.classList.contains("fp-result")
+        ? ticket.top < innerHeight && ticket.bottom > Math.max(0, hdr.getBoundingClientRect().bottom)
+        : ticket.top < innerHeight - 10 && ticket.bottom > innerHeight - 116);
+      const checkoutAway = Boolean(keyboard || ticketAway);
+      const layerAway = stack.some(({ el }) => el.id !== "chatPanel");
+      const hidden = layerAway || checkoutAway || !!rail && rail.top < innerHeight && rail.bottom > 0;
       siteActions.classList.toggle("is-away", hidden);
       siteActions.inert = Boolean(hidden);
-      if (away.checkout !== Boolean(keyboard || formInActionArea)) {
-        away.checkout = Boolean(keyboard || formInActionArea);
+      updateMobileDockClearance(mobile && !hidden);
+      if (away.checkout !== checkoutAway) {
+        away.checkout = checkoutAway;
         updIsland();
       }
     }
@@ -1864,8 +2353,30 @@
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
   addEventListener("resize", scheduleWhatsApp);
   window.visualViewport?.addEventListener("resize", scheduleWhatsApp);
-  const ticketStage = $("#fpStage");
+  const voiceStack = document.querySelector("#voStack");
+  const refreshVoiceDock = (event) => {
+    if (mqMobile.matches && event.propertyName === "transform" && event.target.matches('.vq[data-pos="front"]')) {
+      scheduleWhatsApp();
+    }
+  };
+  voiceStack?.addEventListener("transitionend", refreshVoiceDock);
+  voiceStack?.addEventListener("transitioncancel", refreshVoiceDock);
   if (ticketStage && siteActions) new MutationObserver(scheduleWhatsApp).observe(ticketStage, { childList: true });
+  if (contentRoot && dockItems.length) {
+    contentRoot.addEventListener("focusin", () => { if (mqMobile.matches) scheduleWhatsApp(); });
+    contentRoot.addEventListener("focusout", () => { if (mqMobile.matches) scheduleWhatsApp(); });
+    new MutationObserver((records) => {
+      const structureChanged = records.some(({ addedNodes, removedNodes }) =>
+        [...addedNodes, ...removedNodes].some((node) => node.nodeType === Node.ELEMENT_NODE));
+      if (structureChanged) dockContent = undefined;
+      if (mqMobile.matches && (structureChanged || records.some(({ type }) => type === "attributes"))) scheduleWhatsApp();
+    }).observe(contentRoot, { childList: true, subtree: true, attributes: true,
+      attributeFilter: ["aria-expanded", "aria-hidden", "hidden", "inert"] });
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(() => { if (mqMobile.matches) scheduleWhatsApp(); }).observe(contentRoot);
+    }
+    document.fonts?.ready.then(scheduleWhatsApp);
+  }
 
   if ("IntersectionObserver" in window) {
     const rv = new IntersectionObserver((ens) => ens.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-in"); rv.unobserve(en.target); } }), { threshold: 0.12 });
@@ -1883,13 +2394,15 @@
   } else { $$(".rv").forEach((el) => el.classList.add("is-in")); loadMap(); }
   setTimeout(() => { if (!mqMobile.matches) loadMap(); }, 2500);
   // the legal links row joins the footer groups as a "Legal" group (a collapsed accordion on phones, a plain row on desktop)
-  { const lg = document.querySelector(".ftr-legal");
+  {
+    const lg = document.querySelector(".ftr-legal");
     if (lg && !lg.closest(".ftr-legal-col")) {
       const col = document.createElement("div"); col.className = "wrap ftr-col ftr-legal-col";
       const h = document.createElement("h3"), btn = document.createElement("button");
       btn.type = "button"; btn.className = "ftr-acc"; btn.setAttribute("aria-expanded", "false"); btn.dataset.i18n = "lg.group"; btn.textContent = t("lg.group");
       h.appendChild(btn); col.appendChild(h); lg.parentNode.insertBefore(col, lg); col.appendChild(lg);
-    } }
+    }
+  }
   $$(".ftr-acc").forEach((b) => b.addEventListener("click", () => {
     if (!mqMobile.matches) return;
     const col = b.closest(".ftr-col"), on = !col.classList.contains("open");
@@ -2019,17 +2532,19 @@
         e.stopPropagation();
       }, { ...options, capture: true });
       deckObserver?.observe(deckTrack);
-      return { peek, update, labelControls, schedule, setVisible(value) { visible = value; schedule(); }, dispose() {
-        clearTimeout(timer);
-        deckObserver?.unobserve(deckTrack);
-        listeners.abort();
-        deckTrack.classList.remove("pg-card-deck");
-        cards.forEach(restoreCard);
-        protectedControls.delete(controls);
-        controls.remove();
-        peek.remove();
-        scheduleWhatsApp();
-      } };
+      return {
+        peek, update, labelControls, schedule, setVisible(value) { visible = value; schedule(); }, dispose() {
+          clearTimeout(timer);
+          deckObserver?.unobserve(deckTrack);
+          listeners.abort();
+          deckTrack.classList.remove("pg-card-deck");
+          cards.forEach(restoreCard);
+          protectedControls.delete(controls);
+          controls.remove();
+          peek.remove();
+          scheduleWhatsApp();
+        }
+      };
     }
 
     function refreshDecks() {

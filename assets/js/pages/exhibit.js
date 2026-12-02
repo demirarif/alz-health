@@ -1,4 +1,4 @@
-/* exhibit.html · Exhibiting with a stand (Gemini · ALZ Revizyon 1 Ara 2026) */
+/* exhibit.html · Exhibiting with a stand (Gemini · ALZ 2. PDF Revizyon 2 Ara 2026) */
 (() => {
   const H = window.HTE; if (!H) return;
   const $ = (s) => document.querySelector(s);
@@ -9,15 +9,14 @@
       "exp.eyebrowTag": "Exhibiting with a stand",
       "exp.eyebrowSub": "Healthcare providers & health tourism agencies",
       "exp.title": "Connect your organisation with visitors and industry professionals",
-      "exp.lead": "Meet visitors exploring treatment options abroad face to face, and build new partnerships across two days of one-to-one B2B meetings with health tourism agencies and industry professionals in the host country.",
-      "exp.contactCta": "Contact us now",
+      "exp.lead": "Take your place at one of Europe’s largest health tourism expos. Meet patients seeking treatment face to face, and expand your international network through two days of B2B meetings with health tourism agencies and facilitators in the host country.",
+      "exp.contactCta": "Become an Exhibitor",
       "exp.whyEy": "Why exhibit",
       "exp.whyT": "Two full days of expo and B2B",
       "exp.numEy": "In numbers",
       "exp.numT": "Our global reach in numbers",
       "exp.st1": "expos",
-      "exp.nextEy": "Upcoming expos",
-      "exp.nextT": "Choose your next stand",
+      "exp.nextT": "Upcoming expos",
       "exp.details": "Expo details",
       "exp.tagUp": "UPCOMING",
       "exp.profT": "Who exhibits",
@@ -32,15 +31,14 @@
       "exp.eyebrowTag": "Standlı katılım",
       "exp.eyebrowSub": "Sağlık kuruluşları ve sağlık turizmi acenteleri",
       "exp.title": "Kurumunuzu ziyaretçiler ve sektör profesyonelleriyle buluşturun",
-      "exp.lead": "Yurt dışında tedavi seçeneklerini araştıran ziyaretçilerle yüz yüze görüşün; fuarın düzenlendiği ülkedeki sağlık turizmi acenteleri ve sektör profesyonelleriyle iki gün boyunca ikili B2B görüşmeleri gerçekleştirerek yeni iş birlikleri kurun.",
-      "exp.contactCta": "Hemen bize ulaşın",
+      "exp.lead": "Avrupa’nın en büyük sağlık turizmi fuarlarından birinde yerinizi alın. Tedavi arayan hastalarla yüz yüze görüşün; fuarın düzenlendiği ülkedeki sağlık turizmi acenteleri ve aracı kurumlarla iki gün boyunca B2B görüşmeleri gerçekleştirerek uluslararası iş ağınızı genişletin.",
+      "exp.contactCta": "Stand alanı kiralayın",
       "exp.whyEy": "Neden katılmalı",
       "exp.whyT": "Fuar ve B2B için iki tam gün",
       "exp.numEy": "Rakamlarla",
       "exp.numT": "Sayılarla Küresel Başarımız",
       "exp.st1": "fuar",
-      "exp.nextEy": "Yaklaşan fuarlar",
-      "exp.nextT": "Bir sonraki standınızı seçin",
+      "exp.nextT": "Yaklaşan fuarlar",
       "exp.details": "Fuar detayları",
       "exp.tagUp": "YAKLAŞAN",
       "exp.profT": "Kimler katılıyor",
@@ -51,7 +49,7 @@
     }
   });
 
-  /* Short benefit cards per PDF p.4 (descriptions removed; Ministry of Trade card carries official badge) */
+  /* Short benefit cards per PDF 1 p.4 (Ministry of Trade card carries official badge) */
   const WHY = [
     {
       i: "users",
@@ -99,6 +97,12 @@
     "Bariatric surgery|Obezite cerrahisi",
     "Oncology|Onkoloji",
     "Organ transplant|Organ nakli",
+    "Orthopaedics|Ortopedi",
+    "Cardiology|Kardiyoloji",
+    "Neurology|Nöroloji",
+    "Psychiatry & mental health|Psikiyatri ve ruh sağlığı",
+    "Addiction treatment centres|Bağımlılık tedavi merkezleri",
+    "Longevity centres|Longevity merkezleri",
     "Rehabilitation|Rehabilitasyon",
     "Spa & wellness|SPA ve sağlık",
     "Thermal resorts|Termal tesisler",

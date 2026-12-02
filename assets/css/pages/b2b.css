@@ -1,22 +1,107 @@
-/* b2b.html page styles (Claude + Gemini M17-g visual showcase). Shared inner-page components live in _page.css. */
+/* b2b.html page styles (Gemini · ALZ 2. PDF Revizyon 2 Ara 2026). Shared inner-page components live in _page.css. */
 
-.b2b-day-split {
+/* 4-step B2B Meeting System split layout with photo on right */
+.b2b-sys-split {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
   gap: clamp(24px, 4vw, 48px);
-  align-items: center;
+  align-items: start;
 }
 
-.b2b-day-left {
+.b2b-sys-left {
   display: grid;
-  gap: 22px;
+  gap: 20px;
 }
 
-.b2b-day-left .pg-head {
+.b2b-sys-left .pg-head {
   margin-bottom: 0;
 }
 
-.b2b-day-left .nums .pg-card {
+.b2b-sys-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.b2b-step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  padding: 20px 22px;
+  border-left: 3px solid #1FD1C6;
+}
+
+.b2b-step-num {
+  display: inline-grid;
+  place-items: center;
+  min-width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: #0B2A6F;
+  color: #FFFFFF;
+  font: 800 14px/1 var(--f);
+  letter-spacing: .04em;
+  flex: none;
+}
+
+.b2b-step-body {
+  display: grid;
+  gap: 6px;
+}
+
+.b2b-step-body h3 {
+  margin: 0;
+  font: 700 17px/1.3 var(--f);
+  color: var(--navy, #0B2A6F);
+}
+
+.b2b-step-body p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink-2, #3A4B6C);
+}
+
+.b2b-day-fig {
+  position: sticky;
+  top: 104px;
+  margin: 0;
+  border-radius: var(--r, 4px);
+  overflow: hidden;
+  background: #0A1636;
+  box-shadow: 0 24px 50px -28px rgba(5, 13, 36, .55);
+}
+
+.b2b-day-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.b2b-day-fig figcaption {
+  display: grid;
+  gap: 5px;
+  padding: 18px 20px;
+  color: #FFFFFF;
+}
+
+.b2b-day-fig strong {
+  font: 700 16px/1.3 var(--f);
+}
+
+.b2b-day-fig span {
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: #C3D0E8;
+}
+
+/* 4-card KPI grid under Programme · London */
+.b2b-kpis .pg-card {
   gap: 8px;
   border-top: 3px solid #1FD1C6;
 }
@@ -36,49 +121,28 @@
   height: 20px;
 }
 
-.b2b-day-fig {
-  position: relative;
-  margin: 0;
-  border-radius: var(--r, 4px);
-  overflow: hidden;
-  background: #0A1636;
-  box-shadow: 0 24px 50px -28px rgba(5, 13, 36, .55);
-}
-
-.b2b-day-fig img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-}
-
-.b2b-day-fig figcaption {
-  display: grid;
-  gap: 4px;
-  padding: 18px 20px;
-  color: #FFFFFF;
-}
-
-.b2b-day-fig strong {
-  font: 700 16px/1.3 var(--f);
-}
-
-.b2b-day-fig span {
-  font-size: 13.5px;
-  line-height: 1.45;
-  color: #C3D0E8;
-}
-
 @media (max-width: 960px) {
-  .b2b-day-split {
+  .b2b-sys-split {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .b2b-day-fig {
+    position: relative;
+    top: auto;
+  }
+
+  .b2b-day-fig img {
+    aspect-ratio: 16 / 10;
   }
 }
 
 @media (max-width: 767px) {
-  .b2b-day-left .nums { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-  .b2b-day-left .nums .pg-card { padding: 8px; }
-  .b2b-day-left .nums b { font-size: clamp(21px, 6vw, 30px); }
-  .b2b-day-left .nums p { font-size: 12px; line-height: 1.3; overflow-wrap: anywhere; }
+  .b2b-step {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  main>.cta-band {
+    padding-bottom: 72px;
+  }
 }
