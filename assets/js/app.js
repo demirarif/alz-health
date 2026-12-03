@@ -1330,17 +1330,13 @@
     menu.dataset.menuMode = mode;
     const b2bLabel = menu.querySelector(".menu-side [data-modal='b2b'] span");
     const whatsappLabel = menu.querySelector(".menu-side [data-wa] span");
+    menu.querySelector(".menu-links [data-overlay='search']")?.remove();
+    for (const phone of menu.querySelectorAll(".menu-contact a[href^='tel:']")) {
+      phone.closest("p").remove();
+    }
     if (mode === "drawer") {
       const close = menu.querySelector(".ov-top [data-close]");
-      const search = menu.querySelector(".menu-links [data-overlay='search']");
       const language = menu.querySelector(".menu-side .lang");
-      if (search) {
-        search.className = "ibtn menu-search";
-        delete search.dataset.i18n;
-        search.dataset.i18nAria = "nav.search";
-        search.innerHTML = svg("search");
-        close.before(search);
-      }
       if (language) close.before(language);
       if (b2bLabel) {
         b2bLabel.classList.add("sr");

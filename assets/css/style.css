@@ -7626,7 +7626,7 @@ html:has(#menu[data-menu-mode="drawer"]:not([hidden])) {
 }
 
 #menu[data-menu-mode="drawer"] .menu-side {
-  grid-template-columns: max-content repeat(4, 44px);
+  grid-template-columns: max-content repeat(3, 44px);
   justify-content: center;
   gap: 5px;
 }
@@ -7782,17 +7782,6 @@ html:has(#menu[data-menu-mode="drawer"]:not([hidden])) {
 
   #menu[data-menu-mode="drawer"] .menu-side .btn-cta {
     padding-inline: 9px;
-  }
-}
-
-@media (max-width: 350px) {
-  #menu[data-menu-mode="drawer"] .menu-side {
-    grid-template-columns: repeat(4, 44px);
-  }
-
-  #menu[data-menu-mode="drawer"] .menu-side .btn-cta {
-    grid-column: 1 / -1;
-    justify-self: center;
   }
 }
 
@@ -9915,31 +9904,27 @@ html:lang(tr) .site-ticket-lbl>span {
 
   .hdr[data-rev-shell] .pills {
     display: grid;
-    grid-template-columns: 40px minmax(74px, auto) 42px;
+    grid-template-columns: auto 44px;
     gap: 5px;
     align-items: center;
   }
 
-  .hdr[data-rev-shell] .hdr-pass {
-    grid-column: 1 / 3;
+  .hdr[data-rev-shell] :is(.hdr-pass, .hdr-menu-lang) {
+    grid-column: 1;
     grid-row: 1;
     justify-self: end;
   }
 
   .hdr[data-rev-shell] .hdr-search {
     display: none;
-    grid-column: 1;
-    grid-row: 1;
   }
 
   .hdr[data-rev-shell] .hdr-menu-lang {
-    grid-column: 2;
-    grid-row: 1;
     margin: 0;
   }
 
   .hdr[data-rev-shell] .hdr-menu-toggle {
-    grid-column: 3;
+    grid-column: 2;
     grid-row: 1;
   }
 
@@ -9948,18 +9933,22 @@ html:lang(tr) .site-ticket-lbl>span {
   }
 
   .hdr[data-rev-shell].menu-open .bar-row {
+    width: 100%;
+    margin-top: 0;
+    padding-inline: var(--gut);
+    border-radius: 0;
     background: #142951;
+    box-shadow: none;
+  }
+
+  .hdr[data-rev-shell].menu-open .hdr-bar::before {
+    background: #142951;
+    opacity: 1;
   }
 
   .hdr[data-rev-shell].menu-open .hdr-pass {
     visibility: hidden;
     opacity: 0;
-  }
-
-  .hdr[data-rev-shell].menu-open .hdr-search {
-    display: grid;
-    width: 40px;
-    height: 40px;
   }
 
   .hdr[data-rev-shell].menu-open .hdr-menu-lang {
@@ -9973,12 +9962,8 @@ html:lang(tr) .site-ticket-lbl>span {
   }
 
   body:has(.hdr[data-rev-shell]) #menu[data-menu-mode="drawer"] {
-    top: calc(72px + env(safe-area-inset-top, 0px));
-    padding-top: 0;
-  }
-
-  body:has(.hdr[data-rev-shell]:not(.is-scrolled)) #menu[data-menu-mode="drawer"] {
     top: calc(66px + env(safe-area-inset-top, 0px));
+    padding-top: 0;
   }
 
   body:has(.hdr[data-rev-shell]) #menu[data-menu-mode="drawer"] .ov-top {
