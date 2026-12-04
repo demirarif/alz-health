@@ -2949,6 +2949,29 @@ p {
   color: var(--mint);
 }
 
+#newsletter :is(.nl-note, .nl-challenge) {
+  grid-column: 1 / -1;
+}
+
+#newsletter .nl-note {
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+#newsletter .nl-note a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#newsletter .nl-msg[data-state="error"] {
+  color: #ffb3c1;
+}
+
+#newsletter .nl-msg[data-state="success"] {
+  color: #a8f1e8;
+}
+
 .ftr {
   background: var(--night);
   color: #C3D0E8;
@@ -8686,7 +8709,7 @@ body:has(#menu.is-on, #search.is-on, #modal.is-on, #drawer.is-on) .site-actions 
 .site-chat-toggle {
   position: fixed;
   z-index: 49;
-  bottom: max(26px, env(safe-area-inset-bottom, 0px));
+  bottom: calc(max(26px, env(safe-area-inset-bottom, 0px)) + var(--dock-footer-lift, 0px));
 }
 
 .site-social {
@@ -8771,7 +8794,7 @@ body:has(#menu.is-on, #search.is-on, #modal.is-on, #drawer.is-on) .site-actions 
   display: none;
 }
 
-/* Animated crimson Free Pass pill (ticket icon + smooth periodic label expansion) */
+/* Floating Free Pass button */
 .site-social>.site-action-ticket {
   width: auto;
   min-width: 48px;
@@ -8835,14 +8858,17 @@ body:has(#menu.is-on, #search.is-on, #modal.is-on, #drawer.is-on) .site-actions 
   height: 100%;
   white-space: nowrap;
   overflow: hidden;
-  max-width: 0;
-  padding-right: 0;
-  opacity: 0;
+  max-width: 192px;
+  padding-right: 12px;
+  opacity: 1;
   font: 700 13px/1 var(--f);
   letter-spacing: .06em;
   text-transform: uppercase;
   transition: max-width .75s cubic-bezier(.25, .8, .25, 1), padding-right .75s cubic-bezier(.25, .8, .25, 1), opacity .45s ease;
-  animation: ticket-pill-open 14s cubic-bezier(.37, 0, .23, 1) 2.5s infinite;
+}
+
+body:is(.free-pass-page, .ticket-page) .site-actions .site-social > .site-action-ticket {
+  display: none;
 }
 
 .site-ticket-lbl>span {

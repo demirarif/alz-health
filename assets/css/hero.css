@@ -213,7 +213,7 @@ html:lang(tr) .site-ticket-lbl > span {
   }
 
   body .site-actions > :is(.site-social, .site-chat-toggle) {
-    bottom: max(12px, calc(env(safe-area-inset-bottom, 0px) + 6px));
+    bottom: calc(max(12px, env(safe-area-inset-bottom, 0px) + 6px) + var(--dock-footer-lift, 0px));
   }
 
   .site-actions > .site-social {
@@ -222,7 +222,7 @@ html:lang(tr) .site-ticket-lbl > span {
     gap: 6px;
   }
 
-  .site-actions .site-social > a:not(.site-action-ticket) {
+  body:not(.inner) .site-actions .site-social > a:not(.site-action-ticket) {
     display: grid;
     width: var(--phone-social-size);
     height: var(--phone-social-size);
@@ -241,13 +241,17 @@ html:lang(tr) .site-ticket-lbl > span {
     display: none;
   }
 
-  .site-actions .site-action.is-content-away {
+  body.inner .site-chat-toggle .site-chat-hint {
+    display: none;
+  }
+
+  .site-actions:not(.at-home-start) .site-action.is-content-away {
     visibility: hidden;
     pointer-events: none;
     opacity: 0;
   }
 
-  .site-social > .site-action-ticket.is-content-compact .site-ticket-lbl {
+  .site-actions:not(.at-home-start) .site-social > .site-action-ticket.is-content-compact .site-ticket-lbl {
     animation: none;
     transition: none;
     max-width: 0;

@@ -90,7 +90,7 @@ import { events as eventRecords } from "./_event-data.js";
     const venueKey = event.venue === CITIES[event.city].name.en ? "events.venueUnknown" : `${prefix}.venue`;
     const cls = `pg-card events-card${upcoming ? " is-upcoming" : " is-past"}${featured ? " is-featured" : ""}`;
     return `<article class="${cls}">
-      <a class="events-media" href="event.html?id=${encodeURIComponent(event.id)}" tabindex="-1" aria-hidden="true">
+      <a class="events-media" href="/event?id=${encodeURIComponent(event.id)}" tabindex="-1" aria-hidden="true">
         <img src="${esc(event.cardImg)}" alt="${esc(t(`${prefix}.alt`))}" width="800" height="450">
         <span class="events-tag ${upcoming ? "up" : "past"}">${label(upcoming ? "events.tagUp" : "events.tagPast")}</span>
         <span class="events-date-pill">${svg("calendar", "ico")}${label(`${prefix}.shortDate`)}</span>
@@ -106,8 +106,8 @@ import { events as eventRecords } from "./_event-data.js";
           <li>${svg("pin", "ico")}${label(venueKey)}</li>
         </ul>
         <div class="events-actions">
-          ${upcoming ? `<a class="btn btn-cta btn-sm" href="free-pass.html">${label("events.freePass")}${svg("arrow", "gl")}</a>` : ""}
-          <a class="btn btn-link" href="event.html?id=${encodeURIComponent(event.id)}" data-i18n-aria="${prefix}.detailsAria" aria-label="${esc(t(`${prefix}.detailsAria`))}">
+          ${upcoming ? `<a class="btn btn-cta btn-sm" href="/free-pass">${label("events.freePass")}${svg("arrow", "gl")}</a>` : ""}
+          <a class="btn btn-link" href="/event?id=${encodeURIComponent(event.id)}" data-i18n-aria="${prefix}.detailsAria" aria-label="${esc(t(`${prefix}.detailsAria`))}">
             ${label("events.details")}${svg("arrow", "ico")}
           </a>
         </div>

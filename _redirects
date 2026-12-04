@@ -1,0 +1,245 @@
+# ALZ Health Tourism Expos · Legacy WordPress -> New Clean URLs (Cloudflare Pages)
+# Format: /old-path /new-path <301|302>
+# Generated from public sitemaps (sitemap_index.xml -> page/post/category-sitemap.xml)
+# and live event/archive routes on https://healthtourismexpos.com/
+#
+# Notes:
+# 1. All static exact rules appear BEFORE dynamic wildcard rules so Cloudflare Pages
+#    counts them in the 2,000 static rule budget (not the 100 dynamic rule budget).
+# 2. Same-slug pages served directly on the new site (/, /about, /visitors, /exhibitors,
+#    /b2b, /events, /disclaimer, /imprint) are intentionally omitted here; Cloudflare Pages
+#    normalizes their trailing slashes and .html extensions automatically without loops.
+# 3. All /tr, /tr/ and /tr/... rules use temporary 302 with lang=tr so browsers do not
+#    permanently cache redirects before Astro introduces dedicated /tr/* routes.
+# 4. Uncertain or retired legacy URLs are documented in platform/docs/YONLENDIRME.md.
+
+# --- Core EN & TR Pages ---
+/tr /?lang=tr 302
+/tr/ /?lang=tr 302
+/tr/anasayfa /?lang=tr 302
+/tr/anasayfa/ /?lang=tr 302
+/tr/hakkimizda /about?lang=tr 302
+/tr/hakkimizda/ /about?lang=tr 302
+/tr/ziyaretciler /visitors?lang=tr 302
+/tr/ziyaretciler/ /visitors?lang=tr 302
+/tr/standli-katilimcilar /exhibit?lang=tr 302
+/tr/standli-katilimcilar/ /exhibit?lang=tr 302
+/tr/b2b /b2b?lang=tr 302
+/tr/b2b/ /b2b?lang=tr 302
+/tr/b2b-2 /b2b?lang=tr 302
+/tr/b2b-2/ /b2b?lang=tr 302
+/contacts /contact 301
+/contacts/ /contact 301
+/tr/iletisim /contact?lang=tr 302
+/tr/iletisim/ /contact?lang=tr 302
+/testimonials /#voices 301
+/testimonials/ /#voices 301
+
+# --- Legal & Policy Pages ---
+/terms-and-conditions /terms 301
+/terms-and-conditions/ /terms 301
+/privacy-statement-uk /privacy 301
+/privacy-statement-uk/ /privacy 301
+/privacy-statement-eu /privacy 301
+/privacy-statement-eu/ /privacy 301
+/tr/gizlilik-sozlesmesi /privacy?lang=tr 302
+/tr/gizlilik-sozlesmesi/ /privacy?lang=tr 302
+/cookie-policy-uk /cookies 301
+/cookie-policy-uk/ /cookies 301
+/cookie-policy-eu /cookies 301
+/cookie-policy-eu/ /cookies 301
+/tr/mesafeli-satis-sozlesmesi /distance-sales?lang=tr 302
+/tr/mesafeli-satis-sozlesmesi/ /distance-sales?lang=tr 302
+/b2b-sales-contract /distance-sales 301
+/b2b-sales-contract/ /distance-sales 301
+
+# --- Event Year Archives & Categories ---
+/events-2026 /events?year=2026 301
+/events-2026/ /events?year=2026 301
+/tr/etkinlikler-2026 /events?year=2026&lang=tr 302
+/tr/etkinlikler-2026/ /events?year=2026&lang=tr 302
+/events-2025 /events?year=2025 301
+/events-2025/ /events?year=2025 301
+/tr/etkinlikler-2025 /events?year=2025&lang=tr 302
+/tr/etkinlikler-2025/ /events?year=2025&lang=tr 302
+/events-2024 /events?year=2024 301
+/events-2024/ /events?year=2024 301
+/tr/etkinlikler-2024 /events?year=2024&lang=tr 302
+/tr/etkinlikler-2024/ /events?year=2024&lang=tr 302
+/events-2023 /events?year=2023 301
+/events-2023/ /events?year=2023 301
+/tr/etkinlikler-2023 /events?year=2023&lang=tr 302
+/tr/etkinlikler-2023/ /events?year=2023&lang=tr 302
+/allevents /events 301
+/allevents/ /events 301
+/allevents/category/en/2027en /events?year=2027 301
+/allevents/category/en/2027en/ /events?year=2027 301
+/allevents/kategori/en/2027en /events?year=2027 301
+/allevents/kategori/en/2027en/ /events?year=2027 301
+/allevents/page/2 /events 301
+/allevents/page/2/ /events 301
+/tr/allevents/category/tr/2027tr /events?year=2027&lang=tr 302
+/tr/allevents/category/tr/2027tr/ /events?year=2027&lang=tr 302
+/tr/allevents/kategori/tr/2027tr /events?year=2027&lang=tr 302
+/tr/allevents/kategori/tr/2027tr/ /events?year=2027&lang=tr 302
+
+# --- Individual Event Pages (2027 Upcoming) ---
+/events/4th-london-international-health-tourism-expo-2026 /event?id=london 301
+/events/4th-london-international-health-tourism-expo-2026/ /event?id=london 301
+/events/4th-london-international-health-tourism-expo /event?id=london 301
+/events/4th-london-international-health-tourism-expo/ /event?id=london 301
+/events/4-londra-uluslararasi-saglik-turizmi-fuari /event?id=london&lang=tr 301
+/events/4-londra-uluslararasi-saglik-turizmi-fuari/ /event?id=london&lang=tr 301
+/tr/events/4-londra-uluslararasi-saglik-turizmi-fuari /event?id=london&lang=tr 302
+/tr/events/4-londra-uluslararasi-saglik-turizmi-fuari/ /event?id=london&lang=tr 302
+/events/2nd-dusseldorf-international-health-tourism-expo /event?id=dus 301
+/events/2nd-dusseldorf-international-health-tourism-expo/ /event?id=dus 301
+/events/2-dusseldorf-uluslararasi-saglik-turizmi-fuari /event?id=dus&lang=tr 301
+/events/2-dusseldorf-uluslararasi-saglik-turizmi-fuari/ /event?id=dus&lang=tr 301
+/tr/events/2-dusseldorf-uluslararasi-saglik-turizmi-fuari /event?id=dus&lang=tr 302
+/tr/events/2-dusseldorf-uluslararasi-saglik-turizmi-fuari/ /event?id=dus&lang=tr 302
+
+# --- Individual Event Pages (2023-2026 Past Editions) ---
+/events/manchester-international-health-tourism-expo /event?id=man26 301
+/events/manchester-international-health-tourism-expo/ /event?id=man26 301
+/events/manchester-uluslararasi-saglik-turizmi-fuari /event?id=man26&lang=tr 301
+/events/manchester-uluslararasi-saglik-turizmi-fuari/ /event?id=man26&lang=tr 301
+/events/dusseldorf-international-health-tourism-expo /event?id=dus26 301
+/events/dusseldorf-international-health-tourism-expo/ /event?id=dus26 301
+/events/dusseldorf-uluslararasi-saglik-turizmi-fuari /event?id=dus26&lang=tr 301
+/events/dusseldorf-uluslararasi-saglik-turizmi-fuari/ /event?id=dus26&lang=tr 301
+/events/2nd-kazakhstan-international-health-tourism-expo /event?id=kz26 301
+/events/2nd-kazakhstan-international-health-tourism-expo/ /event?id=kz26 301
+/events/2-kazakistan-uluslararasi-saglik-turizmi-fuari /event?id=kz26&lang=tr 301
+/events/2-kazakistan-uluslararasi-saglik-turizmi-fuari/ /event?id=kz26&lang=tr 301
+/events/3rd-london-international-health-tourism-expo-2026 /event?id=lon26 301
+/events/3rd-london-international-health-tourism-expo-2026/ /event?id=lon26 301
+/events/3-londra-saglik-turizmi-fuari-2026 /event?id=lon26&lang=tr 301
+/events/3-londra-saglik-turizmi-fuari-2026/ /event?id=lon26&lang=tr 301
+/events/3nd-frankfurt-international-health-tourism-expo /event?id=fra25 301
+/events/3nd-frankfurt-international-health-tourism-expo/ /event?id=fra25 301
+/events/3-frankfurt-uluslararasi-saglik-turizmi-fuari /event?id=fra25&lang=tr 301
+/events/3-frankfurt-uluslararasi-saglik-turizmi-fuari/ /event?id=fra25&lang=tr 301
+/events/almaty-international-health-tourism-expo /event?id=kz25 301
+/events/almaty-international-health-tourism-expo/ /event?id=kz25 301
+/events/almati-uluslararasi-saglik-turizmi-fuari /event?id=kz25&lang=tr 301
+/events/almati-uluslararasi-saglik-turizmi-fuari/ /event?id=kz25&lang=tr 301
+/events/3nd-berlin-health-tourism-expo-2025 /event?id=ber25 301
+/events/3nd-berlin-health-tourism-expo-2025/ /event?id=ber25 301
+/events/3-berlin-saglik-turizmi-fuari /event?id=ber25&lang=tr 301
+/events/3-berlin-saglik-turizmi-fuari/ /event?id=ber25&lang=tr 301
+/events/2nd-london-international-health-tourism-expo /event?id=lon25 301
+/events/2nd-london-international-health-tourism-expo/ /event?id=lon25 301
+/events/2-londra-saglik-turizmi-fuari /event?id=lon25&lang=tr 301
+/events/2-londra-saglik-turizmi-fuari/ /event?id=lon25&lang=tr 301
+/events/2nd-frankfurt-international-health-tourism-expo /event?id=fra24 301
+/events/2nd-frankfurt-international-health-tourism-expo/ /event?id=fra24 301
+/events/2-frankfurt-uluslararasi-saglik-turizmi-fuari /event?id=fra24&lang=tr 301
+/events/2-frankfurt-uluslararasi-saglik-turizmi-fuari/ /event?id=fra24&lang=tr 301
+/events/london-international-health-tourism-expo /event?id=lon24 301
+/events/london-international-health-tourism-expo/ /event?id=lon24 301
+/events/londra-uluslararasi-saglik-turizmi-fuari /event?id=lon24&lang=tr 301
+/events/londra-uluslararasi-saglik-turizmi-fuari/ /event?id=lon24&lang=tr 301
+/events/health-tourism-expo-baku-azerbaijan-international-health-tourism-expo-b2b-seminar-and-conference /event?id=baku24 301
+/events/health-tourism-expo-baku-azerbaijan-international-health-tourism-expo-b2b-seminar-and-conference/ /event?id=baku24 301
+/events/health-tourism-expo-baku-azerbaycan-uluslararasi-saglik-turizmi-fuari-b2b-semineri-ve-konferansi /event?id=baku24&lang=tr 301
+/events/health-tourism-expo-baku-azerbaycan-uluslararasi-saglik-turizmi-fuari-b2b-semineri-ve-konferansi/ /event?id=baku24&lang=tr 301
+/events/berlin-health-tourism-expo-2024 /event?id=ber24 301
+/events/berlin-health-tourism-expo-2024/ /event?id=ber24 301
+/events/berlin-saglik-turizmi-fuari-2024 /event?id=ber24&lang=tr 301
+/events/berlin-saglik-turizmi-fuari-2024/ /event?id=ber24&lang=tr 301
+/events/frankfurt-health-tourism-expo-2023 /event?id=fra23 301
+/events/frankfurt-health-tourism-expo-2023/ /event?id=fra23 301
+/events/frankfurt-saglik-turizmi-fuari-2023 /event?id=fra23&lang=tr 301
+/events/frankfurt-saglik-turizmi-fuari-2023/ /event?id=fra23&lang=tr 301
+/events/amsterdam-health-tourism-expo /event?id=ams23 301
+/events/amsterdam-health-tourism-expo/ /event?id=ams23 301
+/events/amsterdam-saglik-turizmi-fuari-2023 /event?id=ams23&lang=tr 301
+/events/amsterdam-saglik-turizmi-fuari-2023/ /event?id=ams23&lang=tr 301
+
+# --- Categories & Treatment/Branch Posts ---
+/category/branches /treatments 301
+/category/branches/ /treatments 301
+/category/blog /blog 301
+/category/blog/ /blog 301
+/2023/branches/what-are-dental-treatments /treatments?spec=dental 301
+/2023/branches/what-are-dental-treatments/ /treatments?spec=dental 301
+/2023/branches/what-are-bariatric-surgeries /treatments?spec=bariatric 301
+/2023/branches/what-are-bariatric-surgeries/ /treatments?spec=bariatric 301
+/2023/branches/what-are-cosmetic-surgeries /treatments?spec=aesthetic 301
+/2023/branches/what-are-cosmetic-surgeries/ /treatments?spec=aesthetic 301
+/2023/branches/what-are-hair-transplant-services /treatments?spec=hair 301
+/2023/branches/what-are-hair-transplant-services/ /treatments?spec=hair 301
+/2023/branches/what-is-in-vitro-fertilization /treatments?spec=ivf 301
+/2023/branches/what-is-in-vitro-fertilization/ /treatments?spec=ivf 301
+/2023/branches/what-are-eye-treatments /treatments?spec=eye 301
+/2023/branches/what-are-eye-treatments/ /treatments?spec=eye 301
+/2023/branches/wellness-center-services /treatments?spec=wellness 301
+/2023/branches/wellness-center-services/ /treatments?spec=wellness 301
+/2023/branches/what-are-major-surgeries /treatments 301
+/2023/branches/what-are-major-surgeries/ /treatments 301
+
+# --- Blog Posts (Exact Migrated Articles) ---
+/2024/blog/why-londoners-are-flocking-to-turkey-for-healthcare-solutions-3-jaw-dropping-reasons /article?id=g1 301
+/2024/blog/why-londoners-are-flocking-to-turkey-for-healthcare-solutions-3-jaw-dropping-reasons/ /article?id=g1 301
+/2023/blog/affordable-dental-treatments-in-global-medical-tourism-destinations-a-comprehensive-guide-for-international-patients /article?id=g2 301
+/2023/blog/affordable-dental-treatments-in-global-medical-tourism-destinations-a-comprehensive-guide-for-international-patients/ /article?id=g2 301
+/2023/blog/navigating-health-tourism-in-turkey-tips-and-tricks-for-european-patients /article?id=g3 301
+/2023/blog/navigating-health-tourism-in-turkey-tips-and-tricks-for-european-patients/ /article?id=g3 301
+
+# --- Blog Posts (Archived -> Blog Index) ---
+/2023/blog/a-healing-holiday-integrating-health-treatments-with-cultural-experiences-in-global-destinations-for-international-patients /blog 301
+/2023/blog/a-healing-holiday-integrating-health-treatments-with-cultural-experiences-in-global-destinations-for-international-patients/ /blog 301
+/2023/blog/the-benefits-of-high-quality-accredited-hospitals-in-italy-hungary-croatia-spain-and-czechia-for-european-health-tourists /blog 301
+/2023/blog/the-benefits-of-high-quality-accredited-hospitals-in-italy-hungary-croatia-spain-and-czechia-for-european-health-tourists/ /blog 301
+/2023/blog/the-influence-of-world-class-healthcare-infrastructure-on-medical-tourism-in-various-countries /blog 301
+/2023/blog/the-influence-of-world-class-healthcare-infrastructure-on-medical-tourism-in-various-countries/ /blog 301
+/2023/blog/the-rise-of-cosmetic-surgery-in-global-medical-tourism-destinations-attracting-international-patients /blog 301
+/2023/blog/the-rise-of-cosmetic-surgery-in-global-medical-tourism-destinations-attracting-international-patients/ /blog 301
+/2023/blog/medical-tourism-in-global-hotspots-a-growing-trend-among-international-patients /blog 301
+/2023/blog/medical-tourism-in-global-hotspots-a-growing-trend-among-international-patients/ /blog 301
+/2023/blog/the-all-in-one-medical-tourism-package-how-turkey-is-catering-to-european-patients-healthcare-needs /blog 301
+/2023/blog/the-all-in-one-medical-tourism-package-how-turkey-is-catering-to-european-patients-healthcare-needs/ /blog 301
+/2023/blog/the-top-benefits-of-health-tourism-why-more-people-are-seeking-medical-treatment-in-turkey /blog 301
+/2023/blog/the-top-benefits-of-health-tourism-why-more-people-are-seeking-medical-treatment-in-turkey/ /blog 301
+/2023/blog/medical-tourism-myths-and-facts-separating-fact-from-fiction /blog 301
+/2023/blog/medical-tourism-myths-and-facts-separating-fact-from-fiction/ /blog 301
+/2023/blog/3-verbijsterende-redenen-waarom-nederlandse-patienten-naar-turkije-trekken-voor-gezondheidszorgoplossingen /blog 301
+/2023/blog/3-verbijsterende-redenen-waarom-nederlandse-patienten-naar-turkije-trekken-voor-gezondheidszorgoplossingen/ /blog 301
+/2023/blog/3-jaw-dropping-reasons-why-dutch-patients-are-flocking-to-turkey-for-healthcare-solutions /blog 301
+/2023/blog/3-jaw-dropping-reasons-why-dutch-patients-are-flocking-to-turkey-for-healthcare-solutions/ /blog 301
+
+# --- Retired WooCommerce & Utility Pages (See platform/docs/YONLENDIRME.md) ---
+/shop /free-pass 301
+/shop/ /free-pass 301
+/cart /free-pass 301
+/cart/ /free-pass 301
+/checkout /free-pass 301
+/checkout/ /free-pass 301
+/tr/sepet /free-pass?lang=tr 302
+/tr/sepet/ /free-pass?lang=tr 302
+/tr/odeme /free-pass?lang=tr 302
+/tr/odeme/ /free-pass?lang=tr 302
+/my-account /free-pass 301
+/my-account/ /free-pass 301
+/tr/hesabim /free-pass?lang=tr 302
+/tr/hesabim/ /free-pass?lang=tr 302
+/services /exhibit 301
+/services/ /exhibit 301
+/takip /?lang=tr 301
+/takip/ /?lang=tr 301
+/no-access / 301
+/no-access/ / 301
+/bosnajson / 301
+/bosnajson/ / 301
+
+# --- Dynamic Fallbacks (MUST remain at the bottom for Cloudflare Pages static budget) ---
+/events/* /events 301
+/tr/events/* /events?lang=tr 302
+/allevents/* /events 301
+/tr/allevents/* /events?lang=tr 302
+/2023/branches/* /treatments 301
+/2023/blog/* /blog 301
+/2024/blog/* /blog 301
+/category/blog/* /blog 301
+/category/branches/* /treatments 301

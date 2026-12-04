@@ -175,8 +175,8 @@
     $("#exhpHero").innerHTML = `
       <div class="exhp-hero-copy">
         <nav class="crumbs" data-i18n-aria="exhp.breadcrumb" aria-label="${H.esc(H.t("exhp.breadcrumb"))}">
-          <a href="index.html">${H.esc(H.t("exhp.home"))}</a><span aria-hidden="true">/</span>
-          <a href="exhibitors.html">${H.esc(H.t("exhp.exhibitors"))}</a><span aria-hidden="true">/</span>
+          <a href="/">${H.esc(H.t("exhp.home"))}</a><span aria-hidden="true">/</span>
+          <a href="/exhibitors">${H.esc(H.t("exhp.exhibitors"))}</a><span aria-hidden="true">/</span>
           <span aria-current="page">${H.esc(h.name)}</span>
         </nav>
         <span class="exhp-logo-pill">${H.svg("building", "ico")}<span>${H.esc(ex.badge)}</span></span>
@@ -187,8 +187,8 @@
           <span>${H.svg("verified", "ico")}${H.esc(H.L(typeLabel))}</span>
         </p>
         <div class="actions">
-          <a class="btn btn-cta" href="free-pass.html"><span>${H.esc(H.t("exhp.ctaPass"))}</span>${H.svg("arrow", "gl")}</a>
-          <a class="btn btn-sec wa" data-wa href="https://wa.me/903122190200" target="_blank" rel="noopener">${H.svg("whatsapp", "ico")}<span>${H.esc(H.t("wa.tip"))}</span></a>
+          <a class="btn btn-cta" href="/free-pass"><span>${H.esc(H.t("exhp.ctaPass"))}</span>${H.svg("arrow", "gl")}</a>
+          <a class="btn btn-sec wa" data-wa href="https://wa.me/447426975794" target="_blank" rel="noopener">${H.svg("whatsapp", "ico")}<span>${H.esc(H.t("wa.tip"))}</span></a>
         </div>
       </div>
       <figure class="exhp-hero-media ticks">
@@ -217,7 +217,7 @@
     $("#exhpTreatGrid").innerHTML = realSpecs.map((id) => {
       const sp = H.data.SPEC[id];
       const name = sp ? H.L(sp.name) : id;
-      return `<a class="pg-card exhp-spec-card" href="treatments.html?spec=${encodeURIComponent(id)}">
+      return `<a class="pg-card exhp-spec-card" href="/treatments?spec=${encodeURIComponent(id)}">
         <span class="ic">${H.svg(id, "ico")}</span>
         <div><strong>${H.esc(name)}</strong><span class="exhp-spec-link">${H.esc(H.t("exhp.viewSpec"))} ${H.svg("arrow", "gl")}</span></div>
       </a>`;
@@ -236,7 +236,7 @@
 
     const others = (H.data.HOSPITALS || []).filter((x) => x.id !== h.id).slice(0, 3);
     $("#exhpOtherGrid").innerHTML = others.map((o) => `
-      <a class="pg-card exhp-other-card" href="exhibitor.html?id=${encodeURIComponent(o.id)}">
+      <a class="pg-card exhp-other-card" href="/exhibitor?id=${encodeURIComponent(o.id)}">
         <img src="${H.esc(o.img)}" alt="${H.esc(o.name)} — ${H.esc(H.L(o.city))}" width="800" height="500">
         <div class="exhp-other-body">
           <h3>${H.esc(o.name)}</h3>

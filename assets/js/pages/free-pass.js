@@ -1,8 +1,11 @@
-/* Free pass requests for London and Düsseldorf. */
+/* Free pass registration connected to POST /v1/register (London & Düsseldorf · T08). */
 (() => {
+  "use strict";
+
   const H = window.HTE;
+  const API = window.HTE_API;
   const stage = document.querySelector("#fpStage");
-  if (!H || !stage) return;
+  if (!H || !API || !stage) return;
 
   H.addDict({
     en: {
@@ -35,7 +38,7 @@
       "fp.optional": "Optional", "fp.branchHint": "Choose as many as you like.", "fp.moreBranches": "See all treatments", "fp.lessBranches": "Show fewer",
       "fp.extra": "Other information", "fp.branchCount": "{count} selected",
       "fp.select": "Select (optional)", "fp.deliveryLink": "Ticket delivery",
-      "fp.deliveryInfo": "Choose how you want ALZ to contact you about your pass and this expo. The channels you choose are included in your request.",
+      "fp.deliveryInfo": "Choose how you want ALZ to send your pass and expo reminders.",
       "fp.deliveryNote": "Delivery preference",
       "fp.deliveryEmail": "Email", "fp.deliverySms": "SMS", "fp.deliveryWhatsapp": "WhatsApp",
       "fp.deliveryRequired": "Choose at least one delivery channel.",
@@ -43,19 +46,38 @@
       "fp.deliveryNeedsPhone": "Add a mobile number to use SMS or WhatsApp.",
       "fp.addPhone": "Add phone number", "fp.editPhone": "Edit phone number",
       "fp.accept": "I accept the ticket terms.",
+      "fp.marketingConsent": "I would like to receive updates about future ALZ expos (optional).",
       "fp.policy": "Privacy", "fp.terms": "Ticket terms",
       "fp.termsEntry": "Entry is free. Your pass is for the expo and visit days you select. Have your QR pass ready at the entrance.",
       "fp.termsTickets": "You can register up to two attendees. Use the name of each person attending. Contact ALZ if your registration details need to change.",
       "fp.termsMeetings": "A Professionals pass gives you expo entry. Scheduled business meetings require separate organiser approval. Arrange consultations directly with the exhibitor.",
       "fp.termsUpdates": "Check the current expo details before travelling. If the date or venue changes, refer to the organiser’s updates. Your statutory rights continue to apply.",
-      "fp.privacyAbout": "This notice covers the free-pass form. Enter your name, email address and mobile number to complete the form, along with the name of the second attendee if you request a second pass.",
-      "fp.privacyInfo": "You send your request to ALZ from your email app. Your draft includes your contact details, visit details and preferred delivery channels.",
-      "fp.privacyOptional": "Your age range, gender and treatment interests stay in this form and are left out of the email.",
-      "fp.privacyContact": "For privacy enquiries or requests to access or correct personal data, contact ALZ Grup Uluslararası Fuar Kongre ve Danışmanlık A.Ş.",
+      "fp.privacyAbout": "This notice covers the online free-pass form. We collect your name, email address, mobile number and visit details to issue your pass.",
+      "fp.privacyInfo": "Your registration is submitted securely to ALZ International and your pass is delivered via your chosen channels.",
+      "fp.privacyOptional": "Optional details such as age range, gender and treatment interests are used only for anonymous event planning statistics.",
+      "fp.privacyContact": "For privacy enquiries or requests to access, correct or delete personal data, contact ALZ Grup Uluslararası Fuar Kongre ve Danışmanlık A.Ş.",
       "fp.closeDialog": "Close", "fp.applyDelivery": "Confirm delivery",
-      "fp.submit": "Prepare ticket request",
-      "fp.result": "Your ticket request is ready", "fp.resultNote": "Send the request to ALZ from your email app. Wait for your QR pass before travelling.",
-      "fp.sendRequest": "Open ticket request email", "fp.editRequest": "Edit details",
+      "fp.submit": "Complete registration",
+      "fp.submitting": "Submitting…",
+      "fp.result": "Registration received",
+      "fp.resultNoteLondon": "Check your email — your free QR pass is on its way.",
+      "fp.resultNoteDus": "Check your email — your confirmation is on its way, and your entry pass will be sent ahead of the expo.",
+      "fp.repeatNotice": "If you have already registered for this expo, your existing registration will be resent to your email; for changes, please contact contact@healthtourismexpos.com.",
+      "fp.attendeeLbl": "Registered attendee",
+      "fp.secondLbl": "Second attendee",
+      "fp.newRegistration": "Register another person",
+      "fp.errRequired": "This field is required.",
+      "fp.errInvalidValue": "Please check this value.",
+      "fp.errInvalidEmail": "Enter a valid email address.",
+      "fp.errInvalidWebsite": "Enter a valid website starting with https:// or http://.",
+      "fp.errEventUnavailable": "Online registration is not currently available for this expo.",
+      "fp.errTerms": "Please accept the ticket terms to continue.",
+      "fp.errTurnstileRequired": "Please complete the security check before submitting.",
+      "fp.errTurnstileFailed": "Security verification expired or failed. Please complete the check and try again.",
+      "fp.errTurnstileConfig": "We could not open the security check. For help with registration, email contact@healthtourismexpos.com.",
+      "fp.errRateLimited": "Too many attempts in a short time. Please wait a minute and try again.",
+      "fp.errConflict": "Your form details changed since the previous attempt. Please review and click submit again.",
+      "fp.errServer": "We could not submit your registration right now. Your details are still filled in above — please try again, or contact contact@healthtourismexpos.com if the problem continues.",
     },
     tr: {
       "fp.docTitle": "Ücretsiz Bilet · ALZ Sağlık Turizmi Fuarları",
@@ -87,7 +109,7 @@
       "fp.optional": "İsteğe bağlı", "fp.branchHint": "Birden fazla seçebilirsiniz.", "fp.moreBranches": "Tüm alanları göster", "fp.lessBranches": "Daha az göster",
       "fp.extra": "Diğer bilgiler", "fp.branchCount": "{count} seçili",
       "fp.select": "Seçiniz (isteğe bağlı)", "fp.deliveryLink": "Bilet gönderimi",
-      "fp.deliveryInfo": "Biletiniz ve bu fuar hakkında ALZ’nin size hangi kanallardan ulaşmasını istediğinizi seçin. Tercihleriniz talebinize eklenir.",
+      "fp.deliveryInfo": "Biletinizin ve fuar hatırlatmalarının ALZ tarafından hangi kanallarla gönderilmesini istediğinizi seçin.",
       "fp.deliveryNote": "Gönderim tercihi",
       "fp.deliveryEmail": "E-posta", "fp.deliverySms": "SMS", "fp.deliveryWhatsapp": "WhatsApp",
       "fp.deliveryRequired": "En az bir gönderim kanalı seçin.",
@@ -95,19 +117,38 @@
       "fp.deliveryNeedsPhone": "SMS veya WhatsApp için cep telefonu numaranızı ekleyin.",
       "fp.addPhone": "Telefon ekle", "fp.editPhone": "Telefonu düzenle",
       "fp.accept": "Bilet koşullarını kabul ediyorum.",
+      "fp.marketingConsent": "Gelecek ALZ fuarları hakkında duyuru ve haber almak istiyorum (isteğe bağlı).",
       "fp.policy": "Gizlilik", "fp.terms": "Bilet koşulları",
       "fp.termsEntry": "Giriş ücretsizdir. Biletiniz seçtiğiniz fuar ve ziyaret günleri için geçerlidir. Girişte QR biletinizi hazır bulundurun.",
       "fp.termsTickets": "En fazla iki kişi için kayıt yapabilirsiniz. Katılacak kişilerin ad ve soyadlarını girin. Kayıt bilgileriniz değişirse ALZ ile iletişime geçin.",
       "fp.termsMeetings": "Profesyonel bileti fuara giriş sağlar. Planlı iş görüşmeleri ayrıca organizatör onayı gerektirir. Randevularınızı doğrudan ilgili kurumla planlayın.",
       "fp.termsUpdates": "Yola çıkmadan önce fuarın güncel bilgilerini kontrol edin. Tarih veya yer değişirse organizatörün duyurularını takip edin. Yasal haklarınız saklıdır.",
-      "fp.privacyAbout": "Bu bildirim ücretsiz bilet formunu kapsar. Formu tamamlamak için ad, soyad, e-posta adresi ve cep telefonu gerekir. İkinci bir bilet isterseniz katılacak kişinin adını ve soyadını da girersiniz.",
-      "fp.privacyInfo": "Talebinizi ALZ’ye e-posta uygulamanızdan gönderirsiniz. Taslakta iletişim ve ziyaret bilgileriniz ile tercih ettiğiniz gönderim kanalları yer alır.",
-      "fp.privacyOptional": "Yaş aralığı, cinsiyet ve tedavi ilgi alanları bu formda kalır ve e-postaya eklenmez.",
-      "fp.privacyContact": "Gizlilikle ilgili sorularınız veya kişisel verilerinize erişim ve düzeltme talepleriniz için ALZ Grup Uluslararası Fuar Kongre ve Danışmanlık A.Ş. ile iletişime geçebilirsiniz.",
+      "fp.privacyAbout": "Bu bildirim çevrimiçi ücretsiz bilet formunu kapsar. Biletinizi oluşturmak için ad, soyad, e-posta, cep telefonu ve ziyaret bilgileriniz alınır.",
+      "fp.privacyInfo": "Kaydınız ALZ International’a güvenli biçimde iletilir ve biletiniz seçtiğiniz kanallardan gönderilir.",
+      "fp.privacyOptional": "Yaş aralığı, cinsiyet ve tedavi ilgi alanları yalnızca anonim fuar planlama istatistikleri için kullanılır.",
+      "fp.privacyContact": "Gizlilikle ilgili sorularınız veya kişisel verilerinize erişim, düzeltme ya da silme talepleriniz için ALZ Grup Uluslararası Fuar Kongre ve Danışmanlık A.Ş. ile iletişime geçebilirsiniz.",
       "fp.closeDialog": "Kapat", "fp.applyDelivery": "Gönderimi onayla",
-      "fp.submit": "Bilet talebini hazırla",
-      "fp.result": "Bilet talebiniz hazır", "fp.resultNote": "Talebi e-posta uygulamanızdan ALZ’ye gönderin. Ziyaretten önce QR biletinizin gelmesini bekleyin.",
-      "fp.sendRequest": "Bilet talebi e-postasını aç", "fp.editRequest": "Bilgileri düzenle",
+      "fp.submit": "Kaydı tamamla",
+      "fp.submitting": "Gönderiliyor…",
+      "fp.result": "Kaydınız alındı",
+      "fp.resultNoteLondon": "E-posta adresinizi kontrol edin; ücretsiz QR biletiniz gönderiliyor.",
+      "fp.resultNoteDus": "E-posta adresinizi kontrol edin; kayıt onayınız gönderiliyor, giriş biletiniz fuardan önce iletilecektir.",
+      "fp.repeatNotice": "Bu fuara daha önce kaydolduysanız mevcut kaydınız e-postanıza yeniden gönderilir; değişiklik için contact@healthtourismexpos.com.",
+      "fp.attendeeLbl": "Kayıtlı ziyaretçi",
+      "fp.secondLbl": "İkinci ziyaretçi",
+      "fp.newRegistration": "Yeni kayıt oluştur",
+      "fp.errRequired": "Bu alan zorunludur.",
+      "fp.errInvalidValue": "Lütfen bu alanı kontrol edin.",
+      "fp.errInvalidEmail": "Geçerli bir e-posta adresi girin.",
+      "fp.errInvalidWebsite": "https:// veya http:// ile başlayan geçerli bir web adresi girin.",
+      "fp.errEventUnavailable": "Bu fuar için çevrimiçi kayıt şu anda açık değil.",
+      "fp.errTerms": "Devam etmek için bilet koşullarını kabul edin.",
+      "fp.errTurnstileRequired": "Göndermeden önce güvenlik doğrulamasını tamamlayın.",
+      "fp.errTurnstileFailed": "Güvenlik doğrulaması başarısız oldu veya süresi doldu. Lütfen doğrulamayı tamamlayıp yeniden deneyin.",
+      "fp.errTurnstileConfig": "Güvenlik doğrulaması açılamadı. Kayıt desteği için contact@healthtourismexpos.com adresine yazabilirsiniz.",
+      "fp.errRateLimited": "Kısa sürede çok fazla deneme yapıldı. Lütfen bir dakika bekleyip yeniden deneyin.",
+      "fp.errConflict": "Önceki denemeden sonra form bilgileri değişti. Lütfen kontrol edip yeniden gönderin.",
+      "fp.errServer": "Kaydınız şu anda gönderilemedi. Girdiğiniz bilgiler yukarıda korunuyor — lütfen yeniden deneyin; sorun sürerse contact@healthtourismexpos.com adresinden bize ulaşın.",
     },
   });
 
@@ -132,7 +173,7 @@
     { id: "gastro", en: "Gastroenterology & Digestive System", tr: "Gastroenteroloji ve Sindirim Sistemi" },
     { id: "pediatrics", en: "Pediatrics (Children's Health)", tr: "Pediatri (Çocuk Sağlığı)" },
     { id: "psychiatry", en: "Psychiatry & Mental Health", tr: "Psikiyatri ve Ruh Sağlığı" },
-    { id: "other", en: "Other", tr: "Diğer" }
+    { id: "other", en: "Other", tr: "Diğer" },
   ];
 
   const AGE_GAPS = [
@@ -142,14 +183,14 @@
     { id: "36–45", en: "36–45", tr: "36–45" },
     { id: "46–60", en: "46–60", tr: "46–60" },
     { id: "60+", en: "60+", tr: "60+" },
-    { id: "other", en: "Other", tr: "Diğer" }
+    { id: "other", en: "Other", tr: "Diğer" },
   ];
 
   const GENDERS = [
     { id: "Female", en: "Female", tr: "Kadın" },
     { id: "Male", en: "Male", tr: "Erkek" },
     { id: "other", en: "Other", tr: "Diğer" },
-    { id: "Prefer not to say", en: "Prefer not to say", tr: "Belirtmek istemiyorum" }
+    { id: "Prefer not to say", en: "Prefer not to say", tr: "Belirtmek istemiyorum" },
   ];
 
   const COMPANY_CATEGORIES = [
@@ -161,7 +202,7 @@
     { id: "media", en: "Media / PR", tr: "Medya / Halkla İlişkiler (PR)" },
     { id: "marketing", en: "Digital Marketing Agency", tr: "Dijital Pazarlama Ajansı" },
     { id: "government", en: "Government / Association", tr: "Kamu Kurumu / Dernek" },
-    { id: "other", en: "Other", tr: "Diğer" }
+    { id: "other", en: "Other", tr: "Diğer" },
   ];
 
   const SOURCES = [
@@ -171,17 +212,16 @@
     { id: "hospital", en: "A participating hospital or clinic", tr: "Katılımcı hastane veya klinik" },
     { id: "media", en: "TV, radio or press", tr: "TV, radyo veya basın" },
     { id: "past", en: "Previous ALZ expo", tr: "Önceki bir ALZ fuarı" },
-    { id: "other", en: "Other", tr: "Diğer" }
+    { id: "other", en: "Other", tr: "Diğer" },
   ];
 
-  // The FlagCDN images in ticket-phone-flags.png follow this order, in 15px rows at display size.
   const phoneRegions = [
     ["GB", "+44"], ["TR", "+90"], ["DE", "+49"], ["NL", "+31"], ["IE", "+353"],
     ["FR", "+33"], ["BE", "+32"], ["CH", "+41"], ["US", "+1"], ["AE", "+971"],
     ["AT", "+43"], ["BG", "+359"], ["CZ", "+420"], ["DK", "+45"], ["ES", "+34"],
     ["FI", "+358"], ["GR", "+30"], ["IT", "+39"], ["NO", "+47"], ["PL", "+48"],
     ["PT", "+351"], ["RO", "+40"], ["SE", "+46"], ["UA", "+380"], ["AZ", "+994"],
-    ["KZ", "+7"], ["SA", "+966"], ["AU", "+61"], ["IN", "+91"], ["PK", "+92"]
+    ["KZ", "+7"], ["SA", "+966"], ["AU", "+61"], ["IN", "+91"], ["PK", "+92"],
   ];
   const knownCodes = phoneRegions.map(([, code]) => code).sort((a, b) => b.length - a.length);
   const params = new URLSearchParams(location.search);
@@ -190,10 +230,16 @@
   const preferredExpo = expoIds.includes(params.get("expo")) ? params.get("expo") : "london";
   const branchHighlights = ["dental", "hair", "plastic", "eye", "ortho", "checkup", "derm", "ivf", "cardio", "rehab"];
   const defaultValues = { type: preferredType, expo: preferredExpo, dial: preferredExpo === "dus" ? "+49" : "+44", quantity: "1", day: "both" };
-  let request = null;
+
+  let submittedSummary = null;
   let currentStep = 1;
   let deliveryPreference = [];
   let dialEdited = false;
+  let submitting = false;
+  let idempotencyKey = API.newIdempotencyKey();
+  let turnstileCtrl = null;
+  let turnstileConfigMissing = false;
+
   const t = (key) => H.esc(H.t(key));
   const label = (item) => H.esc(H.L(item));
   const field = (name) => stage.querySelector(`[name="${name}"]`);
@@ -201,6 +247,7 @@
   const cityName = (expo) => H.L(H.data.CITIES[expo.city].name);
   const policies = [["terms", "fp.terms"], ["privacy", "fp.policy"], ["delivery", "fp.deliveryLink"]];
   const deliveryChannels = { email: "fp.deliveryEmail", sms: "fp.deliverySms", whatsapp: "fp.deliveryWhatsapp" };
+  const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 
   function visitDay(expo, day) {
     if (day === "both") return H.t("fp.dboth");
@@ -212,7 +259,7 @@
 
   function dayOptions(expo, chosenDay) {
     return ["both", "d1", "d2"].map((day) =>
-      `<option value="${day}"${day === chosenDay ? " selected" : ""}>${H.esc(visitDay(expo, day))}</option>`
+      `<option value="${day}"${day === chosenDay ? " selected" : ""}>${H.esc(visitDay(expo, day))}</option>`,
     ).join("");
   }
 
@@ -237,7 +284,7 @@
 
   function optionList(list, selected) {
     return `<option value="">${t("fp.select")}</option>${list.map((item) =>
-      `<option value="${H.esc(item.id)}"${selected === item.id ? " selected" : ""}>${label(item)}</option>`
+      `<option value="${H.esc(item.id)}"${selected === item.id ? " selected" : ""}>${label(item)}</option>`,
     ).join("")}`;
   }
 
@@ -248,15 +295,113 @@
     const values = Object.fromEntries(data);
     values.delivery = deliveryPreference;
     values.branches = data.getAll("branches");
+    values.terms = Boolean(form.querySelector('[name="terms"]')?.checked);
+    values.marketing = Boolean(form.querySelector('[name="marketing"]')?.checked);
     values.branchesExpanded = form.querySelector("[data-fp-branches]").getAttribute("aria-expanded") === "true";
     return values;
+  }
+
+  function clearErrors() {
+    stage.querySelectorAll("[data-fp-err]").forEach((el) => {
+      el.hidden = true;
+      el.textContent = "";
+    });
+    stage.querySelectorAll('[aria-invalid="true"]').forEach((el) => el.removeAttribute("aria-invalid"));
+    const phoneErr = stage.querySelector("#fpPhoneError");
+    if (phoneErr) {
+      phoneErr.hidden = true;
+      phoneErr.textContent = "";
+    }
+    const alertBox = stage.querySelector("#fpFormAlert");
+    if (alertBox) {
+      alertBox.hidden = true;
+      alertBox.innerHTML = "";
+    }
+  }
+
+  function setFieldError(name, dictKey) {
+    if (name === "phone") {
+      const phoneErr = stage.querySelector("#fpPhoneError");
+      const phoneInput = field("phone");
+      if (phoneErr) {
+        phoneErr.textContent = H.t(dictKey);
+        phoneErr.hidden = false;
+      }
+      if (phoneInput) phoneInput.setAttribute("aria-invalid", "true");
+      return;
+    }
+    const errEl = stage.querySelector(`[data-fp-err="${name}"]`);
+    if (errEl) {
+      errEl.textContent = H.t(dictKey);
+      errEl.hidden = false;
+    }
+    const input = field(name);
+    if (input) input.setAttribute("aria-invalid", "true");
+  }
+
+  function showFormAlert(dictKey) {
+    const alertBox = stage.querySelector("#fpFormAlert");
+    if (!alertBox) return;
+    const escaped = H.esc(H.t(dictKey)).replace(
+      "contact@healthtourismexpos.com",
+      '<a href="mailto:contact@healthtourismexpos.com">contact@healthtourismexpos.com</a>',
+    );
+    alertBox.innerHTML = escaped;
+    alertBox.hidden = false;
+  }
+
+  function setSubmitting(busy) {
+    submitting = busy;
+    const btn = stage.querySelector("#fpSubmitBtn");
+    if (!btn) return;
+    btn.disabled = busy;
+    btn.setAttribute("aria-busy", String(busy));
+    btn.innerHTML = busy
+      ? `<span>${t("fp.submitting")}</span>`
+      : `<span>${t("fp.submit")}</span>${H.svg("arrow")}`;
+  }
+
+  function unmountTurnstile() {
+    if (turnstileCtrl) {
+      turnstileCtrl.remove();
+      turnstileCtrl = null;
+    }
+  }
+
+  function mountRegisterTurnstile() {
+    unmountTurnstile();
+    const slot = stage.querySelector("#fpTurnstile");
+    if (!slot) return;
+    turnstileConfigMissing = false;
+    turnstileCtrl = API.mountTurnstile(slot, {
+      action: "register",
+      language: H.lang,
+      onToken() {
+        const err = stage.querySelector('[data-fp-err="turnstile"]');
+        if (err) {
+          err.hidden = true;
+          err.textContent = "";
+        }
+      },
+      onExpired() {
+        setFieldError("turnstile", "fp.errTurnstileFailed");
+      },
+      onError(reason) {
+        if (reason === "config_missing") {
+          turnstileConfigMissing = true;
+          setFieldError("turnstile", "fp.errTurnstileConfig");
+        } else {
+          setFieldError("turnstile", "fp.errTurnstileFailed");
+        }
+      },
+    });
   }
 
   function policyDialogs() {
     const content = {
       terms: `<p>${t("fp.termsEntry")}</p><p>${t("fp.termsTickets")}</p><p>${t("fp.termsMeetings")}</p><p>${t("fp.termsUpdates")}</p>`,
       privacy: `<p>${t("fp.privacyAbout")}</p><p>${t("fp.privacyInfo")}</p><p>${t("fp.privacyOptional")}</p>
-        <p>${t("fp.privacyContact")} <a href="mailto:info@alzgrup.com.tr">info@alzgrup.com.tr</a></p>`,
+        <p>${t("fp.privacyContact")} <a href="mailto:contact@healthtourismexpos.com">contact@healthtourismexpos.com</a></p>`,
       delivery: `<p>${t("fp.deliveryInfo")}</p>
         <fieldset class="fp-delivery">
           <legend class="sr">${t("fp.deliveryNote")}</legend>
@@ -283,6 +428,7 @@
   }
 
   function renderForm(previous = defaultValues) {
+    unmountTurnstile();
     const values = { ...defaultValues, ...previous };
     const expo = H.data.EV[values.expo];
     const value = (name) => H.esc(values[name] || "");
@@ -299,6 +445,7 @@
     </label>`;
     const promo = branchHighlights.map((id) => BRANCHES.find((item) => item.id === id));
     const branches = [...promo, ...BRANCHES.filter((item) => !branchHighlights.includes(item.id))];
+
     stage.innerHTML = `<form class="form fp-form" id="fpForm" novalidate>
       <p class="fp-progress" tabindex="-1" data-fp-progress><span class="sr"></span><span aria-hidden="true"></span></p>
       <div class="fp-step-panel" data-step="1">
@@ -309,13 +456,14 @@
           return `<label class="fp-expo-choice"><input type="radio" name="expo" value="${id}"${values.expo === id ? " checked" : ""}>
             <b>${H.esc(cityName(option))}</b><span>${label(option.short)} · ${option.year}</span></label>`;
         }).join("")}</div>
+        <p class="fp-field-error" data-fp-err="expo" role="status" hidden></p>
       </fieldset>
       <fieldset class="fp-section">
         <legend>${t("fp.details")}</legend>
         <div class="fp-types" role="group" aria-label="${t("fp.details")}">${type("general", "fp.tGeneral", "fp.visitorNote")}${type("pro", "fp.tPro", "fp.proNote")}</div>
         <div class="fp-fields fp-contact-fields">
-          <label>${t("fp.firstName")} <input name="firstName" type="text" autocomplete="given-name" maxlength="80" value="${value("firstName")}" required></label>
-          <label>${t("fp.lastName")} <input name="lastName" type="text" autocomplete="family-name" maxlength="80" value="${value("lastName")}" required></label>
+          <label>${t("fp.firstName")} <input name="firstName" type="text" autocomplete="given-name" maxlength="100" value="${value("firstName")}" required><span class="fp-field-error" data-fp-err="firstName" role="status" hidden></span></label>
+          <label>${t("fp.lastName")} <input name="lastName" type="text" autocomplete="family-name" maxlength="100" value="${value("lastName")}" required><span class="fp-field-error" data-fp-err="lastName" role="status" hidden></span></label>
           <fieldset class="fp-phone">
             <legend>${t("fp.phone")}</legend>
             <div class="fp-phone-row">
@@ -325,7 +473,7 @@
             </div>
             <p class="fp-phone-error" id="fpPhoneError" role="status" hidden></p>
           </fieldset>
-          <label class="fp-contact-email">${t("fp.email")} <input name="email" type="email" autocomplete="email" maxlength="254" value="${value("email")}" required></label>
+          <label class="fp-contact-email">${t("fp.email")} <input name="email" type="email" autocomplete="email" maxlength="254" value="${value("email")}" required><span class="fp-field-error" data-fp-err="email" role="status" hidden></span></label>
         </div>
       </fieldset>
       <div class="fp-navigation">
@@ -342,7 +490,7 @@
           <label>${t("fp.quantity")}
             <select name="quantity"><option value="1">1</option><option value="2"${values.quantity === "2" ? " selected" : ""}>2</option></select>
           </label>
-          <label class="fp-second" hidden>${t("fp.secondName")} <input name="secondName" type="text" maxlength="120" value="${value("secondName")}"></label>
+          <label class="fp-second" hidden>${t("fp.secondName")} <input name="secondName" type="text" maxlength="200" value="${value("secondName")}"><span class="fp-field-error" data-fp-err="secondName" role="status" hidden></span></label>
         </div>
         <fieldset class="fp-interests" aria-describedby="fpBranchHint">
           <legend>${t("fp.branches")} <span class="fp-optional">${t("fp.optional")}</span></legend>
@@ -369,9 +517,9 @@
             <label class="fp-source">${t("fp.sources")} <select name="source">${optionList(SOURCES, values.source)}</select></label>
           </div>
           <div class="fp-fields fp-company-fields" data-pro hidden>
-            <label>${t("fp.company")} <input name="company" type="text" autocomplete="organization" maxlength="140" value="${value("company")}"></label>
+            <label>${t("fp.company")} <input name="company" type="text" autocomplete="organization" maxlength="140" value="${value("company")}"><span class="fp-field-error" data-fp-err="company" role="status" hidden></span></label>
             <label>${t("fp.companyCategory")} <select name="companyCategory">${optionList(COMPANY_CATEGORIES, values.companyCategory)}</select></label>
-            <label>${t("fp.website")} <input name="website" type="url" autocomplete="url" maxlength="240" value="${value("website")}"></label>
+            <label>${t("fp.website")} <input name="website" type="url" autocomplete="url" maxlength="240" value="${value("website")}"><span class="fp-field-error" data-fp-err="website" role="status" hidden></span></label>
           </div>
         </fieldset>
         <div class="fp-approval">
@@ -383,13 +531,28 @@
                 ${policies.map(([id, key]) => `<button type="button" data-fp-policy aria-haspopup="dialog" aria-controls="fp-policy-${id}">${t(key)}</button>`).join("")}
               </div>
               <small class="fp-channel" data-fp-channel role="status"></small>
+              <p class="fp-field-error" data-fp-err="terms" role="status" hidden></p>
+              <p class="fp-field-error" data-fp-err="delivery" role="status" hidden></p>
             </div>
           </div>
+          <div class="fp-approval-row fp-marketing-row">
+            <input id="fpMarketing" name="marketing" type="checkbox"${values.marketing ? " checked" : ""}>
+            <label for="fpMarketing">${t("fp.marketingConsent")}</label>
+          </div>
         </div>
+        <div class="fp-hp" aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;">
+          <label for="fpTrapRef">Reference code</label>
+          <input id="fpTrapRef" name="hp" type="text" value="" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore="true" aria-hidden="true">
+        </div>
+        <div class="fp-turnstile-wrap">
+          <div id="fpTurnstile" class="fp-turnstile-slot" data-action="register"></div>
+          <p class="fp-field-error" data-fp-err="turnstile" role="status" hidden></p>
+        </div>
+        <p class="fp-form-alert" id="fpFormAlert" role="alert" hidden></p>
         <div class="fp-submit">
           <div class="fp-navigation">
             <button type="button" class="btn btn-sec" data-fp-back>${t("fp.back")}</button>
-            <button type="submit" class="btn btn-cta">${t("fp.submit")}${H.svg("arrow")}</button>
+            <button type="submit" id="fpSubmitBtn" class="btn btn-cta"><span>${t("fp.submit")}</span>${H.svg("arrow")}</button>
           </div>
         </div>
       </fieldset>
@@ -401,6 +564,7 @@
     updateDeliveryBadge();
     setStep(currentStep);
     renderExpoSummary(expo);
+    if (currentStep === 2) mountRegisterTurnstile();
   }
 
   function syncFields() {
@@ -428,6 +592,9 @@
     const heading = form.querySelector("[data-fp-progress]");
     heading.firstElementChild.textContent = H.t(step === 1 ? "fp.stepFirst" : "fp.stepLast");
     heading.lastElementChild.textContent = `${step}/2`;
+    if (step === 2 && !turnstileCtrl) {
+      mountRegisterTurnstile();
+    }
     if (focus) {
       heading.focus({ preventScroll: true });
       stage.scrollIntoView({ block: "start", behavior: "instant" });
@@ -454,6 +621,12 @@
     if (!dial) field("otherDial").value = "+" + enteredCode;
     field("dial").dispatchEvent(new Event("change", { bubbles: true }));
     phone.value = national;
+  }
+
+  function resolvedDial(values) {
+    return values.dial === "other"
+      ? "+" + String(values.otherDial || "").replace(/\D/g, "")
+      : values.dial;
   }
 
   function checkPhone() {
@@ -492,7 +665,7 @@
   function updateDeliveryContact(dialog) {
     const contact = dialog.querySelector("[data-fp-delivery-contact]");
     const channels = selectedDeliveryChannels(dialog);
-    contact.hidden = channels.every(channel => channel === "email");
+    contact.hidden = channels.every((channel) => channel === "email");
     const hasPhone = checkPhone();
     contact.querySelector("[data-fp-delivery-needs-phone]").hidden = hasPhone;
     contact.querySelector("[data-fp-phone-edit]").textContent = H.t(hasPhone ? "fp.editPhone" : "fp.addPhone");
@@ -502,22 +675,27 @@
   }
 
   function selectedDeliveryChannels(dialog) {
-    return Array.from(dialog.querySelectorAll('[name="delivery"]:checked'), option => option.value);
+    return Array.from(dialog.querySelectorAll('[name="delivery"]:checked'), (option) => option.value);
   }
 
   function formatDeliveryChannels(channels) {
-    return new Intl.ListFormat(H.lang).format(channels.map(channel => H.t(deliveryChannels[channel])));
+    return new Intl.ListFormat(H.lang).format(channels.map((channel) => H.t(deliveryChannels[channel])));
   }
 
   function applyDelivery(dialog) {
     const channels = selectedDeliveryChannels(dialog);
     if (!channels.length) return;
-    if (channels.some(channel => channel !== "email") && !checkPhone()) {
+    if (channels.some((channel) => channel !== "email") && !checkPhone()) {
       dialog.querySelector("[data-fp-phone-edit]").focus();
       return;
     }
     deliveryPreference = channels;
     updateDeliveryBadge();
+    const err = stage.querySelector('[data-fp-err="delivery"]');
+    if (err) {
+      err.hidden = true;
+      err.textContent = "";
+    }
     dialog.close();
   }
 
@@ -527,47 +705,261 @@
     badge.textContent = deliveryPreference.length ? formatDeliveryChannels(deliveryPreference) : H.t("fp.deliveryRequired");
   }
 
-  function renderRequest() {
-    const expo = H.data.EV[request.expo];
+  function normalizeWebsite(raw) {
+    const trimmed = String(raw || "").trim();
+    if (!trimmed) return "";
+    if (/^https?:\/\//i.test(trimmed)) return trimmed;
+    return `https://${trimmed}`;
+  }
+
+  function buildRegisterPayload(values, turnstileToken) {
+    const dial = resolvedDial(values);
+    const payload = {
+      event_slug: API.eventSlugs[values.expo] || "london-2027",
+      ticket_type: values.type === "pro" ? "professional" : "general",
+      visit_day: values.day === "d1" ? "day1" : values.day === "d2" ? "day2" : "both",
+      first_name: String(values.firstName || "").trim(),
+      last_name: String(values.lastName || "").trim(),
+      email: String(values.email || "").trim(),
+      phone: { dial, number: String(values.phone || "").trim() },
+      delivery: deliveryPreference.slice(),
+      branches: Array.isArray(values.branches) ? values.branches : [],
+      consent: {
+        terms: true,
+        marketing: Boolean(values.marketing),
+      },
+      locale: H.lang === "tr" ? "tr" : "en",
+      turnstile_token: turnstileToken,
+      idempotency_key: idempotencyKey,
+    };
+    if (values.quantity === "2" && String(values.secondName || "").trim()) {
+      payload.second_name = String(values.secondName).trim();
+    }
+    if (values.type === "pro") {
+      if (String(values.company || "").trim()) payload.company = String(values.company).trim();
+      if (String(values.companyCategory || "").trim()) payload.company_category = String(values.companyCategory).trim();
+      const site = normalizeWebsite(values.website);
+      if (site) payload.website = site;
+    }
+    if (String(values.source || "").trim()) payload.heard_from = String(values.source).trim();
+    if (String(values.gender || "").trim()) payload.gender = String(values.gender).trim();
+    if (String(values.age || "").trim()) payload.age_range = String(values.age).trim();
+    if (String(values.hp || "").trim()) payload.hp = String(values.hp).slice(0, 200);
+    return payload;
+  }
+
+  function mapApiError(err) {
+    const f = err.field || "";
+    const c = err.code || "";
+    if (f === "first_name") return { local: "firstName", step: 1, key: c === "required" ? "fp.errRequired" : "fp.errInvalidValue" };
+    if (f === "last_name") return { local: "lastName", step: 1, key: c === "required" ? "fp.errRequired" : "fp.errInvalidValue" };
+    if (f === "email") return { local: "email", step: 1, key: c === "required" ? "fp.errRequired" : "fp.errInvalidEmail" };
+    if (f === "phone" || f.startsWith("phone.")) return { local: "phone", step: 1, key: c === "required" ? "fp.phoneRequired" : "fp.phoneError" };
+    if (f === "event_slug") return { local: "expo", step: 1, key: "fp.errEventUnavailable" };
+    if (f === "second_name") return { local: "secondName", step: 2, key: c === "required" ? "fp.errRequired" : "fp.errInvalidValue" };
+    if (f === "company") return { local: "company", step: 2, key: "fp.errInvalidValue" };
+    if (f === "website") return { local: "website", step: 2, key: "fp.errInvalidWebsite" };
+    if (f === "delivery") return { local: "delivery", step: 2, key: "fp.deliveryRequired" };
+    if (f === "consent" || f === "consent.terms") return { local: "terms", step: 2, key: "fp.errTerms" };
+    if (f === "turnstile_token") return { local: "turnstile", step: 2, key: "fp.errTurnstileRequired" };
+    return null;
+  }
+
+  function renderSuccess() {
+    unmountTurnstile();
+    const s = submittedSummary;
+    const expo = H.data.EV[s.expo];
     const title = H.L(expo.edition);
-    const type = H.t(request.type === "pro" ? "fp.tPro" : "fp.tGeneral");
-    const day = visitDay(expo, request.day);
-    const dial = request.dial === "other" ? "+" + request.otherDial.replace(/\D/g, "") : request.dial;
-    const national = request.phone.replace(/\D/g, "").replace(dial === "+44" || dial === "+90" ? /^0/ : /^$/, "");
-    const attendee = `${request.firstName} ${request.lastName}`;
-    const lines = [
-      title,
-      `${type} · ${day} · ${H.t("fp.quantity")}: ${request.quantity}`,
-      "",
-      attendee,
-      `${H.t("fp.email")}: ${request.email}`,
-      `${H.t("fp.phone")}: ${dial}${national}`,
-      `${H.t("fp.deliveryNote")}: ${formatDeliveryChannels(request.delivery)}`,
-    ];
-    if (request.secondName) lines.push(`${H.t("fp.secondName")}: ${request.secondName}`);
-    if (request.company) lines.push(`${H.t("fp.company")}: ${request.company}`);
-    const category = COMPANY_CATEGORIES.find(item => item.id === request.companyCategory);
-    if (category) lines.push(`${H.t("fp.companyCategory")}: ${H.L(category)}`);
-    if (request.website) lines.push(`${H.t("fp.website")}: ${request.website}`);
-    const source = SOURCES.find(item => item.id === request.source);
-    if (source) lines.push(`${H.t("fp.sources")} ${H.L(source)}`);
-    const href = H.emailDraft(`ALZ · ${H.t("fp.crumb")} · ${title}`, lines);
+    const type = H.t(s.type === "pro" ? "fp.tPro" : "fp.tGeneral");
+    const day = visitDay(expo, s.day);
+    const noteKey = expo.id === "london" ? "fp.resultNoteLondon" : "fp.resultNoteDus";
+    const repeatHtml = H.esc(H.t("fp.repeatNotice")).replace(
+      "contact@healthtourismexpos.com",
+      '<a href="mailto:contact@healthtourismexpos.com">contact@healthtourismexpos.com</a>',
+    );
     renderExpoSummary(expo);
     stage.innerHTML = `<div class="fp-result">
-      <div class="fp-stage-head"><h3 id="fpResultTitle" tabindex="-1">${t("fp.result")}</h3><p>${t("fp.resultNote")}</p></div>
+      <div class="fp-stage-head">
+        <h3 id="fpResultTitle" tabindex="-1">${t("fp.result")}</h3>
+        <p>${t(noteKey)}</p>
+      </div>
       <article class="fp-pass">
         <div>
           <h4>${H.esc(title)}</h4>
           <p class="fp-pass-venue">${label(expo.dates)} · ${H.esc(expo.venue)}</p>
-          <p class="fp-pass-venue">${H.esc(type)} · ${H.esc(day)} · ${t("fp.quantity")}: ${H.esc(request.quantity)}</p>
+          <p class="fp-pass-venue">${H.esc(type)} · ${H.esc(day)} · ${t("fp.quantity")}: ${H.esc(s.quantity)}</p>
+          <p class="fp-pass-venue">${t("fp.attendeeLbl")}: ${H.esc(s.firstName)} ${H.esc(s.lastName)} (${H.esc(s.email)})</p>
+          ${s.secondName ? `<p class="fp-pass-venue">${t("fp.secondLbl")}: ${H.esc(s.secondName)}</p>` : ""}
+          <p class="fp-pass-venue">${t("fp.deliveryNote")}: ${H.esc(formatDeliveryChannels(s.delivery))}</p>
         </div>
       </article>
+      <p class="fp-repeat-note" role="note">${repeatHtml}</p>
       <div class="fp-done-actions">
-        <a class="btn btn-cta" href="${H.esc(href)}">${H.svg("mail")} ${t("fp.sendRequest")}</a>
-        <button class="btn btn-sec" type="button" data-ics="${expo.id}" data-visit-day="${request.day}">${t("tk.cal")}</button>
-        <button class="btn btn-link" type="button" data-fp-edit>${t("fp.editRequest")}</button>
+        <button class="btn btn-cta" type="button" data-ics="${H.esc(expo.id)}" data-visit-day="${H.esc(s.day)}">${H.svg("calPlus", "ico")}<span>${t("tk.cal")}</span></button>
+        <button class="btn btn-sec" type="button" data-fp-new>${t("fp.newRegistration")}</button>
       </div>
     </div>`;
+  }
+
+  function validateStep1() {
+    clearErrors();
+    let firstInvalid = null;
+    const firstEl = field("firstName");
+    const lastEl = field("lastName");
+    const emailEl = field("email");
+    const phoneEl = field("phone");
+
+    firstEl.value = firstEl.value.trim();
+    lastEl.value = lastEl.value.trim();
+    emailEl.value = emailEl.value.trim();
+    phoneEl.value = phoneEl.value.trim();
+
+    if (!firstEl.value) {
+      setFieldError("firstName", "fp.errRequired");
+      firstInvalid ||= firstEl;
+    }
+    if (!lastEl.value) {
+      setFieldError("lastName", "fp.errRequired");
+      firstInvalid ||= lastEl;
+    }
+    splitPhone();
+    if (!checkPhone()) {
+      setFieldError("phone", phoneEl.value ? "fp.phoneError" : "fp.phoneRequired");
+      firstInvalid ||= phoneEl;
+    }
+    if (!emailEl.value) {
+      setFieldError("email", "fp.errRequired");
+      firstInvalid ||= emailEl;
+    } else if (!emailOk(emailEl.value)) {
+      setFieldError("email", "fp.errInvalidEmail");
+      firstInvalid ||= emailEl;
+    }
+
+    if (firstInvalid) {
+      firstInvalid.focus();
+      return false;
+    }
+    return true;
+  }
+
+  function validateStep2() {
+    clearErrors();
+    let firstInvalid = null;
+    const secondEl = field("secondName");
+    if (!secondEl.disabled) {
+      secondEl.value = secondEl.value.trim();
+      if (!secondEl.value) {
+        setFieldError("secondName", "fp.errRequired");
+        firstInvalid ||= secondEl;
+      }
+    }
+    const siteEl = field("website");
+    if (!siteEl.disabled && siteEl.value.trim()) {
+      const normalized = normalizeWebsite(siteEl.value);
+      try {
+        const parsed = new URL(normalized);
+        if (!/^https?:$/.test(parsed.protocol)) throw new Error("proto");
+      } catch {
+        setFieldError("website", "fp.errInvalidWebsite");
+        firstInvalid ||= siteEl;
+      }
+    }
+    const termsEl = field("terms");
+    if (!termsEl.checked) {
+      setFieldError("terms", "fp.errTerms");
+      firstInvalid ||= termsEl;
+    }
+    if (firstInvalid) {
+      firstInvalid.focus();
+      return false;
+    }
+    if (!deliveryPreference.length) {
+      const opener = stage.querySelector('[aria-controls="fp-policy-delivery"]');
+      opener.focus();
+      openPolicy(opener);
+      return false;
+    }
+    if (turnstileConfigMissing) {
+      setFieldError("turnstile", "fp.errTurnstileConfig");
+      return false;
+    }
+    const token = turnstileCtrl ? turnstileCtrl.getToken() : "";
+    if (!token) {
+      setFieldError("turnstile", "fp.errTurnstileRequired");
+      return false;
+    }
+    return true;
+  }
+
+  async function submitToApi() {
+    if (submitting) return;
+    const values = capture();
+    const token = turnstileCtrl ? turnstileCtrl.getToken() : "";
+    const payload = buildRegisterPayload(values, token);
+
+    setSubmitting(true);
+    const res = await API.postJson("/v1/register", payload);
+    setSubmitting(false);
+
+    if (res.status === 202 && res.data && res.data.ok === true) {
+      submittedSummary = {
+        ...values,
+        firstName: payload.first_name,
+        lastName: payload.last_name,
+        email: payload.email,
+        secondName: payload.second_name || "",
+        delivery: payload.delivery,
+      };
+      renderSuccess();
+      stage.querySelector("#fpResultTitle")?.focus();
+      return;
+    }
+
+    if (res.networkError || res.status >= 500) {
+      showFormAlert("fp.errServer");
+      return;
+    }
+
+    if (res.status === 400 && res.data && Array.isArray(res.data.errors)) {
+      let targetStep = 2;
+      let focusField = null;
+      let mappedAny = false;
+      for (const err of res.data.errors) {
+        const m = mapApiError(err);
+        if (!m) continue;
+        mappedAny = true;
+        setFieldError(m.local, m.key);
+        if (m.step === 1) targetStep = 1;
+        focusField ||= m.local;
+      }
+      if (!mappedAny) {
+        showFormAlert("fp.errServer");
+        return;
+      }
+      if (targetStep === 1) setStep(1, true);
+      if (focusField) field(focusField)?.focus();
+      return;
+    }
+
+    if (res.status === 403 || (res.data && res.data.code === "turnstile")) {
+      setFieldError("turnstile", "fp.errTurnstileFailed");
+      turnstileCtrl?.reset();
+      return;
+    }
+
+    if (res.status === 409 || (res.data && res.data.code === "idempotency_conflict")) {
+      idempotencyKey = API.newIdempotencyKey();
+      showFormAlert("fp.errConflict");
+      turnstileCtrl?.reset();
+      return;
+    }
+
+    if (res.status === 429 || (res.data && res.data.code === "rate_limited")) {
+      showFormAlert("fp.errRateLimited");
+      return;
+    }
+
+    showFormAlert("fp.errServer");
   }
 
   stage.addEventListener("change", (event) => {
@@ -576,59 +968,47 @@
     if (event.target.name === "phone") splitPhone();
     if (["type", "quantity", "dial"].includes(event.target.name)) syncFields();
     if (event.target.name === "delivery") updateDeliveryContact(event.target.closest("dialog"));
+    if (event.target.name === "terms") {
+      event.target.removeAttribute("aria-invalid");
+      const err = stage.querySelector('[data-fp-err="terms"]');
+      if (err) err.hidden = true;
+    }
   });
+
   stage.addEventListener("input", (event) => {
-    if (event.target.name === "phone") splitPhone();
-    if (event.target.name === "dial") dialEdited = true;
-    if (["phone", "dial", "otherDial"].includes(event.target.name)) {
-      stage.querySelector("#fpPhoneError").hidden = true;
-      field("phone").removeAttribute("aria-invalid");
-      deliveryPreference = deliveryPreference.filter(channel => channel === "email");
+    const name = event.target.name;
+    if (name === "phone") splitPhone();
+    if (name === "dial") dialEdited = true;
+    event.target.removeAttribute("aria-invalid");
+    const errEl = stage.querySelector(`[data-fp-err="${name}"]`);
+    if (errEl) {
+      errEl.hidden = true;
+      errEl.textContent = "";
+    }
+    if (["phone", "dial", "otherDial"].includes(name)) {
+      const phoneErr = stage.querySelector("#fpPhoneError");
+      if (phoneErr) phoneErr.hidden = true;
+      field("phone")?.removeAttribute("aria-invalid");
+      deliveryPreference = deliveryPreference.filter((channel) => channel === "email");
       updateDeliveryBadge();
     }
-    if (event.target.name === "email") {
-      deliveryPreference = deliveryPreference.filter(channel => channel !== "email");
+    if (name === "email") {
+      deliveryPreference = deliveryPreference.filter((channel) => channel !== "email");
       updateDeliveryBadge();
     }
   });
+
   stage.addEventListener("submit", (event) => {
     event.preventDefault();
     if (stage.querySelector(".fp-policy-dialog[open]")) return;
-    for (const name of currentStep === 1 ? ["firstName", "lastName"] : ["secondName"]) {
-      const input = field(name);
-      if (!input.disabled) input.value = input.value.trim();
-    }
-    if (currentStep === 1) field("phone").value = field("phone").value.trim();
-    const inputs = event.target.querySelectorAll(".fp-step-panel:not([hidden]) :is(input, select)");
-    const invalid = Array.from(inputs).find((input) => input.willValidate && !input.validity.valid);
-    if (invalid && invalid.name !== "phone") {
-      invalid.reportValidity();
-      return;
-    }
     if (currentStep === 1) {
-      splitPhone();
-      const phone = field("phone");
-      if (!checkPhone()) {
-        const error = stage.querySelector("#fpPhoneError");
-        error.textContent = H.t(phone.value ? "fp.phoneError" : "fp.phoneRequired");
-        error.hidden = false;
-        phone.setAttribute("aria-invalid", "true");
-        phone.focus();
-        return;
-      }
-      setStep(2, true);
+      if (validateStep1()) setStep(2, true);
       return;
     }
-    if (!deliveryPreference.length) {
-      const opener = stage.querySelector('[aria-controls="fp-policy-delivery"]');
-      opener.focus();
-      openPolicy(opener);
-      return;
-    }
-    request = capture();
-    renderRequest();
-    stage.querySelector("#fpResultTitle").focus();
+    if (!validateStep2()) return;
+    void submitToApi();
   });
+
   stage.addEventListener("click", (event) => {
     const opener = event.target.closest("[data-fp-policy]");
     if (opener) openPolicy(opener);
@@ -648,12 +1028,16 @@
       branchToggle.innerHTML = `${t(expanded ? "fp.lessBranches" : "fp.moreBranches")} ${H.svg("chev")}`;
       stage.querySelector("#fpBranches").toggleAttribute("data-expanded", expanded);
     }
-    if (!event.target.closest("[data-fp-edit]")) return;
-    const saved = request;
-    request = null;
-    renderForm(saved);
-    setStep(2, true);
+    if (event.target.closest("[data-fp-new]")) {
+      submittedSummary = null;
+      deliveryPreference = [];
+      currentStep = 1;
+      idempotencyKey = API.newIdempotencyKey();
+      renderForm(defaultValues);
+      stage.querySelector("[data-fp-progress]")?.focus();
+    }
   });
-  H.onLang(() => request ? renderRequest() : renderForm(capture()));
+
+  H.onLang(() => (submittedSummary ? renderSuccess() : renderForm(capture())));
   renderForm();
 })();

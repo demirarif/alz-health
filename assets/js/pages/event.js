@@ -3,13 +3,14 @@ import { events } from "./_event-data.js";
 (() => {
   "use strict";
 
-  const { addDict, data: { CITIES, HOSPITALS, SPECS, SPEC, PROGRAMME }, esc, L, onLang, svg, t } = window.HTE;
+  const { addDict, data: { CITIES, HOSPITALS, SPECS, SPEC, PROGRAMMES, DUSSELDORF_VISIT_HOURS }, esc, L, onLang, svg, t } = window.HTE;
   const byId = (id) => document.getElementById(id);
   const params = new URLSearchParams(location.search);
   const event = events.find(({ id }) => id === (params.get("id") ?? "london"));
   const city = event && CITIES[event.city].name;
   const upcoming = Boolean(event?.up);
   const isLondon = event?.id === "london";
+  const programme = PROGRAMMES[event?.id];
   const hasVenue = Boolean(event?.venue && event.venue !== city.en);
   const travelByVenue = {
     "QEII Centre, Westminster": {
@@ -93,13 +94,12 @@ import { events } from "./_event-data.js";
     compareText: ["Bring recent medical reports or scans if you wish, and ask about possible pathways, estimated timelines and follow-up care.", "Dilerseniz güncel raporlarınızı veya tetkiklerinizi getirerek olası süreçler, tahmini takvim ve tedavi sonrası takip hakkında bilgi alın."],
     professional: ["Build professional connections", "Sektörden profesyonellerle tanışın"],
     professionalText: ["ALZ’s B2B programme brings together exhibitors with stands and invited healthcare professionals.", "ALZ’nin B2B programı standlı katılımcıları ve davetli sektör profesyonellerini bir araya getirir."],
-    featured: ["Our exhibitors", "Katılımcılarımız"],
+    featured: upcoming ? ["Organisation directory", "Kurum rehberi"] : ["Our exhibitors", "Katılımcılarımız"],
     featuredJump: ["Exhibitors", "Katılımcılar"],
     featuredLead: upcoming ? [
-      "Sample profiles from our directory while the confirmed exhibitor list for this edition is finalised.",
-      "Bu edisyonun kesinleşen katılımcı listesi hazırlanırken rehberimizdeki örnek profilleri inceleyin."
+      "Explore organisations and their specialties in the ALZ directory.",
+      "ALZ rehberindeki kurumları ve uzmanlık alanlarını inceleyin."
     ] : ["The exhibitor list for this edition is unavailable in the archive.", "Bu fuarın katılımcı listesi arşivde mevcut değil."],
-    sampleBadge: ["Sample profile", "Örnek profil"],
     profile: ["View profile", "Profili görüntüle"],
     treatments: ["Treatments", "Tedaviler"],
     treatmentsLead: ["Explore treatment areas in the exhibitor directory. Availability varies by edition.", "Katılımcı rehberindeki tedavi alanlarını inceleyin. Sunulan hizmetler fuara göre değişebilir."],
@@ -107,13 +107,16 @@ import { events } from "./_event-data.js";
     scheduleLead: isLondon ? [
       "All times are in London local time (GMT). General visitor admission is open on both days from 11:00 to 18:00.",
       "Tüm saatler Londra yerel saatidir (GMT). Ziyaretçi girişi her iki gün 11:00–18:00 arasındadır."
-    ] : (upcoming ? [
-      "The outline covers both expo days. Session times are to be confirmed.",
-      "Bu taslak iki fuar gününü kapsar. Oturum saatleri henüz kesinleşmedi."
+    ] : event?.id === "dus" ? [
+      `All times are Düsseldorf local time (CEST). Public expo hours are ${DUSSELDORF_VISIT_HOURS} on both days.`,
+      `Tüm saatler Düsseldorf yerel saatidir (CEST). Fuar her iki gün ${DUSSELDORF_VISIT_HOURS} arasında ziyaret edilebilir.`
+    ] : upcoming ? [
+      "For programme information, contact the ALZ team.",
+      "Program bilgisi için ALZ ekibiyle iletişime geçebilirsiniz."
     ] : [
       "See the original expo information for available programme details.",
       "Varsa program detaylarını fuarın kaynak bilgilerinde bulabilirsiniz."
-    ]),
+    ],
     day1: ["Day 1", "1. gün"],
     day2: ["Day 2", "2. gün"],
     opening: ["Opening ceremony", "Açılış töreni"],
@@ -167,7 +170,7 @@ import { events } from "./_event-data.js";
     ? [
       [
         ["Is entry to the expo free?", "Fuara giriş ücretsiz mi?"],
-        ["Yes. Entry is free on both days with a Visitor Pass. Register online in around 1 minute to receive your QR pass for quick entry.", "Evet. Ziyaretçi biletiyle her iki gün giriş ücretsizdir. Hızlı giriş için QR biletinizi yaklaşık 1 dakikada online oluşturabilirsiniz."]
+        isLondon ? ["Yes. Entry is free on both days with a Visitor Pass. Register online in around 1 minute to receive your QR pass for quick entry.", "Evet. Ziyaretçi biletiyle her iki gün giriş ücretsizdir. Hızlı giriş için QR biletinizi yaklaşık 1 dakikada online oluşturabilirsiniz."] : ["Yes. Entry is free on both days. Register online for your visitor pass.", "Evet. Her iki gün giriş ücretsizdir. Ziyaretçi biletinizi çevrimiçi alabilirsiniz."]
       ],
       [
         ["Can I bring my medical reports or X-rays?", "Tıbbi raporlarımı veya röntgenlerimi getirebilir miyim?"],
@@ -265,9 +268,8 @@ import { events } from "./_event-data.js";
         const topSpecs = (h.specs || []).slice(0, 3);
         const extra = (h.specs || []).length - topSpecs.length;
         return `<article class="pg-card event-exhibitor">
-          <a class="ev-exh-media" href="exhibitor.html?id=${encodeURIComponent(h.id)}" tabindex="-1" aria-hidden="true">
+          <a class="ev-exh-media" href="/exhibitor?id=${encodeURIComponent(h.id)}" tabindex="-1" aria-hidden="true">
             <img src="${esc(h.img)}" alt="${esc(h.name)} — ${esc(h.city[window.HTE.lang] || h.city.en)}" width="800" height="500">
-            <span class="ev-exh-sample">${label("sampleBadge")}</span>
           </a>
           <div class="ev-exh-body">
             <h3>${label(`hospital.${h.id}.name`)}</h3>
@@ -276,7 +278,7 @@ import { events } from "./_event-data.js";
               ${topSpecs.map((sid) => `<span class="ev-exh-tag">${esc(SPEC[sid]?.name[window.HTE.lang] || SPEC[sid]?.name.en || sid)}</span>`).join("")}
               ${extra > 0 ? `<span class="ev-exh-tag more">+${extra}</span>` : ""}
             </div>
-            <a class="btn btn-link" href="exhibitor.html?id=${encodeURIComponent(h.id)}" data-i18n-aria="event.hospital.${h.id}.profile" aria-label="${esc(t(`event.hospital.${h.id}.profile`))}">
+            <a class="btn btn-link" href="/exhibitor?id=${encodeURIComponent(h.id)}" data-i18n-aria="event.hospital.${h.id}.profile" aria-label="${esc(t(`event.hospital.${h.id}.profile`))}">
               ${label("profile")}${svg("arrow", "ico")}
             </a>
           </div>
@@ -291,8 +293,8 @@ import { events } from "./_event-data.js";
     )).join("");
 
     if (upcoming) {
-      if (isLondon && Array.isArray(PROGRAMME) && PROGRAMME.length) {
-        byId("eventSchedule").innerHTML = PROGRAMME.map((day) => (
+      if (programme?.length) {
+        byId("eventSchedule").innerHTML = programme.map((day) => (
           `<article class="pg-card event-day"><h3>${esc(L(day.day))}</h3><ul>${(day.items || []).map((item) => (
             `<li class="ev-prog-row">
               <div class="ev-prog-main">
@@ -304,11 +306,7 @@ import { events } from "./_event-data.js";
           )).join("")}</ul></article>`
         )).join("");
       } else {
-        const days = [["day1", ["opening", "b2b", "exhibition"]], ["day2", ["b2b", "exhibition"]]];
-        byId("eventSchedule").innerHTML = days.map(([day, items]) => (
-          `<article class="pg-card event-day"><h3>${label(day)}</h3><ul>${items.map((item) => `<li>${label(item)}${item === "b2b" ? label("b2bAudience") : ""}</li>`).join("")
-          }</ul></article>`
-        )).join("");
+        byId("eventSchedule").replaceChildren();
       }
     }
 

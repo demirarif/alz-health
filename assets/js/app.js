@@ -16,7 +16,7 @@
   /* =============================== i18n =============================== */
   const DICT = {
     en: {
-      "nav.b2bEvent": "B2B event", "st.title": "Our global reach in numbers", "care.ourExhibitors": "Our exhibitors", "b2b.join": "Enquire about B2B participation", "action.social": "Social links and tickets", "action.chat": "Expo assistant", "chat.title": "ALZ Expo Assistant", "chat.online": "Online · Replies instantly", "chat.today": "Today", "chat.reset": "New conversation", "chat.quickAria": "Suggested questions", "chat.directLabel": "Prefer direct support?", "chat.passSub": "London 2027 · Free QR entry", "chat.hint": "I can help with questions about the expo.", "chat.preview": "Online chat is coming soon. You can find answers in the FAQ or contact the ALZ team.", "chat.input": "Type your message…", "chat.send": "Send", "chat.faq": "View FAQ",
+      "nav.b2bEvent": "B2B event", "st.title": "Our global reach in numbers", "care.ourExhibitors": "Our exhibitors", "b2b.join": "Enquire about B2B participation", "action.social": "Social links and tickets", "action.chat": "Expo assistant", "chat.title": "ALZ Expo Assistant", "chat.online": "AI-generated replies", "chat.today": "Today", "chat.reset": "New conversation", "chat.quickAria": "Suggested questions", "chat.directLabel": "Prefer direct support?", "chat.passSub": "London 2027 · Free QR entry", "chat.hint": "I can help with questions about the expo.", "chat.preview": "Chat is unavailable right now. Check the FAQ or contact the ALZ team.", "chat.input": "Type your message…", "chat.send": "Send", "chat.faq": "View FAQ",
       "doc.title": "ALZ Health Tourism Expos · London 2027", skip: "Skip to content",
       "wa.exAria": "Chat with the exhibitor team on WhatsApp",
       "rule.ctx": "London · Feb 2027", "trust.line": "Licensed by the Republic of Türkiye Ministry of Trade to organise fairs abroad · Strategic alliance with GHA · Supported by TOBB, DEİK, TÜRSAB and HİB", "trust.src": "Sources", "care.fillB2B": "Find B2B matches", "care.fillB2Bs": "Meet {x} specialists on the B2B day", "care.fillAll": "All exhibitors", "care.fillAlls": "Browse every exhibitor", "g.topic": "Guide",
@@ -48,8 +48,10 @@
       "tk.v3": "Explore your healthcare options", "tk.p": "Professionals", "tk.pFor": "For industry professionals.", "tk.p1": "Access to the expo on both days",
       "tk.p2": "Meet exhibitors and healthcare professionals", "tk.p3": "Separate invitation required for B2B",
       "tk.vAlt": "HTE flags outside Westminster Abbey, next to the QEII Centre", "tk.venue": "Venue", "tk.hours": "5–6 Feb 2027 · 11:00–18:00", "tk.tube": "Nearest stations: Westminster and St James's Park.", "tk.cal": "Add to calendar",
-      "nl.title": "News from the expos", "nl.lead": "New cities, exhibitor lists and programme updates. One email a month.", "nl.btn": "Request updates",
-      "nl.subject": "Subscribe to ALZ expo updates", "nl.request": "Please send expo updates to this email address.", "nl.err": "Please enter a valid email address.", "f.email": "Email",
+      "nl.title": "News from the expos", "nl.lead": "New cities, exhibitor lists and programme updates.", "nl.btn": "Subscribe",
+      "nl.note": "One email a month. Unsubscribe anytime.", "nl.privacy": "Privacy", "nl.err": "Please enter a valid email address.",
+      "nl.sent": "We received your subscription request.", "nl.verify": "Complete the security check to subscribe.",
+      "nl.retry": "Couldn’t subscribe. Try again or email contact@healthtourismexpos.com.", "f.email": "Email",
       "ft.about": "International health tourism expos by ALZ International in London, Manchester, Düsseldorf, Frankfurt, Berlin, Amsterdam, Moscow, Almaty and Baku.", "ft.visitors": "Visitors", "ft.pass": "Free pass",
       "ft.treat": "Treatments", "ft.business": "Business", "ft.exhibit": "Exhibit with us", "ft.b2b": "B2B invitation", "ft.contact": "Contact",
       "ft.credits": "Hospital photos: Wikimedia Commons (CeeGee, CD kimyevi, Reise Reise, Grendelkhan, Philip Tellis · CC BY-SA). Expo photos: ALZ International. Map: OpenFreeMap © OpenMapTiles © OpenStreetMap contributors.",
@@ -67,8 +69,11 @@
       "f.standStd": "Standard stand", "f.standStdS": "Shell scheme", "f.standPre": "Premium stand", "f.standPreS": "Corner or island", "f.standNs": "Not sure yet", "f.standNsS": "We'll advise you",
       "f.consent": "I agree to receive my pass and event updates by email.", "f.consentB": "I agree to be contacted by ALZ International about B2B meetings.",
       "f.consentE": "I agree to be contacted by the exhibitor team.", "f.req": "This field is required.", "f.emailErr": "Please enter a valid email.", "f.consentErr": "Please tick the box to continue.",
-      "f.submitB": "Prepare B2B enquiry", "f.submitE": "Prepare stand enquiry",
-      "f.draftHint": "Send your enquiry from your email app.", "f.draftReady": "Your enquiry is ready", "f.openEmail": "Open email app",
+      "f.submitB": "Send B2B enquiry", "f.submitE": "Send stand enquiry",
+      "f.contactPhone": "Phone number", "f.contactPhoneError": "Enter a valid phone number.", "f.sending": "Sending…",
+      "f.contactVerify": "Complete the security check, then send your enquiry.",
+      "f.contactRetry": "We couldn’t send your enquiry. Try again or email contact@healthtourismexpos.com.",
+      "f.contactReceived": "We received your enquiry", "f.contactReply": "The ALZ team will get back to you.",
       "role.employer": "Employer / HR", "role.other": "Other",
       "done.close": "Close",
       "d.prog": "Programme", "d.matches": "B2B matches · London 2027", "d.matchesSub": "{n} exhibitors offering {spec}. Select who you'd like to meet.",
@@ -107,7 +112,7 @@
       "f.privacy": "I accept the privacy statement."
     },
     tr: {
-      "nav.b2bEvent": "B2B Etkinliği", "st.title": "Sayılarla Küresel Başarımız", "care.ourExhibitors": "Katılımcılarımız", "b2b.join": "B2B Etkinliğine Katılın", "action.social": "Sosyal bağlantılar ve bilet", "action.chat": "Fuar asistanı", "chat.title": "ALZ Fuar Asistanı", "chat.online": "Çevrimiçi · Anında yanıt", "chat.today": "Bugün", "chat.reset": "Yeni sohbet", "chat.quickAria": "Önerilen sorular", "chat.directLabel": "Doğrudan destek:", "chat.passSub": "Londra 2027 · Ücretsiz QR giriş", "chat.hint": "Fuarla ilgili sorularınızı yanıtlayabilirim.", "chat.preview": "Çevrimiçi sohbet yakında açılacak. SSS’ye bakabilir veya ALZ ekibine ulaşabilirsiniz.", "chat.input": "Mesajınızı yazın…", "chat.send": "Gönder", "chat.faq": "SSS’yi aç",
+      "nav.b2bEvent": "B2B Etkinliği", "st.title": "Sayılarla Küresel Başarımız", "care.ourExhibitors": "Katılımcılarımız", "b2b.join": "B2B Etkinliğine Katılın", "action.social": "Sosyal bağlantılar ve bilet", "action.chat": "Fuar asistanı", "chat.title": "ALZ Fuar Asistanı", "chat.online": "Yapay zekâ destekli yanıtlar", "chat.today": "Bugün", "chat.reset": "Yeni sohbet", "chat.quickAria": "Önerilen sorular", "chat.directLabel": "Doğrudan destek:", "chat.passSub": "Londra 2027 · Ücretsiz QR giriş", "chat.hint": "Fuarla ilgili sorularınızı yanıtlayabilirim.", "chat.preview": "Sohbet şu anda kullanılamıyor. SSS’ye bakabilir veya ALZ ekibine ulaşabilirsiniz.", "chat.input": "Mesajınızı yazın…", "chat.send": "Gönder", "chat.faq": "SSS’yi aç",
       "doc.title": "ALZ Health Tourism Expos · Londra 2027", skip: "İçeriğe geç",
       "wa.exAria": "WhatsApp'tan katılımcı ekibiyle yazışın",
       "rule.ctx": "Londra · Şubat 2027", "trust.line": "T.C. Ticaret Bakanlığı'ndan yurt dışında fuar düzenleme yetkisi · GHA ile stratejik iş birliği · TOBB, DEİK, TÜRSAB ve HİB desteğiyle", "trust.src": "Kaynaklar", "care.fillB2B": "B2B eşleşmesi bul", "care.fillB2Bs": "B2B gününde {x} uzmanlarıyla görüşün", "care.fillAll": "Tüm katılımcılar", "care.fillAlls": "Bütün katılımcılara göz atın", "g.topic": "Rehber",
@@ -139,8 +144,11 @@
       "tk.v3": "Sağlık seçenekleriniz hakkında bilgi alın", "tk.p": "Profesyoneller", "tk.pFor": "Sektör profesyonelleri için.", "tk.p1": "Her iki gün fuar alanına giriş",
       "tk.p2": "Katılımcılar ve sektör profesyonelleriyle tanışın", "tk.p3": "B2B için ayrı davet gerekir",
       "tk.vAlt": "Westminster Abbey önünde HTE bayrakları, QEII Centre'ın yanında", "tk.venue": "Mekân", "tk.hours": "5–6 Şubat 2027 · 11:00–18:00", "tk.tube": "En yakın istasyonlar: Westminster ve St James's Park.", "tk.cal": "Takvime ekle",
-      "nl.title": "Fuarlardan haberler", "nl.lead": "Yeni şehirler, katılımcı listeleri ve program güncellemeleri. Ayda bir e-posta.", "nl.btn": "Abonelik iste",
-      "nl.subject": "ALZ fuar bültenine abonelik", "nl.request": "Fuar güncellemelerini bu e-posta adresine göndermenizi rica ederim.", "nl.err": "Lütfen geçerli bir e-posta adresi girin.", "f.email": "E-posta",
+      "nl.title": "Fuarlardan haberler", "nl.lead": "Yeni şehirler, katılımcı listeleri ve program güncellemeleri.", "nl.btn": "Abone ol",
+      "nl.note": "Ayda bir e-posta. Dilediğiniz zaman abonelikten çıkabilirsiniz.", "nl.privacy": "Gizlilik",
+      "nl.err": "Lütfen geçerli bir e-posta adresi girin.", "nl.sent": "Abonelik talebiniz alındı.",
+      "nl.verify": "Abone olmak için güvenlik doğrulamasını tamamlayın.",
+      "nl.retry": "Aboneliğiniz alınamadı. Tekrar deneyin veya contact@healthtourismexpos.com adresine yazın.", "f.email": "E-posta",
       "ft.about": "ALZ International'ın Londra, Manchester, Düsseldorf, Frankfurt, Berlin, Amsterdam, Moskova, Almatı ve Bakü'de düzenlediği uluslararası sağlık turizmi fuarları.", "ft.visitors": "Ziyaretçiler", "ft.pass": "Ücretsiz bilet",
       "ft.treat": "Tedaviler", "ft.business": "İş dünyası", "ft.exhibit": "Katılımcı olun", "ft.b2b": "B2B daveti", "ft.contact": "İletişim",
       "ft.credits": "Hastane fotoğrafları: Wikimedia Commons (CeeGee, CD kimyevi, Reise Reise, Grendelkhan, Philip Tellis · CC BY-SA). Fuar fotoğrafları: ALZ International. Harita: OpenFreeMap © OpenMapTiles © OpenStreetMap katkıcıları.",
@@ -158,8 +166,11 @@
       "f.standStd": "Standart stand", "f.standStdS": "Hazır stand", "f.standPre": "Premium stand", "f.standPreS": "Köşe ya da ada", "f.standNs": "Henüz emin değilim", "f.standNsS": "Size önerelim",
       "f.consent": "Biletimi ve fuar bilgilerini e-postayla almayı kabul ediyorum.", "f.consentB": "ALZ International'ın B2B görüşmeleri için benimle iletişime geçmesini kabul ediyorum.",
       "f.consentE": "Katılımcı ekibinin benimle iletişime geçmesini kabul ediyorum.", "f.req": "Bu alan zorunlu.", "f.emailErr": "Geçerli bir e-posta girin.", "f.consentErr": "Devam etmek için kutuyu işaretleyin.",
-      "f.submitB": "B2B talebini hazırla", "f.submitE": "Stand talebini hazırla",
-      "f.draftHint": "Talebinizi e-posta uygulamanızdan gönderin.", "f.draftReady": "Talebiniz hazır", "f.openEmail": "E-posta uygulamasını aç",
+      "f.submitB": "B2B talebini gönder", "f.submitE": "Stand talebini gönder",
+      "f.contactPhone": "Telefon numarası", "f.contactPhoneError": "Geçerli bir telefon numarası girin.", "f.sending": "Gönderiliyor…",
+      "f.contactVerify": "Güvenlik doğrulamasını tamamlayıp talebinizi gönderin.",
+      "f.contactRetry": "Talebiniz gönderilemedi. Tekrar deneyin veya contact@healthtourismexpos.com adresine yazın.",
+      "f.contactReceived": "Talebinizi aldık", "f.contactReply": "ALZ ekibi size geri dönüş yapacak.",
       "role.employer": "İşveren / İK", "role.other": "Diğer",
       "done.close": "Kapat",
       "d.prog": "Program", "d.matches": "B2B eşleşmeleri · Londra 2027", "d.matchesSub": "{spec} sunan {n} katılımcı. Görüşmek istediklerinizi seçin.",
@@ -290,7 +301,7 @@
     },
     {
       q: { en: "How can my hospital or clinic exhibit?", tr: "Hastanem veya kliniğim nasıl katılımcı olabilir?" },
-      a: { en: "Contact our exhibitor team to discuss stand options and prices for your chosen expo. You can call +31 6 21343021 or +90 312 219 02 00.", tr: "Seçtiğiniz fuarın stand seçeneklerini ve fiyatlarını öğrenmek için katılımcı ekibimize +31 6 21343021 veya +90 312 219 02 00 numaralarından ulaşabilirsiniz." }
+      a: { en: "Contact our exhibitor team to discuss stand options and prices for your chosen expo. You can call +44 7426 975794.", tr: "Seçtiğiniz fuarın stand seçeneklerini ve fiyatlarını öğrenmek için katılımcı ekibimize +44 7426 975794 numarasından ulaşabilirsiniz." }
     }
   ];
   /* three posts from the old HTE blog (English originals; Turkish translations of the title and first two paragraphs) */
@@ -373,7 +384,7 @@
     ev("london", "london", "2027-02-05", 2027, "4th London International Health Tourism Expo", "4. Londra Uluslararası Sağlık Turizmi Fuarı", "Fri 5 – Sat 6 February 2027", "5 Şubat Cuma – 6 Şubat Cumartesi 2027", QEII,
       { up: true, short: { en: "5–6 Feb", tr: "5–6 Şubat" }, img: "assets/media/expo/london-westminster.jpg", alt: { en: "HTE flags outside Westminster Abbey", tr: "Westminster Abbey önünde HTE bayrakları" }, note: { en: "previous London edition", tr: "önceki Londra fuarı" }, b2b: true, start: "2027-02-05T11:00:00Z", end: "2027-02-06T18:00:00Z" }),
     ev("dus", "dus", "2027-04-16", 2027, "2nd Düsseldorf International Health Tourism Expo", "2. Düsseldorf Uluslararası Sağlık Turizmi Fuarı", "Fri 16 – Sat 17 April 2027", "16 Nisan Cuma – 17 Nisan Cumartesi 2027", { venue: "Rheinterrasse Düsseldorf", addr: "Joseph-Beuys-Ufer 33, 40479 Düsseldorf" },
-      { up: true, short: { en: "16–17 Apr", tr: "16–17 Nisan" }, img: "assets/media/expo/duesseldorf-b2b.jpg", alt: { en: "B2B area at the Düsseldorf edition", tr: "Düsseldorf fuarında B2B alanı" }, note: { en: "Düsseldorf 2026", tr: "Düsseldorf 2026" }, b2b: true, start: "2027-04-16T09:00:00Z", end: "2027-04-17T16:30:00Z" }),
+      { up: true, short: { en: "16–17 Apr", tr: "16–17 Nisan" }, img: "assets/media/expo/duesseldorf-b2b.jpg", alt: { en: "B2B area at the Düsseldorf edition", tr: "Düsseldorf fuarında B2B alanı" }, note: { en: "Düsseldorf 2026", tr: "Düsseldorf 2026" }, b2b: true, start: "2027-04-16T09:00:00Z", end: "2027-04-17T16:00:00Z" }),
     ev("man26", "man", "2026-10-10", 2026, "Manchester International Health Tourism Expo", "Manchester Uluslararası Sağlık Turizmi Fuarı", "10–11 October 2026", "10–11 Ekim 2026", { venue: "Manchester Central", addr: "Windmill St, Manchester M2 3GX" }),
     ev("dus26", "dus", "2026-06-26", 2026, "Düsseldorf International Health Tourism Expo", "Düsseldorf Uluslararası Sağlık Turizmi Fuarı", "26–27 June 2026", "26–27 Haziran 2026", { venue: "Hilton Düsseldorf", addr: "Georg-Glock-Straße 20, Düsseldorf" },
       { img: "assets/media/expo/duesseldorf-b2b.jpg", alt: { en: "B2B area at the Düsseldorf edition", tr: "Düsseldorf fuarında B2B alanı" } }),
@@ -423,6 +434,22 @@
       ]
     }
   ];
+  const DUSSELDORF_VISIT_HOURS = "11:00–18:00";
+  const dusseldorfExpo = { time: DUSSELDORF_VISIT_HOURS, t: { en: "Expo", tr: "Fuar" } };
+  const PROGRAMMES = {
+    london: PROGRAMME,
+    dus: [
+      { day: { en: "Day 1 · Friday 16 April", tr: "1. gün · 16 Nisan Cuma" }, items: [
+        dusseldorfExpo,
+        { time: "12:00–16:00", t: { en: "Opportunities for Cooperation in Health Tourism Conference", tr: "Sağlık Turizminde İşbirliği Fırsatları Konferansı" } }
+      ] },
+      { day: { en: "Day 2 · Saturday 17 April", tr: "2. gün · 17 Nisan Cumartesi" }, items: [
+        { time: "10:15–19:00", t: { en: "B2B business meetings", tr: "B2B ikili iş görüşmeleri" },
+          s: { en: "Exhibitors with stands and organisations invited by ALZ", tr: "Standlı katılımcılar ve ALZ’nin davet ettiği kuruluşlar" } },
+        dusseldorfExpo
+      ] }
+    ]
+  };
   const ROLES = [
     { id: "vis", kind: "vis", en: "Visitor", tr: "Ziyaretçi" },
     { id: "fac", kind: "b2b", en: "Facilitator / Agency", tr: "Aracı kurum / Acente", s: { en: "Facilitator", tr: "Aracı kurum" } },
@@ -432,9 +459,9 @@
   const PAGES = [
     { id: "events", label: "pg.events", act: { go: "#events" } }, { id: "hospitals", label: "pg.hospitals", act: { go: "#care", mode: "hospital" } },
     { id: "treatments", label: "pg.treat", act: { go: "#care", mode: "treatment" } }, { id: "b2b", label: "pg.b2b", act: { go: "#b2b" } },
-    { id: "pass", label: "pg.pass", act: { href: "free-pass.html" } }, { id: "prog", label: "pg.prog", act: { drawer: "programme" } },
+    { id: "pass", label: "pg.pass", act: { href: "/free-pass" } }, { id: "prog", label: "pg.prog", act: { drawer: "programme" } },
     { id: "exhibit", label: "pg.exhibit", act: { go: "#exhibit" } }, { id: "voices", label: "pg.voices", act: { go: "#voices" } },
-    { id: "faq", label: "pg.faq", act: { go: "#faq" } }, { id: "guides", label: "nav.guides", act: { href: "blog.html" } }
+    { id: "faq", label: "pg.faq", act: { go: "#faq" } }, { id: "guides", label: "nav.guides", act: { href: "/blog" } }
   ];
   const COUNTRIES = ["United Kingdom", "Germany", "Türkiye", "Netherlands", "France", "Ireland", "Belgium", "United States", "United Arab Emirates", "Saudi Arabia", "Kazakhstan", "Azerbaijan", "Other"];
   const hospitalsFor = (spec) => HOSPITALS.filter((h) => h.specs.includes(spec));
@@ -448,7 +475,7 @@
   const evLabel = (e) => `${L(CITIES[e.city].name)} · ${L(e.short || e.dates)}`;
   const cityName = (e) => L(CITIES[e.city].name);
   function goTo(sel) {
-    if (INNER && sel !== "#top" && !document.querySelector(sel)) { location.href = "index.html" + sel; return; }
+    if (INNER && sel !== "#top" && !document.querySelector(sel)) { location.href = "/" + sel; return; }
     if (sel === "#top") { scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); return; }
     const el = $(sel);
     if (el) {
@@ -606,7 +633,7 @@
         <h3>${esc(cityName(e))} ${e.year}</h3>
         <p class="pop-meta">${esc(L(e.dates))} · ${esc(e.venue)}</p>
         ${e.note ? `<p class="pop-cap">${esc(fill(t("pop.photo"), { x: L(e.note) }))}</p>` : ""}
-        <div class="pop-act">${e.up ? `<button class="btn btn-cta btn-sm" type="button" data-href="free-pass.html"><span>${esc(t("ev.pass"))}</span>${ARROW()}</button>` : ""}<button class="btn btn-sec btn-sm" type="button" data-drawer="event" data-id="${e.id}"><span>${esc(t("ev.details"))}</span></button></div>
+        <div class="pop-act">${e.up ? `<button class="btn btn-cta btn-sm" type="button" data-href="/free-pass"><span>${esc(t("ev.pass"))}</span>${ARROW()}</button>` : ""}<button class="btn btn-sec btn-sm" type="button" data-drawer="event" data-id="${e.id}"><span>${esc(t("ev.details"))}</span></button></div>
         ${others.length ? `<div class="pop-more"><span>${esc(t("pop.also"))}</span>${others.map((o) => `<button type="button" class="${o.up ? "up" : ""}" data-ev="${o.id}">${o.year}</button>`).join("")}</div>` : ""}
       </div></div>`;
   }
@@ -1038,8 +1065,8 @@
     const k = kindOf(isl.role);
     if (k === "b2b") openModal("b2b", { role: isl.role, spec: isl.spec });
     else if (k === "exh") openModal("exhibit", { event: isl.event });
-    else if (isl.event !== "london") location.href = "event.html?id=" + encodeURIComponent(isl.event);
-    else location.href = k === "pro" ? "free-pass.html?type=professional" : "free-pass.html";
+    else if (isl.event !== "london") location.href = "/event?id=" + encodeURIComponent(isl.event);
+    else location.href = k === "pro" ? "/free-pass?type=professional" : "/free-pass";
   });
   mqMobile.addEventListener("change", renderIsland);
   const island = $("#island");
@@ -1344,7 +1371,7 @@
       }
       whatsappLabel?.classList.add("sr");
       // The exhibitor page already has a primary menu link.
-      menu.querySelector(".menu-side [data-href='exhibit.html']")?.remove();
+      menu.querySelector(".menu-side [data-href='/exhibit']")?.remove();
       for (const link of menu.querySelectorAll(".menu-contact a")) {
         const icon = link.parentElement.querySelector("i[data-i]");
         if (!icon) continue;
@@ -1454,6 +1481,7 @@
   function closeLayer(el, keepFocus) {
     const i = stack.findIndex((s) => s.el === el); if (i < 0) return;
     const [s] = stack.splice(i, 1);
+    if (el.id === "modal") modalState?.challenge?.remove();
     el.inert = true;
     el.classList.remove("is-on");
     setTimeout(() => { if (!stack.some((layer) => layer.el === el)) { el.hidden = true; if (el.id === "modal") el.classList.remove("wide"); } }, 420);
@@ -1516,14 +1544,33 @@
 
   /* ---------- modal (forms + "view all") ---------- */
   let modalState = null;
+  let apiLoad = null;
+  function loadSiteApi() {
+    if (window.HTE_API) return Promise.resolve(window.HTE_API);
+    if (apiLoad) return apiLoad;
+    apiLoad = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "/assets/js/api-config.js";
+      const fail = () => {
+        apiLoad = null;
+        script.remove();
+        reject(new Error("API configuration unavailable"));
+      };
+      script.onload = () => window.HTE_API ? resolve(window.HTE_API) : fail();
+      script.onerror = fail;
+      document.head.appendChild(script);
+    });
+    return apiLoad;
+  }
   const countryField = (req = true) => `<label class="field"><span>${esc(t(req ? "f.country" : "f.countryOpt"))}</span><select name="country"${req ? " required" : ""}><option value="">${esc(t("f.chooseCountry"))}</option>${COUNTRIES.map((c) => `<option>${esc(c)}</option>`).join("")}</select><small></small></label>`;
-  const field = (name, label, type = "text", { req = true, ac = "" } = {}) => `<label class="field"><span>${esc(label)}</span><input name="${name}" type="${type}"${req ? " required" : ""}${ac ? ` autocomplete="${ac}"` : ""}><small></small></label>`;
+  const field = (name, label, type = "text", { req = true, ac = "", max } = {}) => `<label class="field"><span>${esc(label)}</span><input name="${name}" type="${type}"${req ? " required" : ""}${ac ? ` autocomplete="${ac}"` : ""}${max ? ` maxlength="${max}"` : ""}><small></small></label>`;
   const pickBtn = (kind, id, label, on) => `<button type="button" data-pick="${kind}" data-id="${id}" aria-pressed="${on}">${svg(on ? "check" : "plus")}<span>${esc(label)}</span></button>`;
   function openModal(kind, preset = {}) {
     if (kind === "ticket") {
-      location.href = preset.type === "pro" || preset.type === "professional" ? "free-pass.html?type=professional" : "free-pass.html";
+      location.href = preset.type === "pro" || preset.type === "professional" ? "/free-pass?type=professional" : "/free-pass";
       return;
     }
+    modalState?.challenge?.remove();
     modalState = { kind, preset, done: false };
     renderModal();
     const m = $("#modal"); m.classList.remove("wide");
@@ -1531,9 +1578,14 @@
     else setTimeout(() => { const f = focusables(m)[0]; if (f) f.focus({ preventScroll: true }); }, 30);
     $("#mBody").scrollTop = 0;
   }
-  function renderModal() {
-    const { kind, preset } = modalState;
+  function renderModal(preserveFields = false) {
+    const state = modalState;
+    const { kind, preset } = state;
     const body = $("#mBody");
+    const previousForm = body.querySelector("form");
+    const saved = preserveFields && previousForm ? new FormData(previousForm) : null;
+    state.challenge?.remove();
+    state.challenge = null;
     if (kind === "all") {
       const list = preset.list || (care.mode === "treatment" ? "spec" : "hosp");
       $("#mEyebrow").textContent = t("care.eyebrow");
@@ -1559,17 +1611,41 @@
       $("#mEyebrow").textContent = t("m.ex.eyebrow"); $("#mTitle").textContent = t("m.ex.title");
       body.innerHTML = contactForm("exhibit", "catHosp", "", t("f.submitE"));
     }
+    const form = body.querySelector("form");
+    if (saved) {
+      for (const [name, value] of saved) {
+        const input = form.elements.namedItem(name);
+        if (input.type === "checkbox") input.checked = true;
+        else input.value = value;
+      }
+    }
+    void loadSiteApi().then((api) => {
+      if (state !== modalState || !form.isConnected || !stack.some((layer) => layer.el.id === "modal")) return;
+      state.idempotencyKey ||= api.newIdempotencyKey();
+      const status = form.querySelector("[role=status]");
+      state.challenge = api.mountTurnstile(form.querySelector("[data-contact-challenge]"), {
+        action: "contact",
+        language: lang,
+        size: innerWidth < 420 ? "compact" : "normal",
+        onToken: () => { status.textContent = ""; },
+        onExpired: () => { status.textContent = t("f.contactVerify"); },
+        onError: () => { status.textContent = t("f.contactRetry"); },
+      });
+    }).catch(() => {
+      if (form.isConnected) form.querySelector("[role=status]").textContent = t("f.contactRetry");
+    });
   }
   function contactForm(kind, cat, note, submit) {
     const cats = ["catHosp", "catClinic", "catAgency", "catWell", "catOther"].map((k) => `<option value="${k}"${k === cat ? " selected" : ""}>${esc(t("f." + k))}</option>`).join("");
     return `<form class="form" novalidate data-form="${kind}">
         ${note ? `<p class="d-note">${esc(note)}</p>` : ""}
-        <div class="f-row">${field("name", t("f.name"), "text", { ac: "name" })}${field("email", t("f.workEmail"), "email", { ac: "email" })}</div>
-        <div class="f-row">${field("org", t("f.company"), "text", { req: false, ac: "organization" })}<label class="field"><span>${esc(t("f.category"))}</span><select name="category">${cats}</select></label></div>
-        <div class="f-row">${field("website", t("f.website"), "url", { req: false, ac: "url" })}${field("phone", t("f.phone"), "tel", { req: false, ac: "tel" })}</div>
+        <div class="f-row">${field("name", t("f.name"), "text", { ac: "name", max: 200 })}${field("email", t("f.workEmail"), "email", { ac: "email", max: 254 })}</div>
+        <div class="f-row">${field("org", t("f.company"), "text", { req: false, ac: "organization", max: 140 })}<label class="field"><span>${esc(t("f.category"))}</span><select name="category">${cats}</select></label></div>
+        <div class="f-row">${field("website", t("f.website"), "url", { req: false, ac: "url", max: 240 })}${field("phone", t("f.contactPhone"), "tel", { ac: "tel", max: 30 })}</div>
         ${countryField(false)}
         <label class="consent"><input type="checkbox" name="consent" required><span>${esc(t("f.privacy"))}</span></label>
-        <div class="f-foot"><span>${esc(t("f.draftHint"))}</span><button class="btn btn-cta" type="submit"><span>${esc(submit)}</span>${ARROW()}</button></div>
+        <div data-contact-challenge></div>
+        <div class="f-foot"><span role="status"></span><button class="btn btn-cta" type="submit"><span>${esc(submit)}</span>${ARROW()}</button></div>
       </form>`;
   }
   $("#mBody")?.addEventListener("change", (e) => {
@@ -1584,15 +1660,14 @@
     }
   });
   const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
-  function emailDraft(subject, lines) {
-    return `mailto:info@alzgrup.com.tr?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\r\n"))}`;
-  }
   function validateOne(inp) {
     const wrap = inp.closest(".field, .consent"); if (!wrap) return true;
     let msg = "";
     if (inp.type === "checkbox") { if (inp.required && !inp.checked) msg = t("f.consentErr"); }
     else if (inp.required && !inp.value.trim()) msg = t("f.req");
     else if (inp.type === "email" && inp.value.trim() && !emailOk(inp.value.trim())) msg = t("f.emailErr");
+    else if (inp.type === "tel" && (!/^\+?[0-9()][0-9\s().-]{4,29}$/.test(inp.value.trim())
+      || inp.value.replace(/\D/g, "").length < 7)) msg = t("f.contactPhoneError");
     wrap.classList.toggle("err", !!msg);
     let small = wrap.querySelector("small");
     if (!small && msg) { small = document.createElement("small"); wrap.appendChild(small); }
@@ -1600,24 +1675,58 @@
     inp.setAttribute("aria-invalid", msg ? "true" : "false");
     return !msg;
   }
-  $("#mBody")?.addEventListener("submit", (e) => {
+  $("#mBody")?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const form = e.target;
+    const state = modalState;
+    if (!form.dataset.form || state.sending) return;
     const inputs = $$("input, select, textarea", form).filter((i) => !i.closest("[hidden]"));
     let firstBad = null;
     inputs.forEach((i) => { if (!validateOne(i) && !firstBad) firstBad = i; });
     if (firstBad) { firstBad.focus(); return; }
+    const status = form.querySelector("[role=status]");
+    const api = window.HTE_API;
+    const token = state.challenge?.getToken();
+    if (!api || !token) {
+      status.textContent = t(state.challenge?.configured ? "f.contactVerify" : "f.contactRetry");
+      return;
+    }
     const data = Object.fromEntries(new FormData(form).entries());
-    const labels = { name: "name", email: "workEmail", org: "company", category: "category", website: "website", phone: "phone", country: "country" };
+    const labels = { category: "category", website: "website", country: "country" };
     const lines = Object.entries(labels).filter(([key]) => data[key]?.trim()).map(([key, label]) => {
       const value = key === "category" ? t("f." + data[key]) : data[key].trim();
       return `${t("f." + label)}: ${value}`;
     });
     const selected = $(".d-note", form);
     if (selected) lines.push(selected.textContent);
-    const href = emailDraft(`ALZ · ${t(form.dataset.form === "b2b" ? "m.b2b.eyebrow" : "m.ex.eyebrow")}`, lines);
-    modalState.done = true;
-    $("#mBody").innerHTML = `<div class="done"><h3 tabindex="-1" id="doneTitle">${esc(t("f.draftReady"))}</h3><p>${esc(t("f.draftHint"))}</p><a class="btn btn-cta" href="${esc(href)}">${esc(t("f.openEmail"))}${svg("arrow")}</a><button class="btn btn-sec" type="button" data-close>${esc(t("done.close"))}</button></div>`;
+    const presetEvent = api.eventSlugs[state.preset.event];
+    const payload = {
+      kind: api.contactKinds[form.dataset.form], name: data.name.trim(), email: data.email.trim(),
+      phone: data.phone.trim(), message: lines.join("\n").slice(0, 5000), locale: lang,
+      ...(data.org.trim() ? { company: data.org.trim() } : {}),
+      ...(presetEvent ? { event_slug: presetEvent } : {}),
+      turnstile_token: token, idempotency_key: state.idempotencyKey,
+    };
+    const button = form.querySelector('[type="submit"]');
+    const label = button.querySelector("span");
+    const original = label.textContent;
+    state.sending = true;
+    button.disabled = true;
+    label.textContent = t("f.sending");
+    const response = await api.postJson("/v1/contact", payload);
+    state.sending = false;
+    if (state !== modalState || !stack.some((layer) => layer.el.id === "modal")) return;
+    if (response.status !== 202 || !response.data?.ok) {
+      button.disabled = false;
+      label.textContent = original;
+      status.textContent = t(response.status === 403 ? "f.contactVerify" : "f.contactRetry");
+      if (response.status === 409) state.idempotencyKey = api.newIdempotencyKey();
+      state.challenge?.reset();
+      return;
+    }
+    state.challenge?.remove();
+    state.done = true;
+    $("#mBody").innerHTML = `<div class="done"><h3 tabindex="-1" id="doneTitle">${esc(t("f.contactReceived"))}</h3><p>${esc(t("f.contactReply"))}</p><button class="btn btn-sec" type="button" data-close>${esc(t("done.close"))}</button></div>`;
     $("#doneTitle").focus();
   });
 
@@ -1646,7 +1755,7 @@
           ${e.up ? `<div class="tags"><span class="tag free">${esc(t("ev.free"))}</span><span class="tag">${esc(t("ev.twoDays"))}</span>${e.b2b ? `<span class="tag t-b2b">${esc(t("ev.b2b"))}</span>` : ""}</div>` : `<p class="d-note">${esc(t("ev.passed"))}</p>`}
           ${e.id === "london" ? progHTML() : ""}
           <div class="d-actions">${e.up
-          ? `<button class="btn btn-cta" type="button" data-href="free-pass.html"><span>${esc(t("ev.pass"))}</span>${ARROW()}</button><button class="btn btn-sec" type="button" data-ics="${e.id}">${svg("calPlus", "ico")}<span>${esc(t("ev.cal"))}</span></button>`
+          ? `<button class="btn btn-cta" type="button" data-href="/free-pass"><span>${esc(t("ev.pass"))}</span>${ARROW()}</button><button class="btn btn-sec" type="button" data-ics="${e.id}">${svg("calPlus", "ico")}<span>${esc(t("ev.cal"))}</span></button>`
           : `<button class="btn btn-cta" type="button" data-drawer="event" data-id="london"><span>${esc(t("ev.next"))}</span>${ARROW()}</button>`}</div>
           ${e.note ? `<p class="demo-note">${esc(fill(t("pop.photo"), { x: L(e.note) }))}</p>` : ""}
         </div>`;
@@ -1658,7 +1767,7 @@
           <div class="d-meta"><p>${svg("pin", "ico")}<span>${esc(L(h.city))}</span></p></div>
           <div class="d-sec"><h3>${esc(t("d.about"))}</h3><p>${esc(L(h.about))}</p></div>
           <div class="d-sec"><h3>${esc(t("d.specs"))}</h3><div class="tags">${h.specs.map((id) => `<span class="tag">${esc(L(SPEC[id].name))}</span>`).join("")}</div></div>
-          <div class="d-actions"><button class="btn btn-cta" type="button" data-href="free-pass.html"><span>${esc(t("ev.pass"))}</span>${ARROW()}</button></div>
+          <div class="d-actions"><button class="btn btn-cta" type="button" data-href="/free-pass"><span>${esc(t("ev.pass"))}</span>${ARROW()}</button></div>
           <p class="demo-note">${esc(fill(t("d.photo"), { c: h.credit }))}</p>
         </div>`;
     } else if (kind === "programme") {
@@ -1667,7 +1776,7 @@
           <div><p class="eyebrow">${esc(L(EV.london.edition))}</p><h2 id="dTitle">${esc(t("d.prog"))}</h2></div>
           <div class="d-meta"><p>${svg("pin", "ico")}<span>${esc(EV.london.venue)}<br>${esc(EV.london.addr)}</span></p></div>
           ${progHTML()}
-          <div class="d-actions"><button class="btn btn-cta" type="button" data-href="free-pass.html"><span>${esc(t("ev.pass"))}</span>${ARROW()}</button><button class="btn btn-sec" type="button" data-modal="b2b"><span>${esc(t("d.applyB2B"))}</span></button><button class="btn btn-sec" type="button" data-ics="london">${svg("calPlus", "ico")}<span>${esc(t("ev.cal"))}</span></button></div>
+          <div class="d-actions"><button class="btn btn-cta" type="button" data-href="/free-pass"><span>${esc(t("ev.pass"))}</span>${ARROW()}</button><button class="btn btn-sec" type="button" data-modal="b2b"><span>${esc(t("d.applyB2B"))}</span></button><button class="btn btn-sec" type="button" data-ics="london">${svg("calPlus", "ico")}<span>${esc(t("ev.cal"))}</span></button></div>
         </div>`;
     } else if (kind === "matches") {
       plain = true;
@@ -1688,7 +1797,7 @@
           <div><p class="eyebrow">${esc(t("g.kind"))} · ${esc(fmtDate(g.date))}</p><h2 id="dTitle">${esc(L(g.t))}</h2></div>
           <div class="d-article">${L(g.p).map((p) => `<p>${esc(p)}</p>`).join("")}</div>
           <p class="d-note">${esc(t("g.more"))}</p>
-          <div class="d-actions"><button class="btn btn-cta" type="button" data-href="free-pass.html"><span>${esc(t("ev.pass"))}</span>${ARROW()}</button></div>
+          <div class="d-actions"><button class="btn btn-cta" type="button" data-href="/free-pass"><span>${esc(t("ev.pass"))}</span>${ARROW()}</button></div>
         </div>`;
     }
     d.classList.toggle("plain", plain);
@@ -1840,18 +1949,110 @@
   }
 
   /* ---------- newsletter ---------- */
-  $("#nlForm")?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const v = $("#nlEmail").value.trim(), msg = $("#nlMsg");
-    if (!emailOk(v)) { msg.textContent = t("nl.err"); msg.style.color = "#FF8FA3"; $("#nlEmail").focus(); return; }
-    const link = document.createElement("a");
-    link.href = emailDraft(t("nl.subject"), [t("nl.request"), "", v]);
-    link.dataset.i18n = "f.openEmail";
-    link.textContent = t("f.openEmail");
-    msg.style.color = "";
-    msg.replaceChildren(link);
-  });
-  $("#nlEmail")?.addEventListener("input", () => { $("#nlMsg").textContent = ""; });
+  function initNewsletter() {
+    const form = document.querySelector("#nlForm");
+    if (!form) return;
+    const email = form.querySelector("#nlEmail"), status = form.querySelector("#nlMsg");
+    const button = form.querySelector('button[type="submit"]');
+    if (!email || !status || !button) return;
+    email.maxLength = 254;
+    const note = document.createElement("p");
+    note.className = "nl-note";
+    note.innerHTML = '<span data-i18n="nl.note"></span> <a href="/privacy" data-i18n="nl.privacy"></a>';
+    form.insertBefore(note, status);
+    const slot = document.createElement("div");
+    slot.className = "nl-challenge";
+    slot.hidden = true;
+    form.insertBefore(slot, status);
+
+    let challenge, key, pendingEmail, sending = false, loading = false;
+    function showStatus(dictKey, state = "") {
+      status.dataset.state = state;
+      if (!dictKey) {
+        delete status.dataset.i18n;
+        status.textContent = "";
+        return;
+      }
+      status.dataset.i18n = dictKey;
+      status.textContent = t(dictKey);
+    }
+
+    async function send(api, address, token) {
+      if (sending || address !== pendingEmail || address !== email.value.trim()) return;
+      pendingEmail = null;
+      sending = true;
+      button.disabled = true;
+      showStatus("f.sending");
+      key ||= api.newIdempotencyKey();
+      const result = await api.postJson("/v1/contact", {
+        kind: "newsletter", email: address, locale: lang, turnstile_token: token, idempotency_key: key,
+      });
+      sending = false;
+      button.disabled = false;
+      if (result.status === 202 && result.data?.ok) {
+        if (email.value.trim() === address) email.value = "";
+        key = null;
+        challenge?.remove();
+        challenge = null;
+        slot.hidden = true;
+        showStatus("nl.sent", "success");
+        return;
+      }
+      if (result.status === 409) key = null;
+      showStatus(result.status === 403 ? "nl.verify" : "nl.retry", "error");
+      challenge?.reset();
+    }
+
+    email.addEventListener("input", () => {
+      pendingEmail = null;
+      if (!sending) showStatus(null);
+    });
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (sending || loading) return;
+      const address = email.value.trim();
+      if (!emailOk(address)) {
+        showStatus("nl.err", "error");
+        email.focus();
+        return;
+      }
+      pendingEmail = address;
+      loading = true;
+      let api;
+      try { api = await loadSiteApi(); }
+      catch {
+        showStatus("nl.retry", "error");
+        return;
+      } finally { loading = false; }
+      if (pendingEmail !== address) return;
+      const token = challenge?.getToken();
+      if (token) return send(api, address, token);
+      showStatus("nl.verify");
+      if (challenge) return;
+      slot.hidden = false;
+      challenge = api.mountTurnstile(slot, {
+        action: "contact", language: lang, size: innerWidth < 420 ? "compact" : "normal",
+        onToken: (value) => { if (pendingEmail) void send(api, pendingEmail, value); },
+        onExpired: () => { showStatus("nl.verify"); },
+        onError: () => {
+          pendingEmail = null;
+          showStatus("nl.retry", "error");
+          queueMicrotask(() => {
+            challenge?.remove();
+            challenge = null;
+            slot.hidden = true;
+          });
+        },
+      });
+      if (!challenge.configured) {
+        challenge.remove();
+        challenge = null;
+        slot.hidden = true;
+        showStatus("nl.retry", "error");
+      }
+    });
+  }
+  initNewsletter();
 
   /* =============================== language =============================== */
   function renderAll() {
@@ -1860,7 +2061,7 @@
     if (mapState.map && mapState.map.isStyleLoaded()) recolor(mapState.map);
     if (mapState.popup && mapState.sel) mapState.popup.setHTML(popHTML(EV[mapState.sel]));
   }
-  const WA_NUMBER = "31621343021";
+  const WA_NUMBER = "447426975794";
   function setWa() { $$("[data-wa]").forEach((a) => { a.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t("wa.msg"))}`; }); }
   function setSocialLinks() {
     const isTr = lang === "tr";
@@ -1900,7 +2101,7 @@
     setSocialLinks();
     renderAll();
     { const fb = $("#mapFallback"); if (fb && !fb.hidden) fb.textContent = t("ev.mapFail"); }
-    if (stack.some((s) => s.el.id === "modal") && modalState && !modalState.done) renderModal();
+    if (stack.some((s) => s.el.id === "modal") && modalState && !modalState.done && !modalState.sending) renderModal(true);
     if (stack.some((s) => s.el.id === "drawer") && drawerState) renderDrawer();
     if (stack.some((s) => s.el.id === "search")) renderSearch($("#q").value);
     vt.setAttribute("aria-label", t(vid.paused ? "aria.play" : "aria.pause"));
@@ -1915,7 +2116,7 @@
   if (heroExpoList) {
     const expos = EVENTS.filter((event) => event.year === 2027).sort((a, b) => a.iso.localeCompare(b.iso));
     langHooks.push(() => {
-      heroExpoList.innerHTML = expos.map((event) => `<li><a href="event.html?id=${encodeURIComponent(event.id)}">
+      heroExpoList.innerHTML = expos.map((event) => `<li><a href="/event?id=${encodeURIComponent(event.id)}">
         <b>${esc(cityName(event))}</b><small>${esc(L(event.short || event.dates))}</small>
       </a></li>`).join("");
     });
@@ -1956,6 +2157,15 @@
   icons();
   let saved = "en";
   try { saved = localStorage.getItem("hte-lang") || "en"; } catch (err) { /* ignore */ }
+  try {
+    const url = new URL(location.href);
+    const qLang = url.searchParams.get("lang");
+    if (qLang === "tr" || qLang === "en") {
+      saved = qLang;
+      url.searchParams.delete("lang");
+      history.replaceState(history.state, "", url.pathname + url.search + url.hash);
+    }
+  } catch (err) { /* ignore */ }
   setLang(saved);
   tick(); setInterval(tick, 1000);
   const startVid = () => {
@@ -1970,26 +2180,8 @@
   const LIGHT = [$("#care"), $("#voices"), $("#tickets"), $("#faq")];
   const floatingWhatsApp = $(".wa-fab");
   const siteActions = $(".site-actions");
-  const socialToggle = $(".site-social-toggle");
-  setSocialLinks();
-  if (socialToggle && !reduce) {
-    const ORBS = ["whatsapp", "ticket", "instagram", "youtube", "linkedin"];
-    let orbIdx = 0;
-    const stepOrb = () => {
-      if (!mqMobile.matches || stack.length || siteActions?.inert || document.activeElement === socialToggle) return;
-      orbIdx = (orbIdx + 1) % ORBS.length;
-      const next = ORBS[orbIdx];
-      socialToggle.classList.add("is-swap");
-      setTimeout(() => {
-        socialToggle.dataset.orb = next;
-        socialToggle.innerHTML = svg(next);
-        socialToggle.classList.remove("is-swap");
-      }, 170);
-    };
-    setTimeout(() => { stepOrb(); setInterval(stepOrb, 10000); }, 3500);
-  }
 
-  /* =============================== Live-feel Expo Assistant Chatbot =============================== */
+  /* =============================== Expo assistant =============================== */
   const chatPanel = document.querySelector("#chatPanel");
   const chatThread = document.querySelector("#chatThread");
   const chatQuick = document.querySelector("#chatQuick");
@@ -1997,272 +2189,244 @@
   const chatInput = document.querySelector("#chatInput");
   const chatReset = document.querySelector("#chatReset");
   if (chatPanel && chatThread && chatQuick && chatForm && chatInput) {
-    const CHAT_KEY = "hte_chat_messages_v1";
-    const nowTime = () => {
-      const d = new Date();
-      return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+    const maxMessageLength = 1000;
+    const chatSend = chatForm.querySelector('button[type="submit"]');
+    const checkPanel = document.createElement("div");
+    checkPanel.className = "chat-check";
+    checkPanel.hidden = true;
+    chatForm.before(checkPanel);
+    chatInput.maxLength = maxMessageLength;
+    try { sessionStorage.removeItem("hte_chat_messages_v1"); } catch { /* optional storage */ }
+
+    const copy = {
+      en: {
+        welcome: "Ask about tickets, the programme, travel or exhibiting at the ALZ expos. Please don’t share personal or medical information here.",
+        verify: "Complete the security check to continue.",
+        busy: "The expo assistant is busy. Try again later or email contact@healthtourismexpos.com.",
+        unavailable: "The expo assistant couldn’t reply. Try again or contact contact@healthtourismexpos.com.",
+        typing: "Preparing a reply",
+        contact: "Contact the ALZ team",
+      },
+      tr: {
+        welcome: "ALZ fuarlarının biletleri, programı, ulaşımı ve katılım koşulları hakkında soru sorabilirsiniz. Lütfen kişisel bilgilerinizi veya sağlık bilgilerinizi burada paylaşmayın.",
+        verify: "Devam etmek için güvenlik doğrulamasını tamamlayın.",
+        busy: "Fuar asistanı şu anda yoğun. Daha sonra tekrar deneyebilir veya contact@healthtourismexpos.com adresine yazabilirsiniz.",
+        unavailable: "Fuar asistanı yanıt veremedi. Tekrar deneyebilir veya contact@healthtourismexpos.com adresine yazabilirsiniz.",
+        typing: "Yanıt hazırlanıyor",
+        contact: "ALZ ekibine ulaşın",
+      },
     };
-    const QUICK_TOPICS = [
-      { id: "pass", en: "Free pass", tr: "Ücretsiz bilet al" },
-      { id: "programme", en: "Programme & hours", tr: "Program ve saatler" },
-      { id: "travel", en: "QEII Centre travel", tr: "QEII Centre ulaşım" },
-      { id: "exhibit", en: "Exhibit with a stand", tr: "Standlı katılım" },
-      { id: "b2b", en: "B2B Event", tr: "B2B Etkinliği" },
-      { id: "reports", en: "Medical reports & language", tr: "Raporlar & tercüman" }
+    const quick = [
+      { id: "pass", en: "Free pass", tr: "Ücretsiz bilet", href: "/free-pass" },
+      { id: "programme", en: "Programme & hours", tr: "Program ve saatler", drawer: "programme" },
+      { id: "travel", en: "QEII Centre travel", tr: "QEII Centre ulaşım", href: "/event?id=london#travel" },
+      { id: "exhibit", en: "Exhibit with a stand", tr: "Standlı katılım", href: "/exhibit" },
+      { id: "b2b", en: "B2B Event", tr: "B2B Etkinliği", href: "/b2b" },
+      { id: "reports", en: "Medical reports & language", tr: "Raporlar ve tercüman", href: "/faq" },
     ];
     let chatMsgs = [];
-    let chatTypingTimer = null;
-    try {
-      const saved = JSON.parse(sessionStorage.getItem(CHAT_KEY) || "null");
-      if (Array.isArray(saved) && saved.length) chatMsgs = saved.slice(-30);
-    } catch { /* ignore storage errors */ }
+    let chatSession = "";
+    let active = null;
+    const nowTime = () => new Intl.DateTimeFormat(lang === "tr" ? "tr-TR" : "en-GB", {
+      hour: "2-digit", minute: "2-digit",
+    }).format(new Date());
+    const getCopy = () => copy[lang] || copy.en;
 
-    const welcomeMsg = () => ({
-      role: "bot",
-      isWelcome: true,
-      time: nowTime(),
-      text: lang === "tr"
-        ? "Merhaba! Ben ALZ Fuar Asistanı.\n\nLondra 2027 (5–6 Şubat, QEII Centre) ücretsiz QR bileti, program, ulaşım, standlı katılım veya B2B hakkında doğrudan yazabilir ya da aşağıdan bir konu seçebilirsiniz."
-        : "Hi! I’m the ALZ Expo Assistant.\n\nAsk me anything about London 2027 (5–6 Feb, QEII Centre) — free QR passes, programme, travel, exhibiting with a stand or B2B — or choose a quick topic below.",
-      actions: []
-    });
-
-    const saveChat = () => { try { sessionStorage.setItem(CHAT_KEY, JSON.stringify(chatMsgs.slice(-30))); } catch { /* ignore */ } };
-
-    function buildReply(rawText, topicId) {
-      const q = String(rawText || "").toLowerCase()
-        .replace(/[ıİi̇]/g, "i").replace(/ğ/g, "g").replace(/ü/g, "u")
-        .replace(/ş/g, "s").replace(/ö/g, "o").replace(/ç/g, "c").trim();
-      const tr = lang === "tr";
-      const pick = (key) => topicId === key;
-
-      if (pick("pass") || /(bilet|pass|ticket|ucretsiz|free|\bqr\b|kayit|register|giris|entry)/.test(q)) {
-        return {
-          text: tr
-            ? "Fuara giriş her iki gün (5–6 Şubat 2027, 11:00–18:00) tamamen ücretsizdir.\n\nOnline kayıt yaklaşık 1 dakika sürer; Ziyaretçi veya Profesyoneller biletinizi oluşturduğunuzda QR biletiniz anında hazır olur. Tek seferde 1 veya 2 yetişkin bileti alabilirsiniz."
-            : "Admission is completely free on both days (5–6 February 2027, 11:00–18:00).\n\nOnline registration takes around 1 minute. Choose Visitor or Professionals to create 1 or 2 free QR passes for quick entry.",
-          actions: [
-            { label: tr ? "Ücretsiz bilet al" : "Get your free pass", href: "free-pass.html", primary: true },
-            { label: tr ? "Ziyaretçi rehberi" : "Visitor info", href: "visitors.html" }
-          ],
-          next: ["programme", "travel", "reports"]
-        };
+    async function getChallenge(api, signal, locale) {
+      if (!api.turnstileSiteKey || signal.aborted) throw new Error("unavailable");
+      checkPanel.hidden = false;
+      const label = document.createElement("p");
+      label.textContent = copy[locale].verify;
+      label.setAttribute("role", "status");
+      const widgetSlot = document.createElement("div");
+      checkPanel.replaceChildren(label, widgetSlot);
+      let widget;
+      let timer;
+      let cancel;
+      try {
+        return await new Promise((resolve, reject) => {
+          cancel = () => reject(new Error("unavailable"));
+          signal.addEventListener("abort", cancel, { once: true });
+          timer = setTimeout(cancel, 90_000);
+          widget = api.mountTurnstile(widgetSlot, {
+            action: "chat", language: locale,
+            onToken: resolve,
+            onError: cancel,
+            onExpired: cancel,
+          });
+        });
+      } finally {
+        signal.removeEventListener("abort", cancel);
+        clearTimeout(timer);
+        widget?.remove();
+        widgetSlot.remove();
+        label.remove();
+        if (!checkPanel.hasChildNodes()) checkPanel.hidden = true;
       }
-      if (pick("programme") || /(program|saat|hour|schedule|zaman|time|protokol|acilis|opening|ne zaman|when|tarih|date)/.test(q)) {
-        const d1 = PROGRAMME[0]?.items.map((it) => `${it.time} ${L(it.t)}`).join(" · ") || "";
-        const d2 = PROGRAMME[1]?.items.map((it) => `${it.time} ${L(it.t)}`).join(" · ") || "";
-        return {
-          text: tr
-            ? `Londra 2027 onaylı programı (Londra yerel saati / GMT):\n• 5 Şubat Cuma: ${d1}\n• 6 Şubat Cumartesi: ${d2}\n\nZiyaretçi girişi her iki gün 11:00–18:00 arasındadır.`
-            : `Approved London 2027 programme (London local time / GMT):\n• Fri 5 Feb: ${d1}\n• Sat 6 Feb: ${d2}\n\nGeneral visitor admission is open 11:00–18:00 on both days.`,
-          actions: [
-            { label: tr ? "Tam programı aç" : "Open full programme", drawer: "programme", primary: true },
-            { label: tr ? "Ücretsiz bilet al" : "Get free pass", href: "free-pass.html" }
-          ],
-          next: ["travel", "pass", "b2b"]
-        };
-      }
-      if (pick("travel") || /(ulasim|travel|metro|tube|westminster|victoria|st james|qeii|adres|locat|nerede|where|mekan|venue|yol|direct|tren|train|havaliman|airport|heathrow|gatwick|nasil gid)/.test(q)) {
-        return {
-          text: tr
-            ? "Fuar, Londra’nın kalbinde QEII Centre’da (Broad Sanctuary, Westminster, SW1P 3EE) düzenleniyor.\n\n• Metro (Tube): St. James’s Park (4 dk), Westminster (5 dk, basamaksız erişim), Victoria (14 dk)\n• Tren İstasyonları: Charing Cross (12 dk), Victoria (14 dk), Waterloo (18 dk)\n• Havalimanları: London City (26 dk), Gatwick (44 dk), Heathrow (47 dk), Luton (47 dk), Stansted (65 dk)"
-            : "The expo takes place at the QEII Centre (Broad Sanctuary, Westminster, London SW1P 3EE).\n\n• Underground (Tube): St. James’s Park (4 min), Westminster (5 min, step-free access), Victoria (14 min)\n• Train Stations: Charing Cross (12 min), Victoria (14 min), Waterloo (18 min)\n• Airports: London City (26 min), Gatwick (44 min), Heathrow (47 min), Luton (47 min), Stansted (65 min)",
-          actions: [
-            { label: tr ? "Ulaşım & harita" : "Travel & map", href: "event.html?id=london#travel", primary: true },
-            { label: tr ? "Ücretsiz bilet al" : "Get free pass", href: "free-pass.html" }
-          ],
-          next: ["programme", "pass", "reports"]
-        };
-      }
-      if (pick("exhibit") || /(stand|stant|exhibit|katilimci ol|fiyat|price|cost|ucret|sponsor|hastane olarak|klinik olarak)/.test(q)) {
-        return {
-          text: tr
-            ? "Hastaneler, klinikler, sağlık merkezleri ve sağlık turizmi acenteleri standlı katılımcı olarak yer alabilir.\n\nT.C. Ticaret Bakanlığı yetkili organizatörü ALZ ekibi stand seçenekleri, katılım koşulları ve 2 günlük Fuar + B2B programı için size doğrudan dönüş yapar."
-            : "Hospitals, clinics, health centres and health tourism agencies can exhibit with a stand.\n\nContact the ALZ team directly for stand options, participation details and the 2-day Expo & B2B programme.",
-          actions: [
-            { label: tr ? "Standlı katılım" : "Exhibit with a stand", href: "exhibit.html", primary: true },
-            { label: tr ? "WhatsApp’tan yaz" : "Chat on WhatsApp", wa: true }
-          ],
-          next: ["b2b", "programme", "pass"]
-        };
-      }
-      if (pick("b2b") || /(b2b|ikili|gorusme|acente|agency|davet|invitat|partner|is birlig|profesyonel|professional)/.test(q)) {
-        return {
-          text: tr
-            ? "B2B Etkinliği yalnızca standlı katılımcılara ve ALZ tarafından özel davet edilen sektör profesyonellerine açıktır (ücretsiz profesyonel fuar bileti B2B daveti yerine geçmez).\n\nLondra B2B saatleri: 5 Şubat Cuma 14:00–18:00 ve 6 Şubat Cumartesi 11:00–18:00."
-            : "The B2B Event is open exclusively to exhibitors with stands and industry professionals invited by ALZ (a free Professionals expo pass does not grant B2B access).\n\nLondon B2B hours: Fri 5 Feb 14:00–18:00 & Sat 6 Feb 11:00–18:00.",
-          actions: [
-            { label: tr ? "B2B Etkinliği detayları" : "B2B Event details", href: "b2b.html", primary: true },
-            { label: tr ? "ALZ ile iletişime geç" : "Contact ALZ", href: "contact.html" }
-          ],
-          next: ["exhibit", "programme", "pass"]
-        };
-      }
-      if (pick("reports") || /(rapor|rontgen|\bmr\b|tetkik|report|scan|x-ray|tercuman|dil|interpret|language|aile|family|cocuk|tedavi|treatment|brans|dis |dental|sac |hair|estetik|ivf|goz |oncolog|hastane|klinik)/.test(q)) {
-        return {
-          text: tr
-            ? `Dilerseniz güncel tıbbi rapor, röntgen veya tetkiklerinizi basılı ya da telefonunuzda getirip ${SPECS.length}’dan fazla branşta uzmanlarla yüz yüze görüşebilirsiniz.\n\nStandlardaki ekipler İngilizce konuşur; aile bireyleriniz de kendi ücretsiz ziyaretçi biletleriyle gelebilir.`
-            : `You are welcome to bring recent medical reports, X-rays or scans (printed or on your phone) to speak face to face with specialists across ${SPECS.length} treatment areas.\n\nTeams at the stands speak English, and family members are welcome with their own free Visitor Pass.`,
-          actions: [
-            { label: tr ? "Tedavileri incele" : "Browse treatments", href: "treatments.html", primary: true },
-            { label: tr ? "Katılımcıları gör" : "Our exhibitors", href: "exhibitors.html" }
-          ],
-          next: ["pass", "travel", "programme"]
-        };
-      }
-      if (/(dusseldorf|almanya|germany|diger fuar|takvim|calendar|2027|sehir|city|cities)/.test(q)) {
-        return {
-          text: tr
-            ? "2027 takvimimizde iki yaklaşan uluslararası fuar yer alıyor:\n• 4. Londra Sağlık Turizmi Fuarı · 5–6 Şubat 2027 (QEII Centre)\n• 2. Düsseldorf Sağlık Turizmi Fuarı · 16–17 Nisan 2027 (Rheinterrasse)"
-            : "We have two upcoming international expos in 2027:\n• 4th London Expo · 5–6 February 2027 (QEII Centre)\n• 2nd Düsseldorf Expo · 16–17 April 2027 (Rheinterrasse)",
-          actions: [
-            { label: tr ? "Tüm fuarları gör" : "Explore all expos", href: "events.html", primary: true },
-            { label: tr ? "Düsseldorf 2027" : "Düsseldorf 2027", href: "event.html?id=dus" }
-          ],
-          next: ["pass", "exhibit", "b2b"]
-        };
-      }
-      if (/(iletisim|telefon|phone|mail|e-posta|eposta|whatsapp|ulas|contact|numara|ara)/.test(q)) {
-        return {
-          text: tr
-            ? "ALZ ekibine doğrudan ulaşabilirsiniz:\n• Telefon: +31 6 21343021 · +90 312 219 02 00\n• E-posta: info@alzgrup.com.tr\n• WhatsApp üzerinden anında yazabilirsiniz."
-            : "You can reach the ALZ team directly:\n• Phone: +31 6 21343021 · +90 312 219 02 00\n• Email: info@alzgrup.com.tr\n• Or message us directly on WhatsApp.",
-          actions: [
-            { label: tr ? "WhatsApp’tan yaz" : "Write on WhatsApp", wa: true, primary: true },
-            { label: tr ? "İletişim sayfası" : "Contact page", href: "contact.html" }
-          ],
-          next: ["pass", "exhibit", "b2b"]
-        };
-      }
-      if (/(merhaba|selam|slm|\bhey\b|\bhi\b|hello|iyi gunler|gunaydin)/.test(q)) {
-        return {
-          text: tr
-            ? "Merhaba! Hoş geldiniz. Londra 2027 ücretsiz bilet, fuar saatleri, QEII Centre ulaşımı, standlı katılım veya B2B hakkında nasıl yardımcı olabilirim?"
-            : "Hello and welcome! How can I help you with London 2027 free passes, programme hours, QEII Centre travel, exhibiting with a stand or B2B?",
-          actions: [],
-          next: ["pass", "programme", "travel", "exhibit"]
-        };
-      }
-      if (/(tesekkur|sagol|eyvallah|thanks|thank you)/.test(q)) {
-        return {
-          text: tr
-            ? "Rica ederim! Başka bir sorunuz olursa buradayım. Londra’da görüşmek üzere."
-            : "You’re very welcome! Feel free to ask if anything else comes up. We look forward to welcoming you in London.",
-          actions: [{ label: tr ? "Ücretsiz bilet al" : "Get free pass", href: "free-pass.html", primary: true }],
-          next: ["programme", "travel"]
-        };
-      }
-      return {
-        text: tr
-          ? "Bu konuda size en doğru bilgiyi verebilmem için aşağıdaki hızlı başlıklardan birini seçebilir ya da WhatsApp / +31 6 21343021 / +90 312 219 02 00 üzerinden ALZ ekibimizle doğrudan görüşebilirsiniz."
-          : "To help you fastest, choose one of the topics below — or reach the ALZ team directly on WhatsApp, +31 6 21343021 or +90 312 219 02 00.",
-        actions: [
-          { label: tr ? "WhatsApp’tan yaz" : "Write on WhatsApp", wa: true, primary: true },
-          { label: tr ? "SSS’yi aç" : "View FAQ", href: "faq.html" }
-        ],
-        next: ["pass", "programme", "travel", "exhibit", "b2b"]
-      };
     }
 
-    function renderChatQuick(topicIds) {
-      const ids = Array.isArray(topicIds) && topicIds.length ? topicIds : QUICK_TOPICS.map((x) => x.id);
-      const list = ids.map((id) => QUICK_TOPICS.find((x) => x.id === id)).filter(Boolean);
-      chatQuick.innerHTML = list.map((item) =>
-        `<button class="chat-chip" type="button" data-chat-topic="${item.id}">${esc(item[lang] || item.en)}</button>`
-      ).join("");
-    }
-
-    function renderChatMessage(m) {
-      const paras = String(m.text || "").split(/\n+/).map((p) => `<p>${esc(p)}</p>`).join("");
-      const waHref = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t("wa.msg"))}`;
-      const acts = (m.actions || []).length
-        ? `<div class="chat-act-row">${m.actions.map((a) => {
-          const cls = `chat-act${a.primary ? " is-primary" : ""}`;
-          if (a.wa) return `<a class="${cls}" data-wa href="${esc(waHref)}" target="_blank" rel="noopener">${svg("whatsapp", "ico")}<span>${esc(a.label)}</span></a>`;
-          if (a.drawer) return `<button class="${cls}" type="button" data-drawer="${esc(a.drawer)}"><span>${esc(a.label)}</span>${svg("arrow", "ico")}</button>`;
-          return `<a class="${cls}" href="${esc(a.href)}"><span>${esc(a.label)}</span>${svg("arrow", "ico")}</a>`;
-        }).join("")}</div>`
+    function chatMessageHtml(message) {
+      const paragraphs = String(message.text).split(/\n+/).map((line) => `<p>${esc(line)}</p>`).join("");
+      let link = "";
+      if (message.link) {
+        const { label, href, drawer } = message.link;
+        const parts = `<span>${esc(label)}</span>${svg("arrow", "ico")}`;
+        link = drawer
+          ? `<div class="chat-act-row"><button class="chat-act" type="button" data-drawer="${esc(drawer)}">${parts}</button></div>`
+          : `<div class="chat-act-row"><a class="chat-act" href="${esc(href)}">${parts}</a></div>`;
+      }
+      const avatar = message.role === "bot"
+        ? '<span class="chat-mini-av" aria-hidden="true"><img src="/assets/media/brand/alz-mark-white.png" alt="" width="17" height="8"></span>'
         : "";
-      const meta = m.role === "user"
-        ? `<span class="chat-meta">${esc(m.time || "")} <span class="chat-ticks" aria-hidden="true">✓✓</span></span>`
-        : `<span class="chat-meta">${esc(m.time || "")}</span>`;
-      return `<div class="chat-msg is-${m.role}">
-        ${m.role === "bot" ? `<span class="chat-mini-av" aria-hidden="true"><img src="assets/media/brand/alz-mark-white.png" alt="" width="17" height="8"></span>` : ""}
-        <div class="chat-bubble-wrap">
-          <div class="chat-bubble">${paras}${acts}</div>
-          ${meta}
-        </div>
-      </div>`;
+      return `<div class="chat-msg is-${message.role}">${avatar}<div class="chat-bubble-wrap"><div class="chat-bubble">${paragraphs}${link}</div><span class="chat-meta">${esc(message.time)}</span></div></div>`;
     }
 
-    function renderChatThread(nextTopics) {
-      if (!chatMsgs.length) chatMsgs = [welcomeMsg()];
-      else if (chatMsgs.length === 1 && chatMsgs[0].isWelcome) chatMsgs[0] = welcomeMsg();
-      chatThread.innerHTML = `<span class="chat-day">${esc(t("chat.today"))}</span>` + chatMsgs.map(renderChatMessage).join("");
+    function scrollChat() {
       chatThread.scrollTop = chatThread.scrollHeight;
-      renderChatQuick(nextTopics);
     }
 
-    function sendUserMessage(text, topicId) {
-      const clean = String(text || "").trim();
-      if (!clean) return;
-      clearTimeout(chatTypingTimer);
-      chatThread.querySelector(".chat-msg.is-typing")?.remove();
-
-      const userMsg = { role: "user", time: nowTime(), text: clean };
-      chatMsgs.push(userMsg);
-      saveChat();
-      chatThread.insertAdjacentHTML("beforeend", renderChatMessage(userMsg));
-      chatThread.scrollTop = chatThread.scrollHeight;
-      chatQuick.innerHTML = "";
-
-      const typingEl = document.createElement("div");
-      typingEl.className = "chat-msg is-bot is-typing";
-      typingEl.innerHTML = `<span class="chat-mini-av" aria-hidden="true"><img src="assets/media/brand/alz-mark-white.png" alt="" width="17" height="8"></span><div class="chat-bubble-wrap"><div class="chat-bubble"><span class="chat-typing-dots" aria-label="Typing"><i></i><i></i><i></i></span></div></div>`;
-      const showTyping = () => {
-        chatThread.appendChild(typingEl);
-        chatThread.scrollTop = chatThread.scrollHeight;
-      };
-      const delay = reduce ? 40 : 680 + Math.floor(Math.random() * 260);
-      if (!reduce) setTimeout(showTyping, 120);
-      chatTypingTimer = setTimeout(() => {
-        typingEl.remove();
-        const reply = buildReply(clean, topicId);
-        const botMsg = { role: "bot", time: nowTime(), text: reply.text, actions: reply.actions || [] };
-        chatMsgs.push(botMsg);
-        saveChat();
-        chatThread.insertAdjacentHTML("beforeend", renderChatMessage(botMsg));
-        chatThread.scrollTop = chatThread.scrollHeight;
-        renderChatQuick(reply.next);
-      }, delay);
+    function renderChat() {
+      const welcome = { role: "bot", text: getCopy().welcome, time: nowTime() };
+      chatThread.innerHTML = `<span class="chat-day">${esc(t("chat.today"))}</span>${[welcome, ...chatMsgs].map(chatMessageHtml).join("")}`;
+      chatQuick.innerHTML = quick.map((item) =>
+        `<button class="chat-chip" type="button" data-chat-topic="${item.id}"${active ? " disabled" : ""}>${esc(item[lang] || item.en)}</button>`
+      ).join("");
+      if (chatSend) chatSend.disabled = Boolean(active);
+      scrollChat();
     }
 
-    chatForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const val = chatInput.value.trim();
-      if (!val) return;
+    async function consumeChatStream(response, signal, onDelta) {
+      if (!response.body) throw new Error("unavailable");
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+      let done = false;
+      try {
+        for (;;) {
+          const chunk = await reader.read();
+          if (chunk.done) break;
+          if (signal.aborted) return;
+          buffer += decoder.decode(chunk.value, { stream: true }).replace(/\r/g, "");
+          for (let boundary = buffer.indexOf("\n\n"); boundary >= 0; boundary = buffer.indexOf("\n\n")) {
+            const fields = buffer.slice(0, boundary).split("\n");
+            buffer = buffer.slice(boundary + 2);
+            const event = fields.find((line) => line.startsWith("event:"))?.slice(6).trim();
+            const raw = fields.find((line) => line.startsWith("data:"))?.slice(5).trim();
+            if (!raw) continue;
+            const data = JSON.parse(raw);
+            if (event === "session" && typeof data.token === "string") chatSession = data.token;
+            if (event === "delta" && typeof data.text === "string") onDelta(data.text, false);
+            if (event === "retract" && typeof data.text === "string") onDelta(data.text, true);
+            if (event === "error") throw new Error(data.code === "busy" ? "busy" : "unavailable");
+            if (event === "done") done = true;
+          }
+        }
+      } finally {
+        await reader.cancel().catch(() => {});
+        reader.releaseLock();
+      }
+      if (!done && !signal.aborted) throw new Error("unavailable");
+    }
+
+    async function sendChat(value, topic) {
+      const text = value.trim();
+      if (active || !text || text.length > maxMessageLength) return;
+      const locale = lang === "tr" ? "tr" : "en";
+      const controller = new AbortController();
+      const { signal } = controller;
+      const previous = chatMsgs.filter((entry) => !entry.transient).slice(-9);
+      const messages = [
+        ...previous.map((entry) => ({
+          role: entry.role === "user" ? "user" : "assistant",
+          content: entry.text.slice(0, entry.role === "user" ? maxMessageLength : 4000),
+        })),
+        { role: "user", content: text },
+      ];
+      const user = { role: "user", text, time: nowTime() };
+      const pending = { role: "bot", text: copy[locale].typing, time: nowTime(), transient: true };
+      chatMsgs.push(user, pending);
       chatInput.value = "";
-      sendUserMessage(val);
+      active = controller;
+      chatThread.setAttribute("aria-busy", "true");
+      renderChat();
+
+      try {
+        const api = await loadSiteApi();
+        if (signal.aborted) return;
+        const submit = (challenge) => fetch(`${api.baseUrl}/v1/chat`, {
+          method: "POST", headers: { "Content-Type": "application/json" }, signal,
+          body: JSON.stringify({
+            locale, messages,
+            ...(challenge ? { turnstile_token: challenge } : { session_token: chatSession }),
+          }),
+        });
+        const challenge = chatSession ? "" : await getChallenge(api, signal, locale);
+        let response = await submit(challenge);
+        if (response.status === 403 && chatSession) {
+          chatSession = "";
+          response = await submit(await getChallenge(api, signal, locale));
+        }
+        if (!response.ok) throw new Error(response.status === 429 ? "busy" : "unavailable");
+        let answer = "";
+        let refused = false;
+        await consumeChatStream(response, signal, (delta, retract) => {
+          refused ||= retract;
+          answer = retract ? delta : answer + delta;
+          pending.text = answer;
+          const bubble = chatThread.lastElementChild?.querySelector(".chat-bubble");
+          if (bubble) {
+            bubble.textContent = answer;
+            bubble.style.whiteSpace = "pre-wrap";
+          }
+          scrollChat();
+        });
+        if (!signal.aborted) {
+          if (!answer.trim()) throw new Error("unavailable");
+          pending.transient = false;
+          if (topic && !refused) pending.link = { href: topic.href, drawer: topic.drawer, label: topic[locale] };
+        }
+      } catch (error) {
+        if (!signal.aborted) {
+          user.transient = true;
+          pending.text = copy[locale][error.message === "busy" ? "busy" : "unavailable"];
+          pending.link = { href: "/contact", label: copy[locale].contact };
+          if (!chatInput.value) chatInput.value = text;
+        }
+      } finally {
+        if (active === controller) {
+          chatMsgs = chatMsgs.slice(-24);
+          active = null;
+          chatThread.removeAttribute("aria-busy");
+          renderChat();
+        }
+      }
+    }
+
+    chatForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      void sendChat(chatInput.value);
     });
-    chatQuick.addEventListener("click", (e) => {
-      const chip = e.target.closest("[data-chat-topic]");
-      if (!chip) return;
-      const topic = QUICK_TOPICS.find((x) => x.id === chip.dataset.chatTopic);
-      if (topic) sendUserMessage(topic[lang] || topic.en, topic.id);
+    chatQuick.addEventListener("click", (event) => {
+      const chip = event.target.closest("[data-chat-topic]");
+      const topic = quick.find((item) => item.id === chip?.dataset.chatTopic);
+      if (topic) void sendChat(topic[lang] || topic.en, topic);
     });
     chatReset?.addEventListener("click", () => {
-      clearTimeout(chatTypingTimer);
-      chatMsgs = [welcomeMsg()];
-      saveChat();
-      renderChatThread();
+      active?.abort();
+      active = null;
+      chatMsgs = [];
+      chatSession = "";
+      chatInput.value = "";
+      chatThread.removeAttribute("aria-busy");
+      renderChat();
     });
 
-    renderChatThread();
-    langHooks.push(() => renderChatThread());
+    renderChat();
+    langHooks.push(renderChat);
   }
   const protectedControls = new Set($$("#voDots, #tickets .venue [data-ics], #evOpen"));
   const contentRoot = document.querySelector("#main");
-  const dockItems = siteActions ? $$(".site-social > a, .site-chat-toggle", siteActions) : [];
+  const dockItems = siteActions ? $$(".site-social > a", siteActions) : [];
   const dockControls = 'a[href], button, input:not([type="hidden"]), select, textarea, label, summary, [role="combobox"]';
   const dockVisuals = ".pg-card, .contact-office-icon, .tr-ic, .ic, .pg-card > b, .events-tag, .ab-ev-tag, .event-hero-tag, .ev-exh-sample";
   const readableContent = "h1, h2, h3, h4, h5, h6, p, blockquote, figcaption, li, dt, dd";
@@ -2307,8 +2471,9 @@
     }
     for (const item of dockItems) {
       const footprint = footprints.find((entry) => entry.item === item);
-      const blocked = !!footprint && contentBoxes.some((box) => overlaps(box, footprint.base));
-      const compact = !!footprint && !blocked && contentBoxes.some((box) => overlaps(box, footprint.open));
+      const isTicket = item.classList.contains("site-action-ticket");
+      const blocked = !isTicket && !!footprint && contentBoxes.some((box) => overlaps(box, footprint.base));
+      const compact = isTicket && !!footprint && contentBoxes.some((box) => overlaps(box, footprint.open));
       item.classList.toggle("is-content-away", blocked);
       item.classList.toggle("is-content-compact", compact);
       if (item.inert !== blocked) item.inert = blocked;
@@ -2334,10 +2499,16 @@
         : ticket.top < innerHeight - 10 && ticket.bottom > innerHeight - 116);
       const checkoutAway = Boolean(keyboard || ticketAway);
       const layerAway = stack.some(({ el }) => el.id !== "chatPanel");
-      const hidden = layerAway || checkoutAway || !!rail && rail.top < innerHeight && rail.bottom > 0;
+      const footerVisible = !!rail && rail.top < innerHeight && rail.bottom > 0;
+      // Short pages can show part of the footer before the visitor has scrolled.
+      const keepAboveFooter = footerVisible && scrollY < 2 && rail.top > hdr.getBoundingClientRect().bottom + 90;
+      const hidden = layerAway || keyboard || (footerVisible && !keepAboveFooter);
+      const homeStart = mobile && !document.body.classList.contains("inner") && scrollY < 100;
+      siteActions.style.setProperty("--dock-footer-lift", keepAboveFooter ? `${innerHeight - rail.top}px` : "0px");
+      siteActions.classList.toggle("at-home-start", homeStart);
       siteActions.classList.toggle("is-away", hidden);
       siteActions.inert = Boolean(hidden);
-      updateMobileDockClearance(mobile && !hidden);
+      updateMobileDockClearance(mobile && !hidden && !homeStart);
       if (away.checkout !== checkoutAway) {
         away.checkout = checkoutAway;
         updIsland();
@@ -2591,10 +2762,10 @@
   }
   setWa(); new MutationObserver(setWa).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   window.HTE = {
-    get lang() { return lang; }, t, L, esc, fill, svg, goTo, openModal, openDrawer, emailDraft,
+    get lang() { return lang; }, t, L, esc, fill, svg, goTo, openModal, openDrawer,
     addDict(d) { Object.keys(d).forEach((l) => Object.assign(DICT[l] || (DICT[l] = {}), d[l])); setLang(lang); },
     onLang(fn) { langHooks.push(fn); },
-    data: { EVENTS, EV, CITIES, HOSPITALS, HOSP, SPECS, SPEC, FAQ, GUIDES, VOICES, PROGRAMME, LONDON_VISIT_HOURS }
+    data: { EVENTS, EV, CITIES, HOSPITALS, HOSP, SPECS, SPEC, FAQ, GUIDES, VOICES, PROGRAMME, PROGRAMMES, LONDON_VISIT_HOURS, DUSSELDORF_VISIT_HOURS }
   };
   startAuto();
 })();

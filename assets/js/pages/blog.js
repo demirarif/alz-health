@@ -25,7 +25,7 @@
   function render() {
     document.getElementById("blogList").innerHTML = H.data.GUIDES.map((g) => {
       const p = (H.L(g.p) || [])[0] || "";
-      return `<a class="pg-card guide" href="article.html?id=${encodeURIComponent(g.id)}">
+      return `<a class="pg-card guide" href="/article?id=${encodeURIComponent(g.id)}">
         <span class="g-img"><img src="${g.img}" alt="" width="800" height="450"></span>
         <span class="g-meta">${H.esc(H.t("blog.kind"))} · ${H.esc(fmt(g.date))}</span>
         <h3>${H.esc(H.L(g.t))}</h3>

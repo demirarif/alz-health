@@ -1,0 +1,316 @@
+/* ticket.html · Client-verified QR Pass page (T15) */
+
+.tk-hero {
+  padding-bottom: clamp(28px, 4vw, 44px);
+}
+
+.tk-stage {
+  padding-top: clamp(24px, 4vw, 40px);
+  padding-bottom: clamp(48px, 7vw, 84px);
+}
+
+.tk-root {
+  max-width: 960px;
+  margin-inline: auto;
+}
+
+.tk-loading {
+  padding: 36px 24px;
+  text-align: center;
+  color: var(--ink-m, #475569);
+  font-weight: 600;
+}
+
+/* Two-column pass grid on desktop, single-column QR-first stack on phones */
+.tk-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+@media (min-width: 820px) {
+  .tk-grid {
+    grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+
+.tk-qr-card {
+  padding: 24px 20px;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 16px;
+  background: #FFFFFF;
+}
+
+.tk-verified-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #DCFCE7;
+  color: #14532D;
+  border: 1px solid #86EFAC;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.tk-verified-pill svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+/* Strictly pure-white, high-contrast QR container for reliable scanning */
+.tk-qr-frame {
+  width: 100%;
+  max-width: 272px;
+  padding: 12px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 2px solid #0B2A6F;
+  box-shadow: 0 10px 26px rgba(11, 42, 111, 0.1);
+}
+
+.tk-qr-frame svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #FFFFFF;
+}
+
+.tk-tips {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #F4F7FC;
+  border: 1px solid #D8E0EE;
+  display: grid;
+  gap: 6px;
+  text-align: left;
+}
+
+.tk-tip-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #1E293B;
+  font-weight: 500;
+}
+
+.tk-tip-row svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  margin-top: 2px;
+  color: #0B2A6F;
+}
+
+/* Event info & actions card */
+.tk-info-card {
+  padding: clamp(20px, 3vw, 28px);
+  display: grid;
+  gap: 20px;
+}
+
+.tk-event-head {
+  display: grid;
+  gap: 6px;
+}
+
+.tk-event-head h2 {
+  margin: 0;
+  font-size: clamp(21px, 2.6vw, 28px);
+  line-height: 1.2;
+  color: #0B2A6F;
+}
+
+.tk-meta-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid #E2E8F0;
+}
+
+.tk-meta-list li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+
+.tk-meta-list svg {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  color: #0E8A7E;
+}
+
+.tk-meta-lbl {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #475569;
+}
+
+.tk-meta-val {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: #050D24;
+  line-height: 1.45;
+}
+
+.tk-meta-sub {
+  display: block;
+  font-size: 13.5px;
+  color: #475569;
+  margin-top: 2px;
+}
+
+.tk-actions {
+  display: grid;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid #E2E8F0;
+}
+
+.tk-wallet-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+@media (min-width: 520px) {
+  .tk-wallet-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.tk-wallet-btn {
+  min-height: 46px;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 12px;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.25;
+  white-space: normal;
+  text-align: left;
+}
+
+.tk-wallet-btn svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.tk-wallet-badge {
+  display: inline-block;
+  flex: none;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(11, 42, 111, 0.1);
+  color: #0B2A6F;
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tk-wallet-status {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  color: #1E3A8A;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.tk-secondary-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tk-secondary-row .btn {
+  min-height: 44px;
+  flex: 1 1 180px;
+  justify-content: center;
+}
+
+.tk-privacy-note {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #475569;
+}
+
+/* Error state card */
+.tk-error-card {
+  max-width: 620px;
+  margin-inline: auto;
+  padding: clamp(24px, 4vw, 36px);
+  display: grid;
+  gap: 14px;
+  border-color: #FCA5A5;
+  background: #FFFFFF;
+}
+
+.tk-error-badge {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #FEE2E2;
+  color: #991B1B;
+  border: 1px solid #FCA5A5;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.tk-error-badge svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.tk-error-card h2 {
+  margin: 0;
+  font-size: clamp(20px, 2.5vw, 26px);
+  color: #050D24;
+}
+
+.tk-error-card p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #334155;
+}
+
+.tk-error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+.tk-error-actions .btn {
+  min-height: 44px;
+}

@@ -11,7 +11,7 @@
       "exhs.crumb": "Exhibitors",
       "exhs.eyebrow": "Exhibitors · Directory",
       "exhs.title": "Our exhibitors",
-      "exhs.lead": "Explore participating healthcare providers and health tourism agencies — hospitals, clinics, health centres and agencies. Filter by country, city, treatment or institution type before meeting them face to face in London.",
+      "exhs.lead": "Browse the ALZ directory of hospitals, clinics, health centres and agencies by country, city, treatment or institution type.",
       "exhs.ctaPass": "Get your free pass",
       "exhs.byTreat": "Browse by treatment",
       "exhs.dirTitle": "Exhibitors",
@@ -27,8 +27,7 @@
       "exhs.allSpecs": "All treatments",
       "exhs.allTypes": "All types",
       "exhs.reset": "Clear filters",
-      "exhs.count": "Showing {n} of {total} exhibitors (sample profiles marked)",
-      "exhs.sampleTag": "Sample profile",
+      "exhs.count": "Showing {n} of {total} organisations",
       "exhs.viewProfile": "View profile",
       "exhs.specOne": "1 specialty",
       "exhs.specsCount": "{n} specialties",
@@ -47,7 +46,7 @@
       "exhs.crumb": "Katılımcılar",
       "exhs.eyebrow": "Katılımcılar · Dizin",
       "exhs.title": "Katılımcılarımız",
-      "exhs.lead": "Sağlık kuruluşları ve sağlık turizmi acentelerini — hastaneler, klinikler, sağlık merkezleri ve acenteler — ülke, şehir, tedavi veya kurum türüne göre filtreleyin. Londra’da yüz yüze görüşmeden önce profillerini inceleyin.",
+      "exhs.lead": "ALZ kurum rehberini ülke, şehir, tedavi veya kurum türüne göre filtreleyin.",
       "exhs.ctaPass": "Ücretsiz biletinizi alın",
       "exhs.byTreat": "Tedaviye göre ara",
       "exhs.dirTitle": "Katılımcılar",
@@ -63,8 +62,7 @@
       "exhs.allSpecs": "Tüm tedaviler",
       "exhs.allTypes": "Tüm türler",
       "exhs.reset": "Filtreleri temizle",
-      "exhs.count": "{total} katılımcıdan {n} tanesi gösteriliyor (örnek kayıtlar işaretlidir)",
-      "exhs.sampleTag": "Örnek profil",
+      "exhs.count": "{total} kurumdan {n} tanesi gösteriliyor",
       "exhs.viewProfile": "Profili gör",
       "exhs.specOne": "1 branş",
       "exhs.specsCount": "{n} branş",
@@ -99,12 +97,12 @@
   };
 
   const META = {
-    acibadem: { country: "tr", city: "istanbul", type: "hospital", badge: "ACIBADEM", sample: true },
-    liv: { country: "tr", city: "istanbul", type: "hospital", badge: "LIV HOSPITAL", sample: true },
-    dunyagoz: { country: "tr", city: "istanbul", type: "hospital", badge: "DÜNYAGÖZ", sample: true },
-    bangkok: { country: "th", city: "bangkok", type: "hospital", badge: "BANGKOK HOSPITAL", sample: true },
-    lilavati: { country: "in", city: "mumbai", type: "hospital", badge: "LILAVATI", sample: true },
-    bezmialem: { country: "tr", city: "istanbul", type: "hospital", badge: "BEZMİÂLEM", sample: true }
+    acibadem: { country: "tr", city: "istanbul", type: "hospital", badge: "ACIBADEM" },
+    liv: { country: "tr", city: "istanbul", type: "hospital", badge: "LIV HOSPITAL" },
+    dunyagoz: { country: "tr", city: "istanbul", type: "hospital", badge: "DÜNYAGÖZ" },
+    bangkok: { country: "th", city: "bangkok", type: "hospital", badge: "BANGKOK HOSPITAL" },
+    lilavati: { country: "in", city: "mumbai", type: "hospital", badge: "LILAVATI" },
+    bezmialem: { country: "tr", city: "istanbul", type: "hospital", badge: "BEZMİÂLEM" }
   };
 
   const COUNTRIES = {
@@ -156,8 +154,7 @@
     const country = h.country || base.country || "tr";
     const cityKey = h.cityKey || base.city || (h.city?.en || "").split(",")[0].trim().toLowerCase() || "istanbul";
     const badge = h.badge || base.badge || h.short || h.name;
-    const sample = h.sample !== undefined ? Boolean(h.sample) : Boolean(base.sample !== false);
-    return { country, city: cityKey, type, badge, sample };
+    return { country, city: cityKey, type, badge };
   }
 
   function populateSelects() {
@@ -229,7 +226,6 @@
         return `<article class="pg-card exh-item">
           <div class="exh-media">
             <img src="${H.esc(h.img)}" alt="${H.esc(h.name)} — ${H.esc(H.L(h.city))}" width="800" height="500">
-            ${m.sample ? `<span class="exh-sample-pill">${H.esc(H.t("exhs.sampleTag"))}</span>` : ""}
             <span class="exh-brand-badge">${H.svg("building", "ico")}<span>${H.esc(m.badge)}</span></span>
             <span class="exh-type-pill">${H.esc(H.L(TYPES[m.type] || TYPES.hospital))}</span>
           </div>
@@ -242,7 +238,7 @@
             </div>
             <div class="exh-foot">
               <span class="exh-loc">${H.esc(realSpecs.length === 1 ? H.t("exhs.specOne") : H.t("exhs.specsCount").replace("{n}", String(realSpecs.length)))}</span>
-              <a class="btn btn-sec" href="exhibitor.html?id=${encodeURIComponent(h.id)}"><span>${H.esc(H.t("exhs.viewProfile"))}</span>${H.svg("arrow", "gl")}</a>
+              <a class="btn btn-sec" href="/exhibitor?id=${encodeURIComponent(h.id)}"><span>${H.esc(H.t("exhs.viewProfile"))}</span>${H.svg("arrow", "gl")}</a>
             </div>
           </div>
         </article>`;

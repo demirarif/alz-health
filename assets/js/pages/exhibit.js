@@ -130,7 +130,7 @@
       const m = NEXT_MEDIA[e.id] || { img: "assets/media/city/london-1.webp", alt: e.edition };
       const city = H.L(D.CITIES[e.city]?.name || e.city);
       return `<article class="pg-card ex-next-card">
-        <a class="ex-next-media" href="event.html?id=${encodeURIComponent(e.id)}" tabindex="-1" aria-hidden="true">
+        <a class="ex-next-media" href="/event?id=${encodeURIComponent(e.id)}" tabindex="-1" aria-hidden="true">
           <img src="${H.esc(m.img)}" alt="${H.esc(H.L(m.alt))}" width="800" height="450">
           <span class="ex-next-tag">${H.esc(H.t("exp.tagUp"))}</span>
           <span class="ex-next-date">${H.svg("calendar", "ico")}<span>${H.esc(H.L(e.short) || "")} ${e.year}</span></span>
@@ -144,7 +144,7 @@
           </ul>
           <div class="ex-next-actions">
             <button class="btn btn-cta btn-sm" type="button" data-modal="exhibit"><span>${H.esc(H.t("exp.contactCta"))}</span>${H.svg("arrow", "gl")}</button>
-            <a class="btn-link" href="event.html?id=${encodeURIComponent(e.id)}"><span>${H.esc(H.t("exp.details"))}</span>${H.svg("arrow")}</a>
+            <a class="btn-link" href="/event?id=${encodeURIComponent(e.id)}"><span>${H.esc(H.t("exp.details"))}</span>${H.svg("arrow")}</a>
           </div>
         </div>
       </article>`;

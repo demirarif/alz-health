@@ -1,12 +1,17 @@
-/* contact.html · Contact page (Gemini · ALZ 2. PDF Revizyon 2 Ara 2026) */
+/* contact.html · Contact page connected to POST /v1/contact (T08). */
 (() => {
   "use strict";
 
-  const { addDict, onLang, t, emailDraft } = window.HTE;
-  const CONTACT_WA = "https://wa.me/31621343021";
+  const H = window.HTE;
+  const API = window.HTE_API;
+  const form = document.querySelector("#contactForm");
+  if (!H || !API || !form) return;
+
+  const { addDict, esc, onLang, t } = H;
+  const CONTACT_WA = "https://wa.me/447426975794";
 
   addDict({
-    "en": {
+    en: {
       "contact.docTitle": "Contact · ALZ International",
       "contact.breadcrumb": "Breadcrumb",
       "contact.home": "Home",
@@ -20,15 +25,13 @@
       "contact.offices": "Our office",
       "contact.company": "ALZ Grup Uluslararası Fuar Kongre ve Danışmanlık A.Ş.",
       "contact.ankara": "Ankara Headquarters",
-      "contact.ankaraAddress": "Dumlupınar Bulvarı No: 6, Armada İş Merkezi, 6th floor, Söğütözü, Ankara, Türkiye",
+      "contact.ankaraAddress": "Dumlupınar Bulvarı No: 6, Armada İş Merkezi A Blok No: 5, 06560 Söğütözü, Ankara, Türkiye",
       "contact.directions": "Directions",
       "contact.ankaraDirections": "Directions to the Ankara office",
       "contact.channels": "Phone, email and WhatsApp",
-      "contact.euPhone": "+31 6 21343021",
-      "contact.ankaraPhone": "+90 312 219 02 00",
-      "contact.emailValue": "info@alzgrup.com.tr",
+      "contact.emailValue": "contact@healthtourismexpos.com",
       "contact.whatsapp": "Chat on WhatsApp",
-      "contact.formHint": "Write your message here, then send it from your email app.",
+      "contact.formHint": "Send your message directly to our team and we will get back to you.",
       "contact.name": "Name",
       "contact.email": "Email address",
       "contact.phone": "Phone number",
@@ -38,15 +41,22 @@
       "contact.exhibit": "Exhibiting",
       "contact.b2b": "B2B",
       "contact.body": "Your message",
-      "contact.submit": "Prepare email", "contact.openDraft": "Open email app",
-      "contact.nameError": "Enter your name.",
+      "contact.submit": "Send message",
+      "contact.submitting": "Sending…",
+      "contact.nameError": "Enter your full name.",
       "contact.emailError": "Enter a valid email address.",
-      "contact.phoneError": "Enter a valid phone number.",
-      "contact.messageError": "Enter a message.",
-      "contact.draftReady": "Your email is ready to send.",
-      "contact.whatsappMessage": "Hello! I have a question about Health Tourism Expos."
+      "contact.phoneError": "Enter a valid phone number (include country code if outside UK/Türkiye).",
+      "contact.messageError": "Enter your message.",
+      "contact.turnstileRequired": "Please complete the security check before sending.",
+      "contact.turnstileFailed": "Security verification expired or failed. Please complete the check and try again.",
+      "contact.turnstileConfig": "We could not open the security check. Please email contact@healthtourismexpos.com directly.",
+      "contact.rateLimited": "Too many messages sent in a short time. Please wait a minute and try again.",
+      "contact.conflict": "Your message details changed since the previous attempt. Please click send again.",
+      "contact.serverError": "We could not send your message right now. Your details are still filled in above — please try again, or email contact@healthtourismexpos.com if the issue persists.",
+      "contact.sent": "Thank you — your message has been received. Our team will get back to you shortly.",
+      "contact.whatsappMessage": "Hello! I have a question about Health Tourism Expos.",
     },
-    "tr": {
+    tr: {
       "contact.docTitle": "İletişim · ALZ International",
       "contact.breadcrumb": "Sayfa yolu",
       "contact.home": "Ana sayfa",
@@ -60,15 +70,13 @@
       "contact.offices": "Ofisimiz",
       "contact.company": "ALZ Grup Uluslararası Fuar Kongre ve Danışmanlık A.Ş.",
       "contact.ankara": "Ankara Merkez Ofis",
-      "contact.ankaraAddress": "Dumlupınar Bulvarı No: 6, Armada İş Merkezi, Kat: 6, Söğütözü, Ankara, Türkiye",
+      "contact.ankaraAddress": "Dumlupınar Bulvarı No: 6, Armada İş Merkezi A Blok No: 5, 06560 Söğütözü, Ankara, Türkiye",
       "contact.directions": "Yol tarifi",
       "contact.ankaraDirections": "Ankara ofisine yol tarifi",
       "contact.channels": "Telefon, e-posta ve WhatsApp",
-      "contact.euPhone": "+31 6 21343021",
-      "contact.ankaraPhone": "+90 312 219 02 00",
-      "contact.emailValue": "info@alzgrup.com.tr",
+      "contact.emailValue": "contact@healthtourismexpos.com",
       "contact.whatsapp": "WhatsApp’tan yazın",
-      "contact.formHint": "Mesajınızı buraya yazın, ardından e-posta uygulamanızdan gönderin.",
+      "contact.formHint": "Mesajınızı doğrudan ekibimize iletin; en kısa sürede size dönüş yapacağız.",
       "contact.name": "Ad soyad",
       "contact.email": "E-posta adresi",
       "contact.phone": "Telefon numarası",
@@ -78,78 +86,267 @@
       "contact.exhibit": "Standlı katılım",
       "contact.b2b": "B2B",
       "contact.body": "Mesajınız",
-      "contact.submit": "E-postayı hazırla", "contact.openDraft": "E-posta uygulamasını aç",
+      "contact.submit": "Mesaj gönder",
+      "contact.submitting": "Gönderiliyor…",
       "contact.nameError": "Adınızı ve soyadınızı girin.",
       "contact.emailError": "Geçerli bir e-posta adresi girin.",
-      "contact.phoneError": "Geçerli bir telefon numarası girin.",
+      "contact.phoneError": "Geçerli bir telefon numarası girin (yurt dışı numaralar için ülke koduyla).",
       "contact.messageError": "Mesajınızı girin.",
-      "contact.draftReady": "E-postanız gönderilmeye hazır.",
-      "contact.whatsappMessage": "Merhaba! Sağlık Turizmi Fuarları hakkında bir sorum var."
-    }
+      "contact.turnstileRequired": "Göndermeden önce güvenlik doğrulamasını tamamlayın.",
+      "contact.turnstileFailed": "Güvenlik doğrulaması başarısız oldu veya süresi doldu. Lütfen doğrulamayı tamamlayıp yeniden deneyin.",
+      "contact.turnstileConfig": "Güvenlik doğrulaması açılamadı. Doğrudan contact@healthtourismexpos.com adresine yazabilirsiniz.",
+      "contact.rateLimited": "Kısa sürede çok fazla mesaj gönderildi. Lütfen bir dakika bekleyip yeniden deneyin.",
+      "contact.conflict": "Önceki denemeden sonra mesaj bilgileri değişti. Lütfen yeniden göndermeyi deneyin.",
+      "contact.serverError": "Mesajınız şu anda gönderilemedi. Bilgileriniz yukarıda korunuyor — lütfen yeniden deneyin; sorun sürerse contact@healthtourismexpos.com adresinden bize ulaşın.",
+      "contact.sent": "Teşekkürler — mesajınız alındı. Ekibimiz en kısa sürede size dönüş yapacaktır.",
+      "contact.whatsappMessage": "Merhaba! Sağlık Turizmi Fuarları hakkında bir sorum var.",
+    },
   });
 
-  const form = document.querySelector("#contactForm");
-  const status = document.querySelector("#contactStatus");
-  const draft = document.querySelector("#contactDraft");
+  const statusEl = document.querySelector("#contactStatus");
+  const submitBtn = document.querySelector("#contactSubmitBtn");
+  const turnstileSlot = document.querySelector("#contactTurnstile");
   const whatsApp = document.querySelector("#contactWhatsApp");
-  const requiredFields = ["name", "email", "phone", "message"].map((name) => form.elements.namedItem(name));
+  const fieldNames = ["name", "email", "phone", "message"];
+  const fields = Object.fromEntries(fieldNames.map((n) => [n, form.elements.namedItem(n)]));
   const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
-  const phoneOk = (v) => v.replace(/\D/g, "").length >= 7;
+  const phoneOk = (v) => /^\+?[0-9()][0-9\s().-]{4,29}$/.test(v) && v.replace(/\D/g, "").length >= 7;
+
+  let idempotencyKey = API.newIdempotencyKey();
+  let submitting = false;
+  let turnstileCtrl = null;
+  let turnstileConfigMissing = false;
+  let statusState = null; // { key, kind: 'success' | 'error' }
 
   function renderLinks() {
     for (const link of document.querySelectorAll("[data-contact-map]")) {
       const address = t(`contact.${link.dataset.contactMap}Address`);
       link.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
     }
-    whatsApp.href = `${CONTACT_WA}?text=${encodeURIComponent(t("contact.whatsappMessage"))}`;
+    if (whatsApp) {
+      whatsApp.href = `${CONTACT_WA}?text=${encodeURIComponent(t("contact.whatsappMessage"))}`;
+    }
   }
 
-  function showStatus(key) {
-    status.dataset.i18n = key;
-    status.textContent = t(key);
-    status.classList.toggle("is-error", key.endsWith("Error"));
+  function setStatus(key, kind) {
+    statusState = key ? { key, kind } : null;
+    statusEl.classList.remove("is-success", "is-error");
+    if (!key) {
+      statusEl.innerHTML = "";
+      return;
+    }
+    statusEl.classList.add(kind === "success" ? "is-success" : "is-error");
+    statusEl.innerHTML = esc(t(key)).replace(
+      "contact@healthtourismexpos.com",
+      '<a href="mailto:contact@healthtourismexpos.com">contact@healthtourismexpos.com</a>',
+    );
   }
 
-  function isFieldInvalid(field) {
-    const val = field.value.trim();
-    if (!val || !field.validity.valid) return true;
-    if (field.name === "email" && !emailOk(val)) return true;
-    if (field.name === "phone" && !phoneOk(val)) return true;
-    return false;
+  function setFieldError(name, dictKey) {
+    const errEl = form.querySelector(`[data-contact-err="${name}"]`);
+    if (errEl) {
+      errEl.textContent = dictKey ? t(dictKey) : "";
+      errEl.hidden = !dictKey;
+    }
+    const input = fields[name];
+    if (input) {
+      if (dictKey) input.setAttribute("aria-invalid", "true");
+      else input.removeAttribute("aria-invalid");
+    }
   }
 
-  function draftHref() {
-    const fields = form.elements;
-    const topic = t(`contact.${fields.topic.value}`);
-    const lines = requiredFields.slice(0, 3).map((field) => `${t(`contact.${field.name}`)}: ${field.value.trim()}`);
-    return emailDraft(`ALZ · ${topic}`, [...lines, "", fields.message.value.trim()]);
+  function clearAllErrors() {
+    for (const n of [...fieldNames, "turnstile"]) setFieldError(n, "");
+    setStatus("", "error");
+  }
+
+  function setSubmitting(busy) {
+    submitting = busy;
+    submitBtn.disabled = busy;
+    submitBtn.setAttribute("aria-busy", String(busy));
+    const span = submitBtn.querySelector("span");
+    if (span) span.textContent = t(busy ? "contact.submitting" : "contact.submit");
+  }
+
+  function mountContactTurnstile() {
+    if (turnstileCtrl) {
+      turnstileCtrl.remove();
+      turnstileCtrl = null;
+    }
+    if (!turnstileSlot) return;
+    turnstileConfigMissing = false;
+    turnstileCtrl = API.mountTurnstile(turnstileSlot, {
+      action: "contact",
+      language: H.lang,
+      onToken() {
+        setFieldError("turnstile", "");
+      },
+      onExpired() {
+        setFieldError("turnstile", "contact.turnstileFailed");
+      },
+      onError(reason) {
+        if (reason === "config_missing") {
+          turnstileConfigMissing = true;
+          setFieldError("turnstile", "contact.turnstileConfig");
+        } else {
+          setFieldError("turnstile", "contact.turnstileFailed");
+        }
+      },
+    });
+  }
+
+  function validateClient() {
+    clearAllErrors();
+    let firstInvalid = null;
+
+    const nameVal = fields.name.value.trim();
+    const emailVal = fields.email.value.trim();
+    const phoneVal = fields.phone.value.trim();
+    const msgVal = fields.message.value.trim();
+
+    if (!nameVal) {
+      setFieldError("name", "contact.nameError");
+      firstInvalid ||= fields.name;
+    }
+    if (!emailVal || !emailOk(emailVal)) {
+      setFieldError("email", "contact.emailError");
+      firstInvalid ||= fields.email;
+    }
+    if (!phoneVal || !phoneOk(phoneVal)) {
+      setFieldError("phone", "contact.phoneError");
+      firstInvalid ||= fields.phone;
+    }
+    if (!msgVal) {
+      setFieldError("message", "contact.messageError");
+      firstInvalid ||= fields.message;
+    }
+
+    if (firstInvalid) {
+      firstInvalid.focus();
+      return false;
+    }
+
+    if (turnstileConfigMissing) {
+      setFieldError("turnstile", "contact.turnstileConfig");
+      return false;
+    }
+    const token = turnstileCtrl ? turnstileCtrl.getToken() : "";
+    if (!token) {
+      setFieldError("turnstile", "contact.turnstileRequired");
+      return false;
+    }
+    return true;
+  }
+
+  async function submitContact() {
+    if (submitting) return;
+    const topic = form.elements.namedItem("topic").value;
+    const hpField = form.elements.namedItem("hp");
+    const hpVal = hpField && typeof hpField.value === "string" ? hpField.value : "";
+    const payload = {
+      kind: API.contactKinds[topic] || "general",
+      name: fields.name.value.trim(),
+      email: fields.email.value.trim(),
+      phone: fields.phone.value.trim(),
+      message: fields.message.value.trim(),
+      locale: H.lang === "tr" ? "tr" : "en",
+      turnstile_token: turnstileCtrl ? turnstileCtrl.getToken() : "",
+      idempotency_key: idempotencyKey,
+    };
+    if (hpVal.trim()) payload.hp = hpVal.slice(0, 200);
+
+    setSubmitting(true);
+    const res = await API.postJson("/v1/contact", payload);
+    setSubmitting(false);
+
+    if (res.status === 202 && res.data && res.data.ok === true) {
+      form.reset();
+      idempotencyKey = API.newIdempotencyKey();
+      turnstileCtrl?.reset();
+      setStatus("contact.sent", "success");
+      return;
+    }
+
+    if (res.networkError || res.status >= 500) {
+      setStatus("contact.serverError", "error");
+      return;
+    }
+
+    if (res.status === 400 && res.data && Array.isArray(res.data.errors)) {
+      let firstEl = null;
+      let mappedAny = false;
+      for (const err of res.data.errors) {
+        if (err.field === "name") {
+          setFieldError("name", "contact.nameError");
+          firstEl ||= fields.name;
+          mappedAny = true;
+        } else if (err.field === "email") {
+          setFieldError("email", "contact.emailError");
+          firstEl ||= fields.email;
+          mappedAny = true;
+        } else if (err.field === "phone") {
+          setFieldError("phone", "contact.phoneError");
+          firstEl ||= fields.phone;
+          mappedAny = true;
+        } else if (err.field === "message") {
+          setFieldError("message", "contact.messageError");
+          firstEl ||= fields.message;
+          mappedAny = true;
+        } else if (err.field === "turnstile_token") {
+          setFieldError("turnstile", "contact.turnstileRequired");
+          mappedAny = true;
+        }
+      }
+      if (!mappedAny) {
+        setStatus("contact.serverError", "error");
+        return;
+      }
+      firstEl?.focus();
+      return;
+    }
+
+    if (res.status === 403 || (res.data && res.data.code === "turnstile")) {
+      setFieldError("turnstile", "contact.turnstileFailed");
+      turnstileCtrl?.reset();
+      return;
+    }
+
+    if (res.status === 409 || (res.data && res.data.code === "idempotency_conflict")) {
+      idempotencyKey = API.newIdempotencyKey();
+      setStatus("contact.conflict", "error");
+      turnstileCtrl?.reset();
+      return;
+    }
+
+    if (res.status === 429 || (res.data && res.data.code === "rate_limited")) {
+      setStatus("contact.rateLimited", "error");
+      return;
+    }
+
+    setStatus("contact.serverError", "error");
   }
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    const invalid = requiredFields.filter(isFieldInvalid);
-    requiredFields.forEach((field) => field.removeAttribute("aria-invalid"));
-    if (invalid.length) {
-      invalid.forEach((field) => field.setAttribute("aria-invalid", "true"));
-      showStatus(`contact.${invalid[0].name}Error`);
-      invalid[0].focus();
-      return;
-    }
-    draft.href = draftHref();
-    draft.hidden = false;
-    showStatus("contact.draftReady");
+    if (!validateClient()) return;
+    void submitContact();
   });
 
   form.addEventListener("input", ({ target }) => {
-    target.removeAttribute("aria-invalid");
-    draft.hidden = true;
-    status.removeAttribute("data-i18n");
-    status.textContent = "";
+    if (target && target.name) {
+      setFieldError(target.name, "");
+    }
+    if (statusState && statusState.kind === "error") {
+      setStatus("", "error");
+    }
   });
 
   onLang(() => {
     renderLinks();
-    if (!draft.hidden) draft.href = draftHref();
+    if (statusState) setStatus(statusState.key, statusState.kind);
+    mountContactTurnstile();
   });
+
   renderLinks();
+  mountContactTurnstile();
 })();

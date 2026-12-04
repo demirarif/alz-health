@@ -33,7 +33,7 @@
       "about.offEy": "Our office",
       "about.offT": "ALZ International in Ankara",
       "about.ankT": "Ankara Headquarters",
-      "about.ankAddr": "Dumlupınar Blv. No:6, Armada İş Merkezi K:6, Söğütözü, Ankara",
+      "about.ankAddr": "Dumlupınar Bulvarı No: 6, Armada İş Merkezi A Blok No: 5, 06560 Söğütözü, Ankara, Türkiye",
       "about.ctaT": "Join us at London 2027",
       "about.ctaL": "Whether you are visiting to explore healthcare options or representing a healthcare provider, our team is ready to help.",
       "about.ctaPass": "Get your free pass",
@@ -68,7 +68,7 @@
       "about.offEy": "Ofisimiz",
       "about.offT": "Ankara'daki ALZ International merkez ofisi",
       "about.ankT": "Ankara Merkez Ofis",
-      "about.ankAddr": "Dumlupınar Blv. No:6, Armada İş Merkezi K:6, Söğütözü, Ankara",
+      "about.ankAddr": "Dumlupınar Bulvarı No: 6, Armada İş Merkezi A Blok No: 5, 06560 Söğütözü, Ankara, Türkiye",
       "about.ctaT": "Londra 2027'de yerinizi alın",
       "about.ctaL": "Sağlık seçeneklerini keşfetmek için ziyaretçi olarak gelin veya kurumunuzla katılımcı olun; ekibimiz yardıma hazır.",
       "about.ctaPass": "Ücretsiz biletinizi alın",
@@ -112,7 +112,7 @@
           ${items.map((ev) => {
         const city = H.L(H.data.CITIES[ev.city]?.name || ev.city);
         const img = EV_IMG[ev.id] || "assets/media/city/london-1.webp";
-        return `<a class="ab-ev-pill${ev.up ? " is-up" : " is-past"}" href="event.html?id=${encodeURIComponent(ev.id)}">
+        return `<a class="ab-ev-pill${ev.up ? " is-up" : " is-past"}" href="/event?id=${encodeURIComponent(ev.id)}">
               <span class="ab-ev-thumb">
                 <img src="${H.esc(img)}" alt="" width="320" height="200">
                 <em class="ab-ev-tag ${ev.up ? "up" : "past"}">${H.esc(H.t(ev.up ? "about.upcoming" : "about.past"))}</em>

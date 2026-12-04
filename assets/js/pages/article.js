@@ -59,7 +59,7 @@
         artWrap.appendChild(aside);
       }
       const globalWa = document.querySelector(".wa-fab[data-wa], .site-actions [data-wa], [data-wa]");
-      const waHref = globalWa?.href && !globalWa.href.endsWith("wa.me/") ? globalWa.href : "https://wa.me/903122190200";
+      const waHref = globalWa?.href && !globalWa.href.endsWith("wa.me/") ? globalWa.href : "https://wa.me/447426975794";
       aside.innerHTML = `<div class="pg-card art-promo">
         <div class="art-promo-img">
           <img src="assets/media/event/london-qeii.webp" alt="QEII Centre, Westminster" width="640" height="400">
@@ -72,13 +72,13 @@
             <li>${H.svg("calendar", "ico")}<span>${H.esc(H.t("art.sideDate"))}</span></li>
             <li>${H.svg("pin", "ico")}<span>${H.esc(H.t("art.sideVenue"))}</span></li>
           </ul>
-          <a class="btn btn-cta" href="free-pass.html"><span>${H.esc(H.t("art.sideBtn"))}</span>${H.svg("arrow", "gl")}</a>
+          <a class="btn btn-cta" href="/free-pass"><span>${H.esc(H.t("art.sideBtn"))}</span>${H.svg("arrow", "gl")}</a>
           <a class="btn btn-sec wa" data-wa href="${H.esc(waHref)}" target="_blank" rel="noopener">${H.svg("whatsapp", "ico")}<span>${H.esc(H.t("wa.tip"))}</span></a>
         </div>
       </div>`;
     }
 
-    document.getElementById("artMoreList").innerHTML = G.filter((x) => x.id !== g.id).map((x) => `<a class="pg-card guide row" href="article.html?id=${encodeURIComponent(x.id)}">
+    document.getElementById("artMoreList").innerHTML = G.filter((x) => x.id !== g.id).map((x) => `<a class="pg-card guide row" href="/article?id=${encodeURIComponent(x.id)}">
         <span class="g-img"><img src="${x.img}" alt="" width="400" height="300"></span>
         <span class="art-more-txt">
           <span class="g-meta">${H.esc(H.t("art.kind"))} · ${H.esc(fmt(x.date))}</span>

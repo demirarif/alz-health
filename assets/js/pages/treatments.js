@@ -122,7 +122,7 @@
           <p>${H.esc(desc)}</p>
         </div>
       </div>
-      <a class="btn-link" href="exhibitors.html?spec=${encodeURIComponent(sp.id)}">
+      <a class="btn-link" href="/exhibitors?spec=${encodeURIComponent(sp.id)}">
         <span>${H.esc(H.t("treat.filterExh"))}</span>${H.svg("arrow", "gl")}
       </a>`;
 
@@ -138,7 +138,7 @@
     ).join("")}
           </div>
           <div class="th-foot">
-            <a class="btn btn-sec btn-sm" href="exhibitor.html?id=${encodeURIComponent(h.id)}"><span>${H.esc(H.t("treat.viewProfile"))}</span>${H.svg("arrow", "gl")}</a>
+            <a class="btn btn-sec btn-sm" href="/exhibitor?id=${encodeURIComponent(h.id)}"><span>${H.esc(H.t("treat.viewProfile"))}</span>${H.svg("arrow", "gl")}</a>
           </div>
         </div>
       </article>`).join("") +
@@ -146,14 +146,14 @@
       <article class="pg-card hc-fill">
         <b>${H.esc(H.t("treat.allExh"))}</b>
         <span>${H.esc(H.t("treat.moreNote"))}</span>
-        <a class="btn-link" href="exhibitors.html"><span>${H.esc(H.t("treat.allExh"))}</span>${H.svg("arrow", "gl")}</a>
+        <a class="btn-link" href="/exhibitors"><span>${H.esc(H.t("treat.allExh"))}</span>${H.svg("arrow", "gl")}</a>
       </article>` : "");
   }
 
   function renderGuides() {
     const guides = H.data.GUIDES || [];
     $("#treatGuidesGrid").innerHTML = guides.map((g) => `
-      <a class="pg-card guide" href="article.html?id=${encodeURIComponent(g.id)}">
+      <a class="pg-card guide" href="/article?id=${encodeURIComponent(g.id)}">
         <span class="g-img"><img src="${H.esc(g.img)}" alt="${H.esc(H.L(g.t))}" width="640" height="360"></span>
         <span class="g-meta">${H.esc(H.t("treat.guideTag"))}</span>
         <h3>${H.esc(H.L(g.t))}</h3>
