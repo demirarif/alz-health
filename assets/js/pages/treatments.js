@@ -128,9 +128,9 @@
 
     $("#treatHospGrid").innerHTML = matches.map((h) => `
       <article class="pg-card th-card">
-        <img src="${H.esc(h.img)}" alt="${H.esc(h.name)} — ${H.esc(H.L(h.city))}" width="800" height="500">
+        ${H.hospitalMedia(h)}
         <div class="th-body">
-          <h3>${H.esc(h.name)}</h3>
+          <h3>${H.esc(H.hospitalName(h))}</h3>
           <p class="th-loc">${H.svg("pin", "ico")}<span>${H.esc(H.L(h.city))}</span></p>
           <div class="th-tags">
             ${(h.specs || []).slice(0, 4).map((sid) =>

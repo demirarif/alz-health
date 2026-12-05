@@ -156,11 +156,11 @@ import { events } from "./_event-data.js";
     copy.lead = ["Choose an expo from the calendar to view its details.", "Detaylarını görmek için fuar takviminden bir etkinlik seçin."];
   }
 
-  const hospitals = upcoming ? HOSPITALS.slice(0, 3) : [];
+  const hospitals = isLondon ? HOSPITALS.slice(0, 3) : [];
   for (const hospital of hospitals) {
-    copy[`hospital.${hospital.id}.name`] = [hospital.name, hospital.name];
+    copy[`hospital.${hospital.id}.name`] = [hospital.nameEn || hospital.name, hospital.name];
     copy[`hospital.${hospital.id}.city`] = [hospital.city.en, hospital.city.tr];
-    copy[`hospital.${hospital.id}.profile`] = [`View profile: ${hospital.name}`, `Profili görüntüle: ${hospital.name}`];
+    copy[`hospital.${hospital.id}.profile`] = [`View profile: ${hospital.nameEn || hospital.name}`, `Profili görüntüle: ${hospital.name}`];
   }
   for (const specialty of SPECS) {
     copy[`specialty.${specialty.id}`] = [specialty.name.en, specialty.name.tr];
@@ -263,15 +263,15 @@ import { events } from "./_event-data.js";
   function render() {
     const langIdx = window.HTE.lang === "tr" ? 1 : 0;
 
-    /* Rich hospital cards with real photography, city icon and specialty tags */
     const exhEl = byId("eventExhibitors");
+    exhEl.closest("section").hidden = !hospitals.length;
     if (hospitals.length) {
       exhEl.innerHTML = hospitals.map((h) => {
         const topSpecs = (h.specs || []).slice(0, 3);
         const extra = (h.specs || []).length - topSpecs.length;
         return `<article class="pg-card event-exhibitor">
           <a class="ev-exh-media" href="/exhibitor?id=${encodeURIComponent(h.id)}" tabindex="-1" aria-hidden="true">
-            <img src="${esc(h.img)}" alt="${esc(h.name)} — ${esc(h.city[window.HTE.lang] || h.city.en)}" width="800" height="500">
+            ${window.HTE.hospitalMedia(h)}
           </a>
           <div class="ev-exh-body">
             <h3>${label(`hospital.${h.id}.name`)}</h3>

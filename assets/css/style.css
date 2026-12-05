@@ -1532,6 +1532,43 @@ p {
   transition: filter .5s var(--ease);
 }
 
+.institution-monogram {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: #fff;
+  background: linear-gradient(135deg, #102868, #0b4a6a);
+  font: 750 clamp(1.25rem, 3vw, 2.65rem)/1 var(--f);
+  letter-spacing: .045em;
+  pointer-events: none;
+}
+
+.mini-h > .institution-monogram {
+  width: 70px;
+  height: 52px;
+  border-radius: var(--r-sm);
+  font-size: 1rem;
+}
+
+.ci > .institution-monogram {
+  font-size: clamp(1.35rem, 4vw, 3rem);
+}
+
+:is(.th-card, .exhp-other-card) > .institution-monogram {
+  height: auto;
+  aspect-ratio: 16 / 10;
+}
+
+.exhs-more {
+  margin-top: 1.25rem;
+  text-align: center;
+}
+
+.exhp-dual:has(#exhpVoices[hidden]) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .ci.is-c {
   background: var(--navy);
   border-color: var(--navy);

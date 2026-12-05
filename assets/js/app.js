@@ -36,8 +36,8 @@
       "st.s1": "expos", "st.s2": "cities · 6 countries", "st.s3": "visitors", "st.s4": "treatment agreements",
       "st.n3": "30,000+", "st.n4": "8,000+",
       "care.eyebrow": "Treatments and exhibitors · London 2027", "care.title": "Find the right care", "care.byT": "By treatment", "care.byH": "By organisation", "care.all": "View all",
-      "care.featured": "Featured exhibitors · London 2027", "care.offer": "{n} hospitals offer {x}", "care.offer1": "1 hospital offers {x}", "care.treats": "{name} · {n} treatments",
-      "care.nHosp": "{n} hospitals at London 2027", "care.nHosp1": "1 hospital at London 2027", "care.nTreat": "{city} · {n} treatments", "care.nTreat1": "{city} · 1 treatment", "care.treats1": "{name} · 1 treatment", "care.hint": "Select to see the hospitals",
+      "care.featured": "Featured exhibitors · London 2027", "care.offer": "{n} exhibitors offer {x}", "care.offer1": "1 exhibitor offers {x}", "care.treats": "{name} · {n} treatments",
+      "care.nHosp": "{n} exhibitors at London 2027", "care.nHosp1": "1 exhibitor at London 2027", "care.nTreat": "{city} · {n} treatments", "care.nTreat1": "{city} · 1 treatment", "care.treats1": "{name} · 1 treatment", "care.hint": "Select to see the exhibitors",
       "care.hintH": "Select to see the treatments", "care.allT": "All treatments", "care.allH": "All exhibitors", "care.more": "more", "care.profile": "Profile", "care.meet": "B2B enquiry",
       "b2b.eyebrow": "B2B business meetings", "b2b.title": "Meet healthcare professionals face to face",
       "b2b.lead": "ALZ coordinates one-to-one meetings for exhibitors with stands and invited healthcare professionals.",
@@ -85,7 +85,7 @@
       "pg.events": "Expos", "pg.hospitals": "Exhibitors", "pg.treat": "Treatments", "pg.b2b": "B2B meetings", "pg.pass": "Free pass", "pg.prog": "Programme",
       "pg.exhibit": "Exhibit at HTE", "pg.voices": "Exhibitor videos", "pg.faq": "FAQ", "pg.guides": "Blog",
       "nav.faq": "FAQ", "nav.exhibitMenu": "Exhibit at HTE", "aria.zoom": "Map zoom", "ev.showAll": "Show all cities", "ev.openAll": "All expos & map", "nav.search": "Search",
-      "care.viewAllH": "View all {n} hospitals", "care.viewAllT": "View all {n} treatments",
+      "care.viewAllH": "View all {n} exhibitors", "care.viewAllT": "View all {n} treatments",
       "ex.eyebrow": "Exhibit with a stand", "ex.title": "Meet visitors and industry professionals",
       "ex.lead": "Meet visitors exploring their healthcare options and join ALZ-coordinated B2B meetings.",
       "ex.s1n": "2 days", "ex.s1": "Expo access", "ex.s2n": "One-to-one", "ex.s2": "Scheduled meetings", "ex.s3n": "98%", "ex.s3": "of visitors report a very positive experience",
@@ -133,8 +133,8 @@
       "st.s1": "fuar", "st.s2": "şehir · 6 ülke", "st.s3": "ziyaretçi", "st.s4": "tedavi anlaşması",
       "st.n3": "30.000+", "st.n4": "8.000+",
       "care.eyebrow": "Tedaviler ve katılımcılar · Londra 2027", "care.title": "Doğru tedaviyi bulun", "care.byT": "Tedaviye göre", "care.byH": "Kuruma göre", "care.all": "Tümünü gör",
-      "care.featured": "Öne çıkan katılımcılar · Londra 2027", "care.offer": "{x} sunan {n} hastane", "care.offer1": "{x} sunan 1 hastane", "care.treats": "{name} · {n} tedavi",
-      "care.nHosp": "Londra 2027'de {n} hastane", "care.nHosp1": "Londra 2027'de 1 hastane", "care.nTreat": "{city} · {n} tedavi", "care.nTreat1": "{city} · 1 tedavi", "care.treats1": "{name} · 1 tedavi", "care.hint": "Hastanelerini görmek için seçin",
+      "care.featured": "Öne çıkan katılımcılar · Londra 2027", "care.offer": "{x} sunan {n} kurum", "care.offer1": "{x} sunan 1 kurum", "care.treats": "{name} · {n} tedavi",
+      "care.nHosp": "Londra 2027'de {n} kurum", "care.nHosp1": "Londra 2027'de 1 kurum", "care.nTreat": "{city} · {n} tedavi", "care.nTreat1": "{city} · 1 tedavi", "care.treats1": "{name} · 1 tedavi", "care.hint": "Kurumları görmek için seçin",
       "care.hintH": "Tedavilerini görmek için seçin", "care.allT": "Tüm tedaviler", "care.allH": "Tüm katılımcılar", "care.more": "daha", "care.profile": "Profil", "care.meet": "B2B bilgisi",
       "b2b.eyebrow": "B2B iş görüşmeleri", "b2b.title": "Sektör profesyonelleriyle yüz yüze görüşün",
       "b2b.lead": "ALZ, standlı katılımcılar ve davetli sektör profesyonelleri için ikili görüşmeler düzenler.",
@@ -183,7 +183,7 @@
       "pg.events": "Fuarlar", "pg.hospitals": "Katılımcılar", "pg.treat": "Tedaviler", "pg.b2b": "B2B görüşmeleri", "pg.pass": "Ücretsiz bilet", "pg.prog": "Program",
       "pg.exhibit": "Katılımcı olun", "pg.voices": "Katılımcı videoları", "pg.faq": "SSS", "pg.guides": "Blog",
       "nav.faq": "SSS", "nav.exhibitMenu": "Katılımcı olun", "aria.zoom": "Harita yakınlaştırma", "ev.showAll": "Tüm şehirleri göster", "ev.openAll": "Tüm fuarlar ve harita", "nav.search": "Ara",
-      "care.viewAllH": "{n} hastanenin tümünü gör", "care.viewAllT": "{n} tedavinin tümünü gör",
+      "care.viewAllH": "{n} kurumun tümünü gör", "care.viewAllT": "{n} tedavinin tümünü gör",
       "ex.eyebrow": "Standlı Katılım", "ex.title": "Kurumunuzu ziyaretçiler ve sektör profesyonelleriyle buluşturun",
       "ex.lead": "Sağlık seçeneklerini araştıran ziyaretçilerle tanışın ve ALZ’nin düzenlediği ikili görüşmelere katılın.",
       "ex.s1n": "2 gün", "ex.s1": "Fuar ziyareti", "ex.s2n": "Bire bir", "ex.s2": "Planlı iş görüşmeleri", "ex.s3n": "%98", "ex.s3": "ziyaretçinin deneyimi çok olumlu",
@@ -341,31 +341,385 @@
   ];
   const HOSPITALS = [
     {
-      id: "acibadem", name: "Acıbadem", city: { en: "Istanbul, Türkiye", tr: "İstanbul, Türkiye" }, img: "assets/media/hospitals/acibadem.jpg", specs: ["oncology", "cardio", "ivf", "hair", "aesthetic", "checkup", "gyn", "stem"],
-      about: { en: "Hospital group with facilities across Türkiye. Pictured: Acıbadem Altunizade Hospital, Istanbul.", tr: "Türkiye genelinde hastaneleri olan sağlık grubu. Fotoğrafta: Acıbadem Altunizade Hastanesi, İstanbul." }, credit: "CeeGee · CC BY-SA 4.0"
+      id: "acibadem",
+      name: "Acıbadem Sağlık Grubu",
+      nameEn: "Acıbadem Healthcare Group",
+      short: "Acıbadem",
+      type: "hospital",
+      country: "tr",
+      cityKey: "istanbul",
+      city: {en: "Istanbul, Türkiye", tr: "İstanbul, Türkiye"},
+      img: "assets/media/hospitals/acibadem.webp",
+      credit: {en: "Image: Acıbadem Healthcare Group official website", tr: "Görsel: Acıbadem Sağlık Grubu resmi sitesi"},
+      specs: ["dental", "aesthetic", "hair", "ivf", "eye", "oncology", "cardio", "ortho", "neuro", "checkup", "bariatric", "transplant", "gyn", "uro", "stem"],
+      about: {en: "An Istanbul-based hospital group. Its specialty directory covers services including oncology, cardiac care and organ transplantation.", tr: "İstanbul merkezli hastane grubu. Uzmanlık listesinde onkoloji, kalp sağlığı ve organ nakli hizmetleri bulunur."}
     },
     {
-      id: "liv", name: "Liv Hospital", city: { en: "Istanbul, Türkiye", tr: "İstanbul, Türkiye" }, img: "assets/media/hospitals/liv-hospital.jpg", specs: ["transplant", "oncology", "ortho", "neuro", "bariatric", "stem", "uro"],
-      about: { en: "Pictured: the reception of Liv Hospital Ulus, Istanbul.", tr: "Fotoğrafta: Liv Hospital Ulus girişi, İstanbul." }, credit: "CD kimyevi · CC BY-SA 4.0"
+      id: "koc-healthcare",
+      name: "Koç Healthcare",
+      type: "hospital",
+      country: "tr",
+      cityKey: "istanbul",
+      city: {en: "Istanbul, Türkiye", tr: "İstanbul, Türkiye"},
+      img: "assets/media/hospitals/koc-healthcare.webp",
+      credit: {en: "Image: Koç Healthcare official website", tr: "Görsel: Koç Healthcare resmi sitesi"},
+      specs: ["ivf", "eye", "oncology", "cardio", "neuro", "gyn"],
+      about: {en: "A healthcare network within the Vehbi Koç Foundation, including American Hospital and Koç University Hospital.", tr: "Vehbi Koç Vakfı bünyesindeki sağlık ağı, Amerikan Hastanesi ve Koç Üniversitesi Hastanesi gibi kurumları kapsar."}
     },
     {
-      id: "dunyagoz", name: "Dünyagöz", city: { en: "Istanbul, Türkiye", tr: "İstanbul, Türkiye" }, img: "assets/media/hospitals/dunyagoz.jpg", specs: ["eye"],
-      about: { en: "Eye hospital group. Pictured: Dünyagöz Etiler, Istanbul.", tr: "Göz hastanesi grubu. Fotoğrafta: Dünyagöz Etiler, İstanbul." }, credit: "Reise Reise · CC BY-SA 3.0"
+      id: "medicana",
+      name: "Medicana Sağlık Grubu",
+      nameEn: "Medicana Health Group",
+      short: "Medicana",
+      type: "hospital",
+      country: "tr",
+      cityKey: "istanbul",
+      city: {en: "Istanbul, Türkiye", tr: "İstanbul, Türkiye"},
+      img: "assets/media/hospitals/medicana.webp",
+      credit: {en: "Image: Medicana Health Group official website", tr: "Görsel: Medicana Sağlık Grubu resmi sitesi"},
+      specs: ["dental", "aesthetic", "eye", "oncology", "cardio", "ortho", "neuro", "checkup", "bariatric", "transplant", "gyn", "uro", "ivf"],
+      about: {en: "A hospital group with facilities in Istanbul and other cities. Its directory includes oncology, ophthalmology and organ transplantation.", tr: "İstanbul dâhil farklı şehirlerde hastaneleri bulunan sağlık grubu. Hizmet listesinde onkoloji, göz hastalıkları ve organ nakli yer alır."}
     },
     {
-      id: "bangkok", name: "Bangkok Hospital", city: { en: "Bangkok, Thailand", tr: "Bangkok, Tayland" }, img: "assets/media/hospitals/bangkok-hospital.jpg", specs: ["cardio", "neuro", "checkup", "ortho", "wellness"],
-      about: { en: "Exhibited at previous HTE expos. Pictured: Bangkok Hospital, Chinatown branch.", tr: "Önceki HTE fuarlarında katılımcı oldu. Fotoğrafta: Bangkok Hospital, Chinatown şubesi." }, credit: "Grendelkhan · CC BY-SA 3.0"
+      id: "erdem",
+      name: "Erdem Hastanesi",
+      nameEn: "Erdem Hospital",
+      type: "hospital",
+      country: "tr",
+      cityKey: "istanbul",
+      city: {en: "Istanbul, Türkiye", tr: "İstanbul, Türkiye"},
+      img: "assets/media/hospitals/erdem.webp",
+      credit: {en: "Image: Erdem Hospital official website", tr: "Görsel: Erdem Hastanesi resmi sitesi"},
+      specs: ["dental", "aesthetic", "hair", "eye", "cardio", "ortho", "neuro", "bariatric", "gyn", "uro", "ivf", "checkup"],
+      about: {en: "An Istanbul hospital group with facilities in Ümraniye, Çamlıca and Güneşli. It offers dentistry, orthopaedics, ophthalmology and surgical services.", tr: "Ümraniye, Çamlıca ve Güneşli’de hizmet veren İstanbul hastane grubu. Diş sağlığı, ortopedi, göz hastalıkları ve cerrahi hizmetler sunar."}
     },
     {
-      id: "lilavati", name: "Lilavati Hospital", city: { en: "Mumbai, India", tr: "Mumbai, Hindistan" }, img: "assets/media/hospitals/lilavati.jpg", specs: ["cardio", "ortho", "oncology", "uro", "transplant"],
-      about: { en: "Exhibited at previous HTE expos. Pictured: Lilavati Hospital, Bandra, Mumbai.", tr: "Önceki HTE fuarlarında katılımcı oldu. Fotoğrafta: Lilavati Hastanesi, Bandra, Mumbai." }, credit: "Philip Tellis · CC BY-SA 2.0"
+      id: "galata-dis",
+      name: "İstanbul Galata Üniversitesi Diş Hekimliği Fakültesi Hastanesi",
+      short: "Galata Üniversitesi Diş Hastanesi",
+      type: "hospital",
+      country: "tr",
+      cityKey: "istanbul",
+      city: {en: "Istanbul, Türkiye", tr: "İstanbul, Türkiye"},
+      img: "assets/media/hospitals/galata-dis.webp",
+      credit: {en: "Image: İstanbul Galata Üniversitesi Diş Hekimliği Fakültesi Hastanesi official website", tr: "Görsel: İstanbul Galata Üniversitesi Diş Hekimliği Fakültesi Hastanesi resmi sitesi"},
+      specs: ["dental"],
+      about: {en: "Istanbul Galata University’s teaching hospital for oral and dental care.", tr: "İstanbul Galata Üniversitesi’nin ağız ve diş sağlığı hizmetleri sunan fakülte hastanesi."}
     },
     {
-      id: "bezmialem", name: "Bezmiâlem Vakıf University Hospital", short: "Bezmiâlem", city: { en: "Istanbul, Türkiye", tr: "İstanbul, Türkiye" }, img: "assets/media/hospitals/bezmialem.jpg", specs: ["dental", "neuro", "gyn", "checkup", "wellness"],
-      about: { en: "University hospital. Pictured: the main building in Fatih, Istanbul.", tr: "Üniversite hastanesi. Fotoğrafta: Fatih'teki ana bina, İstanbul." }, credit: "CeeGee · CC BY-SA 4.0"
+      id: "maya-dis",
+      name: "Maya Diş Hastanesi",
+      type: "hospital",
+      country: "tr",
+      cityKey: "kayseri",
+      city: {en: "Kayseri, Türkiye", tr: "Kayseri, Türkiye"},
+      img: "assets/media/hospitals/maya-dis.webp",
+      credit: {en: "Image: Maya Diş Hastanesi official website", tr: "Görsel: Maya Diş Hastanesi resmi sitesi"},
+      specs: ["dental"],
+      about: {en: "A private dental hospital in Kayseri offering implantology, orthodontics, paediatric dentistry and oral surgery.", tr: "Kayseri’de implantoloji, ortodonti, çocuk diş hekimliği ve ağız cerrahisi hizmetleri sunan özel diş hastanesi."}
+    },
+    {
+      id: "akva-dent",
+      name: "AkvaDent Ağız ve Diş Sağlığı Polikliniği",
+      short: "AkvaDent",
+      type: "clinic",
+      country: "tr",
+      cityKey: "istanbul",
+      city: {en: "Istanbul, Türkiye", tr: "İstanbul, Türkiye"},
+      img: "assets/media/hospitals/akva-dent.webp",
+      credit: {en: "Image: AkvaDent Ağız ve Diş Sağlığı Polikliniği official website", tr: "Görsel: AkvaDent Ağız ve Diş Sağlığı Polikliniği resmi sitesi"},
+      specs: ["dental"],
+      about: {en: "A dental clinic in Beylikdüzü offering implants, orthodontics and oral surgery.", tr: "Beylikdüzü’nde implant, ortodonti ve ağız cerrahisi hizmetleri sunan diş kliniği."}
+    },
+    {
+      id: "aliadent",
+      name: "Aliadent Ağız ve Diş Sağlığı Kliniği",
+      nameEn: "Aliadent Dental Clinic",
+      short: "Aliadent",
+      type: "clinic",
+      country: "tr",
+      cityKey: "istanbul",
+      city: {en: "Istanbul, Türkiye", tr: "İstanbul, Türkiye"},
+      img: "assets/media/hospitals/aliadent.webp",
+      credit: {en: "Image: Aliadent Dental Clinic official website", tr: "Görsel: Aliadent Ağız ve Diş Sağlığı Kliniği resmi sitesi"},
+      specs: ["dental"],
+      about: {en: "An Istanbul dental clinic offering implants, orthodontics and cosmetic dentistry.", tr: "İstanbul’da implant, ortodonti ve estetik diş hekimliği hizmetleri sunan diş kliniği."}
+    },
+    {
+      id: "alk-dental",
+      name: "Özel ALK Dental Ağız ve Diş Sağlığı Polikliniği",
+      short: "ALK Dental",
+      type: "clinic",
+      country: "tr",
+      cityKey: "kusadasi",
+      city: {en: "Kuşadası, Aydın, Türkiye", tr: "Kuşadası, Aydın, Türkiye"},
+      img: "assets/media/hospitals/alk-dental.webp",
+      credit: {en: "Image: Özel ALK Dental Ağız ve Diş Sağlığı Polikliniği official website", tr: "Görsel: Özel ALK Dental Ağız ve Diş Sağlığı Polikliniği resmi sitesi"},
+      specs: ["dental"],
+      about: {en: "A private oral and dental health clinic in Kuşadası.", tr: "Kuşadası’nda ağız ve diş sağlığı hizmeti sunan özel poliklinik."}
+    },
+    {
+      id: "breyer",
+      name: "Poliklinika Breyer",
+      type: "center",
+      country: "hr",
+      cityKey: "zagreb",
+      city: {en: "Zagreb, Croatia", tr: "Zagreb, Hırvatistan"},
+      img: "assets/media/hospitals/breyer.webp",
+      credit: {en: "Image: Poliklinika Breyer official website", tr: "Görsel: Poliklinika Breyer resmi sitesi"},
+      specs: ["checkup"],
+      about: {en: "A Zagreb-based diagnostics and laboratory provider offering medical testing and health screening packages.", tr: "Zagreb merkezli tanı ve laboratuvar merkezi. Tıbbi analizler ve sağlık kontrolü paketleri sunar."}
+    },
+    {
+      id: "dentaneva",
+      name: "Dentaneva",
+      type: "clinic",
+      country: "tr",
+      cityKey: "istanbul",
+      city: {en: "Istanbul, Türkiye", tr: "İstanbul, Türkiye"},
+      img: "assets/media/hospitals/dentaneva.webp",
+      credit: {en: "Image: Dentaneva official website", tr: "Görsel: Dentaneva resmi sitesi"},
+      specs: ["dental"],
+      about: {en: "A dental clinic at Porta Vadi, Istanbul, offering implants and cosmetic dentistry.", tr: "İstanbul Porta Vadi’de implant ve estetik diş tedavileri sunan diş kliniği."}
+    },
+    {
+      id: "dentasay",
+      name: "Dentasay",
+      type: "clinic",
+      country: "tr",
+      cityKey: "istanbul",
+      city: {en: "Istanbul, Türkiye", tr: "İstanbul, Türkiye"},
+      img: "assets/media/hospitals/dentasay.webp",
+      credit: {en: "Image: Dentasay official website", tr: "Görsel: Dentasay resmi sitesi"},
+      specs: ["dental"],
+      about: {en: "Dental clinics offering implants, veneers and smile design.", tr: "İmplant, kaplama ve gülüş tasarımı hizmetlerini sunan diş klinikleri."}
+    },
+    {
+      id: "dentoper-fethiye",
+      name: "Dentoper Fethiye",
+      type: "clinic",
+      country: "tr",
+      cityKey: "fethiye",
+      city: {en: "Fethiye, Muğla, Türkiye", tr: "Fethiye, Muğla, Türkiye"},
+      img: "assets/media/hospitals/dentoper-fethiye.webp",
+      credit: {en: "Image: Dentoper Fethiye official website", tr: "Görsel: Dentoper Fethiye resmi sitesi"},
+      specs: ["dental"],
+      about: {en: "A clinic in Fethiye offering dental implants and cosmetic dentistry.", tr: "Fethiye’de implant ve estetik diş hekimliği hizmetleri sunan klinik."}
+    },
+    {
+      id: "ebru-topuz",
+      name: "KBBest Klinik",
+      nameEn: "KBBest Clinic",
+      type: "clinic",
+      country: "tr",
+      cityKey: "istanbul",
+      city: {en: "Istanbul, Türkiye", tr: "İstanbul, Türkiye"},
+      img: "assets/media/hospitals/ebru-topuz.webp",
+      credit: {en: "Image: KBBest Clinic official website", tr: "Görsel: KBBest Klinik resmi sitesi"},
+      specs: ["aesthetic"],
+      about: {en: "The Bahçelievler clinic of ENT specialist Dr Ebru Topuz, offering rhinoplasty and nasal surgery.", tr: "KBB uzmanı Op. Dr. Ebru Topuz’un Bahçelievler’deki kliniği. Burun estetiği ve burun cerrahisi hizmetleri sunar."}
+    },
+    {
+      id: "es-munzur-dental",
+      name: "Es Munzur Dental",
+      type: "clinic",
+      country: "tr",
+      cityKey: "didim",
+      city: {en: "Didim, Aydın, Türkiye", tr: "Didim, Aydın, Türkiye"},
+      img: "assets/media/hospitals/es-munzur-dental.webp",
+      credit: {en: "Image: Es Munzur Dental official website", tr: "Görsel: Es Munzur Dental resmi sitesi"},
+      specs: ["dental"],
+      about: {en: "A clinic in Didim offering orthodontics and other dental care.", tr: "Didim’de ortodonti ve diğer ağız ve diş sağlığı hizmetleri sunan klinik."}
+    },
+    {
+      id: "estetik-international",
+      name: "Estetik International",
+      type: "clinic",
+      country: "tr",
+      cityKey: "istanbul",
+      city: {en: "Istanbul, Türkiye", tr: "İstanbul, Türkiye"},
+      img: "assets/media/hospitals/estetik-international.webp",
+      credit: {en: "Image: Estetik International official website", tr: "Görsel: Estetik International resmi sitesi"},
+      specs: ["aesthetic", "hair", "dental"],
+      about: {en: "Offers aesthetic surgery, hair transplantation and dentistry through its Istanbul and Bursa clinics.", tr: "İstanbul ve Bursa’daki kliniklerinde estetik cerrahi, saç ekimi ve diş tedavileri sunar."}
+    },
+    {
+      id: "hadi-nural",
+      name: "Op. Dr. Hadi Nural",
+      type: "clinic",
+      country: "tr",
+      cityKey: "antalya",
+      city: {en: "Antalya, Türkiye", tr: "Antalya, Türkiye"},
+      img: "assets/media/hospitals/hadi-nural.webp",
+      credit: {en: "Image: Op. Dr. Hadi Nural official website", tr: "Görsel: Op. Dr. Hadi Nural resmi sitesi"},
+      specs: ["aesthetic"],
+      about: {en: "An ENT surgeon based in Antalya offering facial aesthetic procedures, eyelid surgery and nasal surgery.", tr: "Antalya’da çalışan KBB cerrahı. Yüz estetiği, göz kapağı ameliyatı ve burun cerrahisi alanlarında hizmet sunar."}
+    },
+    {
+      id: "hmc-dental",
+      name: "HMC Dental Clinic",
+      type: "clinic",
+      country: "al",
+      cityKey: "tirana",
+      city: {en: "Tirana, Albania", tr: "Tiran, Arnavutluk"},
+      img: "assets/media/hospitals/hmc-dental.webp",
+      credit: {en: "Image: HMC Dental Clinic official website", tr: "Görsel: HMC Dental Clinic resmi sitesi"},
+      specs: ["dental"],
+      about: {en: "A dental clinic in Tirana offering dental implants, crowns and veneers.", tr: "Tiran’da diş implantı, kron ve kaplama uygulamaları sunan klinik."}
+    },
+    {
+      id: "mehmet-bekir-sen",
+      name: "Op. Dr. Mehmet Bekir Şen Muayenehanesi",
+      short: "Op. Dr. Mehmet Bekir Şen",
+      type: "clinic",
+      country: "tr",
+      cityKey: "istanbul",
+      city: {en: "Istanbul, Türkiye", tr: "İstanbul, Türkiye"},
+      img: "assets/media/hospitals/mehmet-bekir-sen.webp",
+      credit: {en: "Image: Op. Dr. Mehmet Bekir Şen Muayenehanesi official website", tr: "Görsel: Op. Dr. Mehmet Bekir Şen Muayenehanesi resmi sitesi"},
+      specs: ["gyn", "aesthetic"],
+      about: {en: "The Beşiktaş practice of obstetrician and gynaecologist Dr Mehmet Bekir Şen, offering gynaecology and cosmetic gynaecology services.", tr: "Kadın hastalıkları ve doğum uzmanı Op. Dr. Mehmet Bekir Şen’in Beşiktaş’taki muayenehanesi. Jinekoloji ve kozmetik jinekoloji alanlarında hizmet verir."}
+    },
+    {
+      id: "mrk-dental",
+      name: "MRK Dental",
+      type: "clinic",
+      country: "tr",
+      cityKey: "antalya",
+      city: {en: "Antalya, Türkiye", tr: "Antalya, Türkiye"},
+      img: "assets/media/hospitals/mrk-dental.webp",
+      credit: {en: "Image: MRK Dental official website", tr: "Görsel: MRK Dental resmi sitesi"},
+      specs: ["dental"],
+      about: {en: "An oral and dental health clinic in Antalya offering implants, veneers and periodontal treatment.", tr: "Antalya’da implant, kaplama ve periodontal tedaviler sunan ağız ve diş sağlığı kliniği."}
+    },
+    {
+      id: "oya-ozkoc",
+      name: "Oya Hira Diş Kliniği",
+      nameEn: "Oya Hira Dental Clinic",
+      short: "Oya Hira",
+      type: "clinic",
+      country: "tr",
+      cityKey: "samsun",
+      city: {en: "Samsun, Türkiye", tr: "Samsun, Türkiye"},
+      img: "assets/media/hospitals/oya-ozkoc.webp",
+      credit: {en: "Image: Oya Hira Dental Clinic official website", tr: "Görsel: Oya Hira Diş Kliniği resmi sitesi"},
+      specs: ["dental"],
+      about: {en: "The Samsun practice of dentist Oya Hira Özkoç Kademoğlu, offering implants and cosmetic dentistry.", tr: "Diş hekimi Oya Hira Özkoç Kademoğlu’nun Samsun’daki kliniği. İmplant ve estetik diş hekimliği hizmetleri sunar."}
+    },
+    {
+      id: "avicenna",
+      name: "Avicenna Hastanesi",
+      nameEn: "Avicenna Hospital",
+      type: "hospital",
+      country: "tr",
+      cityKey: "istanbul",
+      city: {en: "Istanbul, Türkiye", tr: "İstanbul, Türkiye"},
+      specs: ["dental", "aesthetic", "eye", "cardio", "ortho", "neuro", "gyn", "uro", "oncology"],
+      about: {en: "An Istanbul hospital group with facilities in Esenler, Ataşehir and Kartal. Departments include cardiac surgery, orthopaedics and ophthalmology.", tr: "İstanbul’da Esenler, Ataşehir ve Kartal’da hastaneleri bulunan grup. Tıbbi birimleri arasında kalp cerrahisi, ortopedi ve göz hastalıkları bulunur."}
+    },
+    {
+      id: "fatih-kirar",
+      name: "Op. Dr. Fatih Kırar",
+      type: "clinic",
+      country: "tr",
+      cityKey: "istanbul",
+      city: {en: "Istanbul, Türkiye", tr: "İstanbul, Türkiye"},
+      specs: ["neuro"],
+      about: {en: "In Istanbul, neurosurgeon Dr Fatih Kırar offers spine and neurosurgery assessments.", tr: "Beyin ve sinir cerrahisi uzmanı Op. Dr. Fatih Kırar, İstanbul’da omurga ve sinir cerrahisi değerlendirmeleri yapar."}
+    },
+    {
+      id: "laser-dental",
+      name: "Laser Dental",
+      type: "clinic",
+      country: "ro",
+      cityKey: "satu-mare",
+      city: {en: "Satu Mare, Romania", tr: "Satu Mare, Romanya"},
+      specs: ["dental"],
+      about: {en: "A dental clinic in Satu Mare offering oral and dental care.", tr: "Satu Mare’de ağız ve diş sağlığı hizmetleri sunan klinik."}
+    },
+    {
+      id: "zirve-dental",
+      name: "Zirve Dental",
+      type: "clinic",
+      country: "tr",
+      cityKey: "didim",
+      city: {en: "Didim, Aydın, Türkiye", tr: "Didim, Aydın, Türkiye"},
+      specs: ["dental"],
+      about: {en: "A dental clinic in Didim.", tr: "Didim’de ağız ve diş sağlığı polikliniği."}
+    },
+    {
+      id: "all-on-dental",
+      name: "All On Dental",
+      type: "agency",
+      country: "tr",
+      cityKey: "istanbul",
+      city: {en: "Istanbul, Türkiye", tr: "İstanbul, Türkiye"},
+      specs: ["dental"],
+      about: {en: "Coordinates clinic appointments, visits and follow-up for dental treatment in Istanbul.", tr: "İstanbul’da diş tedavisi için klinik randevuları, ziyaret ve takip süreçlerini koordine eder."}
+    },
+    {
+      id: "booking-surgery",
+      name: "Booking Surgery",
+      type: "agency",
+      country: "tr",
+      cityKey: "istanbul",
+      city: {en: "Istanbul, Türkiye", tr: "İstanbul, Türkiye"},
+      specs: ["bariatric", "aesthetic", "dental", "eye", "hair"],
+      about: {en: "Coordinates international treatment visits in Istanbul. Its service areas include bariatric surgery, plastic surgery and dentistry.", tr: "İstanbul’da uluslararası tedavi ziyaretlerini koordine eder. Hizmet alanları arasında obezite cerrahisi, estetik cerrahi ve diş tedavileri yer alır."}
+    },
+    {
+      id: "ds-wellness",
+      name: "DS Wellness",
+      type: "agency",
+      country: "tr",
+      cityKey: "istanbul",
+      city: {en: "Istanbul, Türkiye", tr: "İstanbul, Türkiye"},
+      specs: ["wellness"],
+      about: {en: "An Istanbul-based company coordinating wellness and longevity programmes with healthcare providers.", tr: "İstanbul merkezli şirket, iyi yaşam ve sağlıklı yaş alma programları için sağlık kuruluşlarıyla koordinasyon sağlar."}
+    },
+    {
+      id: "medcarya",
+      name: "MedCarya",
+      type: "agency",
+      country: "tr",
+      cityKey: "antalya",
+      city: {en: "Antalya, Türkiye", tr: "Antalya, Türkiye"},
+      specs: ["dental", "aesthetic", "hair", "eye", "ivf", "oncology", "ortho"],
+      about: {en: "An Antalya-based medical travel company coordinating dentistry, aesthetic procedures, eye care and other treatments at partner facilities.", tr: "Antalya merkezli sağlık turizmi şirketi. Diş, estetik, göz ve diğer uzmanlık alanlarında anlaşmalı kurumlarda tedavi süreçlerini koordine eder."}
+    },
+    {
+      id: "mira-clinic",
+      name: "Mira Clinic",
+      type: "agency",
+      country: "tr",
+      cityKey: "istanbul",
+      city: {en: "Istanbul, Türkiye", tr: "İstanbul, Türkiye"},
+      specs: ["dental", "aesthetic", "hair"],
+      about: {en: "An Istanbul-based medical tourism company listing cosmetic dentistry, aesthetic surgery and hair transplantation.", tr: "İstanbul merkezli sağlık turizmi şirketi. Diş estetiği, estetik cerrahi ve saç ekimi alanlarında hizmetler listeler."}
+    },
+    {
+      id: "tunicure",
+      name: "Tunicure",
+      type: "agency",
+      country: "tn",
+      cityKey: "hammam-sousse",
+      city: {en: "Hammam Sousse, Tunisia", tr: "Hammam Sousse, Tunus"},
+      specs: ["aesthetic", "bariatric", "dental", "hair"],
+      about: {en: "A medical travel company based in Hammam Sousse that coordinates aesthetic surgery, bariatric surgery, dentistry and hair transplantation with partner clinics.", tr: "Hammam Sousse merkezli sağlık turizmi şirketi. Estetik cerrahi, obezite cerrahisi, diş ve saç ekimi için anlaşmalı kliniklerle tedavi sürecini koordine eder."}
     }
   ];
   const HOSP = Object.fromEntries(HOSPITALS.map((h) => [h.id, h]));
+  const hospitalName = (h) => lang === "en" && h.nameEn ? h.nameEn : h.name;
+  const hospitalShort = (h) => h.short || hospitalName(h);
+  const hospitalCountry = (h) => L(h.city).split(", ").at(-1);
+  const hospitalCity = (h) => L(h.city).split(", ")[0];
+  const hospitalSearch = (text) => String(text).normalize("NFD").replace(/\p{M}/gu, "").replaceAll("ı", "i").toLowerCase();
+  function hospitalMedia(h, alt = "") {
+    if (h.img) return `<img src="${esc(h.img)}" alt="${esc(alt)}" loading="lazy" draggable="false">`;
+    const words = hospitalShort(h).match(/[\p{L}\p{N}]+/gu) || [];
+    const letters = words.length > 1 ? words.slice(0, 2).map((word) => word[0]).join("") : words[0]?.slice(0, 2) || "";
+    return `<span class="institution-monogram" aria-hidden="true">${esc(letters.toLocaleUpperCase(lang))}</span>`;
+  }
   const CITIES = {
     london: { name: { en: "London", tr: "Londra" }, ll: [-0.129, 51.5005], side: "l" },
     man: { name: { en: "Manchester", tr: "Manchester" }, ll: [-2.2426, 53.4808], side: "l" },
@@ -795,7 +1149,7 @@
     const list = careItems();
     $("#carTrack").innerHTML = list.map((it, i) => (care.mode === "treatment"
       ? `<button type="button" class="ci" data-ci="${i}" aria-label="${esc(L(it.name))}">${svg(it.id, "ico")}</button>`
-      : `<button type="button" class="ci h" data-ci="${i}" aria-label="${esc(it.name)}"><img src="${it.img}" alt="" draggable="false"></button>`)).join("");
+      : `<button type="button" class="ci h" data-ci="${i}" aria-label="${esc(hospitalName(it))}">${hospitalMedia(it)}</button>`)).join("");
     $("#carousel").setAttribute("aria-label", t(care.mode === "treatment" ? "care.byT" : "care.byH"));
     $$("#careMode [data-caremode]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.caremode === care.mode)));
     layoutCarousel(); renderCaption(); renderResults();
@@ -855,12 +1209,12 @@
       cap.innerHTML = `<h3>${esc(L(s.name))}</h3><p>${esc(care.interacted ? fill(t(n === 1 ? "care.nHosp1" : "care.nHosp"), { n }) : t("care.hint"))}</p>`;
     } else {
       const h = HOSPITALS[c];
-      cap.innerHTML = `<h3>${esc(h.name)}</h3><p>${esc(care.interacted ? fill(t(h.specs.length === 1 ? "care.nTreat1" : "care.nTreat"), { city: L(h.city), n: h.specs.length }) : t("care.hintH"))}</p>`;
+      cap.innerHTML = `<h3>${esc(hospitalName(h))}</h3><p>${esc(care.interacted ? fill(t(h.specs.length === 1 ? "care.nTreat1" : "care.nTreat"), { city: L(h.city), n: h.specs.length }) : t("care.hintH"))}</p>`;
     }
   }
-  const hcHTML = (h) => `<button type="button" class="hc" data-hc="${h.id}" aria-label="${esc(h.name)}">
-      <span class="hc-media"><img src="${h.img}" alt="" loading="lazy"><i class="veil" aria-hidden="true"></i></span>
-      <span class="hc-body"><b>${esc(h.short || h.name)}</b><span class="hc-loc">${svg("pin", "ico")}${esc(L(h.city))}</span>
+  const hcHTML = (h) => `<button type="button" class="hc" data-hc="${h.id}" aria-label="${esc(hospitalName(h))}">
+      <span class="hc-media">${hospitalMedia(h)}<i class="veil" aria-hidden="true"></i></span>
+      <span class="hc-body"><b>${esc(hospitalShort(h))}</b><span class="hc-loc">${svg("pin", "ico")}${esc(L(h.city))}</span>
       <span class="tags">${h.specs.slice(0, 2).map((id) => `<span class="tag">${esc(L(SPEC[id].name))}</span>`).join("")}${h.specs.length > 2 ? `<span class="tag">+${h.specs.length - 2}</span>` : ""}</span></span></button>`;
   const ttHTML = (id) => `<button type="button" class="tt" data-tt="${id}"><span class="sq">${svg(id, "ico")}</span><span>${esc(L(SPEC[id].name))}</span></button>`;
   // treatment card for the hospital view: icon on top, name below, same height as a hospital card
@@ -884,7 +1238,7 @@
       const h = HOSPITALS[c], cols = tcCols(), n = h.specs.length, more = n > cols;
       const shown = more ? h.specs.slice(0, cols - 1) : h.specs;
       box.innerHTML = `<div class="tc-row" style="--cols:${cols}">${shown.map(tcHTML).join("")}${more ? `<button type="button" class="tc more" data-careall="spec" data-hosp="${h.id}"><b>+${n - shown.length}</b><span>${esc(fill(t("care.viewAllT"), { n }))}</span></button>` : ""}</div>
-        <div class="res-foot"><h4>${esc(fill(t(n === 1 ? "care.treats1" : "care.treats"), { name: h.short || h.name, n }))}</h4>
+        <div class="res-foot"><h4>${esc(fill(t(n === 1 ? "care.treats1" : "care.treats"), { name: hospitalShort(h), n }))}</h4>
           <div class="h-actions"><button class="btn btn-sec btn-sm" type="button" data-drawer="hospital" data-id="${h.id}"><span>${esc(t("care.profile"))}</span></button></div></div>`;
     }
   }
@@ -1523,18 +1877,19 @@
     const box = $("#sResults"), loc = lang === "tr" ? "tr" : "en";
     const query = q.trim().toLocaleLowerCase(loc);
     const has = (s) => String(s).toLocaleLowerCase(loc).includes(query);
+    const institutionQuery = hospitalSearch(q.trim());
     let groups;
     if (!query) groups = [{ title: t("s.popular"), items: [["spec", "dental"], ["spec", "hair"], ["spec", "eye"], ["spec", "ivf"], ["event", "london"], ["page", "b2b"]] }];
     else groups = [
       { title: t("s.treat"), items: SPECS.filter((s) => has(s.name.en) || has(s.name.tr)).map((s) => ["spec", s.id]) },
-      { title: t("s.hosp"), items: HOSPITALS.filter((h) => has(h.name) || has(L(h.city)) || h.specs.some((id) => has(SPEC[id].name.en) || has(SPEC[id].name.tr))).map((h) => ["hosp", h.id]) },
+      { title: t("s.hosp"), items: HOSPITALS.filter((h) => [h.name, h.nameEn, h.short, h.city.en, h.city.tr, ...h.specs.flatMap((id) => Object.values(SPEC[id].name))].some((term) => term && hospitalSearch(term).includes(institutionQuery))).map((h) => ["hosp", h.id]) },
       { title: t("s.events"), items: EVENTS.filter((e) => has(CITIES[e.city].name.en) || has(CITIES[e.city].name.tr) || has(L(e.edition)) || has(e.venue) || has(e.year)).slice(0, 10).map((e) => ["event", e.id]) },
       { title: t("s.pages"), items: PAGES.filter((p) => has(t(p.label))).map((p) => ["page", p.id]) }
     ].filter((g) => g.items.length);
     if (!groups.length) { box.innerHTML = `<p class="s-empty">${esc(fill(t("s.none"), { q }))}</p>`; return; }
     const item = ([kind, id]) => {
       if (kind === "spec") return `<button type="button" class="s-item" data-go="#care" data-mode="treatment" data-center="${id}">${svg(id, "ico")}<span>${esc(L(SPEC[id].name))}</span></button>`;
-      if (kind === "hosp") return `<button type="button" class="s-item" data-go="#care" data-mode="hospital" data-center="${id}">${svg("building", "ico")}<span>${esc(HOSP[id].name)}</span></button>`;
+      if (kind === "hosp") return `<button type="button" class="s-item" data-go="#care" data-mode="hospital" data-center="${id}">${svg("building", "ico")}<span>${esc(hospitalName(HOSP[id]))}</span></button>`;
       if (kind === "event") { const e = EV[id]; return `<button type="button" class="s-item" data-go="#events" data-select="${id}">${svg("calendar", "ico")}<span>${esc(cityName(e))} ${e.year}</span></button>`; }
       const p = PAGES.find((x) => x.id === id);
       const attr = p.act.go ? `data-go="${p.act.go}"${p.act.mode ? ` data-mode="${p.act.mode}"` : ""}` : p.act.href ? `data-href="${p.act.href}"` : `data-drawer="${p.act.drawer}"`;
@@ -1595,7 +1950,7 @@
       $("#mEyebrow").textContent = t("care.eyebrow");
       if (list === "spec") {
         const hh = preset.hosp && HOSP[preset.hosp], ids = hh ? hh.specs : SPECS.map((s) => s.id);
-        $("#mTitle").textContent = hh ? fill(t(ids.length === 1 ? "care.treats1" : "care.treats"), { name: hh.short || hh.name, n: ids.length }) : t("care.allT");
+        $("#mTitle").textContent = hh ? fill(t(ids.length === 1 ? "care.treats1" : "care.treats"), { name: hospitalShort(hh), n: ids.length }) : t("care.allT");
         body.innerHTML = `<div class="all-grid">${ids.map((id) => ttHTML(id)).join("")}</div>`;
       }
       else {
@@ -1609,7 +1964,7 @@
       // the B2B page of the current site uses the same contact form; the category tells hospitals from agencies
       const cat = preset.cat || (preset.role === "fac" ? "catAgency" : (preset.hospitals && preset.hospitals.length ? "catAgency" : "catHosp"));
       $("#mEyebrow").textContent = t("m.b2b.eyebrow"); $("#mTitle").textContent = t(cat === "catHosp" || cat === "catClinic" ? "m.b2b.title" : "m.b2b.titleA");
-      const picked = (preset.hospitals || []).map((id) => HOSP[id] && (HOSP[id].short || HOSP[id].name)).filter(Boolean);
+      const picked = (preset.hospitals || []).map((id) => HOSP[id] && hospitalShort(HOSP[id])).filter(Boolean);
       body.innerHTML = contactForm("b2b", cat, picked.length ? fill(t("f.selected"), { x: picked.join(", ") }) : "", t("f.submitB"));
     } else {
       $("#mEyebrow").textContent = t("m.ex.eyebrow"); $("#mTitle").textContent = t("m.ex.title");
@@ -1765,14 +2120,14 @@
         </div>`;
     } else if (kind === "hospital") {
       const h = HOSP[payload.id] || HOSPITALS[0];
-      html = `<div class="d-media"><img src="${h.img}" alt="${esc(h.name)}"></div>
+      html = `<div class="d-media">${hospitalMedia(h, hospitalName(h))}</div>
         <div class="d-pad">
-          <div><p class="eyebrow">${esc(t("care.eyebrow"))}</p><h2 id="dTitle">${esc(h.name)}</h2></div>
+          <div><p class="eyebrow">${esc(t("care.eyebrow"))}</p><h2 id="dTitle">${esc(hospitalName(h))}</h2></div>
           <div class="d-meta"><p>${svg("pin", "ico")}<span>${esc(L(h.city))}</span></p></div>
           <div class="d-sec"><h3>${esc(t("d.about"))}</h3><p>${esc(L(h.about))}</p></div>
           <div class="d-sec"><h3>${esc(t("d.specs"))}</h3><div class="tags">${h.specs.map((id) => `<span class="tag">${esc(L(SPEC[id].name))}</span>`).join("")}</div></div>
           <div class="d-actions"><button class="btn btn-cta" type="button" data-href="/free-pass"><span>${esc(t("ev.pass"))}</span>${ARROW()}</button></div>
-          <p class="demo-note">${esc(fill(t("d.photo"), { c: h.credit }))}</p>
+          ${h.credit ? `<p class="demo-note">${esc(L(h.credit))}</p>` : ""}
         </div>`;
     } else if (kind === "programme") {
       plain = true;
@@ -1790,7 +2145,7 @@
       html = `<div class="d-pad">
           <div><p class="eyebrow">B2B</p><h2 id="dTitle">${esc(t("d.matches"))}</h2></div>
           <p class="lead" style="font-size:15px">${esc(list.length ? fill(t(spec === "all" ? "d.matchesAll" : "d.matchesSub"), { n: list.length, spec: sname }) : fill(t("d.noMatch"), { spec: sname }))}</p>
-          <div class="mini">${list.map((h) => `<label class="mini-h"><img src="${h.img}" alt=""><div><b>${esc(h.short || h.name)}</b><span>${esc(L(h.city))} · ${esc(h.specs.slice(0, 2).map((id) => L(SPEC[id].name)).join(", "))}</span></div><input type="checkbox" name="m" value="${h.id}" checked aria-label="${esc(h.name)}"></label>`).join("")}</div>
+          <div class="mini">${list.map((h) => `<label class="mini-h">${hospitalMedia(h)}<div><b>${esc(hospitalShort(h))}</b><span>${esc(L(h.city))} · ${esc(h.specs.slice(0, 2).map((id) => L(SPEC[id].name)).join(", "))}</span></div><input type="checkbox" name="m" value="${h.id}" checked aria-label="${esc(hospitalName(h))}"></label>`).join("")}</div>
           <p class="d-note">${esc(t("d.matchNote"))}</p>
           <div class="d-actions"><button class="btn btn-cta" type="button" id="reqBtn" data-modal="b2b" data-from="matches"><span>${esc(fill(t("d.request"), { n: list.length }))}</span>${ARROW()}</button></div>
         </div>`;
@@ -2749,6 +3104,7 @@
   setWa(); new MutationObserver(setWa).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   window.HTE = {
     get lang() { return lang; }, t, L, esc, fill, svg, goTo, openModal, openDrawer,
+    hospitalName, hospitalShort, hospitalCity, hospitalCountry, hospitalSearch, hospitalMedia,
     addDict(d) { Object.keys(d).forEach((l) => Object.assign(DICT[l] || (DICT[l] = {}), d[l])); setLang(lang); },
     onLang(fn) { langHooks.push(fn); },
     data: { EVENTS, EV, CITIES, HOSPITALS, HOSP, SPECS, SPEC, FAQ, GUIDES, VOICES, PROGRAMME, PROGRAMMES, LONDON_VISIT_HOURS, DUSSELDORF_VISIT_HOURS }

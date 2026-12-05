@@ -29,6 +29,8 @@
       "exhs.reset": "Clear filters",
       "exhs.count": "Showing {n} of {total} organisations",
       "exhs.viewProfile": "View profile",
+      "exhs.showAll": "View all {n} exhibitors",
+      "exhs.showLess": "Show fewer exhibitors",
       "exhs.specOne": "1 specialty",
       "exhs.specsCount": "{n} specialties",
       "exhs.emptyT": "No exhibitors match these filters",
@@ -64,6 +66,8 @@
       "exhs.reset": "Filtreleri temizle",
       "exhs.count": "{total} kurumdan {n} tanesi gösteriliyor",
       "exhs.viewProfile": "Profili gör",
+      "exhs.showAll": "{n} kurumun tümünü gör",
+      "exhs.showLess": "Daha az kurum göster",
       "exhs.specOne": "1 branş",
       "exhs.specsCount": "{n} branş",
       "exhs.emptyT": "Bu filtrelere uyan katılımcı bulunamadı",
@@ -82,39 +86,6 @@
     clinic: { en: "Clinic", tr: "Klinik" },
     center: { en: "Health centre", tr: "Sağlık merkezi" },
     agency: { en: "Health tourism agency", tr: "Sağlık turizmi acentesi" }
-  };
-
-  const TYPE_ALIASES = {
-    group: "hospital",
-    specialty: "hospital",
-    university: "hospital",
-    hospital: "hospital",
-    clinic: "clinic",
-    center: "center",
-    centre: "center",
-    medical_center: "center",
-    agency: "agency"
-  };
-
-  const META = {
-    acibadem: { country: "tr", city: "istanbul", type: "hospital", badge: "ACIBADEM" },
-    liv: { country: "tr", city: "istanbul", type: "hospital", badge: "LIV HOSPITAL" },
-    dunyagoz: { country: "tr", city: "istanbul", type: "hospital", badge: "DÜNYAGÖZ" },
-    bangkok: { country: "th", city: "bangkok", type: "hospital", badge: "BANGKOK HOSPITAL" },
-    lilavati: { country: "in", city: "mumbai", type: "hospital", badge: "LILAVATI" },
-    bezmialem: { country: "tr", city: "istanbul", type: "hospital", badge: "BEZMİÂLEM" }
-  };
-
-  const COUNTRIES = {
-    tr: { en: "Türkiye", tr: "Türkiye" },
-    th: { en: "Thailand", tr: "Tayland" },
-    in: { en: "India", tr: "Hindistan" }
-  };
-
-  const CITIES = {
-    istanbul: { en: "Istanbul", tr: "İstanbul" },
-    bangkok: { en: "Bangkok", tr: "Bangkok" },
-    mumbai: { en: "Mumbai", tr: "Mumbai" }
   };
 
   const PAST = [
@@ -147,33 +118,27 @@
     type: qp.get("type") || ""
   };
 
-  function resolveMeta(h) {
-    const base = META[h.id] || {};
-    const rawType = h.type || base.type || "hospital";
-    const type = TYPE_ALIASES[rawType] || "hospital";
-    const country = h.country || base.country || "tr";
-    const cityKey = h.cityKey || base.city || (h.city?.en || "").split(",")[0].trim().toLowerCase() || "istanbul";
-    const badge = h.badge || base.badge || h.short || h.name;
-    return { country, city: cityKey, type, badge };
-  }
+  let expanded = false;
+  const previewCount = 12;
 
   function populateSelects() {
     const all = H.data.HOSPITALS || [];
     const presentSpecs = new Set();
-    const countryOpts = { ...COUNTRIES };
-    const cityOpts = { ...CITIES };
+    const countryOpts = new Map();
+    const cityOpts = new Map();
     all.forEach((h) => {
-      const m = resolveMeta(h);
-      (h.specs || []).forEach((sid) => presentSpecs.add(sid));
-      if (m.country && !countryOpts[m.country]) countryOpts[m.country] = { en: m.country, tr: m.country };
-      if (m.city && !cityOpts[m.city]) cityOpts[m.city] = { en: (h.city?.en || m.city).split(",")[0], tr: (h.city?.tr || m.city).split(",")[0] };
+      h.specs.forEach((id) => presentSpecs.add(id));
+      countryOpts.set(h.country, H.hospitalCountry(h));
+      if (!filters.country || h.country === filters.country) cityOpts.set(h.cityKey, H.hospitalCity(h));
     });
+    if (!cityOpts.has(filters.city)) filters.city = "";
+    const sortLabel = ([, a], [, b]) => a.localeCompare(b, H.lang);
 
     $("#exhsCountry").innerHTML = `<option value="">${H.esc(H.t("exhs.allCountries"))}</option>` +
-      Object.entries(countryOpts).map(([k, v]) => `<option value="${H.esc(k)}"${filters.country === k ? " selected" : ""}>${H.esc(H.L(v))}</option>`).join("");
+      Array.from(countryOpts).sort(sortLabel).map(([k, v]) => `<option value="${H.esc(k)}"${filters.country === k ? " selected" : ""}>${H.esc(H.L(v))}</option>`).join("");
 
     $("#exhsCity").innerHTML = `<option value="">${H.esc(H.t("exhs.allCities"))}</option>` +
-      Object.entries(cityOpts).map(([k, v]) => `<option value="${H.esc(k)}"${filters.city === k ? " selected" : ""}>${H.esc(H.L(v))}</option>`).join("");
+      Array.from(cityOpts).sort(sortLabel).map(([k, v]) => `<option value="${H.esc(k)}"${filters.city === k ? " selected" : ""}>${H.esc(H.L(v))}</option>`).join("");
 
     const specList = (H.data.SPECS || []).filter((s) => !presentSpecs.size || presentSpecs.has(s.id));
     $("#exhsSpec").innerHTML = `<option value="">${H.esc(H.t("exhs.allSpecs"))}</option>` +
@@ -187,21 +152,20 @@
 
   function renderCards() {
     const all = H.data.HOSPITALS || [];
-    const q = filters.q.trim().toLowerCase();
+    const q = H.hospitalSearch(filters.q.trim());
     const list = all.filter((h) => {
-      const m = resolveMeta(h);
-      if (filters.country && m.country !== filters.country) return false;
-      if (filters.city && m.city !== filters.city) return false;
+      if (filters.country && h.country !== filters.country) return false;
+      if (filters.city && h.cityKey !== filters.city) return false;
       if (filters.spec && !(h.specs || []).includes(filters.spec)) return false;
-      if (filters.type && m.type !== filters.type) return false;
+      if (filters.type && h.type !== filters.type) return false;
       if (q) {
         const specText = (h.specs || []).map((id) => {
           const sp = H.data.SPEC[id];
           return sp ? `${sp.name.en} ${sp.name.tr}` : id;
         }).join(" ");
-        const typeObj = TYPES[m.type];
+        const typeObj = TYPES[h.type];
         const typeText = typeObj ? `${typeObj.en} ${typeObj.tr}` : "";
-        const hay = `${h.name} ${h.city?.en || ""} ${h.city?.tr || ""} ${typeText} ${specText}`.toLowerCase();
+        const hay = H.hospitalSearch([h.name, h.nameEn, h.short, h.city.en, h.city.tr, typeText, specText].filter(Boolean).join(" "));
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -209,7 +173,12 @@
 
     const hasActive = !!(filters.q || filters.country || filters.city || filters.spec || filters.type);
     $("#exhsReset").hidden = !hasActive;
-    $("#exhsCount").textContent = H.t("exhs.count").replace("{n}", String(list.length)).replace("{total}", String(all.length));
+    const shown = expanded || hasActive ? list : list.slice(0, previewCount);
+    $("#exhsCount").textContent = H.fill(H.t("exhs.count"), { n: shown.length, total: all.length });
+    const more = $("#exhsMore");
+    more.parentElement.hidden = hasActive || list.length <= previewCount;
+    more.setAttribute("aria-expanded", String(expanded));
+    more.textContent = H.fill(H.t(expanded ? "exhs.showLess" : "exhs.showAll"), { n: list.length });
 
     const grid = $("#exhsGrid");
     const empty = $("#exhsEmpty");
@@ -218,19 +187,18 @@
       empty.hidden = false;
     } else {
       empty.hidden = true;
-      grid.innerHTML = list.map((h) => {
-        const m = resolveMeta(h);
+      grid.innerHTML = shown.map((h) => {
         const realSpecs = (h.specs || []).filter((id) => Boolean(H.data.SPEC[id]));
         const shownSpecs = realSpecs.slice(0, 4);
         const extra = realSpecs.length - shownSpecs.length;
         return `<article class="pg-card exh-item">
           <div class="exh-media">
-            <img src="${H.esc(h.img)}" alt="${H.esc(h.name)} — ${H.esc(H.L(h.city))}" width="800" height="500">
-            <span class="exh-brand-badge">${H.svg("building", "ico")}<span>${H.esc(m.badge)}</span></span>
-            <span class="exh-type-pill">${H.esc(H.L(TYPES[m.type] || TYPES.hospital))}</span>
+            ${H.hospitalMedia(h)}
+            <span class="exh-brand-badge">${H.svg("building", "ico")}<span>${H.esc(H.hospitalShort(h))}</span></span>
+            <span class="exh-type-pill">${H.esc(H.L(TYPES[h.type] || TYPES.hospital))}</span>
           </div>
           <div class="exh-body">
-            <h3>${H.esc(h.name)}</h3>
+            <h3>${H.esc(H.hospitalName(h))}</h3>
             <p class="exh-loc">${H.svg("pin", "ico")}<span>${H.esc(H.L(h.city))}</span></p>
             <div class="exh-tags">
               ${shownSpecs.map((id) => `<span class="exh-tag">${H.esc(H.L(H.data.SPEC[id]?.name || id))}</span>`).join("")}
@@ -255,10 +223,11 @@
   }
 
   $("#exhsQ").addEventListener("input", (e) => { filters.q = e.target.value; renderCards(); });
-  $("#exhsCountry").addEventListener("change", (e) => { filters.country = e.target.value; renderCards(); });
+  $("#exhsCountry").addEventListener("change", (e) => { filters.country = e.target.value; populateSelects(); renderCards(); });
   $("#exhsCity").addEventListener("change", (e) => { filters.city = e.target.value; renderCards(); });
   $("#exhsSpec").addEventListener("change", (e) => { filters.spec = e.target.value; renderCards(); });
   $("#exhsType").addEventListener("change", (e) => { filters.type = e.target.value; renderCards(); });
+  $("#exhsMore").addEventListener("click", () => { expanded = !expanded; renderCards(); });
   $("#exhsReset").addEventListener("click", resetFilters);
   $("#exhsEmptyReset").addEventListener("click", resetFilters);
 
