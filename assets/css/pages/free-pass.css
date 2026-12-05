@@ -605,22 +605,22 @@
 .fp-form .fp-section { display: grid; gap: 16px; }
 .fp-section + .fp-section { padding-top: 18px; border-top: 1px solid #e2e8f4; }
 .fp-section > legend { margin-bottom: 11px; font: 750 20px/1.25 var(--f); color: #111f40; }
-.fp-expo-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.fp-expo-choice {
-  display: grid;
-  grid-template-columns: 16px minmax(0, 1fr);
-  align-items: start;
-  gap: 2px 8px;
-  padding: 10px;
-  border: 1px solid #d3dbe8;
+.fp-expo-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
   border-radius: 6px;
-  cursor: pointer;
-  font: 650 14px/1.25 var(--f);
+  background: #eef3fb;
+  color: var(--navy);
 }
-.fp-expo-choice input { width: 16px; height: 16px; margin: 0; accent-color: var(--navy); }
-.fp-expo-choice span { grid-column: 2; color: var(--ink-2); font: 500 12px/1.3 var(--f); }
-.fp-expo-choice:has(input:checked) { border-color: var(--navy); background: #eef3fb; }
-.fp-expo-choice:focus-within { outline: 2px solid #2f6bff; outline-offset: 2px; }
+.fp-expo-heading span {
+  font: 650 13px/1.25 var(--f);
+}
+.fp-expo-heading .ico {
+  inline-size: 16px;
+  block-size: 16px;
+}
 .fp-fields {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

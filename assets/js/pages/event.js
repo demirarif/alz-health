@@ -213,7 +213,9 @@ import { events } from "./_event-data.js";
   if (jumpFaq) jumpFaq.dataset.i18n = "event.questionsJump";
 
   byId("eventContent").hidden = false;
-  byId("eventPass").hidden = !upcoming;
+  const pass = byId("eventPass");
+  pass.dataset.href = event.id === "dus" ? "/free-pass?expo=dus" : "/free-pass";
+  pass.hidden = !upcoming;
   byId("eventJump").hidden = !upcoming;
   if (event.source) {
     const original = byId("eventOriginal");

@@ -222,7 +222,7 @@ html:lang(tr) .site-ticket-lbl > span {
     gap: 6px;
   }
 
-  body:not(.inner) .site-actions .site-social > a:not(.site-action-ticket) {
+  .site-actions.at-home-start .site-social > a:not(.site-action-ticket) {
     display: grid;
     width: var(--phone-social-size);
     height: var(--phone-social-size);
@@ -243,12 +243,6 @@ html:lang(tr) .site-ticket-lbl > span {
 
   body.inner .site-chat-toggle .site-chat-hint {
     display: none;
-  }
-
-  .site-actions:not(.at-home-start) .site-action.is-content-away {
-    visibility: hidden;
-    pointer-events: none;
-    opacity: 0;
   }
 
   .site-actions:not(.at-home-start) .site-social > .site-action-ticket.is-content-compact .site-ticket-lbl {

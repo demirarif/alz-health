@@ -13,6 +13,7 @@
       "fp.breadcrumb": "Breadcrumb", "fp.home": "Home", "fp.visitors": "Visitors",
       "fp.crumb": "Free pass", "fp.eyebrow": "Free on both days",
       "fp.title": "Get your free pass", "fp.lead": "Create your QR pass for quick entry.",
+      "fp.leadDus": "Register for your free Düsseldorf pass.",
       "fp.flowAria": "Free pass registration", "fp.sideAria": "Expo summary",
       "fp.sideAlt": "ALZ Health Tourism Expo at the QEII Centre", "fp.freeBadge": "Free entry",
       "fp.sideHours": H.data.LONDON_VISIT_HOURS + " both days",
@@ -23,7 +24,7 @@
       "fp.details": "Ticket and contact details", "fp.visit": "Your visit",
       "fp.stepFirst": "Step 1 of 2", "fp.stepLast": "Step 2 of 2",
       "fp.next": "Continue", "fp.back": "Back",
-      "fp.expo": "Choose your expo", "fp.tGeneral": "General Visitor", "fp.tPro": "Professionals",
+      "fp.tGeneral": "General Visitor", "fp.tPro": "Professionals",
       "fp.visitorNote": "For individuals and families who want to explore the expo and meet healthcare providers and specialists. Free entry on both days.",
       "fp.proNote": "For professionals in healthcare and health tourism, organisation representatives and business partners. Free entry on both days. B2B meetings require organiser approval.",
       "fp.firstName": "First name", "fp.lastName": "Last name", "fp.email": "Email address",
@@ -49,6 +50,7 @@
       "fp.marketingConsent": "I would like to receive updates about future ALZ expos (optional).",
       "fp.policy": "Privacy", "fp.terms": "Ticket terms",
       "fp.termsEntry": "Entry is free. Your pass is for the expo and visit days you select. Have your QR pass ready at the entrance.",
+      "fp.termsEntryDus": "Entry is free. Your pass is valid for the Düsseldorf expo on your selected visit days. Your entry pass will be sent before the expo.",
       "fp.termsTickets": "You can register up to two attendees. Use the name of each person attending. Contact ALZ if your registration details need to change.",
       "fp.termsMeetings": "A Professionals pass gives you expo entry. Scheduled business meetings require separate organiser approval. Arrange consultations directly with the exhibitor.",
       "fp.termsUpdates": "Check the current expo details before travelling. If the date or venue changes, refer to the organiser’s updates. Your statutory rights continue to apply.",
@@ -84,6 +86,7 @@
       "fp.breadcrumb": "Sayfa yolu", "fp.home": "Ana sayfa", "fp.visitors": "Ziyaretçiler",
       "fp.crumb": "Ücretsiz bilet", "fp.eyebrow": "İki gün boyunca ücretsiz",
       "fp.title": "Ücretsiz biletinizi alın", "fp.lead": "Hızlı giriş için QR biletinizi oluşturun.",
+      "fp.leadDus": "Ücretsiz Düsseldorf biletiniz için kaydolun.",
       "fp.flowAria": "Ücretsiz bilet formu", "fp.sideAria": "Fuar bilgileri",
       "fp.sideAlt": "QEII Centre’da ALZ Sağlık Turizmi Fuarı", "fp.freeBadge": "Ücretsiz giriş",
       "fp.sideHours": "İki gün " + H.data.LONDON_VISIT_HOURS.replaceAll(":", "."),
@@ -94,7 +97,7 @@
       "fp.details": "Bilet ve iletişim bilgileri", "fp.visit": "Ziyaretiniz",
       "fp.stepFirst": "Adım 1 / 2", "fp.stepLast": "Adım 2 / 2",
       "fp.next": "Devam et", "fp.back": "Geri dön",
-      "fp.expo": "Fuarı seçin", "fp.tGeneral": "Genel Ziyaretçi", "fp.tPro": "Profesyoneller",
+      "fp.tGeneral": "Genel Ziyaretçi", "fp.tPro": "Profesyoneller",
       "fp.visitorNote": "Bireysel olarak veya ailesiyle fuarı gezmek, sağlık kurumlarını tanımak ve uzmanlarla görüşmek isteyenler için. İki gün ücretsiz giriş.",
       "fp.proNote": "Sağlık ve sağlık turizmi profesyonelleri, kurum temsilcileri ve iş ortakları için. İki gün ücretsiz giriş. B2B görüşmeleri organizatör onayına tabidir.",
       "fp.firstName": "Ad", "fp.lastName": "Soyad", "fp.email": "E-posta adresi",
@@ -120,6 +123,7 @@
       "fp.marketingConsent": "Gelecek ALZ fuarları hakkında duyuru ve haber almak istiyorum (isteğe bağlı).",
       "fp.policy": "Gizlilik", "fp.terms": "Bilet koşulları",
       "fp.termsEntry": "Giriş ücretsizdir. Biletiniz seçtiğiniz fuar ve ziyaret günleri için geçerlidir. Girişte QR biletinizi hazır bulundurun.",
+      "fp.termsEntryDus": "Giriş ücretsizdir. Biletiniz Düsseldorf fuarında seçtiğiniz ziyaret günlerinde geçerlidir. Giriş biletiniz fuardan önce iletilecektir.",
       "fp.termsTickets": "En fazla iki kişi için kayıt yapabilirsiniz. Katılacak kişilerin ad ve soyadlarını girin. Kayıt bilgileriniz değişirse ALZ ile iletişime geçin.",
       "fp.termsMeetings": "Profesyonel bileti fuara giriş sağlar. Planlı iş görüşmeleri ayrıca organizatör onayı gerektirir. Randevularınızı doğrudan ilgili kurumla planlayın.",
       "fp.termsUpdates": "Yola çıkmadan önce fuarın güncel bilgilerini kontrol edin. Tarih veya yer değişirse organizatörün duyurularını takip edin. Yasal haklarınız saklıdır.",
@@ -226,15 +230,19 @@
   const knownCodes = phoneRegions.map(([, code]) => code).sort((a, b) => b.length - a.length);
   const params = new URLSearchParams(location.search);
   const preferredType = params.get("type") === "professional" ? "pro" : "general";
-  const expoIds = ["london", "dus"];
-  const preferredExpo = expoIds.includes(params.get("expo")) ? params.get("expo") : "london";
+  const expo = H.data.EV[params.get("expo") === "dus" ? "dus" : "london"];
+  if (expo.id === "dus") {
+    const lead = document.querySelector('[data-i18n="fp.lead"]');
+    lead.dataset.i18n = "fp.leadDus";
+    lead.textContent = H.t("fp.leadDus");
+    document.querySelector('[data-i18n="fp.perk4"]').closest("li").hidden = true;
+  }
   const branchHighlights = ["dental", "hair", "plastic", "eye", "ortho", "checkup", "derm", "ivf", "cardio", "rehab"];
-  const defaultValues = { type: preferredType, expo: preferredExpo, dial: preferredExpo === "dus" ? "+49" : "+44", quantity: "1", day: "both" };
+  const defaultValues = { type: preferredType, dial: expo.id === "dus" ? "+49" : "+44", quantity: "1", day: "both" };
 
   let submittedSummary = null;
   let currentStep = 1;
   let deliveryPreference = [];
-  let dialEdited = false;
   let submitting = false;
   let idempotencyKey = API.newIdempotencyKey();
   let turnstileCtrl = null;
@@ -243,7 +251,6 @@
   const t = (key) => H.esc(H.t(key));
   const label = (item) => H.esc(H.L(item));
   const field = (name) => stage.querySelector(`[name="${name}"]`);
-  const checkedValue = (name) => stage.querySelector(`[name="${name}"]:checked`).value;
   const cityName = (expo) => H.L(H.data.CITIES[expo.city].name);
   const policies = [["terms", "fp.terms"], ["privacy", "fp.policy"], ["delivery", "fp.deliveryLink"]];
   const deliveryChannels = { email: "fp.deliveryEmail", sms: "fp.deliverySms", whatsapp: "fp.deliveryWhatsapp" };
@@ -261,6 +268,15 @@
     return ["both", "d1", "d2"].map((day) =>
       `<option value="${day}"${day === chosenDay ? " selected" : ""}>${H.esc(visitDay(expo, day))}</option>`,
     ).join("");
+  }
+
+  function expoHeading() {
+    const start = new Date(expo.start);
+    const end = new Date(expo.end);
+    const month = new Intl.DateTimeFormat(H.lang === "tr" ? "tr-TR" : "en-GB", {
+      month: "long", timeZone: "UTC",
+    }).format(start);
+    return `${cityName(expo)} · ${start.getUTCDate()}–${end.getUTCDate()} ${month} ${expo.year}`;
   }
 
   function renderExpoSummary(expo) {
@@ -399,7 +415,7 @@
 
   function policyDialogs() {
     const content = {
-      terms: `<p>${t("fp.termsEntry")}</p><p>${t("fp.termsTickets")}</p><p>${t("fp.termsMeetings")}</p><p>${t("fp.termsUpdates")}</p>`,
+      terms: `<p>${t(expo.id === "dus" ? "fp.termsEntryDus" : "fp.termsEntry")}</p><p>${t("fp.termsTickets")}</p><p>${t("fp.termsMeetings")}</p><p>${t("fp.termsUpdates")}</p>`,
       privacy: `<p>${t("fp.privacyAbout")}</p><p>${t("fp.privacyInfo")}</p><p>${t("fp.privacyOptional")}</p>
         <p>${t("fp.privacyContact")} <a href="mailto:contact@healthtourismexpos.com">contact@healthtourismexpos.com</a></p>`,
       delivery: `<p>${t("fp.deliveryInfo")}</p>
@@ -430,7 +446,6 @@
   function renderForm(previous = defaultValues) {
     unmountTurnstile();
     const values = { ...defaultValues, ...previous };
-    const expo = H.data.EV[values.expo];
     const value = (name) => H.esc(values[name] || "");
     const regionNames = new Intl.DisplayNames([H.lang], { type: "region" });
     const phoneChoices = phoneRegions.map(([iso, code], index) => {
@@ -449,15 +464,10 @@
     stage.innerHTML = `<form class="form fp-form" id="fpForm" novalidate>
       <p class="fp-progress" tabindex="-1" data-fp-progress><span class="sr"></span><span aria-hidden="true"></span></p>
       <div class="fp-step-panel" data-step="1">
-      <fieldset class="fp-section fp-expo-section">
-        <legend>${t("fp.expo")}</legend>
-        <div class="fp-expo-choices">${expoIds.map((id) => {
-          const option = H.data.EV[id];
-          return `<label class="fp-expo-choice"><input type="radio" name="expo" value="${id}"${values.expo === id ? " checked" : ""}>
-            <b>${H.esc(cityName(option))}</b><span>${label(option.short)} · ${option.year}</span></label>`;
-        }).join("")}</div>
+      <div>
+        <p class="fp-expo-heading">${H.svg("calendar", "ico")}<span>${H.esc(expoHeading())}</span></p>
         <p class="fp-field-error" data-fp-err="expo" role="status" hidden></p>
-      </fieldset>
+      </div>
       <fieldset class="fp-section">
         <legend>${t("fp.details")}</legend>
         <div class="fp-types" role="group" aria-label="${t("fp.details")}">${type("general", "fp.tGeneral", "fp.visitorNote")}${type("pro", "fp.tPro", "fp.proNote")}</div>
@@ -616,7 +626,6 @@
     if (!dial && !enteredCode) return;
     const national = digits.slice(dial?.length ?? enteredCode.length + 1);
     if (national.length < 6) return;
-    dialEdited = true;
     field("dial").value = dial || "other";
     if (!dial) field("otherDial").value = "+" + enteredCode;
     field("dial").dispatchEvent(new Event("change", { bubbles: true }));
@@ -636,19 +645,6 @@
     const national = number.replace(/\D/g, "").replace(dial === "+44" || dial === "+90" ? /^0/ : /^$/, "");
     return /^\+[1-9]\d{0,2}$/.test(dial) && /^[\d() .-]+$/.test(number)
       && national.length >= 6 && dial.length - 1 + national.length <= 15;
-  }
-
-  function updateExpo() {
-    const expo = H.data.EV[checkedValue("expo")];
-    const day = field("day");
-    day.innerHTML = dayOptions(expo, day.value);
-    if (!dialEdited && !field("phone").value.trim()) {
-      field("dial").value = expo.id === "dus" ? "+49" : "+44";
-      field("dial").dispatchEvent(new Event("change", { bubbles: true }));
-    }
-    deliveryPreference = [];
-    updateDeliveryBadge();
-    renderExpoSummary(expo);
   }
 
   function openPolicy(opener) {
@@ -715,7 +711,7 @@
   function buildRegisterPayload(values, turnstileToken) {
     const dial = resolvedDial(values);
     const payload = {
-      event_slug: API.eventSlugs[values.expo] || "london-2027",
+      event_slug: API.eventSlugs[expo.id],
       ticket_type: values.type === "pro" ? "professional" : "general",
       visit_day: values.day === "d1" ? "day1" : values.day === "d2" ? "day2" : "both",
       first_name: String(values.firstName || "").trim(),
@@ -768,7 +764,6 @@
   function renderSuccess() {
     unmountTurnstile();
     const s = submittedSummary;
-    const expo = H.data.EV[s.expo];
     const title = H.L(expo.edition);
     const type = H.t(s.type === "pro" ? "fp.tPro" : "fp.tGeneral");
     const day = visitDay(expo, s.day);
@@ -963,7 +958,6 @@
   }
 
   stage.addEventListener("change", (event) => {
-    if (event.target.name === "expo") updateExpo();
     if (event.target.name === "branches") updateBranchCount();
     if (event.target.name === "phone") splitPhone();
     if (["type", "quantity", "dial"].includes(event.target.name)) syncFields();
@@ -978,7 +972,6 @@
   stage.addEventListener("input", (event) => {
     const name = event.target.name;
     if (name === "phone") splitPhone();
-    if (name === "dial") dialEdited = true;
     event.target.removeAttribute("aria-invalid");
     const errEl = stage.querySelector(`[data-fp-err="${name}"]`);
     if (errEl) {

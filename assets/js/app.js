@@ -22,6 +22,7 @@
       "rule.ctx": "London · Feb 2027", "trust.line": "Licensed by the Republic of Türkiye Ministry of Trade to organise fairs abroad · Strategic alliance with GHA · Supported by TOBB, DEİK, TÜRSAB and HİB", "trust.src": "Sources", "care.fillB2B": "Find B2B matches", "care.fillB2Bs": "Meet {x} specialists on the B2B day", "care.fillAll": "All exhibitors", "care.fillAlls": "Browse every exhibitor", "g.topic": "Guide",
       "nav.visitors": "Visitors", "nav.exhibitors": "Exhibitors", "nav.programme": "Programme", "nav.contact": "Contact",
       "nav.hospitals": "Exhibitors", "nav.events": "Expos", "nav.exhibit": "Exhibit with a stand", "nav.freepass": "Free pass",
+      "header.events": "Our expos", "header.visit": "Visit", "header.exhibit": "Exhibit with a stand", "header.b2b": "B2B event", "header.pass": "Get a free pass",
       "menu.b2b": "Enquire about B2B",
       "aria.search": "Search", "aria.menu": "Menu", "aria.pause": "Pause background video", "aria.play": "Play background video", "aria.close": "Close",
       "aria.island": "Quick actions", "aria.clear": "Clear search", "aria.zin": "Zoom in", "aria.zout": "Zoom out", "aria.zfit": "Show all cities", "aria.prev": "Previous", "aria.next": "Next",
@@ -118,6 +119,7 @@
       "rule.ctx": "Londra · Şubat 2027", "trust.line": "T.C. Ticaret Bakanlığı'ndan yurt dışında fuar düzenleme yetkisi · GHA ile stratejik iş birliği · TOBB, DEİK, TÜRSAB ve HİB desteğiyle", "trust.src": "Kaynaklar", "care.fillB2B": "B2B eşleşmesi bul", "care.fillB2Bs": "B2B gününde {x} uzmanlarıyla görüşün", "care.fillAll": "Tüm katılımcılar", "care.fillAlls": "Bütün katılımcılara göz atın", "g.topic": "Rehber",
       "nav.visitors": "Ziyaretçiler", "nav.exhibitors": "Katılımcılar", "nav.programme": "Program", "nav.contact": "İletişim",
       "nav.hospitals": "Katılımcılar", "nav.events": "Fuarlar", "nav.exhibit": "Standlı Katılımcı Ol", "nav.freepass": "Ücretsiz bilet",
+      "header.events": "Fuarlarımız", "header.visit": "Ziyaretçi Ol", "header.exhibit": "Standlı Katılımcı Ol", "header.b2b": "B2B Etkinliği", "header.pass": "Ücretsiz Bilet Al",
       "menu.b2b": "B2B bilgisi al",
       "aria.search": "Ara", "aria.menu": "Menü", "aria.pause": "Arka plan videosunu durdur", "aria.play": "Arka plan videosunu oynat", "aria.close": "Kapat",
       "aria.island": "Hızlı işlemler", "aria.clear": "Aramayı temizle", "aria.zin": "Yakınlaştır", "aria.zout": "Uzaklaştır", "aria.zfit": "Tüm şehirleri göster", "aria.prev": "Önceki", "aria.next": "Sonraki",
@@ -633,7 +635,9 @@
         <h3>${esc(cityName(e))} ${e.year}</h3>
         <p class="pop-meta">${esc(L(e.dates))} · ${esc(e.venue)}</p>
         ${e.note ? `<p class="pop-cap">${esc(fill(t("pop.photo"), { x: L(e.note) }))}</p>` : ""}
-        <div class="pop-act">${e.up ? `<button class="btn btn-cta btn-sm" type="button" data-href="/free-pass"><span>${esc(t("ev.pass"))}</span>${ARROW()}</button>` : ""}<button class="btn btn-sec btn-sm" type="button" data-drawer="event" data-id="${e.id}"><span>${esc(t("ev.details"))}</span></button></div>
+        <div class="pop-act">${e.id === "dus"
+          ? `<button class="btn btn-cta btn-sm" type="button" data-href="/event?id=dus"><span>${esc(t("ev.details"))}</span>${ARROW()}</button>`
+          : `${e.id === "london" ? `<button class="btn btn-cta btn-sm" type="button" data-href="/free-pass"><span>${esc(t("ev.pass"))}</span>${ARROW()}</button>` : ""}<button class="btn btn-sec btn-sm" type="button" data-drawer="event" data-id="${e.id}"><span>${esc(t("ev.details"))}</span></button>`}</div>
         ${others.length ? `<div class="pop-more"><span>${esc(t("pop.also"))}</span>${others.map((o) => `<button type="button" class="${o.up ? "up" : ""}" data-ev="${o.id}">${o.year}</button>`).join("")}</div>` : ""}
       </div></div>`;
   }
@@ -1755,7 +1759,7 @@
           ${e.up ? `<div class="tags"><span class="tag free">${esc(t("ev.free"))}</span><span class="tag">${esc(t("ev.twoDays"))}</span>${e.b2b ? `<span class="tag t-b2b">${esc(t("ev.b2b"))}</span>` : ""}</div>` : `<p class="d-note">${esc(t("ev.passed"))}</p>`}
           ${e.id === "london" ? progHTML() : ""}
           <div class="d-actions">${e.up
-          ? `<button class="btn btn-cta" type="button" data-href="/free-pass"><span>${esc(t("ev.pass"))}</span>${ARROW()}</button><button class="btn btn-sec" type="button" data-ics="${e.id}">${svg("calPlus", "ico")}<span>${esc(t("ev.cal"))}</span></button>`
+          ? `<button class="btn btn-cta" type="button" data-href="${e.id === "dus" ? "/event?id=dus" : "/free-pass"}"><span>${esc(t(e.id === "dus" ? "ev.details" : "ev.pass"))}</span>${ARROW()}</button><button class="btn btn-sec" type="button" data-ics="${e.id}">${svg("calPlus", "ico")}<span>${esc(t("ev.cal"))}</span></button>`
           : `<button class="btn btn-cta" type="button" data-drawer="event" data-id="london"><span>${esc(t("ev.next"))}</span>${ARROW()}</button>`}</div>
           ${e.note ? `<p class="demo-note">${esc(fill(t("pop.photo"), { x: L(e.note) }))}</p>` : ""}
         </div>`;
@@ -2426,58 +2430,40 @@
   }
   const protectedControls = new Set($$("#voDots, #tickets .venue [data-ics], #evOpen"));
   const contentRoot = document.querySelector("#main");
-  const dockItems = siteActions ? $$(".site-social > a", siteActions) : [];
+  const dockTicket = siteActions?.querySelector(".site-action-ticket");
   const dockControls = 'a[href], button, input:not([type="hidden"]), select, textarea, label, summary, [role="combobox"]';
   const dockVisuals = ".pg-card, .contact-office-icon, .tr-ic, .ic, .pg-card > b, .events-tag, .ab-ev-tag, .event-hero-tag, .ev-exh-sample";
   const readableContent = "h1, h2, h3, h4, h5, h6, p, blockquote, figcaption, li, dt, dd";
   let checkingMobileDock = false;
 
   function updateMobileDockClearance(enabled) {
-    if (!contentRoot || !dockItems.length || (!enabled && !checkingMobileDock)) return;
+    if (!contentRoot || !dockTicket || (!enabled && !checkingMobileDock)) return;
     checkingMobileDock = enabled;
+    const box = enabled ? dockTicket.getBoundingClientRect() : null;
+    if (!box?.width || !box.height) {
+      dockTicket.classList.remove("is-content-compact");
+      return;
+    }
     const overlaps = (a, b) => a.width && a.height && a.left < b.right && a.right > b.left
       && a.top < b.bottom && a.bottom > b.top;
-    const footprints = enabled ? dockItems.flatMap((item) => {
-      const box = item.getBoundingClientRect();
-      if (!box.width || !box.height) return [];
-      const base = { left: box.left - 3, right: box.right + 3, top: box.top - 3, bottom: box.bottom + 3 };
-      const label = item.querySelector(".site-ticket-lbl");
-      const icon = item.querySelector(".site-ticket-ic")?.getBoundingClientRect();
-      if (!label || !icon) return [{ item, base, open: base }];
-      const labelWidth = Array.from(label.children, (child) => child.getBoundingClientRect().width)
-        .reduce((total, width) => total + width, 0);
-      const gap = parseFloat(getComputedStyle(label).columnGap) || 0;
-      // Check the open pill even while it is collapsed or in the middle of its animation.
-      return [{ item, base: { ...base, right: icon.right + 4 },
-        open: { ...base, right: icon.right + labelWidth + gap + 16 } }];
-    }) : [];
-    const contentBoxes = [];
-    if (footprints.length) {
-      const dockContent = $$(dockControls + ", " + dockVisuals + ", " + readableContent, contentRoot);
-      const range = document.createRange();
-      for (const element of dockContent) {
-        const box = element.getBoundingClientRect();
-        const isVis = element.matches(dockVisuals);
-        if (!footprints.some(({ open }) => overlaps(box, open)) || element.closest("[inert]") || (!isVis && element.closest('[aria-hidden="true"]'))) continue;
-        const style = getComputedStyle(element);
-        const boxMode = isVis || element.matches(dockControls);
-        if (style.visibility !== "visible" || style.opacity === "0") continue;
-        if (boxMode) contentBoxes.push(box);
-        else {
-          range.selectNodeContents(element);
-          contentBoxes.push(...range.getClientRects());
-        }
-      }
-    }
-    for (const item of dockItems) {
-      const footprint = footprints.find((entry) => entry.item === item);
-      const isTicket = item.classList.contains("site-action-ticket");
-      const blocked = !isTicket && !!footprint && contentBoxes.some((box) => overlaps(box, footprint.base));
-      const compact = isTicket && !!footprint && contentBoxes.some((box) => overlaps(box, footprint.open));
-      item.classList.toggle("is-content-away", blocked);
-      item.classList.toggle("is-content-compact", compact);
-      if (item.inert !== blocked) item.inert = blocked;
-    }
+    const label = dockTicket.querySelector(".site-ticket-lbl");
+    const icon = dockTicket.querySelector(".site-ticket-ic").getBoundingClientRect();
+    const labelWidth = Array.from(label.children, (child) => child.getBoundingClientRect().width)
+      .reduce((total, width) => total + width, 0);
+    const gap = parseFloat(getComputedStyle(label).columnGap) || 0;
+    const footprint = { left: box.left - 3, right: icon.right + labelWidth + gap + 16, top: box.top - 3, bottom: box.bottom + 3 };
+    const range = document.createRange();
+    const compact = $$(dockControls + ", " + dockVisuals + ", " + readableContent, contentRoot).some((element) => {
+      const bounds = element.getBoundingClientRect();
+      const isVisual = element.matches(dockVisuals);
+      if (!overlaps(bounds, footprint) || element.closest("[inert]") || (!isVisual && element.closest('[aria-hidden="true"]'))) return false;
+      const style = getComputedStyle(element);
+      if (style.visibility !== "visible" || style.opacity === "0") return false;
+      if (isVisual || element.matches(dockControls)) return true;
+      range.selectNodeContents(element);
+      return Array.from(range.getClientRects()).some((rect) => overlaps(rect, footprint));
+    });
+    dockTicket.classList.toggle("is-content-compact", compact);
   }
 
   const closing = $(".closing") || $("#footer");
@@ -2503,7 +2489,7 @@
       // Short pages can show part of the footer before the visitor has scrolled.
       const keepAboveFooter = footerVisible && scrollY < 2 && rail.top > hdr.getBoundingClientRect().bottom + 90;
       const hidden = layerAway || keyboard || (footerVisible && !keepAboveFooter);
-      const homeStart = mobile && !document.body.classList.contains("inner") && scrollY < 100;
+      const homeStart = mobile && !INNER && scrollY <= 1;
       siteActions.style.setProperty("--dock-footer-lift", keepAboveFooter ? `${innerHeight - rail.top}px` : "0px");
       siteActions.classList.toggle("at-home-start", homeStart);
       siteActions.classList.toggle("is-away", hidden);
@@ -2553,7 +2539,7 @@
   voiceStack?.addEventListener("transitionend", refreshVoiceDock);
   voiceStack?.addEventListener("transitioncancel", refreshVoiceDock);
   if (ticketStage && siteActions) new MutationObserver(scheduleWhatsApp).observe(ticketStage, { childList: true });
-  if (contentRoot && dockItems.length) {
+  if (contentRoot && dockTicket) {
     contentRoot.addEventListener("focusin", () => { if (mqMobile.matches) scheduleWhatsApp(); });
     contentRoot.addEventListener("focusout", () => { if (mqMobile.matches) scheduleWhatsApp(); });
     new MutationObserver((records) => {

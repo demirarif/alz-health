@@ -106,9 +106,9 @@ import { events as eventRecords } from "./_event-data.js";
           <li>${svg("pin", "ico")}${label(venueKey)}</li>
         </ul>
         <div class="events-actions">
-          ${upcoming ? `<a class="btn btn-cta btn-sm" href="/free-pass">${label("events.freePass")}${svg("arrow", "gl")}</a>` : ""}
-          <a class="btn btn-link" href="/event?id=${encodeURIComponent(event.id)}" data-i18n-aria="${prefix}.detailsAria" aria-label="${esc(t(`${prefix}.detailsAria`))}">
-            ${label("events.details")}${svg("arrow", "ico")}
+          ${event.id === "london" && upcoming ? `<a class="btn btn-cta btn-sm" href="/free-pass">${label("events.freePass")}${svg("arrow", "gl")}</a>` : ""}
+          <a class="${event.id === "dus" ? "btn btn-cta btn-sm" : "btn btn-link"}" href="/event?id=${encodeURIComponent(event.id)}" data-i18n-aria="${prefix}.detailsAria" aria-label="${esc(t(`${prefix}.detailsAria`))}">
+            ${label(event.id === "dus" ? "ev.details" : "events.details")}${svg("arrow", "ico")}
           </a>
         </div>
       </div>
